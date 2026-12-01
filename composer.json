@@ -78,14 +78,17 @@
         "guzzlehttp/guzzle": ">= 6.3",
         "symfony/webpack-encore-bundle": "^2.0",
         "pagerfanta/pagerfanta": "^3.6",
-        "phpoffice/phpspreadsheet": "^2.4",
         "babdev/pagerfanta-bundle": "~4.0"
     },
     "require-dev": {
+        "phpoffice/phpspreadsheet": "^2.4|^5.0",
         "hgabka/acl-bundle": "^7.1|^8.0",
         "phpunit/phpunit": "^10.5|^11.0|^12.0|^13.0",
         "symfony/security-acl": "^7.1|^8.0",
         "symfony/yaml": "^7.0|^8.0"
+    },
+    "suggest": {
+        "phpoffice/phpspreadsheet": "Required for the XLSX export (XlsxWriter, ExcelTrait): ^2.4 or ^5.0"
     },
     "autoload": {
         "psr-4": {
