@@ -7,6 +7,7 @@ use Hgabka\UtilsBundle\Doctrine\Hydrator\CountHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\IndexedHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\KeyValueHydrator;
 use Hgabka\UtilsBundle\Doctrine\Type\EnumTypeInterface;
+use Hgabka\UtilsBundle\Doctrine\Type\LongblobType;
 use Hgabka\UtilsBundle\DQL\Cast;
 use Hgabka\UtilsBundle\DQL\CharLength;
 use Hgabka\UtilsBundle\DQL\Date;
@@ -103,6 +104,7 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $configs = $container->getExtensionConfig($this->getAlias());
         $config = $this->processConfiguration(new Configuration(), $configs);
         $this->configureTwigBundle($container, $config);
+        $this->configureDoctrineBundle($container);
     }
 
     public function process(ContainerBuilder $container): void
@@ -171,6 +173,33 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
             $typesDefinition[$enumType::NAME] = ['class' => $enumType];
         }
         $container->setParameter('doctrine.dbal.connection_factory.types', $typesDefinition);
+    }
+
+    /**
+     * Registers the longblob type through DoctrineBundle: the static Type registry is deprecated since DBAL 4.6.
+     */
+    protected function configureDoctrineBundle(ContainerBuilder $container): void
+    {
+        if (!$container->hasExtension('doctrine')) {
+            return;
+        }
+
+        $connectionNames = [];
+        foreach ($container->getExtensionConfig('doctrine') as $doctrineConfig) {
+            $connectionNames += $doctrineConfig['dbal']['connections'] ?? [];
+        }
+
+        $mappingTypes = ['mapping_types' => ['longblob' => LongblobType::TYPE]];
+        $dbal = ['types' => [LongblobType::TYPE => LongblobType::class]];
+
+        // The top level shorthand would create a "default" connection next to the named ones.
+        if (empty($connectionNames)) {
+            $dbal += $mappingTypes;
+        } else {
+            $dbal['connections'] = array_fill_keys(array_keys($connectionNames), $mappingTypes);
+        }
+
+        $container->prependExtensionConfig('doctrine', ['dbal' => $dbal]);
     }
 
     protected function configureTwigBundle(ContainerBuilder $container, $config)

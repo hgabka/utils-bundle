@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\Tests\DependencyInjection;
 use Hgabka\UtilsBundle\DependencyInjection\Configuration;
 use Hgabka\UtilsBundle\DependencyInjection\HgabkaUtilsExtension;
 use Hgabka\UtilsBundle\Doctrine\Type\EnumTypeInterface;
+use Hgabka\UtilsBundle\Doctrine\Type\LongblobType;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\ColumnHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\CountHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\IndexedHydrator;
@@ -15,6 +16,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
+use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 
 class ConfigurationAndExtensionTest extends TestCase
 {
@@ -114,5 +116,37 @@ class ConfigurationAndExtensionTest extends TestCase
             $this->assertContains(['IFNULL', IfNull::class], array_map(static fn (array $c) => $c[1], array_filter($calls, static fn (array $c) => 'addCustomStringFunction' === $c[0])));
             $this->assertCount(21, $calls);
         }
+    }
+
+    public function testLongblobTypeIsRegisteredThroughDoctrineBundle(): void
+    {
+        $dbal = $this->prependedDbalConfig([]);
+
+        $this->assertSame(['hg_utils_longblob' => LongblobType::class], $dbal['types']);
+        $this->assertSame(['longblob' => 'hg_utils_longblob'], $dbal['mapping_types']);
+        $this->assertArrayNotHasKey('connections', $dbal);
+    }
+
+    public function testLongblobMappingFollowsTheNamedConnections(): void
+    {
+        $dbal = $this->prependedDbalConfig(['dbal' => ['connections' => ['main' => [], 'log' => []]]]);
+
+        $mapping = ['mapping_types' => ['longblob' => 'hg_utils_longblob']];
+        $this->assertSame(['main' => $mapping, 'log' => $mapping], $dbal['connections']);
+        $this->assertArrayNotHasKey('mapping_types', $dbal);
+    }
+
+    private function prependedDbalConfig(array $appConfig): array
+    {
+        $extension = $this->createStub(ExtensionInterface::class);
+        $extension->method('getAlias')->willReturn('doctrine');
+
+        $container = $this->container();
+        $container->registerExtension($extension);
+        $container->loadFromExtension('doctrine', $appConfig);
+
+        (new HgabkaUtilsExtension())->prepend($container);
+
+        return $container->getExtensionConfig('doctrine')[0]['dbal'];
     }
 }
