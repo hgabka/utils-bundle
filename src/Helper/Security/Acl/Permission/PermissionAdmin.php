@@ -15,11 +15,12 @@ use Symfony\Component\Security\Acl\Model\AclInterface;
 use Symfony\Component\Security\Acl\Model\AclProviderInterface;
 use Symfony\Component\Security\Acl\Model\AuditableEntryInterface;
 use Symfony\Component\Security\Acl\Model\MutableAclInterface;
-use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
 use Symfony\Component\Security\Acl\Model\ObjectIdentityRetrievalStrategyInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+
+use function is_string;
 
 /**
  * Helper to manage the permissions on a certain entity.
@@ -34,7 +35,7 @@ class PermissionAdmin
      */
     protected $resource;
 
-protected ?PermissionMapInterface $permissionMap = null;
+    protected ?PermissionMapInterface $permissionMap = null;
 
     protected ?array $permissions = null;
 
@@ -57,7 +58,8 @@ protected ?PermissionMapInterface $permissionMap = null;
         protected EventDispatcherInterface $eventDispatcher,
         protected Shell $shellHelper,
         protected KernelInterface $kernel,
-    ) {}
+    ) {
+    }
 
     /**
      * Initialize permission admin with specified entity.
@@ -92,7 +94,7 @@ protected ?PermissionMapInterface $permissionMap = null;
     /**
      * Get permissions.
      *
-     * @return MaskBuilder[]|null
+     * @return null|MaskBuilder[]
      */
     public function getPermissions(): ?array
     {
@@ -110,7 +112,7 @@ protected ?PermissionMapInterface $permissionMap = null;
             $role = $role->getRole();
         }
 
-        if (\is_string($role) && isset($this->permissions[$role])) {
+        if (is_string($role) && isset($this->permissions[$role])) {
             return $this->permissions[$role];
         }
 
@@ -190,7 +192,7 @@ protected ?PermissionMapInterface $permissionMap = null;
      * @param array          $changes The changes
      * @param UserInterface  $user    The user
      */
-    public function createAclChangeSet($entity, array $changes, UserInterface $user): \Hgabka\UtilsBundle\Entity\AclChangeset
+    public function createAclChangeSet($entity, array $changes, UserInterface $user): AclChangeset
     {
         $aclChangeset = new AclChangeset();
         $aclChangeset->setRef($entity);

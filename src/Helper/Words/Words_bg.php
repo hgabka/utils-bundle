@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_string;
+use function strlen;
+
 /**
  * Class for translating numbers into Bulgarian.
  *
@@ -258,10 +262,10 @@ class Words_bg extends Words
      */
     public function _splitNumber($num): array
     {
-        if (\is_string($num)) {
+        if (is_string($num)) {
             $ret = [];
 
-            $strlen = \strlen($num);
+            $strlen = strlen($num);
             $first = substr($num, 0, $strlen % 3);
 
             preg_match_all('/\d{3}/', substr($num, $strlen % 3, $strlen), $m);
@@ -352,7 +356,7 @@ class Words_bg extends Words
         }
 
         // put "and" where needed
-        if (\count($ret) > 1) {
+        if (count($ret) > 1) {
             if ($e) {
                 $ret[4] = $this->_and;
             } else {
@@ -362,7 +366,7 @@ class Words_bg extends Words
 
         // put "and" optionally in the case this is the last non-empty group
         if ($last) {
-            if (!$s || 1 === \count($ret)) {
+            if (!$s || 1 === count($ret)) {
                 $ret[0] = $this->_and;
             }
             $this->_last_and = true;
@@ -406,7 +410,7 @@ class Words_bg extends Words
         }
 
         // if the absolute value is greater than 9.99*10^302, return infinity
-        if (\strlen($num) > 306) {
+        if (strlen($num) > 306) {
             return $ret_minus . $this->_infinity;
         }
 
@@ -416,7 +420,7 @@ class Words_bg extends Words
         // split $num to groups of three-digit numbers
         $num_groups = $this->_splitNumber($num);
 
-        $sizeof_numgroups = \count($num_groups);
+        $sizeof_numgroups = count($num_groups);
 
         // go through the groups in reverse order, so that the last group could be determined
         for ($i = $sizeof_numgroups - 1, $j = 1; $i >= 0; $i--, $j++) {

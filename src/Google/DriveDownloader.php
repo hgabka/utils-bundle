@@ -3,11 +3,16 @@
 namespace Hgabka\UtilsBundle\Google;
 
 use Google\Client;
+use Google_Service_Drive;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Throwable;
+
+use function strlen;
+
+use const CURLOPT_SSL_VERIFYPEER;
 
 class DriveDownloader
 {
@@ -19,6 +24,10 @@ class DriveDownloader
 
     /**
      * DriveDownloader constructor.
+     *
+     * @param mixed $apiKey
+     * @param mixed $clientId
+     * @param mixed $clientSecret
      */
     public function __construct(
         protected HgabkaUtils $utils,
@@ -38,15 +47,15 @@ class DriveDownloader
 
         $client->setClientId($this->clientId);
         $client->setClientSecret($this->clientSecret);
-        $client->addScope(\Google_Service_Drive::DRIVE_FILE);
-        $client->addScope(\Google_Service_Drive::DRIVE);
-        $client->addScope(\Google_Service_Drive::DRIVE_METADATA);
+        $client->addScope(Google_Service_Drive::DRIVE_FILE);
+        $client->addScope(Google_Service_Drive::DRIVE);
+        $client->addScope(Google_Service_Drive::DRIVE_METADATA);
         $client->setAccessToken($token);
 
         $headers = ['Referer' => $this->utils->getHost()];
-        $guzzleClient = new \GuzzleHttp\Client(['curl' => [\CURLOPT_SSL_VERIFYPEER => false], 'headers' => $headers]);
+        $guzzleClient = new \GuzzleHttp\Client(['curl' => [CURLOPT_SSL_VERIFYPEER => false], 'headers' => $headers]);
         $client->setHttpClient($guzzleClient);
-        $service = new \Google_Service_Drive($client);
+        $service = new Google_Service_Drive($client);
 
         try {
             $file = $service->files->get($fileId, ['fields' => 'size,originalFilename,mimeType,webContentLink,exportLinks,name,fileExtension,fullFileExtension']);
@@ -135,7 +144,7 @@ class DriveDownloader
 
                     return [
                         'content' => $content,
-                        'size' => \strlen($content),
+                        'size' => strlen($content),
                         'mimeType' => $mime,
                         'extension' => $extension,
                     ];

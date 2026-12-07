@@ -3,9 +3,9 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\TokenType;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
+use Doctrine\ORM\Query\TokenType;
 
 /**
  * Class Repeat.
@@ -19,7 +19,7 @@ class Repeat extends FunctionNode
     public ?string $repeatString = null;
 
     /** @var int */
-    public $repetition = null;
+    public $repetition;
 
     public function parse(Parser $parser): void
     {
@@ -38,6 +38,6 @@ class Repeat extends FunctionNode
             $this->repeatString->dispatch($sqlWalker) . ', ' .
             $this->repetition->dispatch($sqlWalker) .
             ')'
-            ;
+        ;
     }
 }

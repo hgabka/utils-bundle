@@ -2,13 +2,14 @@
 
 namespace Hgabka\UtilsBundle\Filter;
 
-use function array_key_exists;
 use Hgabka\UtilsBundle\Form\Type\NumberRangeType;
-use function is_array;
 use Sonata\AdminBundle\Filter\Model\FilterData;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\DoctrineORMAdminBundle\Filter\Filter;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+
+use function array_key_exists;
+use function is_array;
 
 class NumberRangeFilter extends Filter
 {
@@ -70,11 +71,11 @@ class NumberRangeFilter extends Filter
     public function getFormOptions(): array
     {
         return [
-                'field_type' => NumberRangeType::class,
-                'field_options' => $this->getOption('field_options', []),
-                'operator_type' => $this->getOption('operator_type'),
-                'operator_options' => $this->getOption('operator_options'),
-                'label' => $this->getLabel(),
+            'field_type' => NumberRangeType::class,
+            'field_options' => $this->getOption('field_options', []),
+            'operator_type' => $this->getOption('operator_type'),
+            'operator_options' => $this->getOption('operator_options'),
+            'label' => $this->getLabel(),
         ];
     }
 }

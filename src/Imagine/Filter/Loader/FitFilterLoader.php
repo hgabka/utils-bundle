@@ -13,7 +13,9 @@ class FitFilterLoader implements LoaderInterface
     /**
      * FitFilterLoader constructor.
      */
-    public function __construct(protected ImagineInterface $imagine) {}
+    public function __construct(protected ImagineInterface $imagine)
+    {
+    }
 
     public function load(ImageInterface $image, array $options = [])
     {

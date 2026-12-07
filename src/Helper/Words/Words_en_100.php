@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_array;
+use function strlen;
+
 /**
  * Class for translating numbers into Donald Knuth system, in English language.
  *
@@ -49,26 +53,26 @@ class Words_en_100 extends Words
         2 => ['hundred'],
         4 => ['myriad'],
         8 => ['myllion'],
-       16 => ['byllion'],
-       32 => ['tryllion'],
-       64 => ['quadryllion'],
-      128 => ['quintyllion'],
-      256 => ['sextyllion'],
-      512 => ['septyllion'],
-     1024 => ['octyllion'],
-     2048 => ['nonyllion'],
-     4096 => ['decyllion'],
-     8192 => ['undecyllion'],
-    16384 => ['duodecyllion'],
-    32768 => ['tredecyllion'],
-    65536 => ['quattuordecyllion'],
-   131072 => ['quindecyllion'],
-   262144 => ['sexdecyllion'],
-   524288 => ['septendecyllion'],
-  1048576 => ['octodecyllion'],
-  2097152 => ['novemdecyllion'],
-  4194304 => ['vigintyllion'],
-        ];
+        16 => ['byllion'],
+        32 => ['tryllion'],
+        64 => ['quadryllion'],
+        128 => ['quintyllion'],
+        256 => ['sextyllion'],
+        512 => ['septyllion'],
+        1024 => ['octyllion'],
+        2048 => ['nonyllion'],
+        4096 => ['decyllion'],
+        8192 => ['undecyllion'],
+        16384 => ['duodecyllion'],
+        32768 => ['tredecyllion'],
+        65536 => ['quattuordecyllion'],
+        131072 => ['quindecyllion'],
+        262144 => ['sexdecyllion'],
+        524288 => ['septendecyllion'],
+        1048576 => ['octodecyllion'],
+        2097152 => ['novemdecyllion'],
+        4194304 => ['vigintyllion'],
+    ];
 
     /**
      * The array containing the digits (indexed by the digits themselves).
@@ -96,7 +100,7 @@ class Words_en_100 extends Words
      * @param int $powsuffix The power name to be added to the end of the return string.
      *                       Used internally. Optional, defaults to ''.
      *
-     * @return string|null The corresponding word representation
+     * @return null|string The corresponding word representation
      *
      * @author Piotr Klaban <makler@man.torun.pl>
      *
@@ -116,8 +120,8 @@ class Words_en_100 extends Words
         $num = trim($num);
         $num = preg_replace('/^0+/', '', $num);
 
-        if (\strlen($num) > 3) {
-            $maxp = \strlen($num) - 1;
+        if (strlen($num) > 3) {
+            $maxp = strlen($num) - 1;
             $curp = $maxp;
             for ($p = $maxp; $p > 0; --$p) { // power
                 // check for highest power
@@ -126,7 +130,7 @@ class Words_en_100 extends Words
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
                     $snum = preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
-                        $cursuffix = $this->_exponent[$power][\count($this->_exponent[$power]) - 1];
+                        $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
                             $cursuffix .= $this->_sep . $powsuffix;
                         }
@@ -148,23 +152,23 @@ class Words_en_100 extends Words
 
         $h = $t = $d = 0;
 
-        switch (\strlen($num)) {
-        case 3:
-            $h = (int) substr($num, -3, 1);
+        switch (strlen($num)) {
+            case 3:
+                $h = (int) substr($num, -3, 1);
 
-            // no break
-        case 2:
-            $t = (int) substr($num, -2, 1);
+                // no break
+            case 2:
+                $t = (int) substr($num, -2, 1);
 
-            // no break
-        case 1:
-            $d = (int) substr($num, -1, 1);
+                // no break
+            case 1:
+                $d = (int) substr($num, -1, 1);
 
-            break;
-        case 0:
-            return null;
+                break;
+            case 0:
+                return null;
 
-            break;
+                break;
         }
 
         if ($h) {
@@ -180,68 +184,68 @@ class Words_en_100 extends Words
 
         // ten, twenty etc.
         switch ($t) {
-        case 9:
-        case 7:
-        case 6:
-            $ret .= $this->_sep . $this->_digits[$t] . 'ty';
-
-            break;
-        case 8:
-            $ret .= $this->_sep . 'eighty';
-
-            break;
-        case 5:
-            $ret .= $this->_sep . 'fifty';
-
-            break;
-        case 4:
-            $ret .= $this->_sep . 'forty';
-
-            break;
-        case 3:
-            $ret .= $this->_sep . 'thirty';
-
-            break;
-        case 2:
-            $ret .= $this->_sep . 'twenty';
-
-            break;
-        case 1:
-            switch ($d) {
-            case 0:
-                $ret .= $this->_sep . 'ten';
-
-                break;
-            case 1:
-                $ret .= $this->_sep . 'eleven';
-
-                break;
-            case 2:
-                $ret .= $this->_sep . 'twelve';
-
-                break;
-            case 3:
-                $ret .= $this->_sep . 'thirteen';
-
-                break;
-            case 4:
-            case 6:
-            case 7:
             case 9:
-                $ret .= $this->_sep . $this->_digits[$d] . 'teen';
-
-                break;
-            case 5:
-                $ret .= $this->_sep . 'fifteen';
+            case 7:
+            case 6:
+                $ret .= $this->_sep . $this->_digits[$t] . 'ty';
 
                 break;
             case 8:
-                $ret .= $this->_sep . 'eighteen';
+                $ret .= $this->_sep . 'eighty';
 
                 break;
-            }
+            case 5:
+                $ret .= $this->_sep . 'fifty';
 
-            break;
+                break;
+            case 4:
+                $ret .= $this->_sep . 'forty';
+
+                break;
+            case 3:
+                $ret .= $this->_sep . 'thirty';
+
+                break;
+            case 2:
+                $ret .= $this->_sep . 'twenty';
+
+                break;
+            case 1:
+                switch ($d) {
+                    case 0:
+                        $ret .= $this->_sep . 'ten';
+
+                        break;
+                    case 1:
+                        $ret .= $this->_sep . 'eleven';
+
+                        break;
+                    case 2:
+                        $ret .= $this->_sep . 'twelve';
+
+                        break;
+                    case 3:
+                        $ret .= $this->_sep . 'thirteen';
+
+                        break;
+                    case 4:
+                    case 6:
+                    case 7:
+                    case 9:
+                        $ret .= $this->_sep . $this->_digits[$d] . 'teen';
+
+                        break;
+                    case 5:
+                        $ret .= $this->_sep . 'fifteen';
+
+                        break;
+                    case 8:
+                        $ret .= $this->_sep . 'eighteen';
+
+                        break;
+                }
+
+                break;
         }
 
         if (1 !== $t && $d > 0) { // add digits only in <0>,<1,9> and <21,inf>
@@ -258,7 +262,7 @@ class Words_en_100 extends Words
                 $lev = $this->_exponent[$power];
             }
 
-            if (!isset($lev) || !\is_array($lev)) {
+            if (!isset($lev) || !is_array($lev)) {
                 return null;
             }
 

@@ -27,7 +27,7 @@ class NumberToText
 
         $num = number_format($num, 2, '.', '');
         $nw = new Words();
-        if (false === strpos($num, '.')) {
+        if (!str_contains($num, '.')) {
             return $nw->toWords($num, $lang) . ' Euros';
         }
 

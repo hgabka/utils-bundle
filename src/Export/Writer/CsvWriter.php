@@ -5,6 +5,10 @@ namespace Hgabka\UtilsBundle\Export\Writer;
 use Hgabka\UtilsBundle\Export\Exception\InvalidDataFormatException;
 use RuntimeException;
 
+use function chr;
+
+use const STREAM_FILTER_WRITE;
+
 class CsvWriter implements TypedWriterInterface
 {
     protected ?string $filename = null;
@@ -44,7 +48,7 @@ class CsvWriter implements TypedWriterInterface
         $escape = '\\',
         $showHeaders = true,
         $withBom = false,
-        $terminate = "\n"
+        $terminate = "\n",
     ) {
         $this->filename = $filename;
         $this->delimiter = $delimiter;
@@ -84,10 +88,10 @@ class CsvWriter implements TypedWriterInterface
         $this->file = fopen($this->filename, 'w', false);
         if ("\n" !== $this->terminate) {
             stream_filter_register('filterTerminate', CsvWriterTerminate::class);
-            stream_filter_append($this->file, 'filterTerminate', \STREAM_FILTER_WRITE, ['terminate' => $this->terminate]);
+            stream_filter_append($this->file, 'filterTerminate', STREAM_FILTER_WRITE, ['terminate' => $this->terminate]);
         }
         if (true === $this->withBom) {
-            fprintf($this->file, \chr(0xEF) . \chr(0xBB) . \chr(0xBF));
+            fprintf($this->file, chr(0xEF) . chr(0xBB) . chr(0xBF));
         }
     }
 

@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_array;
+use function strlen;
+
 /**
  * Class for translating numbers into American English.
  *
@@ -52,117 +56,117 @@ class Words_en_US extends Words
         3 => ['thousand'],
         6 => ['million'],
         9 => ['billion'],
-       12 => ['trillion'],
-       15 => ['quadrillion'],
-       18 => ['quintillion'],
-       21 => ['sextillion'],
-       24 => ['septillion'],
-       27 => ['octillion'],
-       30 => ['nonillion'],
-       33 => ['decillion'],
-       36 => ['undecillion'],
-       39 => ['duodecillion'],
-       42 => ['tredecillion'],
-       45 => ['quattuordecillion'],
-       48 => ['quindecillion'],
-       51 => ['sexdecillion'],
-       54 => ['septendecillion'],
-       57 => ['octodecillion'],
-       60 => ['novemdecillion'],
-       63 => ['vigintillion'],
-       66 => ['unvigintillion'],
-       69 => ['duovigintillion'],
-       72 => ['trevigintillion'],
-       75 => ['quattuorvigintillion'],
-       78 => ['quinvigintillion'],
-       81 => ['sexvigintillion'],
-       84 => ['septenvigintillion'],
-       87 => ['octovigintillion'],
-       90 => ['novemvigintillion'],
-       93 => ['trigintillion'],
-       96 => ['untrigintillion'],
-       99 => ['duotrigintillion'],
-       // 100 => array('googol') - not latin name
-       // 10^googol = 1 googolplex
-      102 => ['trestrigintillion'],
-      105 => ['quattuortrigintillion'],
-      108 => ['quintrigintillion'],
-      111 => ['sextrigintillion'],
-      114 => ['septentrigintillion'],
-      117 => ['octotrigintillion'],
-      120 => ['novemtrigintillion'],
-      123 => ['quadragintillion'],
-      126 => ['unquadragintillion'],
-      129 => ['duoquadragintillion'],
-      132 => ['trequadragintillion'],
-      135 => ['quattuorquadragintillion'],
-      138 => ['quinquadragintillion'],
-      141 => ['sexquadragintillion'],
-      144 => ['septenquadragintillion'],
-      147 => ['octoquadragintillion'],
-      150 => ['novemquadragintillion'],
-      153 => ['quinquagintillion'],
-      156 => ['unquinquagintillion'],
-      159 => ['duoquinquagintillion'],
-      162 => ['trequinquagintillion'],
-      165 => ['quattuorquinquagintillion'],
-      168 => ['quinquinquagintillion'],
-      171 => ['sexquinquagintillion'],
-      174 => ['septenquinquagintillion'],
-      177 => ['octoquinquagintillion'],
-      180 => ['novemquinquagintillion'],
-      183 => ['sexagintillion'],
-      186 => ['unsexagintillion'],
-      189 => ['duosexagintillion'],
-      192 => ['tresexagintillion'],
-      195 => ['quattuorsexagintillion'],
-      198 => ['quinsexagintillion'],
-      201 => ['sexsexagintillion'],
-      204 => ['septensexagintillion'],
-      207 => ['octosexagintillion'],
-      210 => ['novemsexagintillion'],
-      213 => ['septuagintillion'],
-      216 => ['unseptuagintillion'],
-      219 => ['duoseptuagintillion'],
-      222 => ['treseptuagintillion'],
-      225 => ['quattuorseptuagintillion'],
-      228 => ['quinseptuagintillion'],
-      231 => ['sexseptuagintillion'],
-      234 => ['septenseptuagintillion'],
-      237 => ['octoseptuagintillion'],
-      240 => ['novemseptuagintillion'],
-      243 => ['octogintillion'],
-      246 => ['unoctogintillion'],
-      249 => ['duooctogintillion'],
-      252 => ['treoctogintillion'],
-      255 => ['quattuoroctogintillion'],
-      258 => ['quinoctogintillion'],
-      261 => ['sexoctogintillion'],
-      264 => ['septoctogintillion'],
-      267 => ['octooctogintillion'],
-      270 => ['novemoctogintillion'],
-      273 => ['nonagintillion'],
-      276 => ['unnonagintillion'],
-      279 => ['duononagintillion'],
-      282 => ['trenonagintillion'],
-      285 => ['quattuornonagintillion'],
-      288 => ['quinnonagintillion'],
-      291 => ['sexnonagintillion'],
-      294 => ['septennonagintillion'],
-      297 => ['octononagintillion'],
-      300 => ['novemnonagintillion'],
-      303 => ['centillion'],
-      309 => ['duocentillion'],
-      312 => ['trecentillion'],
-      366 => ['primo-vigesimo-centillion'],
-      402 => ['trestrigintacentillion'],
-      603 => ['ducentillion'],
-      624 => ['septenducentillion'],
-     // bug on a earthlink page: 903 => array('trecentillion'),
-     2421 => ['sexoctingentillion'],
-     3003 => ['millillion'],
-     3000003 => ['milli-millillion'],
-        ];
+        12 => ['trillion'],
+        15 => ['quadrillion'],
+        18 => ['quintillion'],
+        21 => ['sextillion'],
+        24 => ['septillion'],
+        27 => ['octillion'],
+        30 => ['nonillion'],
+        33 => ['decillion'],
+        36 => ['undecillion'],
+        39 => ['duodecillion'],
+        42 => ['tredecillion'],
+        45 => ['quattuordecillion'],
+        48 => ['quindecillion'],
+        51 => ['sexdecillion'],
+        54 => ['septendecillion'],
+        57 => ['octodecillion'],
+        60 => ['novemdecillion'],
+        63 => ['vigintillion'],
+        66 => ['unvigintillion'],
+        69 => ['duovigintillion'],
+        72 => ['trevigintillion'],
+        75 => ['quattuorvigintillion'],
+        78 => ['quinvigintillion'],
+        81 => ['sexvigintillion'],
+        84 => ['septenvigintillion'],
+        87 => ['octovigintillion'],
+        90 => ['novemvigintillion'],
+        93 => ['trigintillion'],
+        96 => ['untrigintillion'],
+        99 => ['duotrigintillion'],
+        // 100 => array('googol') - not latin name
+        // 10^googol = 1 googolplex
+        102 => ['trestrigintillion'],
+        105 => ['quattuortrigintillion'],
+        108 => ['quintrigintillion'],
+        111 => ['sextrigintillion'],
+        114 => ['septentrigintillion'],
+        117 => ['octotrigintillion'],
+        120 => ['novemtrigintillion'],
+        123 => ['quadragintillion'],
+        126 => ['unquadragintillion'],
+        129 => ['duoquadragintillion'],
+        132 => ['trequadragintillion'],
+        135 => ['quattuorquadragintillion'],
+        138 => ['quinquadragintillion'],
+        141 => ['sexquadragintillion'],
+        144 => ['septenquadragintillion'],
+        147 => ['octoquadragintillion'],
+        150 => ['novemquadragintillion'],
+        153 => ['quinquagintillion'],
+        156 => ['unquinquagintillion'],
+        159 => ['duoquinquagintillion'],
+        162 => ['trequinquagintillion'],
+        165 => ['quattuorquinquagintillion'],
+        168 => ['quinquinquagintillion'],
+        171 => ['sexquinquagintillion'],
+        174 => ['septenquinquagintillion'],
+        177 => ['octoquinquagintillion'],
+        180 => ['novemquinquagintillion'],
+        183 => ['sexagintillion'],
+        186 => ['unsexagintillion'],
+        189 => ['duosexagintillion'],
+        192 => ['tresexagintillion'],
+        195 => ['quattuorsexagintillion'],
+        198 => ['quinsexagintillion'],
+        201 => ['sexsexagintillion'],
+        204 => ['septensexagintillion'],
+        207 => ['octosexagintillion'],
+        210 => ['novemsexagintillion'],
+        213 => ['septuagintillion'],
+        216 => ['unseptuagintillion'],
+        219 => ['duoseptuagintillion'],
+        222 => ['treseptuagintillion'],
+        225 => ['quattuorseptuagintillion'],
+        228 => ['quinseptuagintillion'],
+        231 => ['sexseptuagintillion'],
+        234 => ['septenseptuagintillion'],
+        237 => ['octoseptuagintillion'],
+        240 => ['novemseptuagintillion'],
+        243 => ['octogintillion'],
+        246 => ['unoctogintillion'],
+        249 => ['duooctogintillion'],
+        252 => ['treoctogintillion'],
+        255 => ['quattuoroctogintillion'],
+        258 => ['quinoctogintillion'],
+        261 => ['sexoctogintillion'],
+        264 => ['septoctogintillion'],
+        267 => ['octooctogintillion'],
+        270 => ['novemoctogintillion'],
+        273 => ['nonagintillion'],
+        276 => ['unnonagintillion'],
+        279 => ['duononagintillion'],
+        282 => ['trenonagintillion'],
+        285 => ['quattuornonagintillion'],
+        288 => ['quinnonagintillion'],
+        291 => ['sexnonagintillion'],
+        294 => ['septennonagintillion'],
+        297 => ['octononagintillion'],
+        300 => ['novemnonagintillion'],
+        303 => ['centillion'],
+        309 => ['duocentillion'],
+        312 => ['trecentillion'],
+        366 => ['primo-vigesimo-centillion'],
+        402 => ['trestrigintacentillion'],
+        603 => ['ducentillion'],
+        624 => ['septenducentillion'],
+        // bug on a earthlink page: 903 => array('trecentillion'),
+        2421 => ['sexoctingentillion'],
+        3003 => ['millillion'],
+        3000003 => ['milli-millillion'],
+    ];
 
     /**
      * The array containing the digits (indexed by the digits themselves).
@@ -181,48 +185,47 @@ class Words_en_US extends Words
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
      */
     public ?array $_currency_names = [
-      'ALL' => [['lek'], ['qindarka']],
-      'AUD' => [['Australian dollar'], ['cent']],
-      'BAM' => [['convertible marka'], ['fenig']],
-      'BGN' => [['lev'], ['stotinka']],
-      'BRL' => [['real'], ['centavos']],
-      'BYR' => [['Belarussian rouble'], ['kopiejka']],
-      'CAD' => [['Canadian dollar'], ['cent']],
-      'CHF' => [['Swiss franc'], ['rapp']],
-      'CYP' => [['Cypriot pound'], ['cent']],
-      'CZK' => [['Czech koruna'], ['halerz']],
-      'DKK' => [['Danish krone'], ['ore']],
-      'EEK' => [['kroon'], ['senti']],
-      'EUR' => [['euro'], ['euro-cent']],
-      'GBP' => [['pound', 'pounds'], ['pence', 'pence']],
-      'HKD' => [['Hong Kong dollar'], ['cent']],
-      'HRK' => [['Croatian kuna'], ['lipa']],
-      'HUF' => [['forint'], ['filler']],
-      'ILS' => [['new sheqel', 'new sheqels'], ['agora', 'agorot']],
-      'ISK' => [['Icelandic króna'], ['aurar']],
-      'JPY' => [['yen'], ['sen']],
-      'LTL' => [['litas'], ['cent']],
-      'LVL' => [['lat'], ['sentim']],
-      'MKD' => [['Macedonian dinar'], ['deni']],
-      'MTL' => [['Maltese lira'], ['centym']],
-      'NOK' => [['Norwegian krone'], ['oere']],
-      'PLN' => [['zloty', 'zlotys'], ['grosz']],
-      'ROL' => [['Romanian leu'], ['bani']],
-      'RUB' => [['Russian Federation rouble'], ['kopiejka']],
-      'SEK' => [['Swedish krona'], ['oere']],
-      'SIT' => [['Tolar'], ['stotinia']],
-      'SKK' => [['Slovak koruna'], []],
-      'TRL' => [['lira'], ['kuruţ']],
-      'UAH' => [['hryvna'], ['cent']],
-      'USD' => [['dollar'], ['cent']],
-      'YUM' => [['dinars'], ['para']],
-      'ZAR' => [['rand'], ['cent']],
+        'ALL' => [['lek'], ['qindarka']],
+        'AUD' => [['Australian dollar'], ['cent']],
+        'BAM' => [['convertible marka'], ['fenig']],
+        'BGN' => [['lev'], ['stotinka']],
+        'BRL' => [['real'], ['centavos']],
+        'BYR' => [['Belarussian rouble'], ['kopiejka']],
+        'CAD' => [['Canadian dollar'], ['cent']],
+        'CHF' => [['Swiss franc'], ['rapp']],
+        'CYP' => [['Cypriot pound'], ['cent']],
+        'CZK' => [['Czech koruna'], ['halerz']],
+        'DKK' => [['Danish krone'], ['ore']],
+        'EEK' => [['kroon'], ['senti']],
+        'EUR' => [['euro'], ['euro-cent']],
+        'GBP' => [['pound', 'pounds'], ['pence', 'pence']],
+        'HKD' => [['Hong Kong dollar'], ['cent']],
+        'HRK' => [['Croatian kuna'], ['lipa']],
+        'HUF' => [['forint'], ['filler']],
+        'ILS' => [['new sheqel', 'new sheqels'], ['agora', 'agorot']],
+        'ISK' => [['Icelandic króna'], ['aurar']],
+        'JPY' => [['yen'], ['sen']],
+        'LTL' => [['litas'], ['cent']],
+        'LVL' => [['lat'], ['sentim']],
+        'MKD' => [['Macedonian dinar'], ['deni']],
+        'MTL' => [['Maltese lira'], ['centym']],
+        'NOK' => [['Norwegian krone'], ['oere']],
+        'PLN' => [['zloty', 'zlotys'], ['grosz']],
+        'ROL' => [['Romanian leu'], ['bani']],
+        'RUB' => [['Russian Federation rouble'], ['kopiejka']],
+        'SEK' => [['Swedish krona'], ['oere']],
+        'SIT' => [['Tolar'], ['stotinia']],
+        'SKK' => [['Slovak koruna'], []],
+        'TRL' => [['lira'], ['kuruţ']],
+        'UAH' => [['hryvna'], ['cent']],
+        'USD' => [['dollar'], ['cent']],
+        'YUM' => [['dinars'], ['para']],
+        'ZAR' => [['rand'], ['cent']],
     ];
 
     /**
@@ -244,7 +247,7 @@ class Words_en_US extends Words
      * @param int $powsuffix The power name to be added to the end of the return string.
      *                       Used internally. Optional, defaults to ''.
      *
-     * @return string|null The corresponding word representation
+     * @return null|string The corresponding word representation
      *
      * @author Piotr Klaban <makler@man.torun.pl>
      *
@@ -264,8 +267,8 @@ class Words_en_US extends Words
         $num = trim($num);
         $num = preg_replace('/^0+/', '', $num);
 
-        if (\strlen($num) > 3) {
-            $maxp = \strlen($num) - 1;
+        if (strlen($num) > 3) {
+            $maxp = strlen($num) - 1;
             $curp = $maxp;
             for ($p = $maxp; $p > 0; --$p) { // power
                 // check for highest power
@@ -274,7 +277,7 @@ class Words_en_US extends Words
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
                     $snum = preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
-                        $cursuffix = $this->_exponent[$power][\count($this->_exponent[$power]) - 1];
+                        $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
                             $cursuffix .= $this->_sep . $powsuffix;
                         }
@@ -296,23 +299,23 @@ class Words_en_US extends Words
 
         $h = $t = $d = 0;
 
-        switch (\strlen($num)) {
-        case 3:
-            $h = (int) substr($num, -3, 1);
+        switch (strlen($num)) {
+            case 3:
+                $h = (int) substr($num, -3, 1);
 
-            // no break
-        case 2:
-            $t = (int) substr($num, -2, 1);
+                // no break
+            case 2:
+                $t = (int) substr($num, -2, 1);
 
-            // no break
-        case 1:
-            $d = (int) substr($num, -1, 1);
+                // no break
+            case 1:
+                $d = (int) substr($num, -1, 1);
 
-            break;
-        case 0:
-            return null;
+                break;
+            case 0:
+                return null;
 
-            break;
+                break;
         }
 
         if ($h) {
@@ -328,68 +331,68 @@ class Words_en_US extends Words
 
         // ten, twenty etc.
         switch ($t) {
-        case 9:
-        case 7:
-        case 6:
-            $ret .= $this->_sep . $this->_digits[$t] . 'ty';
-
-            break;
-        case 8:
-            $ret .= $this->_sep . 'eighty';
-
-            break;
-        case 5:
-            $ret .= $this->_sep . 'fifty';
-
-            break;
-        case 4:
-            $ret .= $this->_sep . 'forty';
-
-            break;
-        case 3:
-            $ret .= $this->_sep . 'thirty';
-
-            break;
-        case 2:
-            $ret .= $this->_sep . 'twenty';
-
-            break;
-        case 1:
-            switch ($d) {
-            case 0:
-                $ret .= $this->_sep . 'ten';
-
-                break;
-            case 1:
-                $ret .= $this->_sep . 'eleven';
-
-                break;
-            case 2:
-                $ret .= $this->_sep . 'twelve';
-
-                break;
-            case 3:
-                $ret .= $this->_sep . 'thirteen';
-
-                break;
-            case 4:
-            case 6:
-            case 7:
             case 9:
-                $ret .= $this->_sep . $this->_digits[$d] . 'teen';
-
-                break;
-            case 5:
-                $ret .= $this->_sep . 'fifteen';
+            case 7:
+            case 6:
+                $ret .= $this->_sep . $this->_digits[$t] . 'ty';
 
                 break;
             case 8:
-                $ret .= $this->_sep . 'eighteen';
+                $ret .= $this->_sep . 'eighty';
 
                 break;
-            }
+            case 5:
+                $ret .= $this->_sep . 'fifty';
 
-            break;
+                break;
+            case 4:
+                $ret .= $this->_sep . 'forty';
+
+                break;
+            case 3:
+                $ret .= $this->_sep . 'thirty';
+
+                break;
+            case 2:
+                $ret .= $this->_sep . 'twenty';
+
+                break;
+            case 1:
+                switch ($d) {
+                    case 0:
+                        $ret .= $this->_sep . 'ten';
+
+                        break;
+                    case 1:
+                        $ret .= $this->_sep . 'eleven';
+
+                        break;
+                    case 2:
+                        $ret .= $this->_sep . 'twelve';
+
+                        break;
+                    case 3:
+                        $ret .= $this->_sep . 'thirteen';
+
+                        break;
+                    case 4:
+                    case 6:
+                    case 7:
+                    case 9:
+                        $ret .= $this->_sep . $this->_digits[$d] . 'teen';
+
+                        break;
+                    case 5:
+                        $ret .= $this->_sep . 'fifteen';
+
+                        break;
+                    case 8:
+                        $ret .= $this->_sep . 'eighteen';
+
+                        break;
+                }
+
+                break;
         }
 
         if (1 !== $t && $d > 0) { // add digits only in <0>,<1,9> and <21,inf>
@@ -406,7 +409,7 @@ class Words_en_US extends Words
                 $lev = $this->_exponent[$power];
             }
 
-            if (!isset($lev) || !\is_array($lev)) {
+            if (!isset($lev) || !is_array($lev)) {
                 return null;
             }
 
@@ -452,7 +455,7 @@ class Words_en_US extends Words
         $ret = trim($this->_toWords($decimal));
         $lev = (1 === $decimal) ? 0 : 1;
         if ($lev > 0) {
-            if (\count($curr_names[0]) > 1) {
+            if (count($curr_names[0]) > 1) {
                 $ret .= $this->_sep . $curr_names[0][$lev];
             } else {
                 $ret .= $this->_sep . $curr_names[0][0] . 's';
@@ -469,7 +472,7 @@ class Words_en_US extends Words
             }
             $lev = (1 === $fraction) ? 0 : 1;
             if ($lev > 0) {
-                if (\count($curr_names[1]) > 1) {
+                if (count($curr_names[1]) > 1) {
                     $ret .= $this->_sep . $curr_names[1][$lev];
                 } else {
                     $ret .= $this->_sep . $curr_names[1][0] . 's';

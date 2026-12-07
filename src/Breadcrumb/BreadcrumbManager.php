@@ -2,10 +2,17 @@
 
 namespace Hgabka\UtilsBundle\Breadcrumb;
 
+use ArrayIterator;
 use Countable;
 use IteratorAggregate;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Traversable;
+
+use function array_slice;
+use function count;
+use function is_array;
+use function is_object;
 
 class BreadcrumbManager implements IteratorAggregate, Countable
 {
@@ -52,7 +59,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
         if ($bc instanceof BreadcrumbInterface) {
             $bcs = $bc->getBreadcrumb($this->getUser());
 
-            if (!\is_array($bcs)) {
+            if (!is_array($bcs)) {
                 $bcs = [$bcs];
             }
 
@@ -155,7 +162,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      */
     public function trim(int $count): static
     {
-        $this->breadCrumbs = \array_slice($this->getBreadcrumbs(), 0, -$count);
+        $this->breadCrumbs = array_slice($this->getBreadcrumbs(), 0, -$count);
 
         return $this;
     }
@@ -171,27 +178,27 @@ class BreadcrumbManager implements IteratorAggregate, Countable
         return $map[$route] ?? 'breadcrumb.' . $route;
     }
 
-    public function getIterator(): \Traversable
+    public function getIterator(): Traversable
     {
-        return new \ArrayIterator($this->getBreadcrumbs());
+        return new ArrayIterator($this->getBreadcrumbs());
     }
 
     public function count(): int
     {
-        return \count($this->getBreadcrumbs());
+        return count($this->getBreadcrumbs());
     }
 
     public function isEmpty(): bool
     {
         $bc = $this->getBreadcrumbs();
 
-        return \count($bc) === ($this->addHomepage ? 0 : 1);
+        return count($bc) === ($this->addHomepage ? 0 : 1);
     }
 
     protected function getUser(): ?\Symfony\Component\Security\Core\User\UserInterface
     {
         $user = $this->security->getUser();
 
-        return \is_object($user) ? $user : null;
+        return is_object($user) ? $user : null;
     }
 }

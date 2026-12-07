@@ -2,11 +2,13 @@
 
 namespace Hgabka\UtilsBundle\AdminList;
 
+use Iterator;
+
 interface ExportableInterface
 {
     public function getExportColumns(): array;
 
-    public function getIterator(): \Iterator;
+    public function getIterator(): Iterator;
 
     /**
      * @param array|object $item

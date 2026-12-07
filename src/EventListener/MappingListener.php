@@ -28,7 +28,7 @@ class MappingListener
     public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
     {
         $classMetadata = $eventArgs->getClassMetadata();
-        $entityName = (string) ($classMetadata->getName());
+        $entityName = (string) $classMetadata->getName();
 
         // We dynamically set the user class that was configured in the configuration
         if (AclChangeset::class === $entityName) {

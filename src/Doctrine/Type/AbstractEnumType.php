@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\Doctrine\Type;
 use BackedEnum;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Type;
+use LogicException;
 
 abstract class AbstractEnumType extends Type implements EnumTypeInterface
 {
@@ -30,9 +31,9 @@ abstract class AbstractEnumType extends Type implements EnumTypeInterface
     public function convertToPHPValue($value, AbstractPlatform $platform): ?BackedEnum
     {
         if (false === enum_exists($this->getEnumClass(), true)) {
-            throw new \LogicException('This class should be an enum');
+            throw new LogicException('This class should be an enum');
         }
-        
+
         if (null === $value) {
             return null;
         }

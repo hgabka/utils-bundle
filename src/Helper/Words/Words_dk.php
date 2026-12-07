@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_array;
+use function strlen;
+
 /**
  * Class for translating numbers into Danish.
  *
@@ -79,7 +83,6 @@ class Words_dk extends Words
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     *
      * @see http://da.wikipedia.org/wiki/Valuta
      */
     public ?array $_currency_names = [
@@ -118,7 +121,7 @@ class Words_dk extends Words
      * @param int $powsuffix The power name to be added to the end of the return string.
      *                       Used internally. Optional, defaults to ''.
      *
-     * @return string|null The corresponding word representation
+     * @return null|string The corresponding word representation
      *
      * @author Jesper Veggerby <pear.nosey@veggerby.dk>
      *
@@ -138,8 +141,8 @@ class Words_dk extends Words
         $num = trim($num);
         $num = preg_replace('/^0+/', '', $num);
 
-        if (\strlen($num) > 3) {
-            $maxp = \strlen($num) - 1;
+        if (strlen($num) > 3) {
+            $maxp = strlen($num) - 1;
             $curp = $maxp;
             for ($p = $maxp; $p > 0; --$p) { // power
                 // check for highest power
@@ -148,7 +151,7 @@ class Words_dk extends Words
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
                     $snum = preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
-                        $cursuffix = $this->_exponent[$power][\count($this->_exponent[$power]) - 1];
+                        $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
                             $cursuffix .= $this->_sep . $powsuffix;
                         }
@@ -170,7 +173,7 @@ class Words_dk extends Words
 
         $h = $t = $d = 0;
 
-        switch (\strlen($num)) {
+        switch (strlen($num)) {
             case 3:
                 $h = (int) substr($num, -3, 1);
 
@@ -196,8 +199,8 @@ class Words_dk extends Words
                 $ret .= $this->_sep . $this->_digits[$h] . $this->_sep . 'hundrede';
             }
 
-            // if (($t + $d) > 0)
-            //  $ret .= $this->_sep . 'og';
+        // if (($t + $d) > 0)
+        //  $ret .= $this->_sep . 'og';
         } elseif ((isset($maxp)) && ($maxp > 3)) {
             // add 'og' in the case where there are preceding thousands but not hundreds or tens,
             // so fx. 80001 becomes 'firs tusinde og en' instead of 'firs tusinde en'
@@ -294,7 +297,7 @@ class Words_dk extends Words
                 $lev = $this->_exponent[$power];
             }
 
-            if (!isset($lev) || !\is_array($lev)) {
+            if (!isset($lev) || !is_array($lev)) {
                 return null;
             }
 
@@ -345,7 +348,7 @@ class Words_dk extends Words
             $ret = trim($this->_toWords($decimal));
             $lev = (1 === $decimal) ? 0 : 1;
             if ($lev > 0) {
-                if (\count($curr_names[0]) > 1) {
+                if (count($curr_names[0]) > 1) {
                     $ret .= $this->_sep . $curr_names[0][$lev];
                 } else {
                     $ret .= $this->_sep . $curr_names[0][0];
@@ -367,7 +370,7 @@ class Words_dk extends Words
             }
             $lev = (1 === $fraction) ? 0 : 1;
             if ($lev > 0) {
-                if (\count($curr_names[1]) > 1) {
+                if (count($curr_names[1]) > 1) {
                     $ret .= $this->_sep . $curr_names[1][$lev];
                 } else {
                     $ret .= $this->_sep . $curr_names[1][0];

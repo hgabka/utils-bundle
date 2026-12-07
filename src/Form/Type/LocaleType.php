@@ -7,6 +7,8 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+use function in_array;
+
 class LocaleType extends AbstractType
 {
     public function __construct(private readonly HgabkaUtils $hgabkaUtils)
@@ -23,12 +25,12 @@ class LocaleType extends AbstractType
                 'choices' => array_flip($cultures),
             ]);
 
-        $resolver->setNormalizer('choices', function ($resolver, $data) {
+        $resolver->setNormalizer('choices', static function ($resolver, $data) {
             $locales = $resolver->offsetGet('locales');
             if (!empty($locales)) {
                 $result = [];
                 foreach ($data as $label => $key) {
-                    if (\in_array($key, $locales, true)) {
+                    if (in_array($key, $locales, true)) {
                         $result[$label] = $key;
                     }
                 }

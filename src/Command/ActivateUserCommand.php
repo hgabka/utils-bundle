@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Exception;
 use Hgabka\UtilsBundle\Util\UserManipulator;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -14,6 +15,7 @@ use Symfony\Component\Console\Question\Question;
  * @author Antoine Hérault <antoine.herault@gmail.com>
  *
  * @internal
+ *
  * @final
  */
 #[AsCommand(name: 'fos:user:activate', description: 'Activates a user', hidden: false)]
@@ -63,9 +65,9 @@ class ActivateUserCommand extends Command
     {
         if (!$input->getArgument('username')) {
             $question = new Question('Please choose a username:');
-            $question->setValidator(function ($username) {
+            $question->setValidator(static function ($username) {
                 if (empty($username)) {
-                    throw new \Exception('Username can not be empty');
+                    throw new Exception('Username can not be empty');
                 }
 
                 return $username;

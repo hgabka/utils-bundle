@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Traits;
 
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\Entity\TranslatableTrait as BaseTranslatableTrait;
+use RuntimeException;
 
 trait TranslatableTrait
 {
@@ -44,7 +45,7 @@ trait TranslatableTrait
         }
 
         if (!$locale) {
-            throw new \RuntimeException('No locale has been set and currentLocale is empty');
+            throw new RuntimeException('No locale has been set and currentLocale is empty');
         }
 
         if ($this->currentTranslation && $this->currentTranslation->getLocale() === $locale) {

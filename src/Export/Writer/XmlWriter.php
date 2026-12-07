@@ -4,6 +4,12 @@ namespace Hgabka\UtilsBundle\Export\Writer;
 
 use Hgabka\UtilsBundle\Helper\SimpleXmlElementExtended;
 
+use function is_array;
+use function is_string;
+
+use const ENT_COMPAT;
+use const ENT_XML1;
+
 class XmlWriter implements TypedWriterInterface
 {
     protected ?SimpleXmlElementExtended $xml = null;
@@ -50,11 +56,11 @@ class XmlWriter implements TypedWriterInterface
         /** @var SimpleXmlElementExtended $product */
         $root = $this->xml->addChild($this->rowTag);
         foreach ($data as $header => $value) {
-            if (!\is_array($value)) {
+            if (!is_array($value)) {
                 if ($this->useCDATA) {
                     $root->addChildWithCDATA($header, $value);
                 } else {
-                    $root->addChild($header, htmlspecialchars($value, \ENT_XML1 | \ENT_COMPAT, 'UTF-8'));
+                    $root->addChild($header, htmlspecialchars($value, ENT_XML1 | ENT_COMPAT, 'UTF-8'));
                 }
             } else {
                 $this->addNodesFromArray($root->addChild($header), $value);
@@ -70,11 +76,11 @@ class XmlWriter implements TypedWriterInterface
     protected function addNodesFromArray($parent, $data): void
     {
         foreach ($data as $subKey => $subData) {
-            if (\is_string($subData)) {
+            if (is_string($subData)) {
                 if ($this->useCDATA) {
                     $parent->addChildWithCDATA($subKey, $subData);
                 } else {
-                    $parent->addChild($subKey, htmlspecialchars($subData, \ENT_XML1 | \ENT_COMPAT, 'UTF-8'));
+                    $parent->addChild($subKey, htmlspecialchars($subData, ENT_XML1 | ENT_COMPAT, 'UTF-8'));
                 }
             } else {
                 $node = $parent->addChild($subKey);

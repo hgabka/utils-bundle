@@ -2,6 +2,15 @@
 
 namespace Hgabka\UtilsBundle\Util;
 
+use InvalidArgumentException;
+
+use const ENT_HTML5;
+use const ENT_QUOTES;
+use const PHP_VERSION_ID;
+use const PREG_OFFSET_CAPTURE;
+use const PREG_SPLIT_DELIM_CAPTURE;
+use const PREG_SPLIT_NO_EMPTY;
+
 class HtmlToText
 {
     public const ENCODING = 'UTF-8';
@@ -177,14 +186,14 @@ class HtmlToText
      */
     protected array $options = [
         'do_links' => 'inline', // 'none'
-                                // 'inline' (show links inline)
-                                // 'nextline' (show links on the next line)
-                                // 'table' (if a table of link URLs should be listed after the text.
-                                // 'bbcode' (show links as bbcode)
+        // 'inline' (show links inline)
+        // 'nextline' (show links on the next line)
+        // 'table' (if a table of link URLs should be listed after the text.
+        // 'bbcode' (show links as bbcode)
 
         'width' => 70,          //  Maximum width of the formatted text, in columns.
-                                //  Set this value to 0 (or less) to ignore word wrapping
-                                //  and not constrain text to a fixed-width column.
+        //  Set this value to 0 (or less) to ignore word wrapping
+        //  and not constrain text to a fixed-width column.
     ];
 
     /**
@@ -200,9 +209,9 @@ class HtmlToText
 
         $this->html = $html;
         $this->options = array_merge($this->options, $options);
-        $this->htmlFuncFlags = (\PHP_VERSION_ID < 50400)
-            ? \ENT_QUOTES
-            : \ENT_QUOTES | \ENT_HTML5;
+        $this->htmlFuncFlags = (PHP_VERSION_ID < 50400)
+            ? ENT_QUOTES
+            : ENT_QUOTES | ENT_HTML5;
     }
 
     /**
@@ -234,7 +243,7 @@ class HtmlToText
     public function set_html(mixed $html, bool $from_file = false): self
     {
         if ($from_file) {
-            throw new \InvalidArgumentException('Argument from_file no longer supported');
+            throw new InvalidArgumentException('Argument from_file no longer supported');
         }
 
         return $this->setHtml($html);
@@ -243,7 +252,7 @@ class HtmlToText
     /**
      * Returns the text, converted from HTML.
      *
-     * @return string|null Plain text
+     * @return null|string Plain text
      */
     public function getText(): ?string
     {
@@ -288,6 +297,8 @@ class HtmlToText
 
     /**
      * @deprecated
+     *
+     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {
@@ -455,7 +466,7 @@ class HtmlToText
      */
     protected function convertBlockquotes(&$text): void
     {
-        if (preg_match_all('/<\/*blockquote[^>]*>/i', $text, $matches, \PREG_OFFSET_CAPTURE)) {
+        if (preg_match_all('/<\/*blockquote[^>]*>/i', $text, $matches, PREG_OFFSET_CAPTURE)) {
             $originalText = $text;
             $start = 0;
             $taglen = 0;
@@ -570,7 +581,7 @@ class HtmlToText
     protected function toupper(?string $str): string
     {
         // string can contain HTML tags
-        $chunks = preg_split('/(<[^>]*>)/', $str, -1, \PREG_SPLIT_NO_EMPTY | \PREG_SPLIT_DELIM_CAPTURE);
+        $chunks = preg_split('/(<[^>]*>)/', $str, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
 
         // convert toupper only the text between HTML tags
         foreach ($chunks as $i => $chunk) {
@@ -587,7 +598,7 @@ class HtmlToText
      *
      * @param string $str Text to convert
      *
-     * @return string|null Converted text
+     * @return null|string Converted text
      */
     protected function strtoupper(?string $str): ?string
     {
@@ -601,9 +612,9 @@ class HtmlToText
     /**
      * Helper function for DEL conversion.
      *
-     * @param mixed  $str
+     * @param mixed $str
      *
-     * @return string|null Converted text
+     * @return null|string Converted text
      */
     protected function tostrike(?string $str): ?string
     {

@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
+use Iterator;
+
 interface ExportListConfiguratorInterface
 {
     public function getExportFields(): array;
@@ -10,7 +12,7 @@ interface ExportListConfiguratorInterface
 
     public function buildIterator(): void;
 
-    public function getIterator(): \Iterator;
+    public function getIterator(): Iterator;
 
     public function buildFilters(): void;
 

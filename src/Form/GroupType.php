@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Form;
 
 use Doctrine\ORM\EntityRepository;
 use Hgabka\UtilsBundle\Entity\Role;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -34,9 +35,9 @@ class GroupType extends AbstractType
                 [
                     'label' => 'settings.group.roles',
                     'class' => Role::class,
-                    'query_builder' => function (EntityRepository $er) {
+                    'query_builder' => static function (EntityRepository $er) {
                         return $er->createQueryBuilder('r')
-                            ->orderBy('r.name', \SortDirection::Ascending);
+                            ->orderBy('r.name', SortDirection::Ascending);
                     },
                     'multiple' => true,
                     'expanded' => false,

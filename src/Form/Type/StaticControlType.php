@@ -2,12 +2,16 @@
 
 namespace Hgabka\UtilsBundle\Form\Type;
 
+use DateTime;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Twig\Environment;
+
+use function is_object;
+use function is_string;
 
 class StaticControlType extends AbstractType
 {
@@ -18,13 +22,13 @@ class StaticControlType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-          'required' => false,
-          'disabled' => true,
-          'html' => false,
-          'template' => false,
-          'template_vars' => [],
-          'format' => '%s',
-          'date_format' => null,
+            'required' => false,
+            'disabled' => true,
+            'html' => false,
+            'template' => false,
+            'template_vars' => [],
+            'format' => '%s',
+            'date_format' => null,
         ]);
     }
 
@@ -36,7 +40,7 @@ class StaticControlType extends AbstractType
     public function finishView(FormView $view, FormInterface $form, array $options): void
     {
         $isDate = false;
-        $value = \is_string($view->vars['value']) || \is_object($view->vars['value']) ? (string) $view->vars['value'] : '';
+        $value = is_string($view->vars['value']) || is_object($view->vars['value']) ? (string) $view->vars['value'] : '';
         if (!empty($options['template'])) {
             $val = $this->templating->render($options['template'], array_merge([
                 'value' => $value,
@@ -45,7 +49,7 @@ class StaticControlType extends AbstractType
         } else {
             $val = !empty($options['html']) ? str_replace('%value%', $value, $options['html']) : $value;
         }
-        if ($val instanceof \DateTime) {
+        if ($val instanceof DateTime) {
             $isDate = true;
         } else {
             $val = sprintf($options['format'], $val);

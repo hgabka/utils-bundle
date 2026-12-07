@@ -2,6 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Helper\Cipher;
 
+use function chr;
+use function strlen;
+
 /**
  * Cipher, this class can be used to encrypt string values to a format which is safe to use in urls.
  */
@@ -37,13 +40,13 @@ class UrlSafeCipher extends Cipher
     {
         $pos = 0;
         $result = '';
-        while ($pos < \strlen($hexString)) {
-            if (false !== strpos(" \t\n\r", $hexString[$pos])) {
+        while ($pos < strlen($hexString)) {
+            if (str_contains(" \t\n\r", $hexString[$pos])) {
                 ++$pos;
             } else {
                 $code = hexdec(substr($hexString, $pos, 2));
-                $pos = $pos + 2;
-                $result .= \chr($code);
+                $pos += 2;
+                $result .= chr($code);
             }
         }
 

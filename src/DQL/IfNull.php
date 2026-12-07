@@ -3,15 +3,16 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\TokenType;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
+use Doctrine\ORM\Query\TokenType;
 
 class IfNull extends FunctionNode
 {
     public const FUNCTION_NAME = 'IFNULL';
 
     private $expr1;
+
     private $expr2;
 
     public function parse(Parser $parser): void

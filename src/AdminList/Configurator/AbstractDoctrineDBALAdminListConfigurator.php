@@ -7,6 +7,7 @@ use Doctrine\DBAL\Query\QueryBuilder;
 use Doctrine\DBAL\Statement;
 use Hgabka\UtilsBundle\AdminList\FilterType\DBAL\AbstractDBALFilterType;
 use Hgabka\UtilsBundle\Helper\DoctrineDBALAdapter;
+use Iterator;
 use Pagerfanta\Pagerfanta;
 use Traversable;
 
@@ -19,11 +20,13 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 
     private ?Pagerfanta $pagerfanta = null;
 
-private ?string $countField = 'b.id';
+    private ?string $countField = 'b.id';
 
-private ?bool $useDistinctCount = true;
+    private ?bool $useDistinctCount = true;
 
-    public function __construct(protected Connection $connection) {}
+    public function __construct(protected Connection $connection)
+    {
+    }
 
     /**
      * Return the url to edit the given $item.
@@ -99,7 +102,7 @@ private ?bool $useDistinctCount = true;
      *
      * @return mixed
      */
-    public function getIterator(): \Iterator
+    public function getIterator(): Iterator
     {
         /** @var Statement $statement */
         $statement = $this->getQueryBuilder()->execute();
@@ -125,7 +128,7 @@ private ?bool $useDistinctCount = true;
             // Apply sorting
             if (!empty($this->orderBy)) {
                 $orderBy = $this->orderBy;
-                $this->queryBuilder->orderBy($orderBy, ('DESC' === $this->orderDirection ? 'DESC' : 'ASC'));
+                $this->queryBuilder->orderBy($orderBy, 'DESC' === $this->orderDirection ? 'DESC' : 'ASC');
             }
         }
 
@@ -135,7 +138,7 @@ private ?bool $useDistinctCount = true;
     /**
      * Set count field (must include table alias!).
      */
-    public function setCountField(?string $countField): AbstractDoctrineDBALAdminListConfigurator
+    public function setCountField(?string $countField): self
     {
         $this->countField = $countField;
 
@@ -153,7 +156,7 @@ private ?bool $useDistinctCount = true;
     /**
      * When doing the count you can turn the distinct on or off.
      */
-    public function setUseDistinctCount(?bool $value): AbstractDoctrineDBALAdminListConfigurator
+    public function setUseDistinctCount(?bool $value): self
     {
         $this->useDistinctCount = $value;
 

@@ -3,8 +3,12 @@
 namespace Hgabka\UtilsBundle\AdminList;
 
 use Hgabka\UtilsBundle\AdminList\Configurator\AdminListConfiguratorInterface;
+use Iterator;
 use Pagerfanta\Pagerfanta;
 use Symfony\Component\HttpFoundation\Request;
+
+use function count;
+use function in_array;
 
 /**
  * AdminList.
@@ -68,7 +72,7 @@ class AdminList
     /**
      * Return an iterator for all items that matches the current filtering.
      */
-    public function getIterator(): \Iterator
+    public function getIterator(): Iterator
     {
         return $this->configurator->getIterator();
     }
@@ -76,10 +80,10 @@ class AdminList
     public function hasSort(?string $columnName = null): bool
     {
         if (null === $columnName) {
-            return \count($this->configurator->getSortFields()) > 0;
+            return count($this->configurator->getSortFields()) > 0;
         }
 
-        return \in_array($columnName, $this->configurator->getSortFields(), true);
+        return in_array($columnName, $this->configurator->getSortFields(), true);
     }
 
     public function canEdit($item): bool

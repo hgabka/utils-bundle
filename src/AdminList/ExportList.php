@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\AdminList;
 
 use Hgabka\UtilsBundle\AdminList\Configurator\ExportListConfiguratorInterface;
+use Iterator;
 use Symfony\Component\HttpFoundation\Request;
 
 class ExportList implements ExportableInterface
@@ -24,7 +25,7 @@ class ExportList implements ExportableInterface
         return $this->configurator->getExportFields();
     }
 
-    public function getIterator(): \Iterator
+    public function getIterator(): Iterator
     {
         return $this->configurator->getIterator();
     }

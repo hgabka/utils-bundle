@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Form\Type;
 
+use DateTime;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -22,17 +23,17 @@ class DatepickerType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->addModelTransformer(new CallbackTransformer(
-            function ($transform) {
+            static function ($transform) {
                 if (null !== $transform) {
-                    /** @var $transform \DateTime */
+                    /** @var \DateTime $transform */
                     $transform = $transform->format('Y-m-d');
                 }
 
                 return $transform;
             },
-            function ($reverse) {
+            static function ($reverse) {
                 if (null !== $reverse) {
-                    $reverse = new \DateTime($reverse);
+                    $reverse = new DateTime($reverse);
                 }
 
                 return $reverse;

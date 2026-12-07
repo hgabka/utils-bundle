@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_array;
+use function strlen;
+
 /**
  * Class for translating numbers into Swedish.
  *
@@ -105,7 +109,7 @@ class Words_sv extends Words
      * @param int $powsuffix The power name to be added to the end of the return string.
      *                       Used internally. Optional, defaults to ''.
      *
-     * @return string|null The corresponding word representation
+     * @return null|string The corresponding word representation
      *
      * @author Piotr Klaban <makler@man.torun.pl>
      * @author Robin Ericsson <lobbin@localhost.nu>
@@ -126,8 +130,8 @@ class Words_sv extends Words
         $num = trim($num);
         $num = preg_replace('/^0+/', '', $num);
 
-        if (\strlen($num) > 3) {
-            $maxp = \strlen($num) - 1;
+        if (strlen($num) > 3) {
+            $maxp = strlen($num) - 1;
             $curp = $maxp;
 
             for ($p = $maxp; $p > 0; --$p) { // power
@@ -138,7 +142,7 @@ class Words_sv extends Words
                     $snum = preg_replace('/^0+/', '', $snum);
 
                     if ('' !== $snum) {
-                        $cursuffix = $this->_exponent[$power][\count($this->_exponent[$power]) - 1];
+                        $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
                             $cursuffix .= $this->_sep . $powsuffix;
                         }
@@ -162,7 +166,7 @@ class Words_sv extends Words
 
         $h = $t = $d = 0;
 
-        switch (\strlen($num)) {
+        switch (strlen($num)) {
             case 3:
                 $h = (int) substr($num, -3, 1);
 
@@ -265,7 +269,7 @@ class Words_sv extends Words
                 $lev = $this->_exponent[$power];
             }
 
-            if (!isset($lev) || !\is_array($lev)) {
+            if (!isset($lev) || !is_array($lev)) {
                 return null;
             }
 

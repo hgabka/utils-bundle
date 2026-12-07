@@ -21,6 +21,8 @@ class AdaptSimpleFormEvent extends Event
 
     /**
      * @param string $formType
+     * @param mixed  $data
+     * @param mixed  $options
      */
     public function __construct(
         protected Request $request,

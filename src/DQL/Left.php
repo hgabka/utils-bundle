@@ -3,9 +3,9 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\TokenType;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
+use Doctrine\ORM\Query\TokenType;
 
 class Left extends FunctionNode
 {
@@ -14,7 +14,7 @@ class Left extends FunctionNode
     public ?string $string = null;
 
     /** @var int */
-    public $offset = null;
+    public $offset;
 
     public function parse(Parser $parser): void
     {
@@ -33,6 +33,6 @@ class Left extends FunctionNode
             $this->string->dispatch($sqlWalker) . ', ' .
             $this->offset->dispatch($sqlWalker) .
             ')'
-            ;
+        ;
     }
 }

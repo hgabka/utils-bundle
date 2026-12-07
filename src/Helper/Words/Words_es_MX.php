@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_array;
+use function strlen;
+
 /**
  * Class for translating numbers into Argentinian Spanish.
  * It supports up to decallones (10^6).
@@ -60,6 +64,7 @@ class Words_es_MX extends Words
         54 => ['nonallón', 'nonallones'],
         60 => ['decallón', 'decallones'],
     ];
+
     /**
      * The array containing the digits (indexed by the digits themselves).
      */
@@ -67,6 +72,7 @@ class Words_es_MX extends Words
         0 => 'cero', 'un', 'dos', 'tres', 'cuatro',
         'cinco', 'seis', 'siete', 'ocho', 'nueve',
     ];
+
     /**
      * The word separator.
      */
@@ -75,7 +81,6 @@ class Words_es_MX extends Words
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
-     *
      *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
@@ -165,7 +170,7 @@ class Words_es_MX extends Words
         $num = $num_tmp[0];
         $dec = (@$num_tmp[1]) ? $num_tmp[1] : '';
 
-        if (\strlen($num) > 6) {
+        if (strlen($num) > 6) {
             $current_power = 6;
             // check for highest power
             if (isset($this->_exponent[$power])) {
@@ -183,9 +188,9 @@ class Words_es_MX extends Words
             }
         } elseif (0 === $num || '' === $num) {
             return ' ' . $this->_digits[0];
-            $current_power = \strlen($num);
+            $current_power = strlen($num);
         } else {
-            $current_power = \strlen($num);
+            $current_power = strlen($num);
         }
 
         // See if we need "thousands"
@@ -337,7 +342,7 @@ class Words_es_MX extends Words
                 $lev = $this->_exponent[$power];
             }
 
-            if (!isset($lev) || !\is_array($lev)) {
+            if (!isset($lev) || !is_array($lev)) {
                 return null;
             }
 
@@ -387,7 +392,7 @@ class Words_es_MX extends Words
         $lev = (1 === $decimal) ? 0 : 1;
         if ($lev > 0) {
             $curr_names = $this->_currency_names[$int_curr];
-            if (\count($curr_names[0]) > 1) {
+            if (count($curr_names[0]) > 1) {
                 $ret = $curr_names[0][$lev];
             } else {
                 $ret = $curr_names[0][0] . 's';
@@ -406,7 +411,7 @@ class Words_es_MX extends Words
 
             $lev = (1 === $fraction) ? 0 : 1;
             if ($lev > 0) {
-                if (\count($curr_names[1]) > 1) {
+                if (count($curr_names[1]) > 1) {
                     $ret .= $this->_sep . $curr_names[1][$lev];
                 } else {
                     $ret .= $this->_sep . $curr_names[1][0] . 's';

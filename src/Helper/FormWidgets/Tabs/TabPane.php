@@ -11,6 +11,9 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
 
+use function count;
+use function in_array;
+
 /**
  * A tab pane is a container which holds tabs.
  */
@@ -26,9 +29,9 @@ class TabPane
     /**
      * @var string
      */
-    protected $activeTab = null;
+    protected $activeTab;
 
-protected ?FormInterface $form = null;
+    protected ?FormInterface $form = null;
 
     protected ?FormView $formView = null;
 
@@ -102,7 +105,7 @@ protected ?FormInterface $form = null;
             $tab->setIdentifier($this->generateIdentifier($tab));
         }
 
-        if (null !== $position && is_numeric($position) && $position < \count($this->tabs)) {
+        if (null !== $position && is_numeric($position) && $position < count($this->tabs)) {
             array_splice($this->tabs, $position, 0, [$tab]);
         } else {
             $this->tabs[] = $tab;
@@ -116,7 +119,7 @@ protected ?FormInterface $form = null;
      */
     public function removeTab(TabInterface $tab): static
     {
-        if (\in_array($tab, $this->tabs, true)) {
+        if (in_array($tab, $this->tabs, true)) {
             unset($this->tabs[array_search($tab, $this->tabs, true)]);
             $this->reindexTabs();
         }
@@ -146,7 +149,7 @@ protected ?FormInterface $form = null;
      */
     public function removeTabByPosition(int $position): static
     {
-        if (is_numeric($position) && $position < \count($this->tabs)) {
+        if (is_numeric($position) && $position < count($this->tabs)) {
             array_splice($this->tabs, $position, 1);
         }
 
@@ -174,7 +177,7 @@ protected ?FormInterface $form = null;
 
     public function getTabByPosition(int $position): ?TabInterface
     {
-        if (is_numeric($position) && $position < \count($this->tabs)) {
+        if (is_numeric($position) && $position < count($this->tabs)) {
             return $this->tabs[$position];
         }
 

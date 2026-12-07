@@ -2,16 +2,17 @@
 
 namespace Hgabka\UtilsBundle\Enums;
 
+use ReflectionClass;
 use Symfony\Component\Form\ChoiceList\Loader\CallbackChoiceLoader;
 
 abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
 {
     public function __construct()
     {
-        $refl = new \ReflectionClass($this);
+        $refl = new ReflectionClass($this);
         $prefix = static::getI18nPrefix();
 
-        parent::__construct(function () use ($refl, $prefix) {
+        parent::__construct(static function () use ($refl, $prefix) {
             $constants = $refl->getConstants();
             if (!empty($prefix)) {
                 $labels = [];

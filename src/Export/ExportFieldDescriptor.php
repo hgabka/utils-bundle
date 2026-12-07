@@ -15,7 +15,9 @@ class ExportFieldDescriptor
     /**
      * ExportFieldDescriptor constructor.
      */
-    public function __construct(protected TranslatorInterface $translator, protected HgabkaUtils $hgabkaUtils) {}
+    public function __construct(protected TranslatorInterface $translator, protected HgabkaUtils $hgabkaUtils)
+    {
+    }
 
     public function setTranslateLabels(bool $translateLabels): self
     {
@@ -25,6 +27,8 @@ class ExportFieldDescriptor
     }
 
     /**
+     * @param mixed $key
+     *
      * @return $this
      */
     public function add($key, ?string $type = null, array $options = []): self
@@ -58,6 +62,8 @@ class ExportFieldDescriptor
     }
 
     /**
+     * @param mixed $key
+     *
      * @return null|mixed
      */
     public function get($key)

@@ -2,7 +2,16 @@
 
 namespace Hgabka\UtilsBundle\Helper\Number;
 
+use Exception;
 use Hgabka\UtilsBundle\Helper\Math\BigInteger;
+
+use function in_array;
+use function is_float;
+use function is_int;
+use function is_string;
+use function strlen;
+
+use const DIRECTORY_SEPARATOR;
 
 class Words
 {
@@ -42,11 +51,11 @@ class Words
 
         $methods = get_class_methods($classname);
 
-        if (!\in_array('_toWords', $methods, true) && !\in_array('_towords', $methods, true)) {
+        if (!in_array('_toWords', $methods, true) && !in_array('_towords', $methods, true)) {
             return $this->raiseError("Unable to find _toWords method in '$classname' class");
         }
 
-        if (!\is_int($num)) {
+        if (!is_int($num)) {
             // cast (sanitize) to int without losing precision
             $num = preg_replace('/^[^\d]*?(-?)[ \t\n]*?(\d+)([^\d].*?)?$/', '$1$2', $num);
         }
@@ -55,30 +64,30 @@ class Words
         $truth_table .= (empty($options)) ? 'T' : 'F';
 
         switch ($truth_table) {
-        // We are a language driver
-        case 'TT':
-            return trim($this->_toWords($num));
+            // We are a language driver
+            case 'TT':
+                return trim($this->_toWords($num));
 
-            break;
-        // We are a language driver with custom options
-        case 'TF':
-            return trim($this->_toWords($num, $options));
+                break;
+                // We are a language driver with custom options
+            case 'TF':
+                return trim($this->_toWords($num, $options));
 
-            break;
-        // We are the parent class
-        case 'FT':
-            @$obj = new $classname();
+                break;
+                // We are the parent class
+            case 'FT':
+                @$obj = new $classname();
 
-            return trim($obj->_toWords($num));
+                return trim($obj->_toWords($num));
 
-            break;
-        // We are the parent class and should pass driver options
-        case 'FF':
-            @$obj = new $classname();
+                break;
+                // We are the parent class and should pass driver options
+            case 'FF':
+                @$obj = new $classname();
 
-            return trim($obj->_toWords($num, $options));
+                return trim($obj->_toWords($num, $options));
 
-            break;
+                break;
         }
     }
 
@@ -107,24 +116,24 @@ class Words
 
         $methods = get_class_methods($classname);
 
-        if (!\in_array('toCurrencyWords', $methods, true) && !\in_array('tocurrencywords', $methods, true)) {
+        if (!in_array('toCurrencyWords', $methods, true) && !in_array('tocurrencywords', $methods, true)) {
             return $this->raiseError("Unable to find toCurrencyWords method in '$classname' class");
         }
 
         @$obj = new $classname();
 
         // round if a float is passed, use Math_BigInteger otherwise
-        if (\is_float($num)) {
+        if (is_float($num)) {
             $num = round($num, 2);
         }
 
-        if (false === strpos($num, '.')) {
+        if (!str_contains($num, '.')) {
             return trim($obj->toCurrencyWords($int_curr, $num));
         }
 
         $currency = explode('.', $num, 2);
 
-        $len = \strlen($currency[1]);
+        $len = strlen($currency[1]);
 
         if (1 === $len) {
             // add leading zero
@@ -167,7 +176,7 @@ class Words
      */
     public function raiseError(string $msg)
     {
-        throw new \Exception($msg);
+        throw new Exception($msg);
     }
 
     /**
@@ -183,19 +192,19 @@ class Words
     protected function getLocales($locale = null): array
     {
         $ret = [];
-        if (isset($locale) && \is_string($locale)) {
+        if (isset($locale) && is_string($locale)) {
             $locale = [$locale];
         }
 
-        $dname = __DIR__ . \DIRECTORY_SEPARATOR . 'Words' . \DIRECTORY_SEPARATOR;
+        $dname = __DIR__ . DIRECTORY_SEPARATOR . 'Words' . DIRECTORY_SEPARATOR;
 
         $dh = opendir($dname);
 
         if ($dh) {
             while ($fname = readdir($dh)) {
                 if (preg_match('#^Words_\.([a-z_]+)\.php$#i', $fname, $matches)) {
-                    if (is_file($dname . $fname) && is_readable($dname . $fname) &&
-                        (!isset($locale) || \in_array($matches[1], $locale, true))) {
+                    if (is_file($dname . $fname) && is_readable($dname . $fname)
+                        && (!isset($locale) || in_array($matches[1], $locale, true))) {
                         $ret[] = $matches[1];
                     }
                 }

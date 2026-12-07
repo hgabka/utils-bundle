@@ -10,6 +10,9 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
+use function constant;
+use function is_object;
+
 /**
  * AclHelper is a helper class to help setting the permissions when querying using native queries.
  *
@@ -56,7 +59,7 @@ class AclNativeHelper
 
         $builder = new MaskBuilder();
         foreach ($permissionDef->getPermissions() as $permission) {
-            $mask = \constant(\get_class($builder) . '::MASK_' . strtoupper($permission));
+            $mask = constant($builder::class . '::MASK_' . strtoupper($permission));
             $builder->add($mask);
         }
         $mask = $builder->get();
@@ -82,11 +85,11 @@ class AclNativeHelper
         $uR = array_unique($uR);
         $inString = implode(' OR s.identifier = ', (array) $uR);
 
-        if (\is_object($user)) {
+        if (is_object($user)) {
             $inString .= ' OR s.identifier = "' . str_replace(
                 '\\',
                 '\\\\',
-                \get_class($user),
+                $user::class,
             ) . '-' . $user->getUserName() . '"';
         }
 

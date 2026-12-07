@@ -2,9 +2,10 @@
 
 namespace Hgabka\UtilsBundle\Validator\Constraints;
 
+use Attribute;
 use Symfony\Component\Validator\Constraint;
 
-#[\Attribute]
+#[Attribute]
 class Recaptcha extends Constraint
 {
     public string $message = 'hg_utils.recaptcha.message';

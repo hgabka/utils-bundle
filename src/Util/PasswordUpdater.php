@@ -12,7 +12,9 @@ use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
  */
 class PasswordUpdater implements PasswordUpdaterInterface
 {
-    public function __construct(private PasswordHasherFactoryInterface $hasherFactory) {}
+    public function __construct(private PasswordHasherFactoryInterface $hasherFactory)
+    {
+    }
 
     public function hashPassword(UserInterface $user): void
     {

@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Traits;
 
+use function is_array;
+
 trait ArrayAdminTrait
 {
     public function getTemplate($name)
@@ -19,6 +21,6 @@ trait ArrayAdminTrait
 
     public function getUrlsafeIdentifier($entity)
     {
-        return \is_array($entity) ? $entity['id'] : parent::getUrlsafeIdentifier($entity);
+        return is_array($entity) ? $entity['id'] : parent::getUrlsafeIdentifier($entity);
     }
 }

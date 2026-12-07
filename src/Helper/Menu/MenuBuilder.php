@@ -5,6 +5,8 @@ namespace Hgabka\UtilsBundle\Helper\Menu;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
 
+use function call_user_func_array;
+
 /**
  * The MenuBuilder will build the top menu and the side menu of the admin interface.
  */
@@ -32,10 +34,14 @@ class MenuBuilder
      *
      * @param ContainerInterface $container The container
      */
-    public function __construct(private ContainerInterface $container) {}
+    public function __construct(private ContainerInterface $container)
+    {
+    }
 
     /**
      * Add menu adaptor.
+     *
+     * @param mixed $priority
      */
     public function addAdaptMenu(MenuAdaptorInterface $adaptor, $priority = 0): void
     {
@@ -91,7 +97,7 @@ class MenuBuilder
     /**
      * Get top parent menu of current menu item.
      */
-    public function getLowestTopChild(): ?\Hgabka\UtilsBundle\Helper\Menu\TopMenuItem
+    public function getLowestTopChild(): ?TopMenuItem
     {
         $current = $this->getCurrent();
         while (null !== $current) {
@@ -107,7 +113,7 @@ class MenuBuilder
     /**
      * Get all top menu items.
      *
-     * @return MenuItem[]|null
+     * @return null|MenuItem[]
      */
     public function getTopChildren(): ?array
     {
@@ -161,7 +167,7 @@ class MenuBuilder
 
         if (isset($this->adaptors)) {
             krsort($this->adaptors);
-            $this->sorted = \call_user_func_array('array_merge', $this->adaptors);
+            $this->sorted = call_user_func_array('array_merge', $this->adaptors);
         }
     }
 }

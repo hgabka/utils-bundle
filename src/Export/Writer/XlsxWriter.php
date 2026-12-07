@@ -6,12 +6,19 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
+use function chr;
+use function is_array;
+
 class XlsxWriter implements TypedWriterInterface
 {
     public const LABEL_COLUMN = 1;
+
     protected ?int $position = null;
+
     private ?Spreadsheet $phpExcelObject = null;
+
     private array $headerColumns = [];
+
     private ?string $filename = null;
 
     public function __construct($filename)
@@ -47,17 +54,17 @@ class XlsxWriter implements TypedWriterInterface
         foreach ($data as $header => $value) {
             $cell = $this->getColumn($header);
             $column = $this->headerColumns[$header];
-            if (\is_array($value)) {
+            if (is_array($value)) {
                 $this->setCellValue($cell, $value['value']);
                 if (isset($value['format'])) {
                     $this->getActiveSheet()->getStyle($column . '2:' . $column . $this->position)->getNumberFormat()->setFormatCode($value['format']);
                 }
-                if (false !== strpos($value['value'], "\r") || false !== strpos($value['value'], "\n")) {
+                if (str_contains($value['value'], "\r") || str_contains($value['value'], "\n")) {
                     $this->getActiveSheet()->getStyle($column . '2:' . $column . $this->position)->getAlignment()->setWrapText(true);
                 }
             } else {
                 $this->setCellValue($cell, $value);
-                if (false !== strpos($value, "\r") || false !== strpos($value, "\n")) {
+                if (str_contains($value, "\r") || str_contains($value, "\n")) {
                     $this->getActiveSheet()->getStyle($column . '2:' . $column . $this->position)->getAlignment()->setWrapText(true);
                 }
             }
@@ -81,7 +88,7 @@ class XlsxWriter implements TypedWriterInterface
     public static function formatColumnName(int $number): string
     {
         for ($char = ''; $number >= 0; $number = (int) ($number / 26) - 1) {
-            $char = \chr($number % 26 + 0x41) . $char;
+            $char = chr($number % 26 + 0x41) . $char;
         }
 
         return $char;
@@ -89,6 +96,8 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      *  Set labels.
+     *
+     * @param mixed $data
      */
     protected function init($data): void
     {
@@ -104,7 +113,7 @@ class XlsxWriter implements TypedWriterInterface
         $this->setBoldLabels();
     }
 
-    private function getActiveSheet(): \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet
+    private function getActiveSheet(): Worksheet
     {
         return $this->phpExcelObject->getActiveSheet();
     }

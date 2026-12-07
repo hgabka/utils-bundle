@@ -2,12 +2,12 @@
 
 namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
-use InvalidArgumentException;
 use Hgabka\UtilsBundle\AdminList\BulkAction\BulkActionInterface;
 use Hgabka\UtilsBundle\AdminList\Field;
 use Hgabka\UtilsBundle\AdminList\FilterBuilder;
 use Hgabka\UtilsBundle\AdminList\ItemAction\ItemActionInterface;
 use Hgabka\UtilsBundle\AdminList\ListAction\ListActionInterface;
+use InvalidArgumentException;
 use Pagerfanta\Pagerfanta;
 use Symfony\Component\HttpFoundation\Request;
 

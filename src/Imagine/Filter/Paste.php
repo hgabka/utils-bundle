@@ -30,6 +30,7 @@ class Paste implements FilterInterface
      * @param string   $position
      * @param string   $color
      * @param int      $transparency
+     * @param mixed    $imagine
      */
     public function __construct($imagine, $width, $height, $position = 'center', $color = '#fff', $transparency = 0)
     {
@@ -46,8 +47,8 @@ class Paste implements FilterInterface
         $imageWidth = $image->getSize()->getWidth();
         $imageHeight = $image->getSize()->getHeight();
 
-        if ($this->width < $imageWidth || $this->height < $imageHeight ||
-            ($this->width === $imageWidth && $this->height === $imageHeight)
+        if ($this->width < $imageWidth || $this->height < $imageHeight
+            || ($this->width === $imageWidth && $this->height === $imageHeight)
         ) {
             return $image;
         }

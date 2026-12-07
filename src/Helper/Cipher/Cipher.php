@@ -4,6 +4,8 @@ namespace Hgabka\UtilsBundle\Helper\Cipher;
 
 use InvalidArgumentException;
 
+use const OPENSSL_RAW_DATA;
+
 /**
  * Cipher, this class can be used to encrypt and decrypt string values.
  */
@@ -35,7 +37,7 @@ class Cipher implements CipherInterface
      */
     public function encrypt($value): string
     {
-        $encrypted = openssl_encrypt((string) $value, self::METHOD, $this->getKey(), \OPENSSL_RAW_DATA, $this->getIv());
+        $encrypted = openssl_encrypt((string) $value, self::METHOD, $this->getKey(), OPENSSL_RAW_DATA, $this->getIv());
 
         return base64_encode($encrypted);
     }
@@ -52,7 +54,7 @@ class Cipher implements CipherInterface
             return false;
         }
 
-        return openssl_decrypt($decoded, self::METHOD, $this->getKey(), \OPENSSL_RAW_DATA, $this->getIv());
+        return openssl_decrypt($decoded, self::METHOD, $this->getKey(), OPENSSL_RAW_DATA, $this->getIv());
     }
 
     private function getKey(): string

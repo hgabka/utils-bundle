@@ -20,7 +20,7 @@ class LoginManager
         private readonly RequestStack $requestStack,
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly SessionAuthenticationStrategyInterface $sessionStrategy,
-        private readonly FirewallMapInterface $firewallMap
+        private readonly FirewallMapInterface $firewallMap,
     ) {
     }
 

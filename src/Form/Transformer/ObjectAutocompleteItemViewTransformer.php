@@ -6,6 +6,9 @@ use Doctrine\ORM\EntityRepository;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
+use function is_array;
+use function is_string;
+
 class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
 {
     public function __construct(protected EntityRepository $repository, protected ?string $callback)
@@ -15,6 +18,8 @@ class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
     /**
      * Transforms a string into an array.
      *
+     * @param mixed $value
+     *
      * @throws TransformationFailedException
      *
      * @return mixed An array of entities
@@ -22,7 +27,7 @@ class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
     public function transform($value): mixed
     {
         if (!empty($value)) {
-            if (\is_string($value)) {
+            if (is_string($value)) {
                 $obj = $this->repository->find($value);
                 if (!$obj) {
                     return null;
@@ -38,10 +43,12 @@ class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
 
     /**
      * Transforms choice keys into entities.
+     *
+     * @param mixed $value
      */
     public function reverseTransform($value): mixed
     {
-        if (\is_array($value)) {
+        if (is_array($value)) {
             return $value['id'];
         }
 

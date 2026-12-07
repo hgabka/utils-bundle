@@ -10,8 +10,10 @@ use Hgabka\UtilsBundle\AdminList\FilterType\ORM\AbstractORMFilterType;
 use Hgabka\UtilsBundle\AdminList\SortableInterface;
 use Hgabka\UtilsBundle\Helper\Security\Acl\AclHelper;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionDefinition;
+use Iterator;
 use Pagerfanta\Doctrine\ORM\QueryAdapter;
 use Pagerfanta\Pagerfanta;
+use SortDirection;
 use Traversable;
 
 /**
@@ -102,7 +104,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
     /**
      * Return an iterator for all items that matches the current filtering.
      */
-    public function getIterator(): \Iterator
+    public function getIterator(): Iterator
     {
         return $this->getQuery()->iterate();
     }
@@ -126,7 +128,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
             // Apply sorting
             if (!empty($this->orderBy)) {
                 $orderBy = $this->getOrderByColumn();
-                $queryBuilder->orderBy($orderBy, 'DESC' === $this->orderDirection ? \SortDirection::Descending : \SortDirection::Ascending);
+                $queryBuilder->orderBy($orderBy, 'DESC' === $this->orderDirection ? SortDirection::Descending : SortDirection::Ascending);
             }
 
             // Apply other changes
@@ -154,14 +156,14 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
     /**
      * Set permission definition.
      */
-    public function setPermissionDefinition(PermissionDefinition $permissionDef): AbstractDoctrineORMAdminListConfigurator
+    public function setPermissionDefinition(PermissionDefinition $permissionDef): self
     {
         $this->permissionDef = $permissionDef;
 
         return $this;
     }
 
-    public function setEntityManager(?EntityManager $em): AbstractDoctrineORMAdminListConfigurator
+    public function setEntityManager(?EntityManager $em): self
     {
         $this->em = $em;
 

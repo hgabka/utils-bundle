@@ -20,7 +20,7 @@ class FormWidget implements FormWidgetInterface
      */
     protected $identifier;
 
-protected ?array $types = null;
+    protected ?array $types = null;
 
     protected ?array $data = null;
 
@@ -109,13 +109,13 @@ protected ?array $types = null;
     }
 
     /**
-     * @param null   $data
+     * @param null $data
      */
-    public function addType(string $name, ?string $type, $data = null, array $options = []): FormWidget
+    public function addType(string $name, ?string $type, $data = null, array $options = []): self
     {
         // Get fully qualified class name of form if not provided as string
         if ($type instanceof AbstractType) {
-            $type = \get_class($type);
+            $type = $type::class;
         }
         $this->types[$name] = $type;
         $this->data[$name] = $data;

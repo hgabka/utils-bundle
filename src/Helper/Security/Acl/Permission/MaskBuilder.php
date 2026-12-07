@@ -2,8 +2,19 @@
 
 namespace Hgabka\UtilsBundle\Helper\Security\Acl\Permission;
 
+use Exception;
 use InvalidArgumentException;
+use ReflectionClass;
+use RuntimeException;
 use Symfony\Component\Security\Acl\Permission\AbstractMaskBuilder;
+
+use function constant;
+use function defined;
+use function is_int;
+use function is_string;
+use function strlen;
+
+use const STR_PAD_LEFT;
 
 /**
  * This class allows you to build cumulative permissions easily, or convert
@@ -36,14 +47,14 @@ class MaskBuilder extends AbstractMaskBuilder
     public function getPattern(): string
     {
         $pattern = self::ALL_OFF;
-        $length = \strlen($pattern);
-        $bitmask = str_pad(decbin($this->mask), $length, '0', \STR_PAD_LEFT);
+        $length = strlen($pattern);
+        $bitmask = str_pad(decbin($this->mask), $length, '0', STR_PAD_LEFT);
 
         for ($i = $length - 1; $i >= 0; --$i) {
             if ('1' === $bitmask[$i]) {
                 try {
                     $pattern[$i] = self::getCode(1 << ($length - $i - 1));
-                } catch (\Exception $notPredefined) {
+                } catch (Exception $notPredefined) {
                     $pattern[$i] = self::ON;
                 }
             }
@@ -56,28 +67,28 @@ class MaskBuilder extends AbstractMaskBuilder
      * Returns the code for the passed mask.
      *
      * @throws InvalidArgumentException
-     * @throws \RuntimeException
+     * @throws RuntimeException
      *
      * @return string
      */
     public static function getCode(?int $mask): mixed
     {
-        if (!\is_int($mask)) {
+        if (!is_int($mask)) {
             throw new InvalidArgumentException('$mask must be an integer.');
         }
 
-        $reflection = new \ReflectionClass(static::class);
+        $reflection = new ReflectionClass(static::class);
         foreach ($reflection->getConstants() as $name => $cMask) {
-            if (0 !== strpos($name, 'MASK_')) {
+            if (!str_starts_with($name, 'MASK_')) {
                 continue;
             }
 
             if ($mask === $cMask) {
-                if (!\defined($cName = 'static::CODE_' . substr($name, 5))) {
-                    throw new \RuntimeException('There was no code defined for this mask.');
+                if (!defined($cName = 'static::CODE_' . substr($name, 5))) {
+                    throw new RuntimeException('There was no code defined for this mask.');
                 }
 
-                return \constant($cName);
+                return constant($cName);
             }
         }
 
@@ -93,9 +104,9 @@ class MaskBuilder extends AbstractMaskBuilder
      */
     public function has($mask): bool
     {
-        if (\is_string($mask) && \defined($name = 'static::MASK_' . strtoupper($mask))) {
-            $mask = \constant($name);
-        } elseif (!\is_int($mask)) {
+        if (is_string($mask) && defined($name = 'static::MASK_' . strtoupper($mask))) {
+            $mask = constant($name);
+        } elseif (!is_int($mask)) {
             throw new InvalidArgumentException('$mask must be an integer.');
         }
 
@@ -105,20 +116,22 @@ class MaskBuilder extends AbstractMaskBuilder
     /**
      * Returns the mask for the passed code.
      *
-     * @throws \InvalidArgumentException
+     * @param mixed $code
+     *
+     * @throws InvalidArgumentException
      */
     public function resolveMask($code): int
     {
-        if (\is_string($code)) {
-            if (!\defined($name = sprintf('static::MASK_%s', strtoupper($code)))) {
-                throw new \InvalidArgumentException(sprintf('The code "%s" is not supported', $code));
+        if (is_string($code)) {
+            if (!defined($name = sprintf('static::MASK_%s', strtoupper($code)))) {
+                throw new InvalidArgumentException(sprintf('The code "%s" is not supported', $code));
             }
 
-            return \constant($name);
+            return constant($name);
         }
 
-        if (!\is_int($code)) {
-            throw new \InvalidArgumentException('$code must be an integer.');
+        if (!is_int($code)) {
+            throw new InvalidArgumentException('$code must be an integer.');
         }
 
         return $code;

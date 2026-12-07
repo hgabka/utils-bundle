@@ -32,7 +32,7 @@ abstract class AbstractFilterType implements FilterTypeInterface
             return '';
         }
 
-        if (false !== strpos($this->alias, '.')) {
+        if (str_contains($this->alias, '.')) {
             return $this->alias;
         }
 

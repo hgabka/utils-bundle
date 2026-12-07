@@ -3,7 +3,6 @@
 namespace Hgabka\UtilsBundle\Twig;
 
 use Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanel;
-use Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanelActionInterface;
 use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;

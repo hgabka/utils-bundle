@@ -10,7 +10,7 @@ class FieldAlias
     /**
      * FieldAlias constructor.
      *
-     * @param $abbr string
+     * @param $abbr     string
      * @param $relation string
      */
     public function __construct($abbr, $relation)

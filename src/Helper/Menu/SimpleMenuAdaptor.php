@@ -7,7 +7,9 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 class SimpleMenuAdaptor implements MenuAdaptorInterface
 {
-    public function __construct(private AuthorizationCheckerInterface $authorizationChecker, private array $menuItems) {}
+    public function __construct(private AuthorizationCheckerInterface $authorizationChecker, private array $menuItems)
+    {
+    }
 
     /**
      * In this method you can add children for a specific parent, but also remove and change the already created

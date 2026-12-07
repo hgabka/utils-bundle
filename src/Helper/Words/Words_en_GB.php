@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_array;
+use function strlen;
+
 /**
  * Class for translating numbers into British English.
  *
@@ -59,28 +63,28 @@ class Words_en_GB extends Words
         0 => [''],
         3 => ['thousand'],
         6 => ['million'],
-       12 => ['billion'],
-       18 => ['trillion'],
-       24 => ['quadrillion'],
-       30 => ['quintillion'],
-       36 => ['sextillion'],
-       42 => ['septillion'],
-       48 => ['octillion'],
-       54 => ['nonillion'],
-       60 => ['decillion'],
-       66 => ['undecillion'],
-       72 => ['duodecillion'],
-       78 => ['tredecillion'],
-       84 => ['quattuordecillion'],
-       90 => ['quindecillion'],
-       96 => ['sexdecillion'],
-      102 => ['septendecillion'],
-      108 => ['octodecillion'],
-      114 => ['novemdecillion'],
-      120 => ['vigintillion'],
-      192 => ['duotrigintillion'],
-      600 => ['centillion'],
-        ];
+        12 => ['billion'],
+        18 => ['trillion'],
+        24 => ['quadrillion'],
+        30 => ['quintillion'],
+        36 => ['sextillion'],
+        42 => ['septillion'],
+        48 => ['octillion'],
+        54 => ['nonillion'],
+        60 => ['decillion'],
+        66 => ['undecillion'],
+        72 => ['duodecillion'],
+        78 => ['tredecillion'],
+        84 => ['quattuordecillion'],
+        90 => ['quindecillion'],
+        96 => ['sexdecillion'],
+        102 => ['septendecillion'],
+        108 => ['octodecillion'],
+        114 => ['novemdecillion'],
+        120 => ['vigintillion'],
+        192 => ['duotrigintillion'],
+        600 => ['centillion'],
+    ];
 
     /**
      * The array containing the digits (indexed by the digits themselves).
@@ -99,48 +103,47 @@ class Words_en_GB extends Words
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
      */
     public ?array $_currency_names = [
-      'ALL' => [['lek'], ['qindarka']],
-      'AUD' => [['Australian dollar'], ['cent']],
-      'BAM' => [['convertible marka'], ['fenig']],
-      'BGN' => [['lev'], ['stotinka']],
-      'BRL' => [['real'], ['centavos']],
-      'BYR' => [['Belarussian rouble'], ['kopiejka']],
-      'CAD' => [['Canadian dollar'], ['cent']],
-      'CHF' => [['Swiss franc'], ['rapp']],
-      'CYP' => [['Cypriot pound'], ['cent']],
-      'CZK' => [['Czech koruna'], ['halerz']],
-      'DKK' => [['Danish krone'], ['ore']],
-      'EEK' => [['kroon'], ['senti']],
-      'EUR' => [['euro'], ['euro-cent']],
-      'GBP' => [['pound', 'pounds'], ['pence', 'pence']],
-      'HKD' => [['Hong Kong dollar'], ['cent']],
-      'HRK' => [['Croatian kuna'], ['lipa']],
-      'HUF' => [['forint'], ['filler']],
-      'ILS' => [['new sheqel', 'new sheqels'], ['agora', 'agorot']],
-      'ISK' => [['Icelandic kr�na'], ['aurar']],
-      'JPY' => [['yen'], ['sen']],
-      'LTL' => [['litas'], ['cent']],
-      'LVL' => [['lat'], ['sentim']],
-      'MKD' => [['Macedonian dinar'], ['deni']],
-      'MTL' => [['Maltese lira'], ['centym']],
-      'NOK' => [['Norwegian krone'], ['oere']],
-      'PLN' => [['zloty', 'zlotys'], ['grosz']],
-      'ROL' => [['Romanian leu'], ['bani']],
-      'RUB' => [['Russian Federation rouble'], ['kopiejka']],
-      'SEK' => [['Swedish krona'], ['oere']],
-      'SIT' => [['Tolar'], ['stotinia']],
-      'SKK' => [['Slovak koruna'], []],
-      'TRL' => [['lira'], ['kuru�']],
-      'UAH' => [['hryvna'], ['cent']],
-      'USD' => [['dollar'], ['cent']],
-      'YUM' => [['dinars'], ['para']],
-      'ZAR' => [['rand'], ['cent']],
+        'ALL' => [['lek'], ['qindarka']],
+        'AUD' => [['Australian dollar'], ['cent']],
+        'BAM' => [['convertible marka'], ['fenig']],
+        'BGN' => [['lev'], ['stotinka']],
+        'BRL' => [['real'], ['centavos']],
+        'BYR' => [['Belarussian rouble'], ['kopiejka']],
+        'CAD' => [['Canadian dollar'], ['cent']],
+        'CHF' => [['Swiss franc'], ['rapp']],
+        'CYP' => [['Cypriot pound'], ['cent']],
+        'CZK' => [['Czech koruna'], ['halerz']],
+        'DKK' => [['Danish krone'], ['ore']],
+        'EEK' => [['kroon'], ['senti']],
+        'EUR' => [['euro'], ['euro-cent']],
+        'GBP' => [['pound', 'pounds'], ['pence', 'pence']],
+        'HKD' => [['Hong Kong dollar'], ['cent']],
+        'HRK' => [['Croatian kuna'], ['lipa']],
+        'HUF' => [['forint'], ['filler']],
+        'ILS' => [['new sheqel', 'new sheqels'], ['agora', 'agorot']],
+        'ISK' => [['Icelandic kr�na'], ['aurar']],
+        'JPY' => [['yen'], ['sen']],
+        'LTL' => [['litas'], ['cent']],
+        'LVL' => [['lat'], ['sentim']],
+        'MKD' => [['Macedonian dinar'], ['deni']],
+        'MTL' => [['Maltese lira'], ['centym']],
+        'NOK' => [['Norwegian krone'], ['oere']],
+        'PLN' => [['zloty', 'zlotys'], ['grosz']],
+        'ROL' => [['Romanian leu'], ['bani']],
+        'RUB' => [['Russian Federation rouble'], ['kopiejka']],
+        'SEK' => [['Swedish krona'], ['oere']],
+        'SIT' => [['Tolar'], ['stotinia']],
+        'SKK' => [['Slovak koruna'], []],
+        'TRL' => [['lira'], ['kuru�']],
+        'UAH' => [['hryvna'], ['cent']],
+        'USD' => [['dollar'], ['cent']],
+        'YUM' => [['dinars'], ['para']],
+        'ZAR' => [['rand'], ['cent']],
     ];
 
     /**
@@ -162,7 +165,7 @@ class Words_en_GB extends Words
      * @param int $powsuffix The power name to be added to the end of the return string.
      *                       Used internally. Optional, defaults to ''.
      *
-     * @return string|null The corresponding word representation
+     * @return null|string The corresponding word representation
      *
      * @author Piotr Klaban <makler@man.torun.pl>
      *
@@ -182,8 +185,8 @@ class Words_en_GB extends Words
         $num = trim($num);
         $num = preg_replace('/^0+/', '', $num);
 
-        if (\strlen($num) > 3) {
-            $maxp = \strlen($num) - 1;
+        if (strlen($num) > 3) {
+            $maxp = strlen($num) - 1;
             $curp = $maxp;
             for ($p = $maxp; $p > 0; --$p) { // power
                 // check for highest power
@@ -192,7 +195,7 @@ class Words_en_GB extends Words
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
                     $snum = preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
-                        $cursuffix = $this->_exponent[$power][\count($this->_exponent[$power]) - 1];
+                        $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
                             $cursuffix .= $this->_sep . $powsuffix;
                         }
@@ -214,23 +217,23 @@ class Words_en_GB extends Words
 
         $h = $t = $d = 0;
 
-        switch (\strlen($num)) {
-        case 3:
-            $h = (int) substr($num, -3, 1);
+        switch (strlen($num)) {
+            case 3:
+                $h = (int) substr($num, -3, 1);
 
-            // no break
-        case 2:
-            $t = (int) substr($num, -2, 1);
+                // no break
+            case 2:
+                $t = (int) substr($num, -2, 1);
 
-            // no break
-        case 1:
-            $d = (int) substr($num, -1, 1);
+                // no break
+            case 1:
+                $d = (int) substr($num, -1, 1);
 
-            break;
-        case 0:
-            return null;
+                break;
+            case 0:
+                return null;
 
-            break;
+                break;
         }
 
         if ($h) {
@@ -246,68 +249,68 @@ class Words_en_GB extends Words
 
         // ten, twenty etc.
         switch ($t) {
-        case 9:
-        case 7:
-        case 6:
-            $ret .= $this->_sep . $this->_digits[$t] . 'ty';
-
-            break;
-        case 8:
-            $ret .= $this->_sep . 'eighty';
-
-            break;
-        case 5:
-            $ret .= $this->_sep . 'fifty';
-
-            break;
-        case 4:
-            $ret .= $this->_sep . 'forty';
-
-            break;
-        case 3:
-            $ret .= $this->_sep . 'thirty';
-
-            break;
-        case 2:
-            $ret .= $this->_sep . 'twenty';
-
-            break;
-        case 1:
-            switch ($d) {
-            case 0:
-                $ret .= $this->_sep . 'ten';
-
-                break;
-            case 1:
-                $ret .= $this->_sep . 'eleven';
-
-                break;
-            case 2:
-                $ret .= $this->_sep . 'twelve';
-
-                break;
-            case 3:
-                $ret .= $this->_sep . 'thirteen';
-
-                break;
-            case 4:
-            case 6:
-            case 7:
             case 9:
-                $ret .= $this->_sep . $this->_digits[$d] . 'teen';
-
-                break;
-            case 5:
-                $ret .= $this->_sep . 'fifteen';
+            case 7:
+            case 6:
+                $ret .= $this->_sep . $this->_digits[$t] . 'ty';
 
                 break;
             case 8:
-                $ret .= $this->_sep . 'eighteen';
+                $ret .= $this->_sep . 'eighty';
 
                 break;
-            }
+            case 5:
+                $ret .= $this->_sep . 'fifty';
 
-            break;
+                break;
+            case 4:
+                $ret .= $this->_sep . 'forty';
+
+                break;
+            case 3:
+                $ret .= $this->_sep . 'thirty';
+
+                break;
+            case 2:
+                $ret .= $this->_sep . 'twenty';
+
+                break;
+            case 1:
+                switch ($d) {
+                    case 0:
+                        $ret .= $this->_sep . 'ten';
+
+                        break;
+                    case 1:
+                        $ret .= $this->_sep . 'eleven';
+
+                        break;
+                    case 2:
+                        $ret .= $this->_sep . 'twelve';
+
+                        break;
+                    case 3:
+                        $ret .= $this->_sep . 'thirteen';
+
+                        break;
+                    case 4:
+                    case 6:
+                    case 7:
+                    case 9:
+                        $ret .= $this->_sep . $this->_digits[$d] . 'teen';
+
+                        break;
+                    case 5:
+                        $ret .= $this->_sep . 'fifteen';
+
+                        break;
+                    case 8:
+                        $ret .= $this->_sep . 'eighteen';
+
+                        break;
+                }
+
+                break;
         }
 
         if (1 !== $t && $d > 0) { // add digits only in <0>,<1,9> and <21,inf>
@@ -324,7 +327,7 @@ class Words_en_GB extends Words
                 $lev = $this->_exponent[$power];
             }
 
-            if (!isset($lev) || !\is_array($lev)) {
+            if (!isset($lev) || !is_array($lev)) {
                 return null;
             }
 
@@ -370,7 +373,7 @@ class Words_en_GB extends Words
         $ret = trim($this->_toWords($decimal));
         $lev = (1 === $decimal) ? 0 : 1;
         if ($lev > 0) {
-            if (\count($curr_names[0]) > 1) {
+            if (count($curr_names[0]) > 1) {
                 $ret .= $this->_sep . $curr_names[0][$lev];
             } else {
                 $ret .= $this->_sep . $curr_names[0][0] . 's';
@@ -387,7 +390,7 @@ class Words_en_GB extends Words
             }
             $lev = (1 === $fraction) ? 0 : 1;
             if ($lev > 0) {
-                if (\count($curr_names[1]) > 1) {
+                if (count($curr_names[1]) > 1) {
                     $ret .= $this->_sep . $curr_names[1][$lev];
                 } else {
                     $ret .= $this->_sep . $curr_names[1][0] . 's';

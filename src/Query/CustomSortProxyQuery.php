@@ -6,9 +6,17 @@ use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use InvalidArgumentException;
 use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface as DoctrineProxyQueryInterface;
 use Sonata\DoctrineORMAdminBundle\Util\SmartPaginatorFactory;
+use SortDirection;
+
+use function call_user_func;
+use function in_array;
+use function is_array;
+use function is_callable;
+use function is_string;
 
 class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 {
@@ -19,7 +27,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
     /**
      * @var null|string
      */
-    private $customSortBy = null;
+    private $customSortBy;
 
     private ?string $sortOrder = null;
 
@@ -73,7 +81,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
     public function setSortBy(array $parentAssociationMappings, array $fieldMapping): ProxyQueryInterface
     {
         $alias = $this->entityJoin($parentAssociationMappings);
-        if (\is_string($fieldMapping['fieldName'])) {
+        if (is_string($fieldMapping['fieldName'])) {
             $this->sortBy = $alias . '.' . $fieldMapping['fieldName'];
             $this->customSortBy = null;
         } else {
@@ -94,24 +102,24 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
         if ($this->sortBy || $this->customSortBy) {
             $sortBy = $this->sortBy ?: $this->customSortBy;
 
-            $priority = \is_array($sortBy) && isset($sortBy['priority']) ? $sortBy['priority'] : 'high';
+            $priority = is_array($sortBy) && isset($sortBy['priority']) ? $sortBy['priority'] : 'high';
             $orderByDQLPart = $queryBuilder->getDQLPart('orderBy');
 
             if ('high' === $priority) {
                 $queryBuilder->resetDQLPart('orderBy');
             }
 
-            if (\is_callable($sortBy)) {
-                \call_user_func($sortBy, $queryBuilder, $this->getSortOrder(), $rootAlias);
+            if (is_callable($sortBy)) {
+                call_user_func($sortBy, $queryBuilder, $this->getSortOrder(), $rootAlias);
             } elseif (isset($sortBy['field'])) {
-                $queryBuilder->addOrderBy($rootAlias . '.' . $sortBy['field'], 'DESC' === strtoupper((string) $this->getSortOrder()) ? \SortDirection::Descending : \SortDirection::Ascending);
-            } elseif (isset($sortBy['callback']) && \is_callable($sortBy['callback'])) {
-                \call_user_func($sortBy['callback'], $queryBuilder, $this->getSortOrder(), $rootAlias);
-            } elseif (\is_string($sortBy)) {
-                if (false === strpos($sortBy, '.')) { // add the current alias
+                $queryBuilder->addOrderBy($rootAlias . '.' . $sortBy['field'], 'DESC' === strtoupper((string) $this->getSortOrder()) ? SortDirection::Descending : SortDirection::Ascending);
+            } elseif (isset($sortBy['callback']) && is_callable($sortBy['callback'])) {
+                call_user_func($sortBy['callback'], $queryBuilder, $this->getSortOrder(), $rootAlias);
+            } elseif (is_string($sortBy)) {
+                if (!str_contains($sortBy, '.')) { // add the current alias
                     $sortBy = $rootAlias . '.' . $sortBy;
                 }
-                $queryBuilder->addOrderBy($sortBy, 'DESC' === strtoupper((string) $this->getSortOrder()) ? \SortDirection::Descending : \SortDirection::Ascending);
+                $queryBuilder->addOrderBy($sortBy, 'DESC' === strtoupper((string) $this->getSortOrder()) ? SortDirection::Descending : SortDirection::Ascending);
             }
 
             if ('high' === $priority) {
@@ -143,7 +151,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 
         foreach ($identifierFields as $identifierField) {
             $order = $rootAlias . '.' . $identifierField;
-            if (!\in_array($order, $existingOrders, true)) {
+            if (!in_array($order, $existingOrders, true)) {
                 $queryBuilder->addOrderBy(
                     $order,
                     $this->getSortOrder() // reusing the sort order is the most natural way to go
@@ -161,8 +169,8 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 
     public function setSortOrder(string $sortOrder): ProxyQueryInterface
     {
-        if (!\in_array(strtoupper($sortOrder), $validSortOrders = ['ASC', 'DESC'], true)) {
-            throw new \InvalidArgumentException(sprintf('"%s" is not a valid sort order, valid values are "%s"', $sortOrder, implode(', ', $validSortOrders)));
+        if (!in_array(strtoupper($sortOrder), $validSortOrders = ['ASC', 'DESC'], true)) {
+            throw new InvalidArgumentException(sprintf('"%s" is not a valid sort order, valid values are "%s"', $sortOrder, implode(', ', $validSortOrders)));
         }
         $this->sortOrder = $sortOrder;
 
@@ -232,7 +240,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
             }
 
             $newAlias .= '_' . $associationMapping['fieldName'];
-            if (!\in_array($newAlias, $this->entityJoinAliases, true)) {
+            if (!in_array($newAlias, $this->entityJoinAliases, true)) {
                 $this->entityJoinAliases[] = $newAlias;
                 $this->queryBuilder->leftJoin(sprintf('%s.%s', $alias, $associationMapping['fieldName']), $newAlias);
             }
@@ -244,13 +252,13 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
     }
 
     /**
-     * Sets a {@see \Doctrine\ORM\Query} hint. If the hint name is not recognized, it is silently ignored.
+     * Sets a {@see Query} hint. If the hint name is not recognized, it is silently ignored.
      *
      * @param string $name  the name of the hint
      * @param mixed  $value the value of the hint
      *
-     * @see \Doctrine\ORM\Query::setHint
-     * @see \Doctrine\ORM\Query::HINT_CUSTOM_OUTPUT_WALKER
+     * @see Query::setHint
+     * @see Query::HINT_CUSTOM_OUTPUT_WALKER
      */
     public function setHint(string $name, $value): ProxyQueryInterface
     {

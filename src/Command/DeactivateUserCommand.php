@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Exception;
 use Hgabka\UtilsBundle\Util\UserManipulator;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -57,9 +58,9 @@ class DeactivateUserCommand extends Command
     {
         if (!$input->getArgument('username')) {
             $question = new Question('Please choose a username:');
-            $question->setValidator(function ($username) {
+            $question->setValidator(static function ($username) {
                 if (empty($username)) {
-                    throw new \Exception('Username can not be empty');
+                    throw new Exception('Username can not be empty');
                 }
 
                 return $username;

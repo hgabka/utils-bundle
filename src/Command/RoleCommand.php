@@ -2,7 +2,10 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Exception;
 use Hgabka\UtilsBundle\Util\UserManipulator;
+use InvalidArgumentException;
+use RuntimeException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -45,11 +48,11 @@ abstract class RoleCommand extends Command
         $super = (true === $input->getOption('super'));
 
         if (null !== $role && $super) {
-            throw new \InvalidArgumentException('You can pass either the role or the --super option (but not both simultaneously).');
+            throw new InvalidArgumentException('You can pass either the role or the --super option (but not both simultaneously).');
         }
 
         if (null === $role && !$super) {
-            throw new \RuntimeException('Not enough arguments.');
+            throw new RuntimeException('Not enough arguments.');
         }
 
         $manipulator = $this->userManipulator;
@@ -76,9 +79,9 @@ abstract class RoleCommand extends Command
 
         if (!$input->getArgument('username')) {
             $question = new Question('Please choose a username:');
-            $question->setValidator(function ($username) {
+            $question->setValidator(static function ($username) {
                 if (empty($username)) {
-                    throw new \Exception('Username can not be empty');
+                    throw new Exception('Username can not be empty');
                 }
 
                 return $username;
@@ -88,9 +91,9 @@ abstract class RoleCommand extends Command
 
         if ((true !== $input->getOption('super')) && !$input->getArgument('role')) {
             $question = new Question('Please choose a role:');
-            $question->setValidator(function ($role) {
+            $question->setValidator(static function ($role) {
                 if (empty($role)) {
-                    throw new \Exception('Role can not be empty');
+                    throw new Exception('Role can not be empty');
                 }
 
                 return $role;

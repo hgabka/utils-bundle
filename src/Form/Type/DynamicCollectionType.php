@@ -33,14 +33,14 @@ class DynamicCollectionType extends AbstractType
             ])
             ->add('elements', FormType::class)
             ->addModelTransformer(new CallbackTransformer(
-                function ($value) {
+                static function ($value) {
                     return null;
                 },
-                function ($data) {
+                static function ($data) {
                     return $data['elements'] ?? new ArrayCollection();
                 }
             ))
-            ->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event) {
+            ->addEventListener(FormEvents::PRE_SET_DATA, static function (FormEvent $event) {
                 $data = $event->getData();
                 $form = $event->getForm();
 
@@ -58,7 +58,7 @@ class DynamicCollectionType extends AbstractType
                     ;
                 }
             })
-            ->addEventListener(FormEvents::PRE_SUBMIT, function (FormEvent $event) {
+            ->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event) {
                 $form = $event->getForm();
                 $data = $event->getData();
                 if (null === $data || '' === $data) {

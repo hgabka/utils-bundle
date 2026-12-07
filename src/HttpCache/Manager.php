@@ -2,8 +2,13 @@
 
 namespace Hgabka\UtilsBundle\HttpCache;
 
+use FilesystemIterator;
 use FOS\HttpCacheBundle\CacheManager;
 use Symfony\Component\Filesystem\Filesystem;
+
+use function defined;
+
+use const DIRECTORY_SEPARATOR;
 
 class Manager
 {
@@ -19,12 +24,12 @@ class Manager
     /**
      * Manager constructor.
      *
-     * @param string       $cacheDir
+     * @param string $cacheDir
      */
     public function __construct(
         $cacheDir,
         protected Filesystem $filesystem,
-        CacheManager $fosHttpCacheManager = null,
+        ?CacheManager $fosHttpCacheManager = null,
     ) {
         $this->cacheDir = $cacheDir;
 
@@ -33,11 +38,11 @@ class Manager
 
     public function forcePurgeAll(): void
     {
-        $cacheDir = $this->cacheDir . \DIRECTORY_SEPARATOR . 'http_cache';
+        $cacheDir = $this->cacheDir . DIRECTORY_SEPARATOR . 'http_cache';
         if ($this->filesystem->exists($cacheDir) && is_dir($cacheDir)) {
-            $this->filesystem->remove(new \FilesystemIterator($cacheDir));
+            $this->filesystem->remove(new FilesystemIterator($cacheDir));
         }
-        if (\defined('apc_clear_cache')) {
+        if (defined('apc_clear_cache')) {
             apc_clear_cache();
             apc_clear_cache('user');
             apc_clear_cache('opcode');

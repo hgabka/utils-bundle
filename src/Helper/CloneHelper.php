@@ -13,9 +13,13 @@ class CloneHelper
      * @param EntityManager            $em              The EntityManager
      * @param EventDispatcherInterface $eventDispatcher The EventDispatchInterface
      */
-    public function __construct(private EntityManager $em, private EventDispatcherInterface $eventDispatcher) {}
+    public function __construct(private EntityManager $em, private EventDispatcherInterface $eventDispatcher)
+    {
+    }
 
     /**
+     * @param mixed $entity
+     *
      * @return mixed
      */
     public function deepCloneAndSave($entity): object

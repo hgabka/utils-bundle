@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
+use DateTime;
 use Doctrine\ORM\PersistentCollection;
 use Hgabka\UtilsBundle\AdminList\BulkAction\BulkActionInterface;
 use Hgabka\UtilsBundle\AdminList\Field;
@@ -15,6 +16,12 @@ use InvalidArgumentException;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+
+use function in_array;
+use function is_array;
+use function is_bool;
+use function is_object;
+use function is_string;
 
 /**
  * Abstract admin list configurator, this implements the most common functionality from the
@@ -37,7 +44,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @var int
      */
-    protected $pagesize = null;
+    protected $pagesize;
 
     /**
      * @var string
@@ -74,19 +81,19 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      */
     private array $bulkActions = [];
 
-private \Symfony\Component\Form\AbstractType|string|null $type = null;
+    private \Symfony\Component\Form\AbstractType|string|null $type = null;
 
-private ?array $typeOptions = [];
+    private ?array $typeOptions = [];
 
-private ?string $listTemplate = '@HgabkaUtils/Default/list.html.twig';
+    private ?string $listTemplate = '@HgabkaUtils/Default/list.html.twig';
 
-private ?string $addTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
+    private ?string $addTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
 
-private ?string $editTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
+    private ?string $editTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
 
-private ?string $viewTemplate = '@HgabkaUtils/Default/view.html.twig';
+    private ?string $viewTemplate = '@HgabkaUtils/Default/view.html.twig';
 
-private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
+    private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
 
     private ?FilterBuilder $filterBuilder = null;
 
@@ -201,7 +208,7 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
 
     public function getViewUrlFor($item): array
     {
-        if (\is_object($item)) {
+        if (is_object($item)) {
             $id = $item->getid();
         } else {
             $id = $item['id'];
@@ -258,17 +265,17 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
             return $entity->getAdminType();
         }
 
-        throw new InvalidArgumentException('You need to implement the getAdminType method in ' . static::class . ' or ' . \get_class($entity));
+        throw new InvalidArgumentException('You need to implement the getAdminType method in ' . static::class . ' or ' . $entity::class);
     }
 
-    public function setAdminType(?string $type): AbstractAdminListConfigurator
+    public function setAdminType(?string $type): self
     {
         $this->type = $type;
 
         return $this;
     }
 
-    public function setAdminTypeOptions(?array $typeOptions): AbstractAdminListConfigurator
+    public function setAdminTypeOptions(?array $typeOptions): self
     {
         $this->typeOptions = $typeOptions;
 
@@ -329,7 +336,7 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
      * @param string     $template The template
      * @param FieldAlias $alias    The alias
      */
-    public function addField(string $name, string $header, $sort, ?string $template = null, ?FieldAlias $alias = null): AbstractAdminListConfigurator
+    public function addField(string $name, string $header, $sort, ?string $template = null, ?FieldAlias $alias = null): self
     {
         $this->fields[] = new Field($name, $header, $sort, $template, $alias);
 
@@ -342,7 +349,7 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
      * @param string     $template The template
      * @param FieldAlias $alias    The alias
      */
-    public function addExportField($name, $header, $template = null, ?FieldAlias $alias = null): AbstractAdminListConfigurator
+    public function addExportField($name, $header, $template = null, ?FieldAlias $alias = null): self
     {
         $this->exportFields[] = new Field($name, $header, false, $template, $alias);
 
@@ -359,8 +366,8 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
         string $columnName,
         ?FilterTypeInterface $type = null,
         ?string $filterName = null,
-        array $options = []
-    ): AbstractAdminListConfigurator {
+        array $options = [],
+    ): self {
         $this->getFilterBuilder()->add($columnName, $type, $filterName, $options);
 
         return $this;
@@ -410,12 +417,12 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
      * @param string   $icon           The icon, only used when the template equals null
      * @param string   $template       The template, when not specified the label is shown
      */
-    public function addSimpleItemAction(string $label, $routeGenerator, string $icon, ?string $template = null): AbstractAdminListConfigurator
+    public function addSimpleItemAction(string $label, $routeGenerator, string $icon, ?string $template = null): self
     {
         return $this->addItemAction(new SimpleItemAction($routeGenerator, $icon, $label, $template));
     }
 
-    public function addItemAction(ItemActionInterface $itemAction): AbstractAdminListConfigurator
+    public function addItemAction(ItemActionInterface $itemAction): self
     {
         $this->itemActions[] = $itemAction;
 
@@ -493,7 +500,7 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
      */
     public function getValue($item, $columnName)
     {
-        if (\is_array($item)) {
+        if (is_array($item)) {
             if (isset($item[$columnName])) {
                 return $item[$columnName];
             }
@@ -519,10 +526,10 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
     public function getStringValue($item, $columnName): string
     {
         $result = $this->getValue($item, $columnName);
-        if (\is_bool($result)) {
+        if (is_bool($result)) {
             return $result ? '<i style="font-size:17px;color:green" class="fa fa-check"></i>' : '<i style="font-size:17px;color:red" class="fa fa-ban"></i>';
         }
-        if ($result instanceof \DateTime) {
+        if ($result instanceof DateTime) {
             return $result->format('Y-m-d H:i:s');
         }
         if ($result instanceof PersistentCollection) {
@@ -537,7 +544,7 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
 
             return implode(', ', $results);
         }
-        if (\is_array($result)) {
+        if (is_array($result)) {
             return implode(', ', $result);
         }
 
@@ -611,7 +618,7 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
         return $this->filterBuilder;
     }
 
-    public function setFilterBuilder(FilterBuilder $filterBuilder): AbstractAdminListConfigurator
+    public function setFilterBuilder(FilterBuilder $filterBuilder): self
     {
         $this->filterBuilder = $filterBuilder;
 
@@ -663,12 +670,12 @@ private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
                 if (empty($adminListSessionData['orderBy'])) {
                     $sort = $this->getDefaultSort();
                     if (!empty($sort)) {
-                        if (\is_string($sort)) {
+                        if (is_string($sort)) {
                             $this->orderBy = $sort;
                             $this->orderDirection = 'ASC';
-                        } elseif (\is_array($sort)) {
+                        } elseif (is_array($sort)) {
                             $this->orderBy = $sort[0];
-                            $this->orderDirection = \in_array(strtoupper($sort[1]), ['ASC', 'DESC'], true) ? strtoupper($sort[1]) : 'ASC';
+                            $this->orderDirection = in_array(strtoupper($sort[1]), ['ASC', 'DESC'], true) ? strtoupper($sort[1]) : 'ASC';
                         }
                     }
                 } else {

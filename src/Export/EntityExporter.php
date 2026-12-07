@@ -17,6 +17,15 @@ use Symfony\Contracts\Service\Attribute\Required;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
+use function array_key_exists;
+use function call_user_func;
+use function count;
+use function in_array;
+use function is_array;
+use function is_callable;
+use function is_object;
+use function is_string;
+
 abstract class EntityExporter
 {
     protected ?string $encoding = null;
@@ -92,7 +101,7 @@ abstract class EntityExporter
     }
 
     /**
-     * @return array|string[]|null
+     * @return null|array|string[]
      */
     protected function getHeaders(): ?array
     {
@@ -134,7 +143,7 @@ abstract class EntityExporter
     {
         $i = 0;
         foreach ($this->getHeaders() as $key) {
-            if (\is_array($key)) {
+            if (is_array($key)) {
                 $this->setHeader($i, current($key));
             } else {
                 $field = $this->fieldDescriptor->get($key);
@@ -153,11 +162,11 @@ abstract class EntityExporter
             return '';
         }
 
-        if (!\is_object($relation) || \count($parts) <= 1) {
+        if (!is_object($relation) || count($parts) <= 1) {
             return (string) $relation;
         }
 
-        return false === strpos($parts[1], '.')
+        return !str_contains($parts[1], '.')
             ? $this->getObjectFieldValue($relation, $parts[1])
             : $this->getRelationValue($relation, $parts[1]);
     }
@@ -184,8 +193,8 @@ abstract class EntityExporter
     {
         $options = $field->getOptions();
 
-        if (\array_key_exists('callback', $options)) {
-            $value = \is_callable($options['callback']) ? \call_user_func($options['callback'], $entity, $column, $field, $row) : '';
+        if (array_key_exists('callback', $options)) {
+            $value = is_callable($options['callback']) ? call_user_func($options['callback'], $entity, $column, $field, $row) : '';
             $this->addCellValue($column, $value, $entity, $options['value_callback'] ?? null, $field, $row);
 
             return;
@@ -209,16 +218,16 @@ abstract class EntityExporter
 
     protected function addCellValue(&$column, $value, ?object $entity = null, ?callable $callback = null, ?ExportField $field = null, ?int $row = null): void
     {
-        $value = \is_callable($callback) ? $callback($value, $entity, $row) : $value;
-        if ((null === $field || false !== $field->getOption('trim')) && \is_string($value)) {
+        $value = is_callable($callback) ? $callback($value, $entity, $row) : $value;
+        if ((null === $field || false !== $field->getOption('trim')) && is_string($value)) {
             $value = trim($value);
         }
 
-        $value = $this->isUtf8() || !\is_string($value)
+        $value = $this->isUtf8() || !is_string($value)
             ? $value
             : mb_convert_encoding($value, $this->encoding, 'UTF-8')
         ;
-        if (\is_string($value)) {
+        if (is_string($value)) {
             $value = str_replace('%%row%%', $row, $value);
         }
 
@@ -238,7 +247,7 @@ abstract class EntityExporter
 
     protected function addCellValueAuto(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
-        if (false !== strpos($field, '.')) {
+        if (str_contains($field, '.')) {
             $this->addCellValueRelation($column, $field, $entity, $callback, $exportField, $row);
         } else {
             $this->addCellValue($column, $this->getEntityFieldValue($entity, $field), $entity, $callback, $exportField, $row);
@@ -276,7 +285,7 @@ abstract class EntityExporter
 
             $i = 0;
             foreach ($this->getHeaders() as $key) {
-                if (\is_array($key)) {
+                if (is_array($key)) {
                     $key = key($key);
                 }
                 $field = $this->fieldDescriptor->get($key);
@@ -310,15 +319,14 @@ abstract class EntityExporter
 
     protected function isUtf8(): bool
     {
-        return null === $this->encoding || \in_array(strtolower($this->encoding), ['utf-8', 'utf8'], true);
+        return null === $this->encoding || in_array(strtolower($this->encoding), ['utf-8', 'utf8'], true);
     }
 
     protected function createResponse(
         string $tmpName,
         string $filename,
         string $dispositionType = ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-    ): Response
-    {
+    ): Response {
         $this->saveContent($tmpName);
 
         $content = file_get_contents($tmpName);

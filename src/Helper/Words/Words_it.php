@@ -4,6 +4,9 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function is_array;
+use function strlen;
+
 /**
  * Class for translating numbers into Italian.
  * It supports up to quadrilions.
@@ -51,6 +54,7 @@ class Words_it extends Words
         18 => ['trillone', 'trilloni'],
         24 => ['quadrilione', 'quadrilioni'],
     ];
+
     /**
      * The array containing the digits (indexed by the digits themselves).
      */
@@ -94,7 +98,7 @@ class Words_it extends Words
         // strip excessive zero signs
         $num = preg_replace('/^0+/', '', $num);
 
-        if (\strlen($num) > 6) {
+        if (strlen($num) > 6) {
             $current_power = 6;
             // check for highest power
             if (isset($this->_exponent[$power])) {
@@ -112,9 +116,9 @@ class Words_it extends Words
             }
         } elseif (0 === $num || '' === $num) {
             return ' ' . $this->_digits[0] . ' ';
-            $current_power = \strlen($num);
+            $current_power = strlen($num);
         } else {
-            $current_power = \strlen($num);
+            $current_power = strlen($num);
         }
 
         // See if we need "thousands"
@@ -351,7 +355,7 @@ class Words_it extends Words
                 $lev = $this->_exponent[$power];
             }
 
-            if (!isset($lev) || !\is_array($lev)) {
+            if (!isset($lev) || !is_array($lev)) {
                 return null;
             }
 

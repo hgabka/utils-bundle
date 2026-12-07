@@ -6,7 +6,9 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
 {
-    public function __construct(protected TokenStorageInterface $tokenStorage) {}
+    public function __construct(protected TokenStorageInterface $tokenStorage)
+    {
+    }
 
     /**
      * @return AdminPanelActionInterface[]
@@ -20,7 +22,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
         ];
     }
 
-    protected function getLanguageChooserAction(): \Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanelAction
+    protected function getLanguageChooserAction(): AdminPanelAction
     {
         return new AdminPanelAction(
             [],
@@ -30,7 +32,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
         );
     }
 
-    protected function getChangePasswordAction(): \Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanelAction
+    protected function getChangePasswordAction(): AdminPanelAction
     {
         $user = $this->tokenStorage->getToken()->getUser();
 
@@ -44,7 +46,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
         );
     }
 
-    protected function getLogoutAction(): \Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanelAction
+    protected function getLogoutAction(): AdminPanelAction
     {
         return new AdminPanelAction(
             [

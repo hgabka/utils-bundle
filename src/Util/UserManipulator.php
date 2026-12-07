@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Util;
 
 use Hgabka\UtilsBundle\Model\UserInterface;
 use Hgabka\UtilsBundle\Model\UserManager;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -14,6 +15,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
  * @author Luis Cordova <cordoval@gmail.com>
  *
  * @internal
+ *
  * @final
  */
 class UserManipulator
@@ -136,7 +138,7 @@ class UserManipulator
     /**
      * Finds a user by his username and throws an exception if we can't find it.
      *
-     * @throws \InvalidArgumentException When user does not exist
+     * @throws InvalidArgumentException When user does not exist
      *
      * @return UserInterface
      */
@@ -145,13 +147,13 @@ class UserManipulator
         $user = $this->userManager->findUserByUsername($username);
 
         if (!$user) {
-            throw new \InvalidArgumentException(sprintf('User identified by "%s" username does not exist.', $username));
+            throw new InvalidArgumentException(sprintf('User identified by "%s" username does not exist.', $username));
         }
 
         return $user;
     }
 
-    private function getRequest(): ?\Symfony\Component\HttpFoundation\Request
+    private function getRequest(): ?Request
     {
         return $this->requestStack->getCurrentRequest();
     }

@@ -4,6 +4,8 @@ namespace Hgabka\UtilsBundle\Helper\Security\Acl\Permission;
 
 use InvalidArgumentException;
 
+use function is_array;
+
 /**
  * The PermissionDefinition object allows you to define the settings to be used by the ACL helper.
  */
@@ -70,7 +72,7 @@ class PermissionDefinition
      */
     public function setPermissions(array $permissions): void
     {
-        if (!\is_array($permissions) || empty($permissions)) {
+        if (!is_array($permissions) || empty($permissions)) {
             throw new InvalidArgumentException('You have to provide at least one permission!');
         }
         $this->permissions = $permissions;

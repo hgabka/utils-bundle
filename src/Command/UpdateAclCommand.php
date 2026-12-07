@@ -20,6 +20,8 @@ use Symfony\Component\Security\Acl\Model\AclProviderInterface;
 use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
 use Symfony\Component\Security\Acl\Model\ObjectIdentityRetrievalStrategyInterface;
 
+use function count;
+
 #[AsCommand(name: 'hgabka:acl:update', description: 'Permissions update of ACL entries for all nodes for given role', hidden: false)]
 class UpdateAclCommand extends Command
 {
@@ -79,7 +81,7 @@ class UpdateAclCommand extends Command
             $permissionMap->getPossiblePermissions()
         );
         $question->setMultiselect(true);
-        $mask = array_reduce($helper->ask($input, $output, $question), function ($a, $b) use ($permissionMap) {
+        $mask = array_reduce($helper->ask($input, $output, $question), static function ($a, $b) use ($permissionMap) {
             return $a | $permissionMap->getMasks($b, null)[0];
         }, 0);
 
@@ -111,7 +113,7 @@ class UpdateAclCommand extends Command
             }
             $aclProvider->updateAcl($acl);
         }
-        $output->writeln(\count($nodes) . ' nodes processed.');
+        $output->writeln(count($nodes) . ' nodes processed.');
 
         return Command::SUCCESS;
     }

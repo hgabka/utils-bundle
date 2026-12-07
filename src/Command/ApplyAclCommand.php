@@ -21,7 +21,7 @@ class ApplyAclCommand extends Command
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly Shell $shellHelper,
-        private readonly PermissionAdmin $permissionAdmin
+        private readonly PermissionAdmin $permissionAdmin,
     ) {
         parent::__construct();
     }

@@ -10,9 +10,13 @@ class BarcodeValidator
     public const TYPE_UPC = 'UPC';
     public const TYPE_UPC_COUPON_CODE = 'UPC Coupon Code';
     public const TYPE_EAN_RESTRICTED = 'EAN Restricted';
+
     private $barcode;
+
     private $type;
+
     private $gtin14;
+
     private $valid;
 
     public function __construct($barcode)
@@ -28,7 +32,7 @@ class BarcodeValidator
         }
 
         if (!is_string($this->barcode)) {
-            $this->barcode = (string) ($this->barcode);
+            $this->barcode = (string) $this->barcode;
         }
         $this->gtin14 = $this->barcode;
 
@@ -108,7 +112,7 @@ class BarcodeValidator
             $calculation += $i % 2 ? $this->gtin14[$i] * 1 : $this->gtin14[$i] * 3;
         }
 
-        if (substr(10 - (substr($calculation, -1)), -1) !== substr($this->gtin14, -1)) {
+        if (substr(10 - substr($calculation, -1), -1) !== substr($this->gtin14, -1)) {
             return false;
         }
 

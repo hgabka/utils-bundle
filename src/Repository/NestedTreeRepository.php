@@ -4,8 +4,12 @@ namespace Hgabka\UtilsBundle\Repository;
 
 use Doctrine\ORM\EntityNotFoundException;
 use Doctrine\ORM\QueryBuilder;
+use Exception;
 use Gedmo\Tree\Entity\Repository\NestedTreeRepository as BaseTreeRepository;
 use Hgabka\UtilsBundle\Entity\NestedTreeEntityInterface;
+
+use function array_key_exists;
+use function count;
 
 /**
  * @template T of object
@@ -17,7 +21,7 @@ class NestedTreeRepository extends BaseTreeRepository
     public function getRoot()
     {
         $rootNodes = $this->getRootNodes();
-        if (\count($rootNodes)) {
+        if (count($rootNodes)) {
             return $rootNodes[0];
         }
 
@@ -39,7 +43,7 @@ class NestedTreeRepository extends BaseTreeRepository
             }
             $em->flush();
             $em->commit();
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $em->rollback();
 
             throw $e;
@@ -155,7 +159,7 @@ class NestedTreeRepository extends BaseTreeRepository
                 continue;
             }
 
-            if (!\array_key_exists((string) $cat->getParent(), $ret)) {
+            if (!array_key_exists((string) $cat->getParent(), $ret)) {
                 $ret[(string) $cat->getParent()] = [];
             }
 

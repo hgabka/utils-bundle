@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Helper\Shell;
 
+use function count;
+
 /**
  * A wrapper class which makes it possible to execute shell commands in the background.
  */
@@ -11,7 +13,7 @@ class Shell implements ShellInterface
      * @param string $command  The command
      * @param int    $priority The priority
      *
-     * @return string|null|false The process id
+     * @return null|false|string The process id
      */
     public function runInBackground($command, $priority = 0): string|false|null
     {
@@ -31,7 +33,7 @@ class Shell implements ShellInterface
     {
         exec("ps $pid", $processState);
 
-        return \count($processState) >= 2;
+        return count($processState) >= 2;
     }
 
     /**

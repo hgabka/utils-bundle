@@ -12,9 +12,13 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+use function assert;
+
 class NestedTreeCRUDController extends CRUDController
 {
-    public function __construct(protected ManagerRegistry $doctrine) {}
+    public function __construct(protected ManagerRegistry $doctrine)
+    {
+    }
 
     public function listAction(Request $request): Response
     {
@@ -177,8 +181,8 @@ class NestedTreeCRUDController extends CRUDController
                 $this->admin->generateUrl(
                     'list',
                     [
-                            $this->admin->getIdParameter() => $request->query->get('parent'),
-                        ],
+                        $this->admin->getIdParameter() => $request->query->get('parent'),
+                    ],
                 ),
             );
         }
@@ -200,9 +204,9 @@ class NestedTreeCRUDController extends CRUDController
         $this->assertObjectExists($request, true);
 
         $id = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->admin->getIdParameter());
-        \assert(null !== $id);
+        assert(null !== $id);
         $object = $this->admin->getObject($id);
-        \assert(null !== $object);
+        assert(null !== $object);
         /** @var NestedTreeEntityInterface $object */
         $object = $this->admin->getObject($id);
         /** @var EntityManager $em */
@@ -268,8 +272,8 @@ class NestedTreeCRUDController extends CRUDController
                 empty($id)
                     ? []
                     : [
-                    $this->admin->getIdParameter() => $id,
-                ],
+                        $this->admin->getIdParameter() => $id,
+                    ],
             ),
         );
     }

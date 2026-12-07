@@ -19,11 +19,11 @@ class MenuItem
 
     private array $routeParams = [];
 
-private ?bool $active = false;
+    private ?bool $active = false;
 
-private ?bool $offline = false;
+    private ?bool $offline = false;
 
-private ?bool $folder = false;
+    private ?bool $folder = false;
 
     /**
      * @var MenuItem[]
@@ -32,7 +32,7 @@ private ?bool $folder = false;
 
     private array $attributes = [];
 
-private ?bool $appearInNavigation = true;
+    private ?bool $appearInNavigation = true;
 
     /**
      * @var int
@@ -42,7 +42,9 @@ private ?bool $appearInNavigation = true;
     /**
      * Construct the MenuItem.
      */
-    public function __construct(private MenuBuilder $menu) {}
+    public function __construct(private MenuBuilder $menu)
+    {
+    }
 
     /**
      * Get menu builder.
@@ -63,7 +65,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set unique id.
      */
-    public function setUniqueId(?string $uniqueId): MenuItem
+    public function setUniqueId(?string $uniqueId): self
     {
         $this->uniqueId = $uniqueId;
 
@@ -75,7 +77,7 @@ private ?bool $appearInNavigation = true;
         return $this->label;
     }
 
-    public function setLabel(?string $label): MenuItem
+    public function setLabel(?string $label): self
     {
         $this->label = $label;
 
@@ -93,7 +95,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set role.
      */
-    public function setRole(?string $role): MenuItem
+    public function setRole(?string $role): self
     {
         $this->role = $role;
 
@@ -103,7 +105,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Get parent menu item.
      */
-    public function getParent(): ?MenuItem
+    public function getParent(): ?self
     {
         return $this->parent;
     }
@@ -111,7 +113,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set parent menu item.
      */
-    public function setParent(?self $parent = null): MenuItem
+    public function setParent(?self $parent = null): self
     {
         $this->parent = $parent;
 
@@ -132,7 +134,7 @@ private ?bool $appearInNavigation = true;
      * @param string $route  The route
      * @param array  $params The route parameters
      */
-    public function setRoute(string $route, array $params = []): MenuItem
+    public function setRoute(string $route, array $params = []): self
     {
         $this->route = $route;
         $this->routeParams = $params;
@@ -151,7 +153,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set route parameters.
      */
-    public function setRouteParams(array $routeParams = []): MenuItem
+    public function setRouteParams(array $routeParams = []): self
     {
         $this->routeParams = $routeParams;
 
@@ -161,7 +163,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Get children of current menu item.
      *
-     * @return MenuItem[]|null
+     * @return null|MenuItem[]
      */
     public function getChildren(): ?array
     {
@@ -175,7 +177,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Warning: the adaptChildren method on the menuadaptors will not be called anymore for this menuitem.
      */
-    public function setChildren(array $children = []): MenuItem
+    public function setChildren(array $children = []): self
     {
         $this->children = $children;
 
@@ -221,7 +223,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Add attributes.
      */
-    public function addAttributes(array $attributes): MenuItem
+    public function addAttributes(array $attributes): self
     {
         $this->attributes = array_merge($this->attributes, $attributes);
 
@@ -247,7 +249,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set menu item active state.
      */
-    public function setActive(?bool $active): MenuItem
+    public function setActive(?bool $active): self
     {
         $this->active = $active;
 
@@ -265,7 +267,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set menu item offline state.
      */
-    public function setOffline(?bool $offline): MenuItem
+    public function setOffline(?bool $offline): self
     {
         $this->offline = $offline;
 
@@ -283,7 +285,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set menu item folder state.
      */
-    public function setFolder(?bool $folder): MenuItem
+    public function setFolder(?bool $folder): self
     {
         $this->folder = $folder;
 
@@ -301,7 +303,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set appearInNavigation flag.
      */
-    public function setAppearInNavigation(?bool $appearInNavigation): MenuItem
+    public function setAppearInNavigation(?bool $appearInNavigation): self
     {
         $this->appearInNavigation = $appearInNavigation;
 
@@ -319,7 +321,7 @@ private ?bool $appearInNavigation = true;
     /**
      * Set weight.
      */
-    public function setWeight(?int $weight): MenuItem
+    public function setWeight(?int $weight): self
     {
         $this->weight = $weight;
 

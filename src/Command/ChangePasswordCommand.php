@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Exception;
 use Hgabka\UtilsBundle\Util\UserManipulator;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -68,9 +69,9 @@ class ChangePasswordCommand extends Command
 
         if (!$input->getArgument('username')) {
             $question = new Question('Please give the username:');
-            $question->setValidator(function ($username) {
+            $question->setValidator(static function ($username) {
                 if (empty($username)) {
-                    throw new \Exception('Username can not be empty');
+                    throw new Exception('Username can not be empty');
                 }
 
                 return $username;
@@ -80,9 +81,9 @@ class ChangePasswordCommand extends Command
 
         if (!$input->getArgument('password')) {
             $question = new Question('Please enter the new password:');
-            $question->setValidator(function ($password) {
+            $question->setValidator(static function ($password) {
                 if (empty($password)) {
-                    throw new \Exception('Password can not be empty');
+                    throw new Exception('Password can not be empty');
                 }
 
                 return $password;

@@ -19,7 +19,7 @@ class RecaptchaValidator extends ConstraintValidator
     public function __construct(
         protected readonly RequestStack $requestStack,
         protected readonly HgabkaUtils $hgabkaUtils,
-        protected readonly ?string $secret
+        protected readonly ?string $secret,
     ) {
     }
 

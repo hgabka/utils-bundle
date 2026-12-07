@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Repository;
 
 use Doctrine\ORM\EntityRepository;
 use Hgabka\UtilsBundle\Entity\AclChangeset;
+use SortDirection;
 
 /**
  * ACL changeset repository.
@@ -22,7 +23,7 @@ class AclChangesetRepository extends EntityRepository
         $qb = $this->createQueryBuilder('ac')
             ->select('ac')
             ->where('ac.status = :status')
-            ->addOrderBy('ac.id', \SortDirection::Ascending)
+            ->addOrderBy('ac.id', SortDirection::Ascending)
             ->setMaxResults(1)
             ->setParameter('status', AclChangeset::STATUS_RUNNING);
 
@@ -39,7 +40,7 @@ class AclChangesetRepository extends EntityRepository
         $qb = $this->createQueryBuilder('ac')
             ->select('ac')
             ->where('ac.status = :status')
-            ->addOrderBy('ac.id', \SortDirection::Ascending)
+            ->addOrderBy('ac.id', SortDirection::Ascending)
             ->setMaxResults(1)
             ->setParameter('status', AclChangeset::STATUS_NEW);
 

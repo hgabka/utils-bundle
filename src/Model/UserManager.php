@@ -96,7 +96,7 @@ class UserManager implements UserManagerInterface
      */
     public function getClass(): string
     {
-        if (false !== strpos($this->userClass, ':')) {
+        if (str_contains($this->userClass, ':')) {
             $metadata = $this->entityManager->getClassMetadata($this->userClass);
             $this->userClass = $metadata->getName();
         }

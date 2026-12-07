@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Helper\AdminPanel;
 
+use function call_user_func_array;
+
 class AdminPanel
 {
     /**
@@ -21,6 +23,8 @@ class AdminPanel
 
     /**
      * Add admin panel adaptor.
+     *
+     * @param mixed $priority
      */
     public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, $priority = 0): void
     {
@@ -67,7 +71,7 @@ class AdminPanel
 
         if (isset($this->adaptors)) {
             krsort($this->adaptors);
-            $this->sorted = \call_user_func_array('array_merge', $this->adaptors);
+            $this->sorted = call_user_func_array('array_merge', $this->adaptors);
         }
     }
 }

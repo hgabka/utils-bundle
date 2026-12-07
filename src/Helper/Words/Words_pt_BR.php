@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function array_key_exists;
+use function count;
+use function strlen;
+
 /**
  * Class for translating numbers into Brazilian Portuguese. This class complies
  * to Brazilian Academy of Letters rules as of 2008-12-12.
@@ -151,7 +155,6 @@ class Words_pt_BR extends Words
     /**
      * The currency names (based on Wikipedia) and plurals.
      *
-     *
      * @see http://pt.wikipedia.org/wiki/ISO_4217
      */
     public ?array $_currency_names = [
@@ -222,7 +225,7 @@ class Words_pt_BR extends Words
         // Looping through the chunks
         foreach ($chunks as $index => $chunk) {
             // Testing Range
-            if (!\array_key_exists($index, $this->_exponent)) {
+            if (!array_key_exists($index, $this->_exponent)) {
                 return Numbers_Words::raiseError('Number out of range.');
             }
 
@@ -252,7 +255,7 @@ class Words_pt_BR extends Words
          * In Brazilian Portuguese the last chunck must be separated under
          * special conditions.
          */
-        if ((\count($ret) > 2 + $neg)
+        if ((count($ret) > 2 + $neg)
             && $this->_mustSeparate($chunks)) {
             $ret[1 + $neg] = trim($this->_sep . $ret[1 + $neg]);
         }
@@ -290,7 +293,7 @@ class Words_pt_BR extends Words
             return [$this->_contractions[$chunk % 10]];
         }
 
-        $i = \strlen($chunk) - 1;
+        $i = strlen($chunk) - 1;
         $n = (int) $chunk[0];
         $word = $this->_words[$i][$n];
 
@@ -418,7 +421,7 @@ class Words_pt_BR extends Words
             }
 
             // Have we got decimal?
-            if (\count($ret)) {
+            if (count($ret)) {
                 $ret[] = trim($this->_sep);
             } else {
                 $nodec = true;

@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Asset;
 
+use Exception;
 use Symfony\Component\Asset\Packages;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\WebpackEncoreBundle\Asset\EntrypointLookupCollection;
@@ -9,6 +10,9 @@ use Symfony\WebpackEncoreBundle\Asset\EntrypointLookupInterface;
 use Symfony\WebpackEncoreBundle\Asset\IntegrityDataProviderInterface;
 use Symfony\WebpackEncoreBundle\Asset\TagRenderer as BaseTagRenderer;
 use Symfony\WebpackEncoreBundle\Event\RenderAssetTagEvent;
+use TypeError;
+
+use const E_USER_DEPRECATED;
 
 class TagRenderer extends BaseTagRenderer
 {
@@ -25,17 +29,17 @@ class TagRenderer extends BaseTagRenderer
         private ?EventDispatcherInterface $eventDispatcher = null,
     ) {
         if ($entrypointLookupCollection instanceof EntrypointLookupInterface) {
-            @trigger_error(sprintf('The "$entrypointLookupCollection" argument in method "%s()" must be an instance of EntrypointLookupCollection.', __METHOD__), \E_USER_DEPRECATED);
+            @trigger_error(sprintf('The "$entrypointLookupCollection" argument in method "%s()" must be an instance of EntrypointLookupCollection.', __METHOD__), E_USER_DEPRECATED);
 
             $this->entrypointLookupCollection = new EntrypointLookupCollection(
-                new ServiceLocator(['_default' => function () use ($entrypointLookupCollection) {
+                new ServiceLocator(['_default' => static function () use ($entrypointLookupCollection) {
                     return $entrypointLookupCollection;
                 }]),
             );
         } elseif ($entrypointLookupCollection instanceof EntrypointLookupCollection) {
             $this->entrypointLookupCollection = $entrypointLookupCollection;
         } else {
-            throw new \TypeError('The "$entrypointLookupCollection" argument must be an instance of EntrypointLookupCollection.');
+            throw new TypeError('The "$entrypointLookupCollection" argument must be an instance of EntrypointLookupCollection.');
         }
 
         $this->reset();
@@ -96,7 +100,7 @@ class TagRenderer extends BaseTagRenderer
     private function getAssetPath(string $assetPath, ?string $packageName = null): string
     {
         if (null === $this->packages) {
-            throw new \Exception('To render the script or link tags, run "composer require symfony/asset".');
+            throw new Exception('To render the script or link tags, run "composer require symfony/asset".');
         }
 
         return $this->packages->getUrl(
@@ -108,7 +112,7 @@ class TagRenderer extends BaseTagRenderer
     private function convertArrayToAttributes(array $attributesMap): string
     {
         return implode(' ', array_map(
-            function ($key, $value) {
+            static function ($key, $value) {
                 return sprintf('%s="%s"', $key, htmlentities($value));
             },
             array_keys($attributesMap),

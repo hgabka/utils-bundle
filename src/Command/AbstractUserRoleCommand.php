@@ -1,10 +1,9 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Hgabka\UtilsBundle\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Exception;
 use Symfony\Bundle\MakerBundle\ConsoleStyle;
 use Symfony\Bundle\MakerBundle\Exception\RuntimeCommandException;
 use Symfony\Bundle\MakerBundle\Generator;
@@ -36,9 +35,9 @@ abstract class AbstractUserRoleCommand extends Command
 
         if (!$input->getArgument('property')) {
             $question = new Question('Please provide the property that is used for identifying a user', 'email');
-            $question->setValidator(function ($property) {
+            $question->setValidator(static function ($property) {
                 if (empty($property)) {
-                    throw new \Exception('Identifier can not be empty');
+                    throw new Exception('Identifier can not be empty');
                 }
 
                 return $property;
@@ -48,9 +47,9 @@ abstract class AbstractUserRoleCommand extends Command
         }
         if (!$input->getArgument('identifier')) {
             $question = new Question('Please provide the identifier of the user');
-            $question->setValidator(function ($username) {
+            $question->setValidator(static function ($username) {
                 if (empty($username)) {
-                    throw new \Exception('Identifier can not be empty');
+                    throw new Exception('Identifier can not be empty');
                 }
 
                 return $username;
@@ -60,9 +59,9 @@ abstract class AbstractUserRoleCommand extends Command
 
         if (!$input->getArgument('role')) {
             $question = new Question('Please choose a role:');
-            $question->setValidator(function ($role) {
+            $question->setValidator(static function ($role) {
                 if (empty($role)) {
-                    throw new \Exception('Role can not be empty');
+                    throw new Exception('Role can not be empty');
                 }
 
                 return $role;

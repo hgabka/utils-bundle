@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function count;
+use function is_string;
+use function strlen;
+
 /**
  * Class for translating numbers into French (Belgium).
  *
@@ -224,9 +228,9 @@ class Words_fr_BE extends Words
      */
     public function _splitNumber($num): array
     {
-        if (\is_string($num)) {
+        if (is_string($num)) {
             $ret = [];
-            $strlen = \strlen($num);
+            $strlen = strlen($num);
             $first = substr($num, 0, $strlen % 3);
 
             preg_match_all('/\d{3}/', substr($num, $strlen % 3, $strlen), $m);
@@ -349,7 +353,7 @@ class Words_fr_BE extends Words
         }
 
         // if the absolute value is greater than 9.99*10^302, return infinity
-        if (\strlen($num) > 306) {
+        if (strlen($num) > 306) {
             return $ret . $this->_infinity;
         }
 
@@ -359,7 +363,7 @@ class Words_fr_BE extends Words
         // split $num to groups of three-digit numbers
         $num_groups = $this->_splitNumber($num);
 
-        $sizeof_numgroups = \count($num_groups);
+        $sizeof_numgroups = count($num_groups);
 
         foreach ($num_groups as $i => $number) {
             // what is the corresponding exponent for the current group

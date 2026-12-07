@@ -8,9 +8,13 @@ class Breadcrumb
     public const LABEL_SUFFIX = '';
 
     protected $route;
+
     protected $routeParams;
+
     protected $label;
+
     protected $i18nParams;
+
     protected bool $forceLink = false;
 
     public function __construct($route, $routeParams = [], $label = null, array $i18nParams = [])
@@ -39,6 +43,8 @@ class Breadcrumb
     }
 
     /**
+     * @param mixed $routeParams
+     *
      * @return Breadcrumb
      */
     public function setRouteParams($routeParams): static

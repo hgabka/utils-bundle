@@ -3,20 +3,22 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\TokenType;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
+use Doctrine\ORM\Query\TokenType;
 
 class Substr extends FunctionNode
 {
     public const FUNCTION_NAME = 'SUBSTR';
 
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $str = null;
+    protected $str;
+
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $from = null;
+    protected $from;
+
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $for = null;
+    protected $for;
 
     public function getSql(SqlWalker $sqlWalker): string
     {

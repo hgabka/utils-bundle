@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Model;
 
+use Traversable;
+
 /**
  * Interface to be implemented by user managers. This adds an additional level
  */
@@ -63,7 +65,7 @@ interface UserManagerInterface
     /**
      * Returns a collection with all user instances.
      *
-     * @return \Traversable
+     * @return Traversable
      */
     public function findUsers(): array;
 

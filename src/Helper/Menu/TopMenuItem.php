@@ -7,7 +7,7 @@ namespace Hgabka\UtilsBundle\Helper\Menu;
  */
 class TopMenuItem extends MenuItem
 {
-private ?bool $appearInSidebar = false;
+    private ?bool $appearInSidebar = false;
 
     /**
      * @return TopMenuItem

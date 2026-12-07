@@ -4,6 +4,11 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
+use function strlen;
+
+use const EXTR_IF_EXISTS;
+use const STR_PAD_LEFT;
+
 /**
  * Class for translating numbers into Russian.
  *
@@ -213,7 +218,6 @@ class Words_ru extends Words
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     *
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.rusimpex.ru/Content/Reference/Refinfo/valuta.htm Foreign currencies names
      * @see http://www.cofe.ru/Finance/money.asp Currencies names
@@ -376,6 +380,7 @@ class Words_ru extends Words
      *
      * @param int   $num     An integer between -infinity and infinity inclusive :)
      *                       that need to be converted to words
+     * @param mixed $options
      *
      * @return string The corresponding word representation
      *
@@ -389,7 +394,7 @@ class Words_ru extends Words
         $gender = 1;
 
         // Loads user options
-        extract($options, \EXTR_IF_EXISTS);
+        extract($options, EXTR_IF_EXISTS);
 
         return $this->_toWordsWithCase($num, $dummy, $gender);
     }
@@ -422,7 +427,7 @@ class Words_ru extends Words
             $num = substr($num, 1);
         }
 
-        while (\strlen($num) % 3) {
+        while (strlen($num) % 3) {
             $num = '0' . $num;
         }
 
@@ -431,7 +436,7 @@ class Words_ru extends Words
         } else {
             $power = 0;
 
-            while ($power < \strlen($num)) {
+            while ($power < strlen($num)) {
                 if (!$power) {
                     $groupgender = $gender;
                 } elseif (3 === $power) {
@@ -504,7 +509,7 @@ class Words_ru extends Words
                 $case = 3;
             }
         } else {
-            $num = str_pad($num, 3, '0', \STR_PAD_LEFT);
+            $num = str_pad($num, 3, '0', STR_PAD_LEFT);
 
             $hundreds = (int) $num[0];
             if ($hundreds) {

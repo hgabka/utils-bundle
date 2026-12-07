@@ -10,7 +10,9 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
 {
     /**
      * @ORM\Id
+     *
      * @ORM\Column(type="integer")
+     *
      * @ORM\GeneratedValue(strategy="AUTO")
      */
     #[ORM\Id]

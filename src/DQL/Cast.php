@@ -3,16 +3,17 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\TokenType;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
+use Doctrine\ORM\Query\TokenType;
 
 class Cast extends FunctionNode
 {
     public const FUNCTION_NAME = 'CAST';
 
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $first = null;
+    protected $first;
+
     protected ?string $second = null;
 
     public function getSql(SqlWalker $sqlWalker): string

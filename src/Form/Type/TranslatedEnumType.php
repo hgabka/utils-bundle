@@ -26,7 +26,7 @@ class TranslatedEnumType extends AbstractType
 
                 if (!empty($options['exclude_cases'])) {
                     foreach ($options['exclude_cases'] as $excludeCase) {
-                        if (false !== ($key = array_search($excludeCase, $cases))) {
+                        if (false !== ($key = array_search($excludeCase, $cases, true))) {
                             unset($cases[$key]);
                         }
                     }

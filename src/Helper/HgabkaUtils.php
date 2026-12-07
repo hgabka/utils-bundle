@@ -2,13 +2,47 @@
 
 namespace Hgabka\UtilsBundle\Helper;
 
+use DateInterval;
+use DatePeriod;
+use DateTime;
+use DateTimeZone;
 use Doctrine\ORM\EntityManager;
+use Exception;
 use Hgabka\UtilsBundle\Util\HtmlToText;
+use InvalidArgumentException;
+use Locale;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
+use Traversable;
+
+use function array_key_exists;
+use function call_user_func;
+use function call_user_func_array;
+use function chr;
+use function count;
+use function func_get_args;
+use function func_num_args;
+use function function_exists;
+use function in_array;
+use function is_array;
+use function is_object;
+use function is_string;
+use function ord;
+use function strlen;
+
+use const CURLOPT_POST;
+use const CURLOPT_POSTFIELDS;
+use const CURLOPT_RETURNTRANSFER;
+use const CURLOPT_URL;
+use const DIRECTORY_SEPARATOR;
+use const ENT_COMPAT;
+use const ENT_XML1;
+use const PATH_SEPARATOR;
+use const T_COMMENT;
+use const T_DOC_COMMENT;
 
 class HgabkaUtils
 {
@@ -21,15 +55,19 @@ class HgabkaUtils
         'D' => 500,
         'M' => 1000,
     ];
+
     // values that should evaluate as 0
     protected array $roman_zero = ['N', 'nulla'];
+
     // Regex - checking for valid Roman numerals
     protected string $roman_regex = '/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/';
 
     /**
      * KumaUtils constructor.
      */
-    public function __construct(protected ContainerInterface $container) {}
+    public function __construct(protected ContainerInterface $container)
+    {
+    }
 
     /**
      * @param null $baseLocale
@@ -38,7 +76,7 @@ class HgabkaUtils
     {
         $availableLocales = $this->getAvailableLocales();
 
-        if (!empty($baseLocale) && \in_array($baseLocale, $availableLocales, true)) {
+        if (!empty($baseLocale) && in_array($baseLocale, $availableLocales, true)) {
             return $baseLocale;
         }
 
@@ -48,7 +86,7 @@ class HgabkaUtils
 
         $locale = $request ? $request->getLocale() : null;
 
-        if (!empty($locale) && \in_array($locale, $availableLocales, true)) {
+        if (!empty($locale) && in_array($locale, $availableLocales, true)) {
             return $locale;
         }
 
@@ -67,7 +105,7 @@ class HgabkaUtils
 
     public function setAdminLocale(?string $adminLocale): void
     {
-        if (\in_array($adminLocale, $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
+        if (in_array($adminLocale, $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
             $this->container->get('session')->set('hgabka_utils.admin_locale', $adminLocale);
         }
     }
@@ -119,6 +157,8 @@ class HgabkaUtils
     }
 
     /**
+     * @param mixed $entity
+     *
      * @return mixed[]
      */
     public function entityToArray($entity, int $maxLevel = 2, int $currentLevel = 0): array
@@ -130,7 +170,7 @@ class HgabkaUtils
 
         /** @var EntityManager $em */
         $em = $doctrine->getManager();
-        $md = $em->getClassMetadata(\get_class($entity));
+        $md = $em->getClassMetadata($entity::class);
 
         $result = [];
         if ($md) {
@@ -140,7 +180,7 @@ class HgabkaUtils
             if ($currentLevel < $maxLevel) {
                 foreach ($md->getAssociationMappings() as $field => $data) {
                     $mapping = $md->getFieldValue($entity, $field);
-                    if ($mapping instanceof \Traversable) {
+                    if ($mapping instanceof Traversable) {
                         $result[$field] = [];
                         foreach ($mapping as $ent) {
                             $result[$field][] = $this->entityToArray($ent, $maxLevel, $currentLevel + 1);
@@ -178,10 +218,10 @@ class HgabkaUtils
         foreach ($replacePairs as $pattern => $replacement) {
             if (preg_match('/(.*)e$/', $pattern, $matches)) {
                 $pattern = $matches[1];
-                $search = preg_replace_callback($pattern, function ($matches) use ($replacement) {
+                $search = preg_replace_callback($pattern, static function ($matches) use ($replacement) {
                     preg_match("/('::'\.)?([a-z]*)\('\\\\([0-9]{1})'\)/", $replacement, $match);
 
-                    return ('' === $match[1] ? '' : '::') . \call_user_func($match[2], $matches[$match[3]]);
+                    return ('' === $match[1] ? '' : '::') . call_user_func($match[2], $matches[$match[3]]);
                 }, $search);
             } else {
                 $search = preg_replace($pattern, $replacement, $search);
@@ -228,7 +268,7 @@ class HgabkaUtils
      *
      * @param string $class_name_in_module classname and module pair
      *
-     * @return string|null module name
+     * @return null|string module name
      */
     public function demodulize(string $class_name_in_module): ?string
     {
@@ -296,11 +336,11 @@ class HgabkaUtils
      * @param mixed  $path     Single string path or an array of paths
      * @param string $position Either 'front' or 'back'
      *
-     * @return string|false The old include path
+     * @return false|string The old include path
      */
     public function addIncludePath($path, string $position = 'front'): string|false|null
     {
-        if (\is_array($path)) {
+        if (is_array($path)) {
             foreach ('front' === $position ? array_reverse($path) : $path as $p) {
                 $this->addIncludePath($p, $position);
             }
@@ -308,7 +348,7 @@ class HgabkaUtils
             return null;
         }
 
-        $paths = explode(\PATH_SEPARATOR, get_include_path());
+        $paths = explode(PATH_SEPARATOR, get_include_path());
 
         // remove what's already in the include_path
         if (false !== $key = array_search(realpath($path), array_map('realpath', $paths), true)) {
@@ -325,10 +365,10 @@ class HgabkaUtils
 
                 break;
             default:
-                throw new \InvalidArgumentException(sprintf('Unrecognized position: "%s"', $position));
+                throw new InvalidArgumentException(sprintf('Unrecognized position: "%s"', $position));
         }
 
-        return set_include_path(implode(\PATH_SEPARATOR, $paths));
+        return set_include_path(implode(PATH_SEPARATOR, $paths));
     }
 
     /**
@@ -383,18 +423,18 @@ class HgabkaUtils
     public function getPhpCli(): string
     {
         $path = getenv('PATH') ?: getenv('Path');
-        $suffixes = \DIRECTORY_SEPARATOR === '\\' ? (getenv('PATHEXT') ? explode(\PATH_SEPARATOR, getenv('PATHEXT')) : ['.exe', '.bat', '.cmd', '.com']) : [''];
+        $suffixes = DIRECTORY_SEPARATOR === '\\' ? (getenv('PATHEXT') ? explode(PATH_SEPARATOR, getenv('PATHEXT')) : ['.exe', '.bat', '.cmd', '.com']) : [''];
         foreach (['php5', 'php'] as $phpCli) {
             foreach ($suffixes as $suffix) {
-                foreach (explode(\PATH_SEPARATOR, $path) as $dir) {
-                    if (is_file($file = $dir . \DIRECTORY_SEPARATOR . $phpCli . $suffix) && is_executable($file)) {
+                foreach (explode(PATH_SEPARATOR, $path) as $dir) {
+                    if (is_file($file = $dir . DIRECTORY_SEPARATOR . $phpCli . $suffix) && is_executable($file)) {
                         return $file;
                     }
                 }
             }
         }
 
-        throw new \Exception('Unable to find PHP executable.');
+        throw new Exception('Unable to find PHP executable.');
     }
 
     /**
@@ -420,14 +460,14 @@ class HgabkaUtils
             $end = strpos($name, ']', $pos);
             if ($end === $pos + 1) {
                 // reached a []
-                if (!\is_array($array)) {
+                if (!is_array($array)) {
                     return $default;
                 }
 
                 break;
             } elseif (!isset($array[substr($name, $pos + 1, $end - $pos - 1)])) {
                 return $default;
-            } elseif (\is_array($array)) {
+            } elseif (is_array($array)) {
                 $array = $array[substr($name, $pos + 1, $end - $pos - 1)];
                 $offset = $end;
             } else {
@@ -446,13 +486,14 @@ class HgabkaUtils
      * Licensed under the BSD open source license
      *
      * @param string
+     * @param mixed $string
      *
      * @return bool true if $string is valid UTF-8 and false otherwise
      */
     public function isUTF8($string): bool
     {
-        for ($idx = 0, $strlen = \strlen($string); $idx < $strlen; ++$idx) {
-            $byte = \ord($string[$idx]);
+        for ($idx = 0, $strlen = strlen($string); $idx < $strlen; ++$idx) {
+            $byte = ord($string[$idx]);
 
             if ($byte & 0x80) {
                 if (0xC0 === ($byte & 0xE0)) {
@@ -473,7 +514,7 @@ class HgabkaUtils
                 }
 
                 while ($bytes_remaining--) {
-                    if (0x80 !== (\ord($string[++$idx]) & 0xC0)) {
+                    if (0x80 !== (ord($string[++$idx]) & 0xC0)) {
                         return false;
                     }
                 }
@@ -494,7 +535,7 @@ class HgabkaUtils
     {
         static $isEmpty = true;
         foreach ($array as $value) {
-            $isEmpty = (\is_array($value)) ? $this->isArrayValuesEmpty($value) : ('' === $value);
+            $isEmpty = (is_array($value)) ? $this->isArrayValuesEmpty($value) : ('' === $value);
             if (!$isEmpty) {
                 break;
             }
@@ -524,19 +565,19 @@ class HgabkaUtils
      */
     public function arrayDeepMerge()
     {
-        switch (\func_num_args()) {
+        switch (func_num_args()) {
             case 0:
                 return false;
             case 1:
                 return func_get_arg(0);
             case 2:
-                $args = \func_get_args();
+                $args = func_get_args();
                 $args[2] = [];
-                if (\is_array($args[0]) && \is_array($args[1])) {
+                if (is_array($args[0]) && is_array($args[1])) {
                     foreach (array_unique(array_merge(array_keys($args[0]), array_keys($args[1]))) as $key) {
-                        $isKey0 = \array_key_exists($key, $args[0]);
-                        $isKey1 = \array_key_exists($key, $args[1]);
-                        if ($isKey0 && $isKey1 && \is_array($args[0][$key]) && \is_array($args[1][$key])) {
+                        $isKey0 = array_key_exists($key, $args[0]);
+                        $isKey1 = array_key_exists($key, $args[1]);
+                        if ($isKey0 && $isKey1 && is_array($args[0][$key]) && is_array($args[1][$key])) {
                             $args[2][$key] = $this->arrayDeepMerge($args[0][$key], $args[1][$key]);
                         } elseif ($isKey0 && $isKey1) {
                             $args[2][$key] = $args[1][$key];
@@ -552,11 +593,11 @@ class HgabkaUtils
 
                 return $args[1];
             default:
-                $args = \func_get_args();
+                $args = func_get_args();
                 $args[1] = $this->arrayDeepMerge($args[0], $args[1]);
                 array_shift($args);
 
-                return \call_user_func_array([$this, 'arrayDeepMerge'], $args);
+                return call_user_func_array([$this, 'arrayDeepMerge'], $args);
 
                 break;
         }
@@ -571,7 +612,7 @@ class HgabkaUtils
      */
     public function stripslashesDeep($value): array|string
     {
-        return \is_array($value) ? array_map([$this, 'stripslashesDeep'], $value) : stripslashes($value);
+        return is_array($value) ? array_map([$this, 'stripslashesDeep'], $value) : stripslashes($value);
     }
 
     /**
@@ -583,11 +624,11 @@ class HgabkaUtils
      */
     public function stripComments(string $source): string
     {
-        if (!\function_exists('token_get_all')) {
+        if (!function_exists('token_get_all')) {
             return $source;
         }
 
-        $ignore = [\T_COMMENT => true, \T_DOC_COMMENT => true];
+        $ignore = [T_COMMENT => true, T_DOC_COMMENT => true];
         $output = '';
 
         foreach (token_get_all($source) as $token) {
@@ -616,11 +657,11 @@ class HgabkaUtils
      */
     public function isPathAbsolute($path): bool
     {
-        if ('/' === $path[0] || '\\' === $path[0] ||
-            (
-                \strlen($path) > 3 && ctype_alpha($path[0]) &&
-                ':' === $path[1] &&
-                ('\\' === $path[2] || '/' === $path[2])
+        if ('/' === $path[0] || '\\' === $path[0]
+            || (
+                strlen($path) > 3 && ctype_alpha($path[0])
+                && ':' === $path[1]
+                && ('\\' === $path[2] || '/' === $path[2])
             )
         ) {
             return true;
@@ -672,7 +713,7 @@ class HgabkaUtils
         $ignore = ['.', '..', 'CVS', '.svn'];
 
         while (false !== ($file = readdir($fp))) {
-            if (!\in_array($file, $ignore, true)) {
+            if (!in_array($file, $ignore, true)) {
                 if (is_link($directory . '/' . $file)) {
                     // delete symlink
                     unlink($directory . '/' . $file);
@@ -698,7 +739,7 @@ class HgabkaUtils
      *
      * @param string $filename a filename
      *
-     * @return string|null a class or interface name, if one can be extracted, otherwise null
+     * @return null|string a class or interface name, if one can be extracted, otherwise null
      */
     public function extractClassName(string $filename): ?string
     {
@@ -726,7 +767,7 @@ class HgabkaUtils
     public function Roman2Int($roman)
     {
         // checking for zero values
-        if (\in_array($roman, $this->roman_zero, true)) {
+        if (in_array($roman, $this->roman_zero, true)) {
             return 0;
         }
 
@@ -738,7 +779,7 @@ class HgabkaUtils
         $values = $this->roman_values;
         $result = 0;
         // iterating through characters LTR
-        for ($i = 0, $length = \strlen($roman); $i < $length; ++$i) {
+        for ($i = 0, $length = strlen($roman); $i < $length; ++$i) {
             // getting value of current char
             $value = $values[$roman[$i]];
             // getting value of next char - null if there is no next char
@@ -770,7 +811,7 @@ class HgabkaUtils
 
     public function isSlug($slug): bool
     {
-        return preg_match('|^[a-zA-Z0-9_-]+$|', $slug) && \strlen($slug) >= 3;
+        return preg_match('|^[a-zA-Z0-9_-]+$|', $slug) && strlen($slug) >= 3;
     }
 
     public function mbUcfirst($str, string $encoding = 'UTF-8', bool $lower_str_end = false): string
@@ -789,7 +830,7 @@ class HgabkaUtils
 
     public function stripNewlines($string)
     {
-        if (!\is_string($string)) {
+        if (!is_string($string)) {
             return $string;
         }
 
@@ -923,6 +964,7 @@ class HgabkaUtils
      *  Egy tömb permutációja.
      *
      * @param array $return
+     * @param mixed $items
      */
     public function permuteUnique($items, array $perms = [], &$return = []): ?array
     {
@@ -931,7 +973,7 @@ class HgabkaUtils
         } else {
             sort($items);
             $prev = false;
-            for ($i = \count($items) - 1; $i >= 0; --$i) {
+            for ($i = count($items) - 1; $i >= 0; --$i) {
                 $newitems = $items;
                 $arr = array_splice($newitems, $i, 1);
                 $tmp = $arr[0];
@@ -955,14 +997,16 @@ class HgabkaUtils
      *
      * @param bool       $returnArray     Tömbben adja vissza a dátumokat?
      * @param null|mixed $intervalOptions
+     * @param mixed      $from
+     * @param mixed      $to
      *
-     * @return array|\DatePeriod
+     * @return array|DatePeriod
      */
     public function getDatePeriod($from, $to, ?string $interval = null, bool $returnArray = false, $intervalOptions = null)
     {
-        $period = new \DatePeriod(
+        $period = new DatePeriod(
             $this->createDateTime($from),
-            new \DateInterval($interval ?: 'P1D'),
+            new DateInterval($interval ?: 'P1D'),
             $this->createDateTime($to),
             $intervalOptions ?? 0,
         );
@@ -1002,12 +1046,12 @@ class HgabkaUtils
      */
     public function mergeClasses($currentClass, $newClasses, bool $returnAsString = false)
     {
-        if (!\is_array($currentClass)) {
+        if (!is_array($currentClass)) {
             $currentClass = array_filter(array_map('trim', explode(' ', $currentClass)));
         }
 
         if (!empty($newClasses)) {
-            if (!\is_array($newClasses)) {
+            if (!is_array($newClasses)) {
                 $newClasses = array_filter(array_map('trim', explode(' ', $newClasses)));
             }
 
@@ -1016,7 +1060,7 @@ class HgabkaUtils
             }
         }
 
-        $currentClass = !\is_array($currentClass) ? (array) $currentClass : $currentClass;
+        $currentClass = !is_array($currentClass) ? (array) $currentClass : $currentClass;
         $currentClass = array_unique($currentClass);
 
         return $returnAsString ? implode(' ', $currentClass) : $currentClass;
@@ -1100,23 +1144,23 @@ class HgabkaUtils
     /**
      * DateTime készítése egy bejövő dátumból vagy timestampból.
      *
-     * @param \DateTime|int|string $date
+     * @param DateTime|int|string $date
      *
-     * @throws \Exception
+     * @throws Exception
      */
-    public function createDateTime($date, bool $throwOnError = false): ?\DateTime
+    public function createDateTime($date, bool $throwOnError = false): ?DateTime
     {
-        if (null !== $date && !($date instanceof \DateTime)) {
+        if (null !== $date && !($date instanceof DateTime)) {
             try {
                 if (ctype_digit($date)) {
-                    $dt = new \DateTime();
+                    $dt = new DateTime();
                     $dt->setTimestamp($date);
 
                     $date = $dt;
                 } else {
-                    $date = new \DateTime($date);
+                    $date = new DateTime($date);
                 }
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 if ($throwOnError) {
                     throw $e;
                 }
@@ -1181,8 +1225,8 @@ class HgabkaUtils
     /**
      * Szövegek rövidítése.
      *
-     * @param int    $max         Hány karakternél vágjuk le?
-     * @param bool   $addEllipsis ... hozzáadása a végéhez, ha rövidítés történt?
+     * @param int  $max         Hány karakternél vágjuk le?
+     * @param bool $addEllipsis ... hozzáadása a végéhez, ha rövidítés történt?
      */
     public function shortenText(string $text, int $max = 100, bool $addEllipsis = false): string
     {
@@ -1203,7 +1247,7 @@ class HgabkaUtils
                     $truncated .= $char;
 
                     ++$max;
-                } while ($char && !\in_array($char, $endChars, true));
+                } while ($char && !in_array($char, $endChars, true));
             } else {
                 $truncated .= '&hellip;';
             }
@@ -1218,10 +1262,10 @@ class HgabkaUtils
     {
         $ch = curl_init();
 
-        curl_setopt($ch, \CURLOPT_URL, $url);
-        curl_setopt($ch, \CURLOPT_POST, \count($params));
-        curl_setopt($ch, \CURLOPT_POSTFIELDS, http_build_query($params));
-        curl_setopt($ch, \CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_POST, count($params));
+        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($params));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
         $result = curl_exec($ch);
 
@@ -1233,8 +1277,8 @@ class HgabkaUtils
     public function curlGet($url, $params)
     {
         $ch = curl_init();
-        curl_setopt($ch, \CURLOPT_URL, $url . (empty($params) ? '' : ('?' . http_build_query($params))));
-        curl_setopt($ch, \CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_URL, $url . (empty($params) ? '' : ('?' . http_build_query($params))));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
         $result = curl_exec($ch);
 
@@ -1244,12 +1288,14 @@ class HgabkaUtils
     }
 
     /**
+     * @param mixed $what
+     *
      * @return mixed[]
      */
-    public function getTimezoneChoices($what = \DateTimeZone::ALL): array
+    public function getTimezoneChoices($what = DateTimeZone::ALL): array
     {
         $timezones = [];
-        $zones = \DateTimeZone::listIdentifiers($what);
+        $zones = DateTimeZone::listIdentifiers($what);
         foreach ($zones as $timezone) {
             $timezones[$timezone] = $timezone;
         }
@@ -1258,12 +1304,14 @@ class HgabkaUtils
     }
 
     /**
+     * @param mixed $what
+     *
      * @return mixed[]
      */
-    public function getTimezones($what = \DateTimeZone::ALL): array
+    public function getTimezones($what = DateTimeZone::ALL): array
     {
         $timezones = [];
-        $zones = \DateTimeZone::listIdentifiers($what);
+        $zones = DateTimeZone::listIdentifiers($what);
         foreach ($zones as $timezone) {
             $timezones[] = $timezone;
         }
@@ -1274,21 +1322,21 @@ class HgabkaUtils
     public function getGroupedTimezoneChoices(): array
     {
         $regions = [
-            'Africa' => \DateTimeZone::AFRICA,
-            'America' => \DateTimeZone::AMERICA,
-            'Antarctica' => \DateTimeZone::ANTARCTICA,
-            'Asia' => \DateTimeZone::ASIA,
-            'Atlantic' => \DateTimeZone::ATLANTIC,
-            'Europe' => \DateTimeZone::EUROPE,
-            'Indian' => \DateTimeZone::INDIAN,
-            'Pacific' => \DateTimeZone::PACIFIC,
+            'Africa' => DateTimeZone::AFRICA,
+            'America' => DateTimeZone::AMERICA,
+            'Antarctica' => DateTimeZone::ANTARCTICA,
+            'Asia' => DateTimeZone::ASIA,
+            'Atlantic' => DateTimeZone::ATLANTIC,
+            'Europe' => DateTimeZone::EUROPE,
+            'Indian' => DateTimeZone::INDIAN,
+            'Pacific' => DateTimeZone::PACIFIC,
         ];
         $timezones = [];
         foreach ($regions as $name => $mask) {
-            $zones = \DateTimeZone::listIdentifiers($mask);
+            $zones = DateTimeZone::listIdentifiers($mask);
             foreach ($zones as $timezone) {
                 // Lets sample the time there right now
-                $time = new \DateTime(null, new \DateTimeZone($timezone));
+                $time = new DateTime(null, new DateTimeZone($timezone));
                 // Us dumb Americans can't handle millitary time
                 $ampm = $time->format('H') > 12 ? ' (' . $time->format('g:i a') . ')' : '';
                 // Remove region name and add a sample time
@@ -1304,7 +1352,7 @@ class HgabkaUtils
 
     public function getObjectProperty($object, $property, $default = null)
     {
-        if (!\is_object($object) || !property_exists($object, $property)) {
+        if (!is_object($object) || !property_exists($object, $property)) {
             return $default;
         }
 
@@ -1389,7 +1437,7 @@ class HgabkaUtils
     {
         $locale = $this->getCurrentLocale($locale);
 
-        return \Locale::getDisplayName($culture, $locale);
+        return Locale::getDisplayName($culture, $locale);
     }
 
     /**
@@ -1401,7 +1449,7 @@ class HgabkaUtils
      *                                 is semantically equivalent to $filename. If the filename is already ASCII,
      *                                 it can be omitted, or just copied from $filename
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      *
      * @return string A string suitable for use as a Content-Disposition field-value
      *
@@ -1409,8 +1457,8 @@ class HgabkaUtils
      */
     public function makeUtf8Disposition(string $disposition, string $filename, string $filenameFallback = ''): string
     {
-        if (!\in_array($disposition, [HeaderUtils::DISPOSITION_ATTACHMENT, HeaderUtils::DISPOSITION_INLINE], true)) {
-            throw new \InvalidArgumentException(sprintf('The disposition must be either "%s" or "%s".', HeaderUtils::DISPOSITION_ATTACHMENT, HeaderUtils::DISPOSITION_INLINE));
+        if (!in_array($disposition, [HeaderUtils::DISPOSITION_ATTACHMENT, HeaderUtils::DISPOSITION_INLINE], true)) {
+            throw new InvalidArgumentException(sprintf('The disposition must be either "%s" or "%s".', HeaderUtils::DISPOSITION_ATTACHMENT, HeaderUtils::DISPOSITION_INLINE));
         }
 
         if ('' === $filenameFallback) {
@@ -1418,13 +1466,13 @@ class HgabkaUtils
         }
 
         // percent characters aren't safe in fallback.
-        if (false !== strpos($filenameFallback, '%')) {
-            throw new \InvalidArgumentException('The filename fallback cannot contain the "%" character.');
+        if (str_contains($filenameFallback, '%')) {
+            throw new InvalidArgumentException('The filename fallback cannot contain the "%" character.');
         }
 
         // path separators aren't allowed in either.
-        if (false !== strpos($filename, '/') || false !== strpos($filename, '\\') || false !== strpos($filenameFallback, '/') || false !== strpos($filenameFallback, '\\')) {
-            throw new \InvalidArgumentException('The filename and the fallback cannot contain the "/" and "\\" characters.');
+        if (str_contains($filename, '/') || str_contains($filename, '\\') || str_contains($filenameFallback, '/') || str_contains($filenameFallback, '\\')) {
+            throw new InvalidArgumentException('The filename and the fallback cannot contain the "/" and "\\" characters.');
         }
 
         $params = ['filename' => $filenameFallback];
@@ -1438,7 +1486,7 @@ class HgabkaUtils
     public function sanitizeXML($string, string $encoding = 'UTF-8')
     {
         if (!empty($string)) {
-            $string = htmlspecialchars($string, \ENT_XML1 | \ENT_COMPAT, $encoding);
+            $string = htmlspecialchars($string, ENT_XML1 | ENT_COMPAT, $encoding);
             // remove EOT+NOREP+EOX|EOT+<char> sequence (FatturaPA)
             $string = preg_replace('/(\x{0004}(?:\x{201A}|\x{FFFD})(?:\x{0003}|\x{0004}).)/u', '', $string);
 
@@ -1460,16 +1508,16 @@ class HgabkaUtils
 
             $result = '';
             $current = null;
-            $length = \strlen($string);
+            $length = strlen($string);
             for ($i = 0; $i < $length; ++$i) {
-                $current = \ord($string[$i]);
-                if ((0x9 === $current) ||
-                    (0xA === $current) ||
-                    (0xD === $current) ||
-                    (($current >= 0x20) && ($current <= 0xD7FF)) ||
-                    (($current >= 0xE000) && ($current <= 0xFFFD)) ||
-                    (($current >= 0x10000) && ($current <= 0x10FFFF))) {
-                    $result .= \chr($current);
+                $current = ord($string[$i]);
+                if ((0x9 === $current)
+                    || (0xA === $current)
+                    || (0xD === $current)
+                    || (($current >= 0x20) && ($current <= 0xD7FF))
+                    || (($current >= 0xE000) && ($current <= 0xFFFD))
+                    || (($current >= 0x10000) && ($current <= 0x10FFFF))) {
+                    $result .= chr($current);
                 } else {
                     $ret = null;    // use this to strip invalid character(s)
                     // $ret .= " ";    // use this to replace them with spaces

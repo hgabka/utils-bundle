@@ -4,8 +4,6 @@ namespace Hgabka\UtilsBundle\Export\Traits;
 
 use Hgabka\UtilsBundle\Export\ExportField;
 use Hgabka\UtilsBundle\Export\Writer\XlsxWriter;
-use function is_array;
-use function is_string;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Exception;
@@ -15,6 +13,9 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
+use function is_array;
+use function is_string;
 
 trait ExcelTrait
 {
@@ -117,9 +118,9 @@ trait ExcelTrait
                 if (in_array($numIndex, $noAutoSizeColumns, true) || null === $this->autoSizeColumns) {
                     continue;
                 }
-                if (true === $this->autoSizeColumns ||
-                    (is_string($this->autoSizeColumns) && $col->getColumnIndex() === $this->autoSizeColumns) ||
-                    (is_array($this->autoSizeColumns) && in_array($col->getColumnIndex(), $this->autoSizeColumns, true))) {
+                if (true === $this->autoSizeColumns
+                    || (is_string($this->autoSizeColumns) && $col->getColumnIndex() === $this->autoSizeColumns)
+                    || (is_array($this->autoSizeColumns) && in_array($col->getColumnIndex(), $this->autoSizeColumns, true))) {
                     $this->getActiveSheet()->getColumnDimension($col->getColumnIndex())->setAutoSize(true);
                 }
             }
@@ -133,6 +134,9 @@ trait ExcelTrait
 
     /**
      * Set column label and make column auto size.
+     *
+     * @param mixed $column
+     * @param mixed $value
      *
      * @throws Exception
      */
@@ -152,15 +156,17 @@ trait ExcelTrait
     /**
      * Sets cell value.
      *
+     * @param mixed $column
+     *
      * @throws Exception
      */
     protected function setCellValue($column, ?string $value, ?ExportField $field = null): void
     {
-        $cell = XlsxWriter::formatColumnName($column) . ($this->currentRow);
+        $cell = XlsxWriter::formatColumnName($column) . $this->currentRow;
         $this->getActiveSheet()->setCellValue($cell, $value)
         ;
         $align = $this->getActiveSheet()->getStyle($cell)->getAlignment();
-        if (false !== strpos($value, "\n")) {
+        if (str_contains($value, "\n")) {
             $align->setWrapText(true);
         }
         if ($field && $field->getOption('vertical_align')) {

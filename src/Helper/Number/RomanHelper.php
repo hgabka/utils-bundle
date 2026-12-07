@@ -2,6 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Helper\Number;
 
+use function in_array;
+use function strlen;
+
 class RomanHelper
 {
     // array of roman values
@@ -17,6 +20,7 @@ class RomanHelper
 
     // values that should evaluate as 0
     protected array $romanZero = ['N', 'nulla'];
+
     // Regex - checking for valid Roman numerals
     protected string $romanRegex = '/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/';
 
@@ -30,7 +34,7 @@ class RomanHelper
     public function parse($roman)
     {
         // checking for zero values
-        if (\in_array($roman, $this->romanZero, true)) {
+        if (in_array($roman, $this->romanZero, true)) {
             return 0;
         }
 
@@ -44,7 +48,7 @@ class RomanHelper
         $values = $this->romanValues;
         $result = 0;
         // iterating through characters LTR
-        for ($i = 0, $length = \strlen($roman); $i < $length; ++$i) {
+        for ($i = 0, $length = strlen($roman); $i < $length; ++$i) {
             // getting value of current char
             $value = $values[$roman[$i]];
             // getting value of next char - null if there is no next char

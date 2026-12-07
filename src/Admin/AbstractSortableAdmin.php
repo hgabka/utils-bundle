@@ -6,6 +6,8 @@ use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridInterface;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 
+use const PHP_INT_MAX;
+
 /**
  * @template T of object
  *
@@ -21,12 +23,12 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
     protected bool $descending = false;
 
     protected array $datagridValues = [
-        '_per_page' => \PHP_INT_MAX,
+        '_per_page' => PHP_INT_MAX,
     ];
 
-    protected array $perPageOptions = [\PHP_INT_MAX];
+    protected array $perPageOptions = [PHP_INT_MAX];
 
-    protected ?int $maxPerPage = \PHP_INT_MAX;
+    protected ?int $maxPerPage = PHP_INT_MAX;
 
     public function getSortField(): string
     {
@@ -71,7 +73,7 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
 
     protected function configureDefaultSortValues(array &$sortValues): void
     {
-        $sortValues[DatagridInterface::PER_PAGE] = \PHP_INT_MAX;
+        $sortValues[DatagridInterface::PER_PAGE] = PHP_INT_MAX;
         $sortValues[DatagridInterface::SORT_BY] = $this->sortField;
         $sortValues[DatagridInterface::SORT_ORDER] = $this->isDescending() ? 'DESC' : 'ASC';
     }

@@ -168,7 +168,7 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $taggedEnums = $container->findTaggedServiceIds('hg_utils.doctrine_enum_type');
 
         foreach ($taggedEnums as $enumType => $definition) {
-            /** @var $enumType AbstractEnumType */
+            /** @var AbstractEnumType $enumType */
             $typesDefinition[$enumType::NAME] = ['class' => $enumType];
         }
         $container->setParameter('doctrine.dbal.connection_factory.types', $typesDefinition);

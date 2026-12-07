@@ -3,15 +3,16 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\TokenType;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
+use Doctrine\ORM\Query\TokenType;
 
 class Regexp extends FunctionNode
 {
     public const FUNCTION_NAME = 'REGEXP';
 
     public $value;
+
     public $regexp;
 
     public function parse(Parser $parser): void
