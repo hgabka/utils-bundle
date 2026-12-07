@@ -314,7 +314,7 @@ class HtmlToText
      *
      * @param string $baseurl
      */
-    public function setBaseUrl($baseurl): void
+    public function setBaseUrl(?string $baseurl): void
     {
         $this->baseurl = $baseurl;
     }
@@ -402,7 +402,7 @@ class HtmlToText
      *
      * @return string
      */
-    protected function buildlinkList($link, $display, $linkOverride = null): string
+    protected function buildlinkList(string $link, string $display, $linkOverride = null): string
     {
         $linkMethod = ($linkOverride) ?: $this->options['do_links'];
         if ('none' === $linkMethod) {
@@ -551,7 +551,7 @@ class HtmlToText
      *
      * @return string|null
      */
-    protected function pregCallback($matches): ?string
+    protected function pregCallback(array $matches): ?string
     {
         switch (mb_strtolower($matches[1])) {
             case 'p':
@@ -596,7 +596,7 @@ class HtmlToText
      *
      * @return string
      */
-    protected function pregPreCallback(/** @noinspection PhpUnusedParameterInspection */ $matches): string
+    protected function pregPreCallback(/** @noinspection PhpUnusedParameterInspection */ array $matches): string
     {
         return $this->preContent;
     }
@@ -659,7 +659,7 @@ class HtmlToText
         return $rtn;
     }
 
-    private function legacyConstruct($html = '', $fromFile = false, array $options = []): void
+    private function legacyConstruct(string $html = '', bool $fromFile = false, array $options = []): void
     {
         $this->set_html($html, $fromFile);
         $this->options = array_merge($this->options, $options);

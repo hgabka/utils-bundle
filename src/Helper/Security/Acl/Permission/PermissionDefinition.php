@@ -45,7 +45,7 @@ class PermissionDefinition
      *
      * @param string $alias
      */
-    public function setAlias($alias): void
+    public function setAlias(?string $alias): void
     {
         $this->alias = $alias;
     }
@@ -65,7 +65,7 @@ class PermissionDefinition
      *
      * @param string $entity
      */
-    public function setEntity($entity): void
+    public function setEntity(?string $entity): void
     {
         $this->entity = $entity;
     }

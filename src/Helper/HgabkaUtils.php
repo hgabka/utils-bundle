@@ -83,7 +83,7 @@ class HgabkaUtils
     /**
      * @param string $adminLocale
      */
-    public function setAdminLocale($adminLocale): void
+    public function setAdminLocale(?string $adminLocale): void
     {
         if (\in_array($adminLocale, $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
             $this->container->get('session')->set('hgabka_utils.admin_locale', $adminLocale);
@@ -139,7 +139,7 @@ class HgabkaUtils
         return $this->container->getParameter('kernel.project_dir') . '/web';
     }
 
-    public function slugify($text, $default = '', $replace = ["'"], $delimiter = '-')
+    public function slugify($text, string $default = '', array $replace = ["'"], string $delimiter = '-')
     {
         $slugifier = new Slugifier();
 
@@ -149,7 +149,7 @@ class HgabkaUtils
     /**
      * @return mixed[]
      */
-    public function entityToArray($entity, $maxLevel = 2, $currentLevel = 0): array
+    public function entityToArray($entity, int $maxLevel = 2, int $currentLevel = 0): array
     {
         if ($currentLevel > $maxLevel || empty($entity)) {
             return [];
@@ -203,7 +203,7 @@ class HgabkaUtils
      *
      * @return mixed
      */
-    public function pregtr($search, $replacePairs)
+    public function pregtr($search, array $replacePairs)
     {
         foreach ($replacePairs as $pattern => $replacement) {
             if (preg_match('/(.*)e$/', $pattern, $matches)) {
@@ -229,7 +229,7 @@ class HgabkaUtils
      *
      * @return string camelized string
      */
-    public function camelize($lower_case_and_underscored_word): string
+    public function camelize(string $lower_case_and_underscored_word): string
     {
         return $this->pregtr($lower_case_and_underscored_word, ['#/(.?)#e' => "'::'.strtoupper('\\1')", '/(^|_|-)+(.)/e' => "strtoupper('\\2')"]);
     }
@@ -241,7 +241,7 @@ class HgabkaUtils
      *
      * @return string underscored string
      */
-    public function underscore($camel_cased_word): string
+    public function underscore(string $camel_cased_word): string
     {
         $tmp = $camel_cased_word;
         $tmp = str_replace('::', '/', $tmp);
@@ -260,7 +260,7 @@ class HgabkaUtils
      *
      * @return string|null module name
      */
-    public function demodulize($class_name_in_module): ?string
+    public function demodulize(string $class_name_in_module): ?string
     {
         return preg_replace('/^.*::/', '', $class_name_in_module);
     }
@@ -274,7 +274,7 @@ class HgabkaUtils
      *
      * @return strong Foreign key
      */
-    public function foreign_key($class_name, $separate_with_underscore = true): string
+    public function foreign_key(string $class_name, bool $separate_with_underscore = true): string
     {
         return $this->underscore($this->demodulize($class_name)) . ($separate_with_underscore ? '_id' : 'id');
     }
@@ -286,7 +286,7 @@ class HgabkaUtils
      *
      * @return string name of the databse table for given class
      */
-    public function tableize($class_name): string
+    public function tableize(string $class_name): string
     {
         return $this->underscore($class_name);
     }
@@ -298,7 +298,7 @@ class HgabkaUtils
      *
      * @return string classified table name
      */
-    public function classify($table_name): string
+    public function classify(string $table_name): string
     {
         return $this->camelize($table_name);
     }
@@ -311,7 +311,7 @@ class HgabkaUtils
      *
      * @return string human-readable string
      */
-    public function humanize($lower_case_and_underscored_word): string
+    public function humanize(string $lower_case_and_underscored_word): string
     {
         if ('_id' === substr($lower_case_and_underscored_word, -3)) {
             $lower_case_and_underscored_word = substr($lower_case_and_underscored_word, 0, -3);
@@ -328,7 +328,7 @@ class HgabkaUtils
      *
      * @return string|false The old include path
      */
-    public function addIncludePath($path, $position = 'front'): string|false|null
+    public function addIncludePath($path, string $position = 'front'): string|false|null
     {
         if (\is_array($path)) {
             foreach ('front' === $position ? array_reverse($path) : $path as $p) {
@@ -371,7 +371,7 @@ class HgabkaUtils
      *
      * @return string encoded string
      */
-    public function I18N_toEncoding($string, $to): string
+    public function I18N_toEncoding(string $string, string $to): string
     {
         $to = strtoupper($to);
         if ('UTF-8' !== $to) {
@@ -393,7 +393,7 @@ class HgabkaUtils
      *
      * @return string UTF-8 encoded string, original string if iconv failed
      */
-    public function I18N_toUTF8($string, $from): string
+    public function I18N_toUTF8(string $string, string $from): string
     {
         $from = strtoupper($from);
         if ('UTF-8' !== $from) {
@@ -438,7 +438,7 @@ class HgabkaUtils
      *
      * @return mixed
      */
-    public function getArrayValueForPath($values, $name, $default = null): mixed
+    public function getArrayValueForPath(array $values, string $name, $default = null): mixed
     {
         if (false === $offset = strpos($name, '[')) {
             return $values[$name] ?? $default;
@@ -525,7 +525,7 @@ class HgabkaUtils
      *
      * @return bool true if empty, otherwise false
      */
-    public function isArrayValuesEmpty($array): bool
+    public function isArrayValuesEmpty(array $array): bool
     {
         static $isEmpty = true;
         foreach ($array as $value) {
@@ -616,7 +616,7 @@ class HgabkaUtils
      *
      * @return string comment free source code
      */
-    public function stripComments($source): string
+    public function stripComments(string $source): string
     {
         if (!\function_exists('token_get_all')) {
             return $source;
@@ -669,7 +669,7 @@ class HgabkaUtils
      *
      * @param string $pattern an absolute filesystem pattern
      */
-    public function clearGlob($pattern): void
+    public function clearGlob(string $pattern): void
     {
         if (false === $files = glob($pattern)) {
             return;
@@ -694,7 +694,7 @@ class HgabkaUtils
      *
      * @param string $directory an absolute filesystem path to a directory
      */
-    public function clearDirectory($directory): void
+    public function clearDirectory(string $directory): void
     {
         if (!is_dir($directory)) {
             return;
@@ -735,7 +735,7 @@ class HgabkaUtils
      *
      * @return string|null a class or interface name, if one can be extracted, otherwise null
      */
-    public function extractClassName($filename): ?string
+    public function extractClassName(string $filename): ?string
     {
         $retval = null;
 
@@ -808,7 +808,7 @@ class HgabkaUtils
         return preg_match('|^[a-zA-Z0-9_-]+$|', $slug) && \strlen($slug) >= 3;
     }
 
-    public function mbUcfirst($str, $encoding = 'UTF-8', $lower_str_end = false): string
+    public function mbUcfirst($str, string $encoding = 'UTF-8', bool $lower_str_end = false): string
     {
         $first_letter = mb_strtoupper(mb_substr($str, 0, 1, $encoding), $encoding);
         $str_end = '';
@@ -963,7 +963,7 @@ class HgabkaUtils
      *
      * @return array|null
      */
-    public function permuteUnique($items, $perms = [], &$return = []): ?array
+    public function permuteUnique($items, array $perms = [], &$return = []): ?array
     {
         if (empty($items)) {
             $return[] = $perms;
@@ -1000,7 +1000,7 @@ class HgabkaUtils
      *
      * @return array|\DatePeriod
      */
-    public function getDatePeriod($from, $to, $interval = null, $returnArray = false, $intervalOptions = null)
+    public function getDatePeriod($from, $to, ?string $interval = null, bool $returnArray = false, $intervalOptions = null)
     {
         $period = new \DatePeriod(
             $this->createDateTime($from),
@@ -1043,7 +1043,7 @@ class HgabkaUtils
      *
      * @return array|string
      */
-    public function mergeClasses($currentClass, $newClasses, $returnAsString = false)
+    public function mergeClasses($currentClass, $newClasses, bool $returnAsString = false)
     {
         if (!\is_array($currentClass)) {
             $currentClass = array_filter(array_map('trim', explode(' ', $currentClass)));
@@ -1073,7 +1073,7 @@ class HgabkaUtils
      *
      * @return array
      */
-    public function replaceClass(array &$classes, $newClass): array
+    public function replaceClass(array &$classes, string $newClass): array
     {
         $sizes = [
             'xs',
@@ -1154,7 +1154,7 @@ class HgabkaUtils
      *
      * @return null|\DateTime
      */
-    public function createDateTime($date, $throwOnError = false): ?\DateTime
+    public function createDateTime($date, bool $throwOnError = false): ?\DateTime
     {
         if (null !== $date && !($date instanceof \DateTime)) {
             try {
@@ -1185,7 +1185,7 @@ class HgabkaUtils
      *
      * @return array
      */
-    public function prefixArrayElements(array $choices, $prefix): array
+    public function prefixArrayElements(array $choices, string $prefix): array
     {
         $data = [];
         foreach ($choices as $choice) {
@@ -1200,7 +1200,7 @@ class HgabkaUtils
         return preg_replace("/\n\s+/", "\n", rtrim(html_entity_decode(strip_tags($html))));
     }
 
-    public function truncateToNearestWord($text, $length, $encoding = 'UTF-8')
+    public function truncateToNearestWord($text, $length, string $encoding = 'UTF-8')
     {
         if (mb_strlen($text, $encoding) <= $length) {
             return $text;
@@ -1241,7 +1241,7 @@ class HgabkaUtils
      *
      * @return string
      */
-    public function shortenText($text, $max = 100, $addEllipsis = false): string
+    public function shortenText(string $text, int $max = 100, bool $addEllipsis = false): string
     {
         $len = mb_strlen($text, 'UTF-8');
         if ($len > $max) {
@@ -1503,7 +1503,7 @@ class HgabkaUtils
         return $disposition . '; ' . HeaderUtils::toString($params, ';');
     }
 
-    public function sanitizeXML($string, $encoding = 'UTF-8')
+    public function sanitizeXML($string, string $encoding = 'UTF-8')
     {
         if (!empty($string)) {
             $string = htmlspecialchars($string, \ENT_XML1 | \ENT_COMPAT, $encoding);

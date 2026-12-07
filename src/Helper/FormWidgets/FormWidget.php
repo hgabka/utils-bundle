@@ -102,7 +102,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @param string $template
      */
-    public function setTemplate($template): void
+    public function setTemplate(?string $template): void
     {
         $this->template = $template;
     }
@@ -143,7 +143,7 @@ class FormWidget implements FormWidgetInterface
      *
      * @return FormWidget
      */
-    public function addType($name, $type, $data = null, $options = []): FormWidget
+    public function addType(string $name, string $type, $data = null, array $options = []): FormWidget
     {
         // Get fully qualified class name of form if not provided as string
         if ($type instanceof AbstractType) {

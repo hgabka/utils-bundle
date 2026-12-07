@@ -65,7 +65,7 @@ class SimpleMenuAdaptor implements MenuAdaptorInterface
      *
      * @return bool
      */
-    private function parentMatches(?MenuItem $parent, $item): bool
+    private function parentMatches(?MenuItem $parent, array $item): bool
     {
         if (null === $parent) {
             return null === $item['parent'];

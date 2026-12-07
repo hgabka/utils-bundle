@@ -203,7 +203,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      *
      * @return AbstractDoctrineORMAdminListConfigurator
      */
-    public function setEntityManager($em): AbstractDoctrineORMAdminListConfigurator
+    public function setEntityManager(?EntityManager $em): AbstractDoctrineORMAdminListConfigurator
     {
         $this->em = $em;
 

@@ -73,7 +73,7 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
      *
      * @return null|string[]
      */
-    private function getAccessLevels($email)
+    private function getAccessLevels(string $email)
     {
         foreach ($this->hostedDomains as $hostedDomain) {
             if (preg_match('/' . $hostedDomain['domain_name'] . '$/', $email)) {
@@ -91,7 +91,7 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
      *
      * @return bool
      */
-    private function isConfiguredDomain($email): bool
+    private function isConfiguredDomain(string $email): bool
     {
         foreach ($this->hostedDomains as $hostedDomain) {
             if (preg_match('/' . $hostedDomain['domain_name'] . '$/', $email)) {

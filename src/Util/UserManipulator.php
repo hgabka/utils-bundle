@@ -50,7 +50,7 @@ class UserManipulator
      *
      * @return Hgabka\UtilsBundle\Model\UserInterface
      */
-    public function create($username, $password, $email, $active, $superadmin)
+    public function create(string $username, string $password, string $email, bool $active, bool $superadmin)
     {
         $user = $this->userManager->createUser();
         $user->setUsername($username);
@@ -68,7 +68,7 @@ class UserManipulator
      *
      * @param string $username
      */
-    public function activate($username): void
+    public function activate(string $username): void
     {
         $user = $this->findUserByUsernameOrThrowException($username);
         $user->setEnabled(true);
@@ -80,7 +80,7 @@ class UserManipulator
      *
      * @param string $username
      */
-    public function deactivate($username): void
+    public function deactivate(string $username): void
     {
         $user = $this->findUserByUsernameOrThrowException($username);
         $user->setEnabled(false);
@@ -93,7 +93,7 @@ class UserManipulator
      * @param string $username
      * @param string $password
      */
-    public function changePassword($username, $password): void
+    public function changePassword(string $username, string $password): void
     {
         $user = $this->findUserByUsernameOrThrowException($username);
         $user->setPlainPassword($password);
@@ -105,7 +105,7 @@ class UserManipulator
      *
      * @param string $username
      */
-    public function promote($username): void
+    public function promote(string $username): void
     {
         $user = $this->findUserByUsernameOrThrowException($username);
         $user->setSuperAdmin(true);
@@ -117,7 +117,7 @@ class UserManipulator
      *
      * @param string $username
      */
-    public function demote($username): void
+    public function demote(string $username): void
     {
         $user = $this->findUserByUsernameOrThrowException($username);
         $user->setSuperAdmin(false);
@@ -132,7 +132,7 @@ class UserManipulator
      *
      * @return bool true if role was added, false if user already had the role
      */
-    public function addRole($username, $role): bool
+    public function addRole(string $username, string $role): bool
     {
         $user = $this->findUserByUsernameOrThrowException($username);
         if ($user->hasRole($role)) {
@@ -152,7 +152,7 @@ class UserManipulator
      *
      * @return bool true if role was removed, false if user didn't have the role
      */
-    public function removeRole($username, $role): bool
+    public function removeRole(string $username, string $role): bool
     {
         $user = $this->findUserByUsernameOrThrowException($username);
         if (!$user->hasRole($role)) {
@@ -173,7 +173,7 @@ class UserManipulator
      *
      * @return UserInterface
      */
-    private function findUserByUsernameOrThrowException($username)
+    private function findUserByUsernameOrThrowException(string $username)
     {
         $user = $this->userManager->findUserByUsername($username);
 

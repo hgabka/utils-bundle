@@ -189,7 +189,7 @@ class Words_pl extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $power = 0, $powsuffix = ''): ?string
+    public function _toWords(int $num, int $power = 0, $powsuffix = ''): ?string
     {
         $ret = '';
 
@@ -423,7 +423,7 @@ class Words_pl extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {
@@ -465,7 +465,7 @@ class Words_pl extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function _get_numlevel($num): int
+    public function _get_numlevel(int $num): int
     {
         if (\strlen($num) > 3) {
             $num = substr($num, -3);

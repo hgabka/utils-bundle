@@ -407,7 +407,7 @@ class Words_ru extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $options = []): string
+    public function _toWords(int $num, $options = []): string
     {
         $dummy = null;
         $gender = 1;
@@ -433,7 +433,7 @@ class Words_ru extends Words
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function _toWordsWithCase($num, &$case, $gender = 1): string
+    public function _toWordsWithCase(int $num, &$case, int $gender = 1): string
     {
         $ret = '';
         $case = 3;
@@ -511,7 +511,7 @@ class Words_ru extends Words
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function _groupToWords($num, $gender, &$case): string
+    public function _groupToWords(int $num, int $gender, &$case): string
     {
         $ret = '';
         $case = 3;
@@ -587,7 +587,7 @@ class Words_ru extends Words
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {

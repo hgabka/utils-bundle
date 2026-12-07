@@ -47,7 +47,7 @@ class ExportFieldDescriptor
      *
      * @return $this
      */
-    public function add($key, $type = null, $options = []): self
+    public function add($key, ?string $type = null, array $options = []): self
     {
         if (!isset($options['label'])) {
             $options['label'] = 'label.export.' . str_replace('.', '_', $key);

@@ -161,7 +161,7 @@ class Words_es_MX extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $power = 0): ?string
+    public function _toWords(float $num, int $power = 0): ?string
     {
         // The return string;
         $ret = '';
@@ -391,7 +391,7 @@ class Words_es_MX extends Words
      *
      * @author Pavel Oropeza
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         if (!isset($this->_currency_names[$int_curr])) {
             $int_curr = $this->def_currency;

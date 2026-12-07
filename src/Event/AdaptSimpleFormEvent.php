@@ -86,7 +86,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @param string $type
      */
-    public function setFormType($type): void
+    public function setFormType(?string $type): void
     {
         $this->formType = $type;
     }

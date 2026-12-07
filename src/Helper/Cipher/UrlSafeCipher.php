@@ -39,7 +39,7 @@ class UrlSafeCipher extends Cipher
      *
      * @return string
      */
-    public function hex2bin($hexString): string
+    public function hex2bin(string $hexString): string
     {
         $pos = 0;
         $result = '';

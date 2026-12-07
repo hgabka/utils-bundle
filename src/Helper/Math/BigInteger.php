@@ -591,7 +591,7 @@ class BigInteger
      *
      * @internal Converts a base-2**26 number to base-2**8
      */
-    public function toBytes($twos_compliment = false): string
+    public function toBytes(bool $twos_compliment = false): string
     {
         if ($twos_compliment) {
             $comparison = $this->compare(new self());
@@ -689,7 +689,7 @@ class BigInteger
      *
      * @internal Converts a base-2**26 number to base-2**8
      */
-    public function toHex($twos_compliment = false): string
+    public function toHex(bool $twos_compliment = false): string
     {
         return bin2hex($this->toBytes($twos_compliment));
     }
@@ -717,7 +717,7 @@ class BigInteger
      *
      * @internal Converts a base-2**26 number to base-2**2
      */
-    public function toBits($twos_compliment = false): string
+    public function toBits(bool $twos_compliment = false): string
     {
         $hex = $this->toHex($twos_compliment);
         $bits = '';
@@ -966,7 +966,7 @@ class BigInteger
      *
      * @return array
      */
-    public function _regularMultiply($x_value, $y_value): array
+    public function _regularMultiply(array $x_value, array $y_value): array
     {
         $x_length = \count($x_value);
         $y_length = \count($y_value);
@@ -1744,7 +1744,7 @@ class BigInteger
      *
      * @param int $bits
      */
-    public function setPrecision($bits): void
+    public function setPrecision(?int $bits): void
     {
         $this->precision = $bits;
         if (MATH_BIGINTEGER_MODE !== MATH_BIGINTEGER_MODE_BCMATH) {
@@ -1928,7 +1928,7 @@ class BigInteger
      *
      * @internal the only version that yields any speed increases is the internal version
      */
-    public function bitwise_rightShift($shift)
+    public function bitwise_rightShift(int $shift)
     {
         $temp = new self();
 
@@ -1967,7 +1967,7 @@ class BigInteger
      *
      * @internal the only version that yields any speed increases is the internal version
      */
-    public function bitwise_leftShift($shift)
+    public function bitwise_leftShift(int $shift)
     {
         $temp = new self();
 
@@ -2004,7 +2004,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    public function bitwise_leftRotate($shift)
+    public function bitwise_leftRotate(int $shift)
     {
         $bits = $this->toBytes();
 
@@ -2050,7 +2050,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    public function bitwise_rightRotate($shift)
+    public function bitwise_rightRotate(int $shift)
     {
         return $this->bitwise_leftRotate(-$shift);
     }
@@ -2062,7 +2062,7 @@ class BigInteger
      *
      * @param string $generator
      */
-    public function setRandomGenerator($generator): void
+    public function setRandomGenerator(?string $generator): void
     {
     }
 
@@ -2074,7 +2074,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    public function random($min = false, $max = false)
+    public function random(bool $min = false, bool $max = false)
     {
         if (false === $min) {
             $min = new self(0);
@@ -2152,7 +2152,7 @@ class BigInteger
      *
      * @internal See {@link http://www.cacr.math.uwaterloo.ca/hac/about/chap4.pdf#page=15 HAC 4.44}.
      */
-    public function randomPrime($min = false, $max = false, $timeout = false)
+    public function randomPrime(bool $min = false, bool $max = false, bool $timeout = false)
     {
         if (false === $min) {
             $min = new self(0);
@@ -2255,7 +2255,7 @@ class BigInteger
      *     {@link http://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test Miller-Rabin primality test}.  See
      *     {@link http://www.cacr.math.uwaterloo.ca/hac/about/chap4.pdf#page=8 HAC 4.24}.
      */
-    public function isPrime($t = false): bool
+    public function isPrime(bool $t = false): bool
     {
         $length = \strlen($this->toBytes());
 
@@ -2432,7 +2432,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _add($x_value, $x_negative, $y_value, $y_negative): array
+    protected function _add(array $x_value, bool $x_negative, array $y_value, bool $y_negative): array
     {
         $x_size = \count($x_value);
         $y_size = \count($y_value);
@@ -2517,7 +2517,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _subtract($x_value, $x_negative, $y_value, $y_negative): array
+    protected function _subtract(array $x_value, bool $x_negative, array $y_value, bool $y_negative): array
     {
         $x_size = \count($x_value);
         $y_size = \count($y_value);
@@ -2607,7 +2607,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _multiply($x_value, $x_negative, $y_value, $y_negative): array
+    protected function _multiply(array $x_value, bool $x_negative, array $y_value, bool $y_negative): array
     {
         // if ( $x_value == $y_value ) {
         //    return array(
@@ -2645,7 +2645,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _karatsuba($x_value, $y_value): array
+    protected function _karatsuba(array $x_value, array $y_value): array
     {
         $m = min(\count($x_value) >> 1, \count($y_value) >> 1);
 
@@ -2701,7 +2701,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _baseSquare($value): array
+    protected function _baseSquare(array $value): array
     {
         if (empty($value)) {
             return [];
@@ -2740,7 +2740,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _karatsubaSquare($value): array
+    protected function _karatsubaSquare(array $value): array
     {
         $m = \count($value) >> 1;
 
@@ -2778,7 +2778,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _divide_digit($dividend, $divisor): array
+    protected function _divide_digit(array $dividend, array $divisor): array
     {
         $carry = 0;
         $result = [];
@@ -2806,7 +2806,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    protected function _slidingWindow($e, $n, $mode): self
+    protected function _slidingWindow($e, $n, int $mode): self
     {
         static $window_ranges = [7, 25, 81, 241, 673, 1793]; // from BigInteger.java's oddModPow function
         // static $window_ranges = array(0, 7, 36, 140, 450, 1303, 3529); // from MPM 7.3.1
@@ -2883,7 +2883,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _reduce($x, $n, $mode): array
+    protected function _reduce(array $x, array $n, int $mode): array
     {
         switch ($mode) {
             case MATH_BIGINTEGER_MONTGOMERY:
@@ -2923,7 +2923,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _prepareReduce($x, $n, $mode): array
+    protected function _prepareReduce(array $x, array $n, int $mode): array
     {
         if (MATH_BIGINTEGER_MONTGOMERY === $mode) {
             return $this->_prepMontgomery($x, $n);
@@ -2944,7 +2944,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _multiplyReduce($x, $y, $n, $mode): array
+    protected function _multiplyReduce(array $x, array $y, array $n, int $mode): array
     {
         if (MATH_BIGINTEGER_MONTGOMERY === $mode) {
             return $this->_montgomeryMultiply($x, $y, $n);
@@ -2965,7 +2965,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _squareReduce($x, $n, $mode): array
+    protected function _squareReduce(array $x, array $n, int $mode): array
     {
         if (MATH_BIGINTEGER_MONTGOMERY === $mode) {
             return $this->_montgomeryMultiply($x, $x, $n);
@@ -3020,7 +3020,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _barrett($n, $m): array
+    protected function _barrett(array $n, array $m): array
     {
         static $cache = [
             MATH_BIGINTEGER_VARIABLE => [],
@@ -3119,7 +3119,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _regularBarrett($x, $n): array
+    protected function _regularBarrett(array $x, array $n): array
     {
         static $cache = [
             MATH_BIGINTEGER_VARIABLE => [],
@@ -3195,7 +3195,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _multiplyLower($x_value, $x_negative, $y_value, $y_negative, $stop): array
+    protected function _multiplyLower(array $x_value, bool $x_negative, array $y_value, bool $y_negative, int $stop): array
     {
         $x_length = \count($x_value);
         $y_length = \count($y_value);
@@ -3275,7 +3275,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _montgomery($x, $n): array
+    protected function _montgomery(array $x, array $n): array
     {
         static $cache = [
             MATH_BIGINTEGER_VARIABLE => [],
@@ -3324,7 +3324,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _montgomeryMultiply($x, $y, $m): array
+    protected function _montgomeryMultiply(array $x, array $y, array $m): array
     {
         $temp = $this->_multiply($x, false, $y, false);
 
@@ -3372,7 +3372,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _prepMontgomery($x, $n): array
+    protected function _prepMontgomery(array $x, array $n): array
     {
         $lhs = new self();
         $lhs->value = array_merge($this->_array_repeat(0, \count($n)), $x);
@@ -3411,7 +3411,7 @@ class BigInteger
      *
      * @return int
      */
-    protected function _modInverse67108864($x): int // 2**26 == 67,108,864
+    protected function _modInverse67108864(array $x): int // 2**26 == 67,108,864
     {
         $x = -$x[0];
         $result = $x & 0x3; // x**-1 mod 2**2
@@ -3435,7 +3435,7 @@ class BigInteger
      *
      * @see compare()
      */
-    protected function _compare($x_value, $x_negative, $y_value, $y_negative): int
+    protected function _compare(array $x_value, bool $x_negative, array $y_value, bool $y_negative): int
     {
         if ($x_negative !== $y_negative) {
             return (!$x_negative && $y_negative) ? 1 : -1;
@@ -3524,7 +3524,7 @@ class BigInteger
      *
      * @param int $shift
      */
-    protected function _lshift($shift): void
+    protected function _lshift(int $shift): void
     {
         if (0 === $shift) {
             return;
@@ -3558,7 +3558,7 @@ class BigInteger
      *
      * @param int $shift
      */
-    protected function _rshift($shift): void
+    protected function _rshift(int $shift): void
     {
         if (0 === $shift) {
             return;
@@ -3645,7 +3645,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    protected function _trim($value)
+    protected function _trim(array $value)
     {
         for ($i = \count($value) - 1; $i >= 0; --$i) {
             if ($value[$i]) {
@@ -3751,7 +3751,7 @@ class BigInteger
      *
      * @return string
      */
-    protected function _int2bytes($x): string
+    protected function _int2bytes(int $x): string
     {
         return ltrim(pack('N', $x), \chr(0));
     }
@@ -3763,7 +3763,7 @@ class BigInteger
      *
      * @return int
      */
-    protected function _bytes2int($x): int
+    protected function _bytes2int(string $x): int
     {
         $temp = unpack('Nint', str_pad($x, 4, \chr(0), \STR_PAD_LEFT));
 
@@ -3781,7 +3781,7 @@ class BigInteger
      *
      * @return string
      */
-    protected function _encodeASN1Length($length): string
+    protected function _encodeASN1Length(int $length): string
     {
         if ($length <= 0x7F) {
             return \chr($length);

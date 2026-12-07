@@ -207,7 +207,7 @@ class Words_et extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $power = 0, $powsuffix = ''): ?string
+    public function _toWords(int $num, int $power = 0, $powsuffix = ''): ?string
     {
         $ret = '';
 

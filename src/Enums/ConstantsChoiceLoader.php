@@ -43,7 +43,7 @@ abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
      *
      * @return string
      */
-    public function getCssClassForChoice($choice): string
+    public function getCssClassForChoice(string $choice): string
     {
         return '';
     }

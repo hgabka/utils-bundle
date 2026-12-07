@@ -176,7 +176,7 @@ class Words_hu extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $options = [], $power = 0, $powsuffix = '', $gt2000 = false): ?string
+    public function _toWords(int $num, $options = [], int $power = 0, $powsuffix = '', $gt2000 = false): ?string
     {
         $chk_gt2000 = true;
 
@@ -376,7 +376,7 @@ class Words_hu extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {

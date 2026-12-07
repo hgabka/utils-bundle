@@ -137,7 +137,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      *
      * @return BreadCrumbManager
      */
-    public function setAddHomepage($switch): static
+    public function setAddHomepage(?bool $switch): static
     {
         $this->addHomepage = (bool) $switch;
 
@@ -151,7 +151,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      *
      * @return BreadCrumbManager
      */
-    public function setExternalLabel($label): static
+    public function setExternalLabel(?string $label): static
     {
         if (null !== $this->waitingForLabel) {
             $this->waitingForLabel->setLabel($label);
@@ -167,7 +167,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      *
      * @return BreadCrumbManager
      */
-    public function trim($count): static
+    public function trim(int $count): static
     {
         $this->breadCrumbs = \array_slice($this->getBreadcrumbs(), 0, -$count);
 
@@ -181,7 +181,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      *
      * @return string
      */
-    public function getPredefinedLabel($route): string
+    public function getPredefinedLabel(string $route): string
     {
         $map = [
         ];

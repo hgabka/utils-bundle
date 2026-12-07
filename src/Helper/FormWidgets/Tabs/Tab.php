@@ -72,7 +72,7 @@ class Tab implements TabInterface
      *
      * @return TabInterface
      */
-    public function setTitle($title): static
+    public function setTitle(?string $title): static
     {
         $this->title = $title;
 
@@ -108,7 +108,7 @@ class Tab implements TabInterface
     /**
      * @param string $template
      */
-    public function setTemplate($template): void
+    public function setTemplate(?string $template): void
     {
         $this->template = $template;
     }

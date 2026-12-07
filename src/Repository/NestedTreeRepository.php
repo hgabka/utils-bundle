@@ -110,7 +110,7 @@ class NestedTreeRepository extends BaseTreeRepository
      *
      * @return array|string
      */
-    public function getHierarchy(?NestedTreeEntityInterface $root = null, $includeNode = false): array|string
+    public function getHierarchy(?NestedTreeEntityInterface $root = null, bool $includeNode = false): array|string
     {
         return $this->childrenHierarchy($root, false, [], $includeNode);
     }

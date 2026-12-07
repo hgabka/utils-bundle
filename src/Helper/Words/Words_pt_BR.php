@@ -206,7 +206,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num): string
+    public function _toWords(int $num): string
     {
         $neg = 0;
         $ret = [];
@@ -290,7 +290,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.15.1
      */
-    public function _parseChunk($chunk): array
+    public function _parseChunk(string $chunk): array
     {
         // Base Case
         if (!$chunk) {
@@ -327,7 +327,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.15.1
      */
-    public function _mustSeparate($chunks): bool
+    public function _mustSeparate(array $chunks): bool
     {
         $chunk = null;
 
@@ -365,7 +365,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.11.0
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $neg = 0;
         $ret = [];

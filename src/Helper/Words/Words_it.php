@@ -92,7 +92,7 @@ class Words_it extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $power = 0): ?string
+    public function _toWords(int $num, int $power = 0): ?string
     {
         // The return string;
         $ret = '';

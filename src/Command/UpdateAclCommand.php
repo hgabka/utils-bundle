@@ -50,7 +50,7 @@ class UpdateAclCommand extends Command
      *
      * @return InitAclCommand
      */
-    public function setOiaStrategy($oiaStrategy): static
+    public function setOiaStrategy(?ObjectIdentityRetrievalStrategy $oiaStrategy): static
     {
         $this->oiaStrategy = $oiaStrategy;
 

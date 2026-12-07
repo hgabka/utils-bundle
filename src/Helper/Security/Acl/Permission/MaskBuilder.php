@@ -64,7 +64,7 @@ class MaskBuilder extends AbstractMaskBuilder
      *
      * @return string
      */
-    public static function getCode($mask): mixed
+    public static function getCode(?int $mask): mixed
     {
         if (!\is_int($mask)) {
             throw new InvalidArgumentException('$mask must be an integer.');

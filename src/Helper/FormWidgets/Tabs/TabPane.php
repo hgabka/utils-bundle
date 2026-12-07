@@ -107,7 +107,7 @@ class TabPane
      *
      * @return TabPane
      */
-    public function addTab(TabInterface $tab, $position = null): static
+    public function addTab(TabInterface $tab, ?int $position = null): static
     {
         $identifier = $tab->getIdentifier();
         if (!$identifier || empty($identifier)) {
@@ -141,7 +141,7 @@ class TabPane
      *
      * @return TabPane
      */
-    public function removeTabByTitle($title): static
+    public function removeTabByTitle(string $title): static
     {
         foreach ($this->tabs as $key => $tab) {
             if ($tab->getTitle() === $title) {
@@ -160,7 +160,7 @@ class TabPane
      *
      * @return TabPane
      */
-    public function removeTabByPosition($position): static
+    public function removeTabByPosition(int $position): static
     {
         if (is_numeric($position) && $position < \count($this->tabs)) {
             array_splice($this->tabs, $position, 1);
@@ -182,7 +182,7 @@ class TabPane
      *
      * @return null|TabInterface
      */
-    public function getTabByTitle($title): ?TabInterface
+    public function getTabByTitle(string $title): ?TabInterface
     {
         foreach ($this->tabs as $key => $tab) {
             if ($tab->getTitle() === $title) {
@@ -198,7 +198,7 @@ class TabPane
      *
      * @return null|TabInterface
      */
-    public function getTabByPosition($position): ?TabInterface
+    public function getTabByPosition(int $position): ?TabInterface
     {
         if (is_numeric($position) && $position < \count($this->tabs)) {
             return $this->tabs[$position];

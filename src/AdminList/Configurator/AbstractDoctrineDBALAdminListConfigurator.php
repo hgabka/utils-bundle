@@ -172,7 +172,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return AbstractDoctrineDBALAdminListConfigurator
      */
-    public function setCountField($countField): AbstractDoctrineDBALAdminListConfigurator
+    public function setCountField(?string $countField): AbstractDoctrineDBALAdminListConfigurator
     {
         $this->countField = $countField;
 
@@ -196,7 +196,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return AbstractDoctrineDBALAdminListConfigurator
      */
-    public function setUseDistinctCount($value): AbstractDoctrineDBALAdminListConfigurator
+    public function setUseDistinctCount(?bool $value): AbstractDoctrineDBALAdminListConfigurator
     {
         $this->useDistinctCount = $value;
 

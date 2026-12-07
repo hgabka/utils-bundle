@@ -304,7 +304,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AbstractAdminListConfigurator
      */
-    public function setAdminType($type): AbstractAdminListConfigurator
+    public function setAdminType(?string $type): AbstractAdminListConfigurator
     {
         $this->type = $type;
 
@@ -316,7 +316,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AbstractAdminListConfigurator
      */
-    public function setAdminTypeOptions($typeOptions): AbstractAdminListConfigurator
+    public function setAdminTypeOptions(?array $typeOptions): AbstractAdminListConfigurator
     {
         $this->typeOptions = $typeOptions;
 
@@ -389,7 +389,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AbstractAdminListConfigurator
      */
-    public function addField($name, $header, $sort, $template = null, ?FieldAlias $alias = null): AbstractAdminListConfigurator
+    public function addField(string $name, string $header, string $sort, ?string $template = null, ?FieldAlias $alias = null): AbstractAdminListConfigurator
     {
         $this->fields[] = new Field($name, $header, $sort, $template, $alias);
 
@@ -420,9 +420,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @return AbstractAdminListConfigurator
      */
     public function addFilter(
-        $columnName,
+        string $columnName,
         ?FilterTypeInterface $type = null,
-        $filterName = null,
+        ?string $filterName = null,
         array $options = []
     ): AbstractAdminListConfigurator {
         $this->getFilterBuilder()->add($columnName, $type, $filterName, $options);
@@ -482,7 +482,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AbstractAdminListConfigurator
      */
-    public function addSimpleItemAction($label, $routeGenerator, $icon, $template = null): AbstractAdminListConfigurator
+    public function addSimpleItemAction(string $label, $routeGenerator, string $icon, ?string $template = null): AbstractAdminListConfigurator
     {
         return $this->addItemAction(new SimpleItemAction($routeGenerator, $icon, $label, $template));
     }
@@ -578,7 +578,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AdminListConfiguratorInterface
      */
-    public function setListTemplate($template): AdminListConfiguratorInterface
+    public function setListTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->listTemplate = $template;
 
@@ -659,7 +659,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AdminListConfiguratorInterface
      */
-    public function setAddTemplate($template): AdminListConfiguratorInterface
+    public function setAddTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->addTemplate = $template;
 
@@ -679,7 +679,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AdminListConfiguratorInterface
      */
-    public function setViewTemplate($template): AdminListConfiguratorInterface
+    public function setViewTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->viewTemplate = $template;
 
@@ -699,7 +699,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AdminListConfiguratorInterface
      */
-    public function setEditTemplate($template): AdminListConfiguratorInterface
+    public function setEditTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->editTemplate = $template;
 
@@ -719,7 +719,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return AdminListConfiguratorInterface
      */
-    public function setDeleteTemplate($template): AdminListConfiguratorInterface
+    public function setDeleteTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->deleteTemplate = $template;
 

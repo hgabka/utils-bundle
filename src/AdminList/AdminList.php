@@ -101,7 +101,7 @@ class AdminList
      *
      * @return bool
      */
-    public function hasSort($columnName = null): bool
+    public function hasSort(?string $columnName = null): bool
     {
         if (null === $columnName) {
             return \count($this->configurator->getSortFields()) > 0;
@@ -214,7 +214,7 @@ class AdminList
      *
      * @return mixed
      */
-    public function getValue($object, $attribute)
+    public function getValue($object, string $attribute)
     {
         return $this->configurator->getValue($object, $attribute);
     }
@@ -225,7 +225,7 @@ class AdminList
      *
      * @return string
      */
-    public function getStringValue($object, $attribute): string
+    public function getStringValue($object, string $attribute): string
     {
         return $this->configurator->getStringValue($object, $attribute);
     }

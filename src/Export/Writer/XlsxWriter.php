@@ -86,7 +86,7 @@ class XlsxWriter implements TypedWriterInterface
      *
      * @return string
      */
-    public static function formatColumnName($number): string
+    public static function formatColumnName(int $number): string
     {
         for ($char = ''; $number >= 0; $number = (int) ($number / 26) - 1) {
             $char = \chr($number % 26 + 0x41) . $char;
@@ -142,7 +142,7 @@ class XlsxWriter implements TypedWriterInterface
      * @param string $column
      * @param string $value
      */
-    private function setCellValue($column, $value): void
+    private function setCellValue(string $column, string $value): void
     {
         $this->getActiveSheet()->setCellValue($column, $value);
     }
@@ -153,7 +153,7 @@ class XlsxWriter implements TypedWriterInterface
      * @param string $column
      * @param string $value
      */
-    private function setHeader($column, $value): void
+    private function setHeader(string $column, string $value): void
     {
         $this->setCellValue($column . self::LABEL_COLUMN, $value);
         $this->getActiveSheet()->getColumnDimension($column)->setAutoSize(true);
@@ -167,7 +167,7 @@ class XlsxWriter implements TypedWriterInterface
      *
      * @return string
      */
-    private function getColumn($name): string
+    private function getColumn(string $name): string
     {
         return $this->headerColumns[$name] . $this->position;
     }

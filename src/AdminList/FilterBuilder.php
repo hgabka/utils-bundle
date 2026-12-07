@@ -33,7 +33,7 @@ class FilterBuilder
      *
      * @return FilterBuilder
      */
-    public function add($columnName, ?FilterTypeInterface $type = null, $filterName = null, array $options = []): static
+    public function add(string $columnName, ?FilterTypeInterface $type = null, ?string $filterName = null, array $options = []): static
     {
         $this->filterDefinitions[$columnName] = [
             'type' => $type,
@@ -49,7 +49,7 @@ class FilterBuilder
      *
      * @return null|mixed
      */
-    public function get($columnName)
+    public function get(string $columnName)
     {
         if (isset($this->filterDefinitions[$columnName])) {
             return $this->filterDefinitions[$columnName];
@@ -63,7 +63,7 @@ class FilterBuilder
      *
      * @return FilterBuilder
      */
-    public function remove($columnName): static
+    public function remove(string $columnName): static
     {
         if (isset($this->filterDefinitions[$columnName])) {
             unset($this->filterDefinitions[$columnName]);
@@ -77,7 +77,7 @@ class FilterBuilder
      *
      * @return bool
      */
-    public function has($columnName): bool
+    public function has(string $columnName): bool
     {
         return isset($this->filterDefinitions[$columnName]);
     }

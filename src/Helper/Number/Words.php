@@ -24,7 +24,7 @@ class Words
      *
      * @return mixed The corresponding word representation
      */
-    public function toWords($num, $locale = '', $options = []): mixed
+    public function toWords(int $num, string $locale = '', array $options = []): mixed
     {
         if (empty($locale)) {
             $locale = $this->locale;
@@ -95,7 +95,7 @@ class Words
      *
      * @return mixed The corresponding word representation
      */
-    public function toCurrency($num, $locale = 'en_US', $int_curr = ''): mixed
+    public function toCurrency(float $num, string $locale = 'en_US', string $int_curr = ''): mixed
     {
         $ret = $num;
 
@@ -165,7 +165,7 @@ class Words
      *
      * @return PEAR_Error
      */
-    public function raiseError($msg)
+    public function raiseError(string $msg)
     {
         throw new \Exception($msg);
     }

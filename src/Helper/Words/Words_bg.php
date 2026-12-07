@@ -312,7 +312,7 @@ class Words_bg extends Words
      *
      * @author Kouber Saparev <kouber@php.net>
      */
-    public function _showDigitsGroup($num, $gender = 0, $last = false): string
+    public function _showDigitsGroup(int $num, int $gender = 0, bool $last = false): string
     {
         /* A storage array for the return string.
              Positions 1, 3, 5 are intended for digit words
@@ -405,7 +405,7 @@ class Words_bg extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num = 0): string
+    public function _toWords(int $num = 0): string
     {
         $ret = [];
 
