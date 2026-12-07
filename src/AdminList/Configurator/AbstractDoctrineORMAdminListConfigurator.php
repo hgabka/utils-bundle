@@ -126,7 +126,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
             // Apply sorting
             if (!empty($this->orderBy)) {
                 $orderBy = $this->getOrderByColumn();
-                $queryBuilder->orderBy($orderBy, ('DESC' === $this->orderDirection ? 'DESC' : 'ASC'));
+                $queryBuilder->orderBy($orderBy, 'DESC' === $this->orderDirection ? \SortDirection::Descending : \SortDirection::Ascending);
             }
 
             // Apply other changes

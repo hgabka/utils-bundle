@@ -22,7 +22,7 @@ class AclChangesetRepository extends EntityRepository
         $qb = $this->createQueryBuilder('ac')
             ->select('ac')
             ->where('ac.status = :status')
-            ->addOrderBy('ac.id', 'ASC')
+            ->addOrderBy('ac.id', \SortDirection::Ascending)
             ->setMaxResults(1)
             ->setParameter('status', AclChangeset::STATUS_RUNNING);
 
@@ -39,7 +39,7 @@ class AclChangesetRepository extends EntityRepository
         $qb = $this->createQueryBuilder('ac')
             ->select('ac')
             ->where('ac.status = :status')
-            ->addOrderBy('ac.id', 'ASC')
+            ->addOrderBy('ac.id', \SortDirection::Ascending)
             ->setMaxResults(1)
             ->setParameter('status', AclChangeset::STATUS_NEW);
 

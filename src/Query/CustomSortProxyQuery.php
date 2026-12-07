@@ -104,14 +104,14 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
             if (\is_callable($sortBy)) {
                 \call_user_func($sortBy, $queryBuilder, $this->getSortOrder(), $rootAlias);
             } elseif (isset($sortBy['field'])) {
-                $queryBuilder->addOrderBy($rootAlias . '.' . $sortBy['field'], $this->getSortOrder());
+                $queryBuilder->addOrderBy($rootAlias . '.' . $sortBy['field'], 'DESC' === strtoupper((string) $this->getSortOrder()) ? \SortDirection::Descending : \SortDirection::Ascending);
             } elseif (isset($sortBy['callback']) && \is_callable($sortBy['callback'])) {
                 \call_user_func($sortBy['callback'], $queryBuilder, $this->getSortOrder(), $rootAlias);
             } elseif (\is_string($sortBy)) {
                 if (false === strpos($sortBy, '.')) { // add the current alias
                     $sortBy = $rootAlias . '.' . $sortBy;
                 }
-                $queryBuilder->addOrderBy($sortBy, $this->getSortOrder());
+                $queryBuilder->addOrderBy($sortBy, 'DESC' === strtoupper((string) $this->getSortOrder()) ? \SortDirection::Descending : \SortDirection::Ascending);
             }
 
             if ('high' === $priority) {

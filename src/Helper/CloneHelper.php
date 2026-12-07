@@ -5,7 +5,7 @@ namespace Hgabka\UtilsBundle\Helper;
 use Doctrine\ORM\EntityManager;
 use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 use Hgabka\UtilsBundle\Event\Events;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class CloneHelper
 {

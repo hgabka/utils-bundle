@@ -77,7 +77,7 @@
         "google/apiclient": "^2.7",
         "guzzlehttp/guzzle": ">= 6.3",
         "symfony/webpack-encore-bundle": "^2.0",
-        "pagerfanta/pagerfanta": "^3.6",
+        "pagerfanta/pagerfanta": "^3.6|^4.0",
         "babdev/pagerfanta-bundle": "~4.0"
     },
     "require-dev": {

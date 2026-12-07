@@ -2,8 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Form;
 
-use Hgabka\UtilsBundle\Entity\Role;
 use Doctrine\ORM\EntityRepository;
+use Hgabka\UtilsBundle\Entity\Role;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -36,7 +36,7 @@ class GroupType extends AbstractType
                     'class' => Role::class,
                     'query_builder' => function (EntityRepository $er) {
                         return $er->createQueryBuilder('r')
-                            ->orderBy('r.name', 'ASC');
+                            ->orderBy('r.name', \SortDirection::Ascending);
                     },
                     'multiple' => true,
                     'expanded' => false,
