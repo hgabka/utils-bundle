@@ -61,7 +61,7 @@ class DoctrineDBALAdapter implements AdapterInterface
     /**
      * {@inheritdoc}
      */
-    public function getNbResults()
+    public function getNbResults(): int
     {
         $query = clone $this->queryBuilder;
         $distinctString = '';
@@ -73,13 +73,13 @@ class DoctrineDBALAdapter implements AdapterInterface
             ->setMaxResults(1)
             ->execute();
 
-        return ($results = $statement->fetchColumn(0)) ? $results : 0;
+        return (int) $statement->fetchColumn(0);
     }
 
     /**
      * {@inheritdoc}
      */
-    public function getSlice($offset, $length)
+    public function getSlice($offset, $length): iterable
     {
         $query = clone $this->queryBuilder;
 

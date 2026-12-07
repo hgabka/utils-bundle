@@ -11,7 +11,7 @@ class CountSqlWalker extends SqlWalker
     /**
      * {@inheritdoc}
      */
-    public function walkSelectStatement(SelectStatement $AST)
+    public function walkSelectStatement(SelectStatement $AST): string
     {
         return sprintf('SELECT COUNT(*) AS %s FROM (%s) AS t', CountHydrator::FIELD, parent::walkSelectStatement($AST));
     }

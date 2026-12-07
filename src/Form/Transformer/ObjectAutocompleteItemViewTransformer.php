@@ -21,13 +21,13 @@ class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
      *
      * @return mixed An array of entities
      */
-    public function transform($value)
+    public function transform($value): mixed
     {
         if (!empty($value)) {
             if (\is_string($value)) {
                 $obj = $this->repository->find($value);
                 if (!$obj) {
-                    return;
+                    return null;
                 }
                 $label = null === $this->callback ? (string) $obj : $obj->{$this->callback}();
 
@@ -45,7 +45,7 @@ class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
      *
      * @return mixed
      */
-    public function reverseTransform($value)
+    public function reverseTransform($value): mixed
     {
         if (\is_array($value)) {
             return $value['id'];
