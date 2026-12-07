@@ -27,7 +27,7 @@ class TopMenuItem extends MenuItem
     /**
      * @return bool
      */
-    public function getAppearInSidebar()
+    public function getAppearInSidebar(): bool
     {
         return $this->appearInSidebar;
     }

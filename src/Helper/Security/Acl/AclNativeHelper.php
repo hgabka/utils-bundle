@@ -58,7 +58,7 @@ class AclNativeHelper
      *
      * @return QueryBuilder
      */
-    public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef)
+    public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): QueryBuilder
     {
         $aclConnection = $this->em->getConnection();
 
@@ -130,7 +130,7 @@ class AclNativeHelper
     /**
      * @return null|TokenStorageInterface
      */
-    public function getTokenStorage()
+    public function getTokenStorage(): ?TokenStorageInterface
     {
         return $this->tokenStorage;
     }

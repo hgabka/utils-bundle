@@ -22,7 +22,7 @@ class FieldAlias
     /**
      * @return string
      */
-    public function getAbbr()
+    public function getAbbr(): string
     {
         return $this->abbr;
     }
@@ -30,7 +30,7 @@ class FieldAlias
     /**
      * @return string
      */
-    public function getRelation()
+    public function getRelation(): string
     {
         return $this->relation;
     }

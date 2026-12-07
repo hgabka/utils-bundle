@@ -48,7 +48,7 @@ class SimpleItemAction implements ItemActionInterface
      *
      * @return string
      */
-    public function getUrlFor($item)
+    public function getUrlFor($item): string
     {
         $routeGenerator = $this->routerGenerator;
         if (\is_callable($routeGenerator)) {
@@ -63,7 +63,7 @@ class SimpleItemAction implements ItemActionInterface
      *
      * @return string
      */
-    public function getIconFor($item)
+    public function getIconFor($item): string
     {
         return $this->icon;
     }
@@ -73,7 +73,7 @@ class SimpleItemAction implements ItemActionInterface
      *
      * @return string
      */
-    public function getLabelFor($item)
+    public function getLabelFor($item): string
     {
         return $this->label;
     }
@@ -81,7 +81,7 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return $this->template;
     }

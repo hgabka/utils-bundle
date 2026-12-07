@@ -61,7 +61,7 @@ class MenuBuilder
      *
      * @return null|MenuItem
      */
-    public function getCurrent()
+    public function getCurrent(): ?MenuItem
     {
         if (null !== $this->currentCache) {
             return $this->currentCache;
@@ -126,7 +126,7 @@ class MenuBuilder
      *
      * @return MenuItem[]
      */
-    public function getTopChildren()
+    public function getTopChildren(): array
     {
         if (null === $this->topMenuItems) {
             // @var $request Request
@@ -147,7 +147,7 @@ class MenuBuilder
      *
      * @return MenuItem[]
      */
-    public function getChildren(?MenuItem $parent = null)
+    public function getChildren(?MenuItem $parent = null): array
     {
         if (null === $parent) {
             return $this->getTopChildren();

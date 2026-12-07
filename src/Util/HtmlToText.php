@@ -288,7 +288,7 @@ class HtmlToText
     /**
      * @deprecated
      */
-    public function get_text()
+    public function get_text(): ?string
     {
         return $this->getText();
     }
@@ -359,7 +359,7 @@ class HtmlToText
         $this->converted = true;
     }
 
-    protected function converter(&$text)
+    protected function converter(&$text): void
     {
         $this->convertBlockquotes($text);
         $this->convertPre($text);
@@ -402,7 +402,7 @@ class HtmlToText
      *
      * @return string
      */
-    protected function buildlinkList($link, $display, $linkOverride = null)
+    protected function buildlinkList($link, $display, $linkOverride = null): string
     {
         $linkMethod = ($linkOverride) ?: $this->options['do_links'];
         if ('none' === $linkMethod) {
@@ -452,7 +452,7 @@ class HtmlToText
      *
      * @param string &$text HTML content
      */
-    protected function convertPre(&$text)
+    protected function convertPre(&$text): void
     {
         // get the content of PRE element
         while (preg_match('/<pre[^>]*>(.*)<\/pre>/ismU', $text, $matches)) {
@@ -490,7 +490,7 @@ class HtmlToText
      *
      * @param string &$text HTML content
      */
-    protected function convertBlockquotes(&$text)
+    protected function convertBlockquotes(&$text): void
     {
         if (preg_match_all('/<\/*blockquote[^>]*>/i', $text, $matches, \PREG_OFFSET_CAPTURE)) {
             $originalText = $text;
@@ -551,7 +551,7 @@ class HtmlToText
      *
      * @return string
      */
-    protected function pregCallback($matches)
+    protected function pregCallback($matches): string
     {
         switch (mb_strtolower($matches[1])) {
             case 'p':

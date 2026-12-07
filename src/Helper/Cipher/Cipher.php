@@ -38,7 +38,7 @@ class Cipher implements CipherInterface
      *
      * @return string
      */
-    public function encrypt($value)
+    public function encrypt($value): string
     {
         $encrypted = openssl_encrypt((string) $value, self::METHOD, $this->getKey(), \OPENSSL_RAW_DATA, $this->getIv());
 

@@ -206,7 +206,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num)
+    public function _toWords($num): string
     {
         $neg = 0;
         $ret = [];
@@ -365,7 +365,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.11.0
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true)
+    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
     {
         $neg = 0;
         $ret = [];

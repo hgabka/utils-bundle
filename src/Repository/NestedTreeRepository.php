@@ -62,7 +62,7 @@ class NestedTreeRepository extends BaseTreeRepository
      *
      * @return QueryBuilder
      */
-    public function selectTreeQueryBuilder(?NestedTreeEntityInterface $ignoreSubtree = null)
+    public function selectTreeQueryBuilder(?NestedTreeEntityInterface $ignoreSubtree = null): QueryBuilder
     {
         /** @var QueryBuilder $qb */
         $qb = $this->createQueryBuilder('f');

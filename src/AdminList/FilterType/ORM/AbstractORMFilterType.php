@@ -15,7 +15,7 @@ abstract class AbstractORMFilterType extends AbstractFilterType
      */
     protected $queryBuilder;
 
-    public function setQueryBuilder(QueryBuilder $queryBuilder)
+    public function setQueryBuilder(QueryBuilder $queryBuilder): void
     {
         $this->queryBuilder = $queryBuilder;
     }

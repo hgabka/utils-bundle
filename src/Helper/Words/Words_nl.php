@@ -180,7 +180,7 @@ class Words_nl extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $power = 0, $powsuffix = '')
+    public function _toWords($num, $power = 0, $powsuffix = ''): ?string
     {
         $ret = '';
 
@@ -240,7 +240,7 @@ class Words_nl extends Words
 
                 break;
             case 0:
-                return;
+                return null;
 
                 break;
         }

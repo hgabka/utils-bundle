@@ -71,7 +71,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
         return $this->queryBuilder->$name;
     }
 
-    public function __clone()
+    public function __clone(): void
     {
         $this->queryBuilder = clone $this->queryBuilder;
     }

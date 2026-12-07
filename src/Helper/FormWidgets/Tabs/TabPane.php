@@ -172,7 +172,7 @@ class TabPane
     /**
      * @return TabInterface[]
      */
-    public function getTabs()
+    public function getTabs(): array
     {
         return $this->tabs;
     }
@@ -182,7 +182,7 @@ class TabPane
      *
      * @return null|TabInterface
      */
-    public function getTabByTitle($title)
+    public function getTabByTitle($title): ?TabInterface
     {
         foreach ($this->tabs as $key => $tab) {
             if ($tab->getTitle() === $title) {
@@ -198,7 +198,7 @@ class TabPane
      *
      * @return null|TabInterface
      */
-    public function getTabByPosition($position)
+    public function getTabByPosition($position): ?TabInterface
     {
         if (is_numeric($position) && $position < \count($this->tabs)) {
             return $this->tabs[$position];
@@ -210,7 +210,7 @@ class TabPane
     /**
      * @return string
      */
-    public function getActiveTab()
+    public function getActiveTab(): string
     {
         return !empty($this->activeTab) ? $this->activeTab : $this->tabs[0]->getIdentifier();
     }
@@ -238,7 +238,7 @@ class TabPane
     /**
      * @return bool
      */
-    public function isValid()
+    public function isValid(): bool
     {
         return $this->form->isValid();
     }

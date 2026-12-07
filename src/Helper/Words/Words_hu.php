@@ -176,7 +176,7 @@ class Words_hu extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $options = [], $power = 0, $powsuffix = '', $gt2000 = false)
+    public function _toWords($num, $options = [], $power = 0, $powsuffix = '', $gt2000 = false): ?string
     {
         $chk_gt2000 = true;
 
@@ -258,7 +258,7 @@ class Words_hu extends Words
 
                 break;
             case 0:
-                return;
+                return null;
 
                 break;
         }

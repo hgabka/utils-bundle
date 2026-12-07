@@ -72,7 +72,7 @@ class XmlWriter implements TypedWriterInterface
         $this->xml->asXML($this->filename);
     }
 
-    protected function addNodesFromArray($parent, $data)
+    protected function addNodesFromArray($parent, $data): void
     {
         foreach ($data as $subKey => $subData) {
             if (\is_string($subData)) {

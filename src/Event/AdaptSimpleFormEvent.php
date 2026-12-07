@@ -52,7 +52,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @return TabPane
      */
-    public function getTabPane()
+    public function getTabPane(): TabPane
     {
         return $this->tabPane;
     }
@@ -65,7 +65,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @return Request
      */
-    public function getRequest()
+    public function getRequest(): Request
     {
         return $this->request;
     }
@@ -78,7 +78,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @return string
      */
-    public function getFormType()
+    public function getFormType(): string
     {
         return $this->formType;
     }
@@ -110,7 +110,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @return array
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->options;
     }

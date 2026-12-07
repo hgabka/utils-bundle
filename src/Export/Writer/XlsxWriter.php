@@ -100,7 +100,7 @@ class XlsxWriter implements TypedWriterInterface
      *
      * @param $data
      */
-    protected function init($data)
+    protected function init($data): void
     {
         if ($this->position > 2) {
             return;

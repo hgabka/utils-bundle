@@ -29,7 +29,7 @@ class ListWidget extends FormWidget
     /**
      * @return FormWidget[]
      */
-    public function getWidgets()
+    public function getWidgets(): array
     {
         return $this->widgets;
     }
@@ -64,7 +64,7 @@ class ListWidget extends FormWidget
     /**
      * @return array
      */
-    public function getFormErrors(FormView $formView)
+    public function getFormErrors(FormView $formView): array
     {
         $errors = parent::getFormErrors($formView);
 

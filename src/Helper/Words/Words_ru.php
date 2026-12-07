@@ -407,7 +407,7 @@ class Words_ru extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $options = [])
+    public function _toWords($num, $options = []): string
     {
         $dummy = null;
         $gender = 1;
@@ -511,7 +511,7 @@ class Words_ru extends Words
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function _groupToWords($num, $gender, &$case)
+    public function _groupToWords($num, $gender, &$case): string
     {
         $ret = '';
         $case = 3;

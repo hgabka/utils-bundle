@@ -34,7 +34,7 @@ abstract class AbstractFilterType implements FilterTypeInterface
      *
      * @return string
      */
-    protected function getAlias()
+    protected function getAlias(): string
     {
         if (empty($this->alias)) {
             return '';

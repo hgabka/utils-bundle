@@ -11,7 +11,7 @@ class FillFilterLoader implements LoaderInterface
     /**
      * @return ImageInterface
      */
-    public function load(ImageInterface $image, array $options = [])
+    public function load(ImageInterface $image, array $options = []): ImageInterface
     {
         [$width, $height] = $options['size'];
 

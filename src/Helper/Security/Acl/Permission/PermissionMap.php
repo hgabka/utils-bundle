@@ -48,7 +48,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      *
      * @return array may return null if permission/object combination is not supported
      */
-    public function getMasks($permission, $object)
+    public function getMasks($permission, $object): array
     {
         if (!isset($this->map[$permission])) {
             return null;
@@ -64,7 +64,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      *
      * @return bool
      */
-    public function contains($permission)
+    public function contains($permission): bool
     {
         return isset($this->map[$permission]);
     }
@@ -84,7 +84,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      *
      * @return MaskBuilderInterface
      */
-    public function getMaskBuilder()
+    public function getMaskBuilder(): MaskBuilderInterface
     {
         return new MaskBuilder();
     }

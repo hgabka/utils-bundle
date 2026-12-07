@@ -143,7 +143,7 @@ class CsvWriter implements TypedWriterInterface
         ++$this->position;
     }
 
-    protected function addHeaders(array $data)
+    protected function addHeaders(array $data): void
     {
         $headers = [];
         foreach ($data as $header => $value) {

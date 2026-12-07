@@ -45,7 +45,7 @@ class SimpleListAction implements ListActionInterface
     /**
      * @return array
      */
-    public function getUrl()
+    public function getUrl(): array
     {
         return $this->url;
     }
@@ -53,7 +53,7 @@ class SimpleListAction implements ListActionInterface
     /**
      * @return string
      */
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->icon;
     }
@@ -61,7 +61,7 @@ class SimpleListAction implements ListActionInterface
     /**
      * @return string
      */
-    public function getLabel()
+    public function getLabel(): string
     {
         return $this->label;
     }
@@ -69,7 +69,7 @@ class SimpleListAction implements ListActionInterface
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return $this->template;
     }

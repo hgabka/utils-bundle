@@ -52,7 +52,7 @@ class Filter
     /**
      * @return string
      */
-    public function getColumnName()
+    public function getColumnName(): string
     {
         return $this->columnName;
     }
@@ -60,7 +60,7 @@ class Filter
     /**
      * @return array
      */
-    public function getData()
+    public function getData(): array
     {
         return $this->data;
     }
@@ -68,7 +68,7 @@ class Filter
     /**
      * @return FilterTypeInterface
      */
-    public function getType()
+    public function getType(): FilterTypeInterface
     {
         return $this->filterDefinition['type'];
     }
@@ -76,7 +76,7 @@ class Filter
     /**
      * @return array
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->filterDefinition['options'];
     }
@@ -92,7 +92,7 @@ class Filter
     /**
      * @return string
      */
-    public function getUniqueId()
+    public function getUniqueId(): string
     {
         return $this->uniqueId;
     }

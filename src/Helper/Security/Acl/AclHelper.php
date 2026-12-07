@@ -80,7 +80,7 @@ class AclHelper
      *
      * @return Query
      */
-    public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef)
+    public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): Query
     {
         $whereQueryParts = $queryBuilder->getDQLPart('where');
         if (empty($whereQueryParts)) {
@@ -206,7 +206,7 @@ class AclHelper
     /**
      * @return null|TokenStorageInterface
      */
-    public function getTokenStorage()
+    public function getTokenStorage(): ?TokenStorageInterface
     {
         return $this->tokenStorage;
     }
@@ -243,7 +243,7 @@ class AclHelper
      *
      * @return Query
      */
-    protected function cloneQuery(Query $query)
+    protected function cloneQuery(Query $query): Query
     {
         $aclAppliedQuery = clone $query;
         $params = $query->getParameters();

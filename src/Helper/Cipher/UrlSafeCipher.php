@@ -26,7 +26,7 @@ class UrlSafeCipher extends Cipher
      *
      * @return string
      */
-    public function decrypt($value)
+    public function decrypt($value): string
     {
         return parent::decrypt($this->hex2bin($value));
     }

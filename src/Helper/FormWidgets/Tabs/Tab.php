@@ -54,7 +54,7 @@ class Tab implements TabInterface
     /**
      * @return FormWidget
      */
-    public function getWidget()
+    public function getWidget(): FormWidget
     {
         return $this->widget;
     }
@@ -62,7 +62,7 @@ class Tab implements TabInterface
     /**
      * @return string
      */
-    public function getTitle()
+    public function getTitle(): string
     {
         return $this->title;
     }
@@ -100,7 +100,7 @@ class Tab implements TabInterface
     /**
      * @return array
      */
-    public function getFormErrors(FormView $formView)
+    public function getFormErrors(FormView $formView): array
     {
         return $this->widget->getFormErrors($formView);
     }
@@ -116,7 +116,7 @@ class Tab implements TabInterface
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return $this->template;
     }
@@ -136,7 +136,7 @@ class Tab implements TabInterface
     /**
      * @return string
      */
-    public function getIdentifier()
+    public function getIdentifier(): string
     {
         return $this->identifier;
     }
@@ -144,7 +144,7 @@ class Tab implements TabInterface
     /**
      * @return array
      */
-    public function getExtraParams(Request $request)
+    public function getExtraParams(Request $request): array
     {
         return $this->widget->getExtraParams($request);
     }
@@ -152,7 +152,7 @@ class Tab implements TabInterface
     /**
      * @return FormHelper
      */
-    protected function getFormHelper()
+    protected function getFormHelper(): FormHelper
     {
         if (null === $this->formHelper) {
             $this->formHelper = new FormHelper();

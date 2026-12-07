@@ -53,7 +53,7 @@ class DoctrineDBALAdapter implements AdapterInterface
      *
      * @api
      */
-    public function getQueryBuilder()
+    public function getQueryBuilder(): QueryBuilder
     {
         return $this->queryBuilder;
     }

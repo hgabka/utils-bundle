@@ -52,7 +52,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return array
      */
-    public function getEditUrlFor($item)
+    public function getEditUrlFor($item): array
     {
         $params = ['id' => $item['id']];
         $params = array_merge($params, $this->getExtraParameters());
@@ -70,7 +70,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return array
      */
-    public function getDeleteUrlFor($item)
+    public function getDeleteUrlFor($item): array
     {
         $params = ['id' => $item['id']];
         $params = array_merge($params, $this->getExtraParameters());
@@ -84,7 +84,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     /**
      * @return Pagerfanta
      */
-    public function getPagerfanta()
+    public function getPagerfanta(): Pagerfanta
     {
         if (null === $this->pagerfanta) {
             $adapter = new DoctrineDBALAdapter(
@@ -104,14 +104,14 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         QueryBuilder $queryBuilder,
         // @noinspection PhpUnusedParameterInspection
         array $params = []
-    ) {
+    ): void {
         $queryBuilder->where('1=1');
     }
 
     /**
      * @return int
      */
-    public function getCount()
+    public function getCount(): int
     {
         return $this->getPagerfanta()->getNbResults();
     }
@@ -129,7 +129,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return \Iterator
      */
-    public function getIterator()
+    public function getIterator(): \Iterator
     {
         /** @var Statement $statement */
         $statement = $this->getQueryBuilder()->execute();
@@ -140,7 +140,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     /**
      * @return null|QueryBuilder
      */
-    public function getQueryBuilder()
+    public function getQueryBuilder(): ?QueryBuilder
     {
         if (null === $this->queryBuilder) {
             $this->queryBuilder = new QueryBuilder($this->connection);
@@ -172,7 +172,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return AbstractDoctrineDBALAdminListConfigurator
      */
-    public function setCountField($countField)
+    public function setCountField($countField): AbstractDoctrineDBALAdminListConfigurator
     {
         $this->countField = $countField;
 
@@ -184,7 +184,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return string
      */
-    public function getCountField()
+    public function getCountField(): string
     {
         return $this->countField;
     }
@@ -196,7 +196,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return AbstractDoctrineDBALAdminListConfigurator
      */
-    public function setUseDistinctCount($value)
+    public function setUseDistinctCount($value): AbstractDoctrineDBALAdminListConfigurator
     {
         $this->useDistinctCount = $value;
 
@@ -208,7 +208,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return bool
      */
-    public function getUseDistinctCount()
+    public function getUseDistinctCount(): bool
     {
         return $this->useDistinctCount;
     }

@@ -118,7 +118,7 @@ abstract class EntityExporter
      *
      * @param string $value
      */
-    protected function setHeader(string &$column, string $value)
+    protected function setHeader(string &$column, string $value): void
     {
         $this->addCellValue($column, $value);
     }

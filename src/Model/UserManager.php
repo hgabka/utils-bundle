@@ -42,7 +42,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByEmail($email)
+    public function findUserByEmail($email): ?object
     {
         return $this->findUserBy(['email' => $email]);
     }
@@ -50,7 +50,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByUsername($username)
+    public function findUserByUsername($username): ?object
     {
         return $this->findUserBy(['username' => $username]);
     }
@@ -73,7 +73,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByConfirmationToken($token)
+    public function findUserByConfirmationToken($token): ?object
     {
         return $this->findUserBy(['confirmationToken' => $token]);
     }

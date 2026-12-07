@@ -34,7 +34,7 @@ class DateByLocaleExtension extends AbstractExtension
      *
      * @return string
      */
-    public static function localeDateFilter($date, $locale = 'hu', $dateType = 'medium', $timeType = 'none', ?string $pattern = null)
+    public static function localeDateFilter($date, $locale = 'hu', $dateType = 'medium', $timeType = 'none', ?string $pattern = null): string
     {
         $values = [
             'none' => DateFormatter::NONE,

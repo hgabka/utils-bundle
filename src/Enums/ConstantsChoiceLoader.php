@@ -31,7 +31,7 @@ abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
      *
      * @return array
      */
-    public function loadSonataChoices()
+    public function loadSonataChoices(): array
     {
         return array_flip($this->loadChoiceList()->getStructuredValues());
     }
@@ -43,7 +43,7 @@ abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
      *
      * @return string
      */
-    public function getCssClassForChoice($choice)
+    public function getCssClassForChoice($choice): string
     {
         return '';
     }

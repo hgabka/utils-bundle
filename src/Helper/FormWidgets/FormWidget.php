@@ -61,7 +61,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @param FormBuilderInterface $builder The form builder
      */
-    public function buildForm(FormBuilderInterface $builder)
+    public function buildForm(FormBuilderInterface $builder): void
     {
         $data = $builder->getData();
 
@@ -77,7 +77,7 @@ class FormWidget implements FormWidgetInterface
     {
     }
 
-    public function persist(EntityManager $em)
+    public function persist(EntityManager $em): void
     {
         foreach ($this->data as $item) {
             $em->persist($item);
@@ -87,7 +87,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getFormErrors(FormView $formView)
+    public function getFormErrors(FormView $formView): array
     {
         $formViews = [];
         foreach ($this->types as $name => $type) {
@@ -102,7 +102,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @param string $template
      */
-    public function setTemplate($template)
+    public function setTemplate($template): void
     {
         $this->template = $template;
     }
@@ -120,7 +120,7 @@ class FormWidget implements FormWidgetInterface
      *
      * @return TabInterface
      */
-    public function setIdentifier($identifier)
+    public function setIdentifier($identifier): static
     {
         $this->identifier = $identifier;
 
@@ -143,7 +143,7 @@ class FormWidget implements FormWidgetInterface
      *
      * @return FormWidget
      */
-    public function addType($name, $type, $data = null, $options = [])
+    public function addType($name, $type, $data = null, $options = []): FormWidget
     {
         // Get fully qualified class name of form if not provided as string
         if ($type instanceof AbstractType) {
@@ -159,7 +159,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return AbstractType[]
      */
-    public function getTypes()
+    public function getTypes(): array
     {
         return $this->types;
     }
@@ -167,7 +167,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getData()
+    public function getData(): array
     {
         return $this->data;
     }
@@ -175,7 +175,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getExtraParams(Request $request)
+    public function getExtraParams(Request $request): array
     {
         return [];
     }
@@ -183,7 +183,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getOptions()
+    public function getOptions(): array
     {
         return $this->options;
     }
@@ -191,7 +191,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return FormHelper
      */
-    protected function getFormHelper()
+    protected function getFormHelper(): FormHelper
     {
         if (null === $this->formHelper) {
             $this->formHelper = new FormHelper();

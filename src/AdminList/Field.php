@@ -53,7 +53,7 @@ class Field
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
@@ -61,7 +61,7 @@ class Field
     /**
      * @return string
      */
-    public function getHeader()
+    public function getHeader(): string
     {
         return $this->header;
     }
@@ -69,7 +69,7 @@ class Field
     /**
      * @return bool
      */
-    public function isSortable()
+    public function isSortable(): bool
     {
         return $this->sort;
     }
@@ -77,7 +77,7 @@ class Field
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return $this->template;
     }
@@ -85,7 +85,7 @@ class Field
     /**
      * @return null|FieldAlias
      */
-    public function getAlias()
+    public function getAlias(): ?FieldAlias
     {
         return $this->alias;
     }

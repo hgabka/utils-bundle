@@ -4,7 +4,7 @@ namespace Hgabka\UtilsBundle\Helper\Number;
 
 class NumberToText
 {
-    public function convert($num, $lang)
+    public function convert($num, $lang): string
     {
         $minus = '-' === $num[0];
 

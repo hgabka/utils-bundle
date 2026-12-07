@@ -72,7 +72,7 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
         return $this;
     }
 
-    public function isFiltered()
+    public function isFiltered(): bool
     {
         $filters = $this->getFilterPersister()->get($this->getCode());
 
@@ -93,12 +93,12 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
         $collection->add('sorting');
     }
 
-    protected function setListTemplate()
+    protected function setListTemplate(): void
     {
         $this->getTemplateRegistry()->setTemplate('list', '@HgabkaUtils/Admin/Sortable/base_list.html.twig');
     }
 
-    protected function setResultsTemplate()
+    protected function setResultsTemplate(): void
     {
         $this->getTemplateRegistry()->setTemplate('pager_results', '@HgabkaUtils/Admin/Sortable/base_results.html.twig');
     }

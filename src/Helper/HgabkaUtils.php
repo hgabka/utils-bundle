@@ -43,7 +43,7 @@ class HgabkaUtils
      *
      * @return null|string
      */
-    public function getCurrentLocale($baseLocale = null)
+    public function getCurrentLocale($baseLocale = null): ?string
     {
         $availableLocales = $this->getAvailableLocales();
 
@@ -75,7 +75,7 @@ class HgabkaUtils
     /**
      * @return string
      */
-    public function getAdminLocale()
+    public function getAdminLocale(): string
     {
         return $this->container->get('session')->get('hgabka_utils.admin_locale', $this->container->getParameter('hgabka_utils.default_admin_locale'));
     }
@@ -109,7 +109,7 @@ class HgabkaUtils
     /**
      * @return string
      */
-    public function getDefaultLocale()
+    public function getDefaultLocale(): string
     {
         return $this->container->getParameter('defaultlocale');
     }
@@ -117,7 +117,7 @@ class HgabkaUtils
     /**
      * @return null|\Symfony\Component\HttpFoundation\Request
      */
-    public function getMasterRequest()
+    public function getMasterRequest(): ?\Symfony\Component\HttpFoundation\Request
     {
         $requestStack = $this->container->get('request_stack');
 
@@ -229,7 +229,7 @@ class HgabkaUtils
      *
      * @return string camelized string
      */
-    public function camelize($lower_case_and_underscored_word)
+    public function camelize($lower_case_and_underscored_word): string
     {
         return $this->pregtr($lower_case_and_underscored_word, ['#/(.?)#e' => "'::'.strtoupper('\\1')", '/(^|_|-)+(.)/e' => "strtoupper('\\2')"]);
     }
@@ -286,7 +286,7 @@ class HgabkaUtils
      *
      * @return string name of the databse table for given class
      */
-    public function tableize($class_name)
+    public function tableize($class_name): string
     {
         return $this->underscore($class_name);
     }
@@ -298,7 +298,7 @@ class HgabkaUtils
      *
      * @return string classified table name
      */
-    public function classify($table_name)
+    public function classify($table_name): string
     {
         return $this->camelize($table_name);
     }
@@ -328,14 +328,14 @@ class HgabkaUtils
      *
      * @return string The old include path
      */
-    public function addIncludePath($path, $position = 'front')
+    public function addIncludePath($path, $position = 'front'): ?string
     {
         if (\is_array($path)) {
             foreach ('front' === $position ? array_reverse($path) : $path as $p) {
                 $this->addIncludePath($p, $position);
             }
 
-            return;
+            return null;
         }
 
         $paths = explode(\PATH_SEPARATOR, get_include_path());
@@ -371,7 +371,7 @@ class HgabkaUtils
      *
      * @return string encoded string
      */
-    public function I18N_toEncoding($string, $to)
+    public function I18N_toEncoding($string, $to): string
     {
         $to = strtoupper($to);
         if ('UTF-8' !== $to) {
@@ -393,7 +393,7 @@ class HgabkaUtils
      *
      * @return string UTF-8 encoded string, original string if iconv failed
      */
-    public function I18N_toUTF8($string, $from)
+    public function I18N_toUTF8($string, $from): string
     {
         $from = strtoupper($from);
         if ('UTF-8' !== $from) {
@@ -436,9 +436,9 @@ class HgabkaUtils
      * @param string $name    The token name
      * @param array  $default Default if not found
      *
-     * @return array
+     * @return mixed
      */
-    public function getArrayValueForPath($values, $name, $default = null)
+    public function getArrayValueForPath($values, $name, $default = null): mixed
     {
         if (false === $offset = strpos($name, '[')) {
             return $values[$name] ?? $default;
@@ -525,7 +525,7 @@ class HgabkaUtils
      *
      * @return bool true if empty, otherwise false
      */
-    public function isArrayValuesEmpty($array)
+    public function isArrayValuesEmpty($array): bool
     {
         static $isEmpty = true;
         foreach ($array as $value) {
@@ -602,9 +602,9 @@ class HgabkaUtils
      *
      * @param array $value the value to strip
      *
-     * @return array clean value with slashes stripped
+     * @return array|string clean value with slashes stripped
      */
-    public function stripslashesDeep($value)
+    public function stripslashesDeep($value): array|string
     {
         return \is_array($value) ? array_map([$this, 'stripslashesDeep'], $value) : stripslashes($value);
     }
@@ -616,7 +616,7 @@ class HgabkaUtils
      *
      * @return string comment free source code
      */
-    public function stripComments($source)
+    public function stripComments($source): string
     {
         if (!\function_exists('token_get_all')) {
             return $source;
@@ -961,9 +961,9 @@ class HgabkaUtils
      * @param array $perms
      * @param array $return
      *
-     * @return array
+     * @return array|null
      */
-    public function permuteUnique($items, $perms = [], &$return = [])
+    public function permuteUnique($items, $perms = [], &$return = []): ?array
     {
         if (empty($items)) {
             $return[] = $perms;
@@ -984,6 +984,8 @@ class HgabkaUtils
 
             return $return;
         }
+
+        return null;
     }
 
     /**
@@ -1239,7 +1241,7 @@ class HgabkaUtils
      *
      * @return string
      */
-    public function shortenText($text, $max = 100, $addEllipsis = false)
+    public function shortenText($text, $max = 100, $addEllipsis = false): string
     {
         $len = mb_strlen($text, 'UTF-8');
         if ($len > $max) {
@@ -1369,7 +1371,7 @@ class HgabkaUtils
     /**
      * @return string
      */
-    public function getSchemeAndHttpHost()
+    public function getSchemeAndHttpHost(): string
     {
         $router = $this->container->get('router');
         $requestStack = $this->container->get('request_stack');
@@ -1383,7 +1385,7 @@ class HgabkaUtils
     /**
      * @return string
      */
-    public function getScheme()
+    public function getScheme(): string
     {
         $router = $this->container->get('router');
         $requestStack = $this->container->get('request_stack');
@@ -1397,7 +1399,7 @@ class HgabkaUtils
     /**
      * @return string
      */
-    public function getHost()
+    public function getHost(): string
     {
         $router = $this->container->get('router');
         $requestStack = $this->container->get('request_stack');
@@ -1430,7 +1432,7 @@ class HgabkaUtils
      *
      * @return string
      */
-    public function getHttpHost()
+    public function getHttpHost(): string
     {
         $router = $this->container->get('router');
         $requestStack = $this->container->get('request_stack');
@@ -1550,7 +1552,7 @@ class HgabkaUtils
     /**
      * @return null|Response
      */
-    public function setNoCacheResponseHeaders(?Response $response = null)
+    public function setNoCacheResponseHeaders(?Response $response = null): ?Response
     {
         if (null === $response) {
             $response = new Response();

@@ -117,7 +117,7 @@ class MaskBuilder extends AbstractMaskBuilder
      *
      * @return int
      */
-    public function resolveMask($code)
+    public function resolveMask($code): int
     {
         if (\is_string($code)) {
             if (!\defined($name = sprintf('static::MASK_%s', strtoupper($code)))) {

@@ -85,7 +85,7 @@ class FilterBuilder
     /**
      * @return array
      */
-    public function getFilterDefinitions()
+    public function getFilterDefinitions(): array
     {
         return $this->filterDefinitions;
     }
@@ -128,7 +128,7 @@ class FilterBuilder
     /**
      * @return array
      */
-    public function getCurrentParameters()
+    public function getCurrentParameters(): array
     {
         return $this->currentParameters;
     }
@@ -136,7 +136,7 @@ class FilterBuilder
     /**
      * @return Filter[]
      */
-    public function getCurrentFilters()
+    public function getCurrentFilters(): array
     {
         return $this->currentFilters;
     }

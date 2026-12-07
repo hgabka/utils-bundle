@@ -13,7 +13,7 @@ class Shell implements ShellInterface
      *
      * @return string The process id
      */
-    public function runInBackground($command, $priority = 0)
+    public function runInBackground($command, $priority = 0): string
     {
         if ($priority) {
             $pid = shell_exec("nohup nice -n $priority $command > /dev/null & echo $!");

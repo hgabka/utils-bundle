@@ -36,7 +36,7 @@ class AdminList
     /**
      * @return null|AdminListConfiguratorInterface
      */
-    public function getConfigurator()
+    public function getConfigurator(): ?AdminListConfiguratorInterface
     {
         return $this->configurator;
     }
@@ -44,7 +44,7 @@ class AdminList
     /**
      * @return FilterBuilder
      */
-    public function getFilterBuilder()
+    public function getFilterBuilder(): FilterBuilder
     {
         return $this->configurator->getFilterBuilder();
     }
@@ -57,7 +57,7 @@ class AdminList
     /**
      * @return Field[]
      */
-    public function getColumns()
+    public function getColumns(): array
     {
         return $this->configurator->getFields();
     }
@@ -65,7 +65,7 @@ class AdminList
     /**
      * @return Field[]
      */
-    public function getExportColumns()
+    public function getExportColumns(): array
     {
         return $this->configurator->getExportFields();
     }
@@ -73,7 +73,7 @@ class AdminList
     /**
      * @return int
      */
-    public function getCount()
+    public function getCount(): int
     {
         return $this->configurator->getCount();
     }
@@ -81,7 +81,7 @@ class AdminList
     /**
      * @return null|array
      */
-    public function getItems()
+    public function getItems(): ?array
     {
         return $this->configurator->getItems();
     }
@@ -91,7 +91,7 @@ class AdminList
      *
      * @return \Iterator
      */
-    public function getIterator()
+    public function getIterator(): \Iterator
     {
         return $this->configurator->getIterator();
     }
@@ -115,7 +115,7 @@ class AdminList
      *
      * @return bool
      */
-    public function canEdit($item)
+    public function canEdit($item): bool
     {
         return $this->configurator->canEdit($item);
     }
@@ -123,7 +123,7 @@ class AdminList
     /**
      * @return bool
      */
-    public function canAdd()
+    public function canAdd(): bool
     {
         return $this->configurator->canAdd();
     }
@@ -136,7 +136,7 @@ class AdminList
     /**
      * @return array
      */
-    public function getIndexUrl()
+    public function getIndexUrl(): array
     {
         return $this->configurator->getIndexUrl();
     }
@@ -144,7 +144,7 @@ class AdminList
     /**
      * @return array
      */
-    public function getPagesizeUrl()
+    public function getPagesizeUrl(): array
     {
         return $this->configurator->getPagesizeUrl();
     }
@@ -154,7 +154,7 @@ class AdminList
      *
      * @return array
      */
-    public function getEditUrlFor($item)
+    public function getEditUrlFor($item): array
     {
         return $this->configurator->getEditUrlFor($item);
     }
@@ -169,7 +169,7 @@ class AdminList
      *
      * @return array
      */
-    public function getDeleteUrlFor($item)
+    public function getDeleteUrlFor($item): array
     {
         return $this->configurator->getDeleteUrlFor($item);
     }
@@ -177,7 +177,7 @@ class AdminList
     /**
      * @return array
      */
-    public function getAddUrlFor(array $params)
+    public function getAddUrlFor(array $params): array
     {
         return $this->configurator->getAddUrlFor($params);
     }
@@ -187,7 +187,7 @@ class AdminList
      *
      * @return bool
      */
-    public function canDelete($item)
+    public function canDelete($item): bool
     {
         return $this->configurator->canDelete($item);
     }
@@ -195,7 +195,7 @@ class AdminList
     /**
      * @return bool
      */
-    public function canExport()
+    public function canExport(): bool
     {
         return $this->configurator->canExport();
     }
@@ -203,7 +203,7 @@ class AdminList
     /**
      * @return string
      */
-    public function getExportUrl()
+    public function getExportUrl(): string
     {
         return $this->configurator->getExportUrl();
     }
@@ -225,7 +225,7 @@ class AdminList
      *
      * @return string
      */
-    public function getStringValue($object, $attribute)
+    public function getStringValue($object, $attribute): string
     {
         return $this->configurator->getStringValue($object, $attribute);
     }
@@ -233,7 +233,7 @@ class AdminList
     /**
      * @return string
      */
-    public function getOrderBy()
+    public function getOrderBy(): string
     {
         return $this->configurator->getOrderBy();
     }
@@ -241,7 +241,7 @@ class AdminList
     /**
      * @return string
      */
-    public function getOrderDirection()
+    public function getOrderDirection(): string
     {
         return $this->configurator->getOrderDirection();
     }
@@ -249,7 +249,7 @@ class AdminList
     /**
      * @return array
      */
-    public function getItemActions()
+    public function getItemActions(): array
     {
         return $this->configurator->getItemActions();
     }
@@ -257,7 +257,7 @@ class AdminList
     /**
      * @return bool
      */
-    public function hasItemActions()
+    public function hasItemActions(): bool
     {
         return $this->configurator->hasItemActions();
     }
@@ -265,7 +265,7 @@ class AdminList
     /**
      * @return bool
      */
-    public function hasListActions()
+    public function hasListActions(): bool
     {
         return $this->configurator->hasListActions();
     }
@@ -273,7 +273,7 @@ class AdminList
     /**
      * @return array
      */
-    public function getListActions()
+    public function getListActions(): array
     {
         return $this->configurator->getListActions();
     }
@@ -281,7 +281,7 @@ class AdminList
     /**
      * @return array
      */
-    public function getBulkActions()
+    public function getBulkActions(): array
     {
         return $this->configurator->getBulkActions();
     }
@@ -289,7 +289,7 @@ class AdminList
     /**
      * @return bool
      */
-    public function hasBulkActions()
+    public function hasBulkActions(): bool
     {
         return $this->configurator->hasBulkActions();
     }
@@ -297,7 +297,7 @@ class AdminList
     /**
      * @return Pagerfanta
      */
-    public function getPagerfanta()
+    public function getPagerfanta(): Pagerfanta
     {
         return $this->configurator->getPagerfanta();
     }
@@ -307,7 +307,7 @@ class AdminList
      *
      * @return null|array
      */
-    public function getPagesizeOptions()
+    public function getPagesizeOptions(): ?array
     {
         return $this->configurator->getPagesizeOptions();
     }
@@ -317,7 +317,7 @@ class AdminList
      *
      * @return int
      */
-    public function getPagesize()
+    public function getPagesize(): int
     {
         return $this->configurator->getPagesize();
     }

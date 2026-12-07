@@ -11,7 +11,7 @@ trait BreadcrumbTrait
     protected ?BreadcrumbManager $breadcrumbManager = null;
 
     #[Required]
-    public function setBreadcrumbManager(BreadcrumbManager $breadcrumbManager)
+    public function setBreadcrumbManager(BreadcrumbManager $breadcrumbManager): void
     {
         $this->breadcrumbManager = $breadcrumbManager;
     }

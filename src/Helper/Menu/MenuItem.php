@@ -90,7 +90,7 @@ class MenuItem
      *
      * @return MenuBuilder
      */
-    public function getMenu()
+    public function getMenu(): MenuBuilder
     {
         return $this->menu;
     }
@@ -100,7 +100,7 @@ class MenuItem
      *
      * @return string
      */
-    public function getUniqueId()
+    public function getUniqueId(): string
     {
         return $this->uniqueId;
     }
@@ -112,7 +112,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setUniqueId($uniqueId)
+    public function setUniqueId($uniqueId): MenuItem
     {
         $this->uniqueId = $uniqueId;
 
@@ -122,7 +122,7 @@ class MenuItem
     /**
      * @return string
      */
-    public function getLabel()
+    public function getLabel(): string
     {
         return $this->label;
     }
@@ -132,7 +132,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setLabel($label)
+    public function setLabel($label): MenuItem
     {
         $this->label = $label;
 
@@ -144,7 +144,7 @@ class MenuItem
      *
      * @return string
      */
-    public function getRole()
+    public function getRole(): string
     {
         return $this->role;
     }
@@ -156,7 +156,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setRole($role)
+    public function setRole($role): MenuItem
     {
         $this->role = $role;
 
@@ -168,7 +168,7 @@ class MenuItem
      *
      * @return null|MenuItem
      */
-    public function getParent()
+    public function getParent(): ?MenuItem
     {
         return $this->parent;
     }
@@ -180,7 +180,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setParent(?self $parent = null)
+    public function setParent(?self $parent = null): MenuItem
     {
         $this->parent = $parent;
 
@@ -192,7 +192,7 @@ class MenuItem
      *
      * @return string
      */
-    public function getRoute()
+    public function getRoute(): string
     {
         return $this->route;
     }
@@ -205,7 +205,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setRoute($route, array $params = [])
+    public function setRoute($route, array $params = []): MenuItem
     {
         $this->route = $route;
         $this->routeParams = $params;
@@ -218,7 +218,7 @@ class MenuItem
      *
      * @return array
      */
-    public function getRouteParams()
+    public function getRouteParams(): array
     {
         return $this->routeParams;
     }
@@ -228,7 +228,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setRouteParams(array $routeParams = [])
+    public function setRouteParams(array $routeParams = []): MenuItem
     {
         $this->routeParams = $routeParams;
 
@@ -240,7 +240,7 @@ class MenuItem
      *
      * @return MenuItem[]
      */
-    public function getChildren()
+    public function getChildren(): array
     {
         if (null === $this->children) {
             $this->children = $this->menu->getChildren($this);
@@ -254,7 +254,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setChildren(array $children = [])
+    public function setChildren(array $children = []): MenuItem
     {
         $this->children = $children;
 
@@ -266,7 +266,7 @@ class MenuItem
      *
      * @return MenuItem[]
      */
-    public function getNavigationChildren()
+    public function getNavigationChildren(): array
     {
         $result = [];
         $children = $this->getChildren();
@@ -284,7 +284,7 @@ class MenuItem
      *
      * @return TopMenuItem[]
      */
-    public function getTopChildren()
+    public function getTopChildren(): array
     {
         $result = [];
         $children = $this->getChildren();
@@ -304,7 +304,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function addAttributes($attributes)
+    public function addAttributes($attributes): MenuItem
     {
         $this->attributes = array_merge($this->attributes, $attributes);
 
@@ -316,7 +316,7 @@ class MenuItem
      *
      * @return array
      */
-    public function getAttributes()
+    public function getAttributes(): array
     {
         return $this->attributes;
     }
@@ -326,7 +326,7 @@ class MenuItem
      *
      * @return bool
      */
-    public function getActive()
+    public function getActive(): bool
     {
         return $this->active;
     }
@@ -338,7 +338,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setActive($active)
+    public function setActive($active): MenuItem
     {
         $this->active = $active;
 
@@ -350,7 +350,7 @@ class MenuItem
      *
      * @return bool
      */
-    public function getOffline()
+    public function getOffline(): bool
     {
         return $this->offline;
     }
@@ -362,7 +362,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setOffline($offline)
+    public function setOffline($offline): MenuItem
     {
         $this->offline = $offline;
 
@@ -374,7 +374,7 @@ class MenuItem
      *
      * @return bool
      */
-    public function getFolder()
+    public function getFolder(): bool
     {
         return $this->folder;
     }
@@ -386,7 +386,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setFolder($folder)
+    public function setFolder($folder): MenuItem
     {
         $this->folder = $folder;
 
@@ -398,7 +398,7 @@ class MenuItem
      *
      * @return bool
      */
-    public function getAppearInNavigation()
+    public function getAppearInNavigation(): bool
     {
         return $this->appearInNavigation;
     }
@@ -410,7 +410,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setAppearInNavigation($appearInNavigation)
+    public function setAppearInNavigation($appearInNavigation): MenuItem
     {
         $this->appearInNavigation = $appearInNavigation;
 
@@ -422,7 +422,7 @@ class MenuItem
      *
      * @return int
      */
-    public function getWeight()
+    public function getWeight(): int
     {
         return $this->weight;
     }
@@ -434,7 +434,7 @@ class MenuItem
      *
      * @return MenuItem
      */
-    public function setWeight($weight)
+    public function setWeight($weight): MenuItem
     {
         $this->weight = $weight;
 

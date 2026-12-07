@@ -40,7 +40,7 @@ class FormToolsExtension extends AbstractExtension
      *
      * @return bool
      */
-    public function hasErrorMessages(FormView $formView)
+    public function hasErrorMessages(FormView $formView): bool
     {
         return $this->formHelper->hasRecursiveErrorMessages($formView);
     }
@@ -53,7 +53,7 @@ class FormToolsExtension extends AbstractExtension
      *
      * @return array
      */
-    public function getErrorMessages($formViews, array &$errors = [])
+    public function getErrorMessages($formViews, array &$errors = []): array
     {
         return $this->formHelper->getRecursiveErrorMessages($formViews, $errors);
     }

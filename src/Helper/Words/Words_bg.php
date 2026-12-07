@@ -274,7 +274,7 @@ class Words_bg extends Words
      *
      * @since  PHP 4.2.3
      */
-    public function _splitNumber($num)
+    public function _splitNumber($num): array
     {
         if (\is_string($num)) {
             $ret = [];
@@ -405,7 +405,7 @@ class Words_bg extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num = 0)
+    public function _toWords($num = 0): string
     {
         $ret = [];
 

@@ -143,7 +143,7 @@ class PermissionAdmin
      *
      * @return MaskBuilder[]
      */
-    public function getPermissions()
+    public function getPermissions(): array
     {
         return $this->permissions;
     }
@@ -155,7 +155,7 @@ class PermissionAdmin
      *
      * @return null|MaskBuilder
      */
-    public function getPermission($role)
+    public function getPermission($role): ?MaskBuilder
     {
         if ($role instanceof Role) {
             $role = $role->getRole();

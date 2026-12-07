@@ -75,7 +75,7 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
         return $this->hgabkaUtils->getAvailableLocales();
     }
 
-    public function getLocaleDisplayName(?string $culture, ?string $locale = null)
+    public function getLocaleDisplayName(?string $culture, ?string $locale = null): string|false
     {
         return $this->hgabkaUtils->getIntlLocale($culture, $locale);
     }
