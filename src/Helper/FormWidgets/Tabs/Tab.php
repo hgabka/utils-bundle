@@ -20,11 +20,6 @@ class Tab implements TabInterface
     protected $title;
 
     /**
-     * @var FormWidget
-     */
-    protected $widget;
-
-    /**
      * @var string
      */
     protected $identifier;
@@ -43,10 +38,9 @@ class Tab implements TabInterface
      * @param string     $title  The title
      * @param FormWidget $widget The widget
      */
-    public function __construct($title, FormWidget $widget)
+    public function __construct($title, protected FormWidget $widget)
     {
         $this->title = $title;
-        $this->widget = $widget;
 
         $this->template = '@HgabkaUtils/Tabs/tab.html.twig';
     }

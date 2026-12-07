@@ -26,11 +26,6 @@ class MenuBuilder
     private $topMenuItems;
 
     /**
-     * @var ContainerInterface
-     */
-    private $container;
-
-    /**
      * @var null|MenuItem
      */
     private $currentCache;
@@ -40,10 +35,7 @@ class MenuBuilder
      *
      * @param ContainerInterface $container The container
      */
-    public function __construct(ContainerInterface $container)
-    {
-        $this->container = $container;
-    }
+    public function __construct(private ContainerInterface $container) {}
 
     /**
      * Add menu adaptor.

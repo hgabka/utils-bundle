@@ -12,15 +12,7 @@ use Twig\TwigFunction;
  */
 class FormToolsExtension extends AbstractExtension
 {
-    /**
-     * @var FormHelper
-     */
-    private $formHelper;
-
-    public function __construct(FormHelper $formHelper)
-    {
-        $this->formHelper = $formHelper;
-    }
+    public function __construct(private FormHelper $formHelper) {}
 
     /**
      * Get Twig functions defined in this extension.

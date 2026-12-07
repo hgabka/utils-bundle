@@ -15,8 +15,6 @@ use Pagerfanta\Exception\LogicException;
  */
 class DoctrineDBALAdapter implements AdapterInterface
 {
-    private $queryBuilder;
-
     private $countField;
 
     private $useDistinct;
@@ -30,8 +28,11 @@ class DoctrineDBALAdapter implements AdapterInterface
      *
      * @api
      */
-    public function __construct(QueryBuilder $queryBuilder, $countField, $useDistinct = true)
-    {
+    public function __construct(
+        private QueryBuilder $queryBuilder,
+        $countField,
+        $useDistinct = true,
+    ) {
         if (false === strpos($countField, '.')) {
             throw new LogicException('The $countField must contain a table alias in the string.');
         }
@@ -40,7 +41,6 @@ class DoctrineDBALAdapter implements AdapterInterface
             throw new LogicException('Only SELECT queries can be paginated.');
         }
 
-        $this->queryBuilder = $queryBuilder;
         $this->countField = $countField;
 
         $this->useDistinct = $useDistinct;

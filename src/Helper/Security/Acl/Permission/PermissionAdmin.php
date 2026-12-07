@@ -35,26 +35,6 @@ class PermissionAdmin
     protected $resource;
 
     /**
-     * @var EntityManager
-     */
-    protected $em;
-
-    /**
-     * @var TokenStorageInterface
-     */
-    protected $tokenStorage;
-
-    /**
-     * @var MutableAclProviderInterface
-     */
-    protected $aclProvider;
-
-    /**
-     * @var ObjectIdentityRetrievalStrategyInterface
-     */
-    protected $oidRetrievalStrategy;
-
-    /**
      * @var PermissionMap
      */
     protected $permissionMap;
@@ -63,21 +43,6 @@ class PermissionAdmin
      * @var array
      */
     protected $permissions;
-
-    /**
-     * @var EventDispatcherInterface
-     */
-    protected $eventDispatcher;
-
-    /**
-     * @var KernelInterface
-     */
-    protected $kernel;
-
-    /**
-     * @var Shell
-     */
-    protected $shellHelper;
 
     /**
      * Constructor.
@@ -91,22 +56,14 @@ class PermissionAdmin
      * @param KernelInterface                          $kernel               The kernel
      */
     public function __construct(
-        EntityManager $em,
-        TokenStorageInterface $tokenStorage,
-        AclProviderInterface $aclProvider,
-        ObjectIdentityRetrievalStrategyInterface $oidRetrievalStrategy,
-        EventDispatcherInterface $eventDispatcher,
-        Shell $shellHelper,
-        KernelInterface $kernel
-    ) {
-        $this->em = $em;
-        $this->tokenStorage = $tokenStorage;
-        $this->aclProvider = $aclProvider;
-        $this->oidRetrievalStrategy = $oidRetrievalStrategy;
-        $this->eventDispatcher = $eventDispatcher;
-        $this->shellHelper = $shellHelper;
-        $this->kernel = $kernel;
-    }
+        protected EntityManager $em,
+        protected TokenStorageInterface $tokenStorage,
+        protected AclProviderInterface $aclProvider,
+        protected ObjectIdentityRetrievalStrategyInterface $oidRetrievalStrategy,
+        protected EventDispatcherInterface $eventDispatcher,
+        protected Shell $shellHelper,
+        protected KernelInterface $kernel,
+    ) {}
 
     /**
      * Initialize permission admin with specified entity.

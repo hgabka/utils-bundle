@@ -4,18 +4,14 @@ namespace Hgabka\UtilsBundle\Export;
 
 class ExportField
 {
-    /** @var null|string */
-    protected $type;
-
     /** @var array */
     protected $options = [];
 
     /**
      * ExportField constructor.
      */
-    public function __construct(?string $type = null, array $options = [])
+    public function __construct(protected ?string $type = null, array $options = [])
     {
-        $this->type = $type;
         $this->options = $options;
     }
 

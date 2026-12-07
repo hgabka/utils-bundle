@@ -26,17 +26,11 @@ class UserManipulator
     private $userManager;
 
     /**
-     * @var RequestStack
-     */
-    private $requestStack;
-
-    /**
      * UserManipulator constructor.
      */
-    public function __construct(UserManager $userManager, RequestStack $requestStack)
+    public function __construct(UserManager $userManager, private RequestStack $requestStack)
     {
         $this->userManager = $userManager;
-        $this->requestStack = $requestStack;
     }
 
     /**

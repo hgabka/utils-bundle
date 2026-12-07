@@ -11,9 +11,6 @@ use Throwable;
 
 class DriveDownloader
 {
-    /** @var HgabkaUtils */
-    protected $utils;
-
     /** @var string */
     protected $apiKey;
 
@@ -26,9 +23,12 @@ class DriveDownloader
     /**
      * DriveDownloader constructor.
      */
-    public function __construct(HgabkaUtils $utils, $apiKey, $clientId, $clientSecret)
-    {
-        $this->utils = $utils;
+    public function __construct(
+        protected HgabkaUtils $utils,
+        $apiKey,
+        $clientId,
+        $clientSecret,
+    ) {
         $this->apiKey = $apiKey;
         $this->clientId = $clientId;
         $this->clientSecret = $clientSecret;

@@ -5,11 +5,6 @@ namespace Hgabka\UtilsBundle\Helper\AdminPanel;
 class AdminPanelAction implements AdminPanelActionInterface
 {
     /**
-     * @var array
-     */
-    private $url;
-
-    /**
      * @var string
      */
     private $icon;
@@ -31,12 +26,11 @@ class AdminPanelAction implements AdminPanelActionInterface
      * @param string $template The template
      */
     public function __construct(
-        array $url,
+        private array $url,
         $label,
         $icon = null,
-        $template = null
+        $template = null,
     ) {
-        $this->url = $url;
         $this->icon = $icon;
         $this->label = $label;
         if (!empty($template)) {

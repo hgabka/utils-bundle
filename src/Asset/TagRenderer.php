@@ -13,21 +13,16 @@ use Symfony\WebpackEncoreBundle\Event\RenderAssetTagEvent;
 class TagRenderer extends BaseTagRenderer
 {
     private $entrypointLookupCollection;
-    private $packages;
-    private $defaultAttributes;
-    private $defaultScriptAttributes;
-    private $defaultLinkAttributes;
-    private $eventDispatcher;
 
     private $renderedFiles = [];
 
     public function __construct(
         $entrypointLookupCollection,
-        Packages $packages,
-        array $defaultAttributes = [],
-        array $defaultScriptAttributes = [],
-        array $defaultLinkAttributes = [],
-        ?EventDispatcherInterface $eventDispatcher = null
+        private Packages $packages,
+        private array $defaultAttributes = [],
+        private array $defaultScriptAttributes = [],
+        private array $defaultLinkAttributes = [],
+        private ?EventDispatcherInterface $eventDispatcher = null,
     ) {
         if ($entrypointLookupCollection instanceof EntrypointLookupInterface) {
             @trigger_error(sprintf('The "$entrypointLookupCollection" argument in method "%s()" must be an instance of EntrypointLookupCollection.', __METHOD__), \E_USER_DEPRECATED);
@@ -35,19 +30,13 @@ class TagRenderer extends BaseTagRenderer
             $this->entrypointLookupCollection = new EntrypointLookupCollection(
                 new ServiceLocator(['_default' => function () use ($entrypointLookupCollection) {
                     return $entrypointLookupCollection;
-                }])
+                }]),
             );
         } elseif ($entrypointLookupCollection instanceof EntrypointLookupCollection) {
             $this->entrypointLookupCollection = $entrypointLookupCollection;
         } else {
             throw new \TypeError('The "$entrypointLookupCollection" argument must be an instance of EntrypointLookupCollection.');
         }
-
-        $this->packages = $packages;
-        $this->defaultAttributes = $defaultAttributes;
-        $this->defaultScriptAttributes = $defaultScriptAttributes;
-        $this->defaultLinkAttributes = $defaultLinkAttributes;
-        $this->eventDispatcher = $eventDispatcher;
 
         $this->reset();
     }
@@ -72,7 +61,7 @@ class TagRenderer extends BaseTagRenderer
             $event = new RenderAssetTagEvent(
                 RenderAssetTagEvent::TYPE_LINK,
                 $attributes['href'],
-                $attributes
+                $attributes,
             );
             if (null !== $this->eventDispatcher) {
                 $this->eventDispatcher->dispatch($event);
@@ -85,12 +74,12 @@ class TagRenderer extends BaseTagRenderer
 
             $scriptTags[] = sprintf(
                 '<link %s>',
-                $this->convertArrayToAttributes($attributes)
+                $this->convertArrayToAttributes($attributes),
             );
 
             $scriptTags[] = sprintf(
                 '<link %s>',
-                $this->convertArrayToAttributes($oldAttributes)
+                $this->convertArrayToAttributes($oldAttributes),
             );
 
             $this->renderedFiles['styles'][] = $attributes['href'];
@@ -112,7 +101,7 @@ class TagRenderer extends BaseTagRenderer
 
         return $this->packages->getUrl(
             $assetPath,
-            $packageName
+            $packageName,
         );
     }
 
@@ -123,7 +112,7 @@ class TagRenderer extends BaseTagRenderer
                 return sprintf('%s="%s"', $key, htmlentities($value));
             },
             array_keys($attributesMap),
-            $attributesMap
+            $attributesMap,
         ));
     }
 }

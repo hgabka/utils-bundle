@@ -14,13 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class NestedTreeCRUDController extends CRUDController
 {
-    /** @var ManagerRegistry */
-    protected $doctrine;
-
-    public function __construct(ManagerRegistry $doctrine)
-    {
-        $this->doctrine = $doctrine;
-    }
+    public function __construct(protected ManagerRegistry $doctrine) {}
 
     public function listAction(Request $request): Response
     {
@@ -61,20 +55,20 @@ class NestedTreeCRUDController extends CRUDController
                 $em->getManager()->flush();
                 $this->addFlash(
                     'sonata_flash_success',
-                    $this->trans('kuma_admin_list.messages.edit_success', [], 'messages')
+                    $this->trans('kuma_admin_list.messages.edit_success', [], 'messages'),
                 );
 
                 return new RedirectResponse(
-                    $this->admin->generateUrl('list', [$this->admin->getIdParameter() => $folderId])
+                    $this->admin->generateUrl('list', [$this->admin->getIdParameter() => $folderId]),
                 );
             }
             $this->addFlash(
                 'sonata_flash_error',
-                $this->trans('kuma_admin_list.messages.edit_error', [], 'messages')
+                $this->trans('kuma_admin_list.messages.edit_error', [], 'messages'),
             );
 
             return new RedirectResponse(
-                $this->admin->generateUrl('list', [$this->admin->getIdParameter() => $folderId])
+                $this->admin->generateUrl('list', [$this->admin->getIdParameter() => $folderId]),
             );
         }
 
@@ -88,7 +82,7 @@ class NestedTreeCRUDController extends CRUDController
                 'admin' => $this->admin,
                 'base_template' => $this->getBaseTemplate(),
                 'objectId' => $folder ? $folder->getId() : null,
-            ]
+            ],
         );
     }
 
@@ -131,7 +125,7 @@ class NestedTreeCRUDController extends CRUDController
         return new JsonResponse(
             [
                 'Success' => 'done',
-            ]
+            ],
         );
     }
 
@@ -159,7 +153,7 @@ class NestedTreeCRUDController extends CRUDController
                 $em->flush();
                 $this->addFlash(
                     'sonata_flash_success',
-                    $this->trans('kuma_admin_list.messages.add_success', [], 'messages')
+                    $this->trans('kuma_admin_list.messages.add_success', [], 'messages'),
                 );
                 $redirect = $this->admin->generateUrl('list')
                 ;
@@ -169,13 +163,13 @@ class NestedTreeCRUDController extends CRUDController
                         'list',
                         [
                             $this->admin->getIdParameter() => $newObject->getId(),
-                        ]
-                    )
+                        ],
+                    ),
                 );
             }
             $this->addFlash(
                 'sonata_flash_error',
-                $this->trans('kuma_admin_list.messages.add_error', [], 'messages')
+                $this->trans('kuma_admin_list.messages.add_error', [], 'messages'),
             );
             $redirect = $this->admin->generateUrl('list');
 
@@ -184,8 +178,8 @@ class NestedTreeCRUDController extends CRUDController
                     'list',
                     [
                             $this->admin->getIdParameter() => $request->query->get('parent'),
-                        ]
-                )
+                        ],
+                ),
             );
         }
 
@@ -197,7 +191,7 @@ class NestedTreeCRUDController extends CRUDController
                 'object' => $folder,
                 'parent' => $parent,
                 'objectId' => $folder ? $folder->getId() : null,
-            ]
+            ],
         );
     }
 
@@ -228,7 +222,7 @@ class NestedTreeCRUDController extends CRUDController
         if (!$object->isDeleteable()) {
             $this->addFlash(
                 'sonata_flash_error',
-                $this->trans('kuma_admin_list.messages.delete_error', [], 'messages')
+                $this->trans('kuma_admin_list.messages.delete_error', [], 'messages'),
             );
 
             return new RedirectResponse(
@@ -236,8 +230,8 @@ class NestedTreeCRUDController extends CRUDController
                     'list',
                     [
                         $this->admin->getIdParameter() => $id,
-                    ]
-                )
+                    ],
+                ),
             );
         }
 
@@ -252,7 +246,7 @@ class NestedTreeCRUDController extends CRUDController
 
             $this->addFlash(
                 'sonata_flash_success',
-                $this->trans('kuma_admin_list.messages.delete_success', [], 'messages')
+                $this->trans('kuma_admin_list.messages.delete_success', [], 'messages'),
             );
             $id = $parentObject ? $parentObject->getId() : null;
         } catch (ModelManagerException $e) {
@@ -264,7 +258,7 @@ class NestedTreeCRUDController extends CRUDController
 
             $this->addFlash(
                 'sonata_flash_error',
-                $this->trans('kuma_admin_list.messages.delete_error', [], 'messages')
+                $this->trans('kuma_admin_list.messages.delete_error', [], 'messages'),
             );
         }
 
@@ -275,8 +269,8 @@ class NestedTreeCRUDController extends CRUDController
                     ? []
                     : [
                     $this->admin->getIdParameter() => $id,
-                ]
-            )
+                ],
+            ),
         );
     }
 }

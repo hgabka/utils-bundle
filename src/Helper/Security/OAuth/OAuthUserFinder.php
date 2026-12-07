@@ -6,18 +6,14 @@ use Doctrine\ORM\EntityManagerInterface;
 
 class OAuthUserFinder implements OAuthUserFinderInterface
 {
-    /** @var EntityManager */
-    private $em;
-
     /** @var string */
     private $userClass;
 
     /**
      * OAuthUserCreator constructor.
      */
-    public function __construct(EntityManagerInterface $em, $userClass)
+    public function __construct(private EntityManagerInterface $em, $userClass)
     {
-        $this->em = $em;
         $this->userClass = $userClass;
     }
 

@@ -7,14 +7,8 @@ use Symfony\Component\HttpFoundation\Request;
 
 class ExportList implements ExportableInterface
 {
-    /**
-     * @var ExportListConfiguratorInterface
-     */
-    private $configurator;
-
-    public function __construct(ExportListConfiguratorInterface $configurator)
+    public function __construct(private ExportListConfiguratorInterface $configurator)
     {
-        $this->configurator = $configurator;
         $this->configurator->buildFilters();
         $this->configurator->buildExportFields();
         $this->configurator->buildIterator();

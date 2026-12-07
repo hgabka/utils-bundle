@@ -11,18 +11,7 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 final class UserProvider implements UserProviderInterface
 {
-    private $userClass;
-
-    /**
-     * @var EntityManagerInterface
-     */
-    private $entityManager;
-
-    public function __construct(EntityManagerInterface $entityManager, string $userClass)
-    {
-        $this->entityManager = $entityManager;
-        $this->userClass = $userClass;
-    }
+    public function __construct(private EntityManagerInterface $entityManager, private string $userClass) {}
 
     public function loadUserByIdentifier(string $identifier): UserInterface
     {

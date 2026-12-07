@@ -6,15 +6,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
 {
-    /**
-     * @var TokenStorageInterface
-     */
-    protected $tokenStorage;
-
-    public function __construct(TokenStorageInterface $tokenStorage)
-    {
-        $this->tokenStorage = $tokenStorage;
-    }
+    public function __construct(protected TokenStorageInterface $tokenStorage) {}
 
     /**
      * @return AdminPanelActionInterface[]
@@ -34,7 +26,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
             [],
             '',
             '',
-            '@HgabkaUtilsBundle/AdminPanel/_language_chooser.html.twig'
+            '@HgabkaUtilsBundle/AdminPanel/_language_chooser.html.twig',
         );
     }
 
@@ -48,7 +40,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
                 'params' => ['id' => $user->getId()],
             ],
             ucfirst($user->getUsername()),
-            'user'
+            'user',
         );
     }
 
@@ -60,7 +52,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
                 'attrs' => ['id' => 'app__logout', 'title' => 'logout'],
             ],
             '',
-            'sign-out'
+            'sign-out',
         );
     }
 }

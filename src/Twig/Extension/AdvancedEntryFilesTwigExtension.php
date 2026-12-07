@@ -8,12 +8,7 @@ use Twig\TwigFunction;
 
 class AdvancedEntryFilesTwigExtension extends AbstractExtension
 {
-    protected $tagRenderer;
-
-    public function __construct(TagRenderer $tagRenderer)
-    {
-        $this->tagRenderer = $tagRenderer;
-    }
+    public function __construct(protected TagRenderer $tagRenderer) {}
 
     public function getFunctions(): array
     {

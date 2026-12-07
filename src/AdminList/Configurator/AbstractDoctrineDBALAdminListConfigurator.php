@@ -16,11 +16,6 @@ use Traversable;
 abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminListConfigurator
 {
     /**
-     * @var Connection
-     */
-    protected $connection;
-
-    /**
      * @var QueryBuilder
      */
     protected $queryBuilder;
@@ -40,10 +35,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      */
     private $useDistinctCount = true;
 
-    public function __construct(Connection $connection)
-    {
-        $this->connection = $connection;
-    }
+    public function __construct(protected Connection $connection) {}
 
     /**
      * Return the url to edit the given $item.
@@ -83,7 +75,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
             $adapter = new DoctrineDBALAdapter(
                 $this->getQueryBuilder(),
                 $this->getCountField(),
-                $this->getUseDistinctCount()
+                $this->getUseDistinctCount(),
             );
             $this->pagerfanta = new Pagerfanta($adapter);
             $this->pagerfanta->setMaxPerPage($this->getPagesize());
@@ -96,7 +88,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     public function adaptQueryBuilder(
         QueryBuilder $queryBuilder,
         // @noinspection PhpUnusedParameterInspection
-        array $params = []
+        array $params = [],
     ): void {
         $queryBuilder->where('1=1');
     }

@@ -14,15 +14,7 @@ use Twig\TwigFunction;
  */
 class AdminListTwigExtension extends AbstractExtension
 {
-    /**
-     * @var ContainerInterface
-     */
-    protected $container;
-
-    public function __construct(ContainerInterface $container)
-    {
-        $this->container = $container;
-    }
+    public function __construct(protected ContainerInterface $container) {}
 
     /**
      * Returns a list of functions to add to the existing list.

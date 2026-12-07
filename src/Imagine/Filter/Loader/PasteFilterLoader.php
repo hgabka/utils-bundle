@@ -9,16 +9,10 @@ use Liip\ImagineBundle\Imagine\Filter\Loader\LoaderInterface;
 
 class PasteFilterLoader implements LoaderInterface
 {
-    /** @var ImagineInterface */
-    protected $imagine;
-
     /**
      * FitFilterLoader constructor.
      */
-    public function __construct(ImagineInterface $imagine)
-    {
-        $this->imagine = $imagine;
-    }
+    public function __construct(protected ImagineInterface $imagine) {}
 
     public function load(ImageInterface $image, array $options = [])
     {
@@ -30,7 +24,7 @@ class PasteFilterLoader implements LoaderInterface
             $height,
             $options['position'] ?? 'center',
             $options['color'] ?? '#fff',
-            $options['transparency'] ?? 0
+            $options['transparency'] ?? 0,
         );
 
         return $filter->apply($image);

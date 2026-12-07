@@ -6,27 +6,23 @@ use Doctrine\ORM\EntityManagerInterface;
 
 class OAuthUserCreator implements OAuthUserCreatorInterface
 {
-    /** @var EntityManager */
-    private $em;
-
     /** @var array */
     private $hostedDomains;
 
     /** @var string */
     private $userClass;
 
-    /** @var OAuthUserFinderInterface */
-    private $userFinder;
-
     /**
      * OAuthUserCreator constructor.
      */
-    public function __construct(EntityManagerInterface $em, $hostedDomains, $userClass, OAuthUserFinderInterface $userFinder)
-    {
-        $this->em = $em;
+    public function __construct(
+        private EntityManagerInterface $em,
+        $hostedDomains,
+        $userClass,
+        private OAuthUserFinderInterface $userFinder,
+    ) {
         $this->hostedDomains = $hostedDomains;
         $this->userClass = $userClass;
-        $this->userFinder = $userFinder;
     }
 
     /**

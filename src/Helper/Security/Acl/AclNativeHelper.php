@@ -18,22 +18,9 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 class AclNativeHelper
 {
     /**
-     * @var EntityManager
-     */
-    private $em;
-
-    /**
-     * @var TokenStorageInterface
-     */
-    private $tokenStorage;
-
-    /**
      * @var RoleHierarchyInterface
      */
     private $roleHierarchy;
-
-    /** @var string */
-    private $publicAccessRole;
 
     /**
      * Constructor.
@@ -42,12 +29,13 @@ class AclNativeHelper
      * @param TokenStorageInterface  $tokenStorage The security context
      * @param RoleHierarchyInterface $rh           The role hierarchies
      */
-    public function __construct(EntityManager $em, TokenStorageInterface $tokenStorage, RoleHierarchyInterface $rh, string $publicAccessRole)
-    {
-        $this->em = $em;
-        $this->tokenStorage = $tokenStorage;
+    public function __construct(
+        private EntityManager $em,
+        private TokenStorageInterface $tokenStorage,
+        RoleHierarchyInterface $rh,
+        private string $publicAccessRole,
+    ) {
         $this->roleHierarchy = $rh;
-        $this->publicAccessRole = $publicAccessRole;
     }
 
     /**
@@ -101,7 +89,7 @@ class AclNativeHelper
             $inString .= ' OR s.identifier = "' . str_replace(
                 '\\',
                 '\\\\',
-                \get_class($user)
+                \get_class($user),
             ) . '-' . $user->getUserName() . '"';
         }
 

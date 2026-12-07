@@ -9,11 +9,6 @@ namespace Hgabka\UtilsBundle\AdminList\BulkAction;
 class SimpleBulkAction implements BulkActionInterface
 {
     /**
-     * @var array
-     */
-    private $url;
-
-    /**
      * @var string
      */
     private $icon;
@@ -34,9 +29,12 @@ class SimpleBulkAction implements BulkActionInterface
      * @param string $icon     The icon
      * @param string $template The template
      */
-    public function __construct(array $url, $label, $icon = null, $template = null)
-    {
-        $this->url = $url;
+    public function __construct(
+        private array $url,
+        $label,
+        $icon = null,
+        $template = null,
+    ) {
         $this->icon = $icon;
         $this->label = $label;
         $this->template = $template;

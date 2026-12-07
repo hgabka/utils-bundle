@@ -17,16 +17,10 @@ class AdminList
     protected $request;
 
     /**
-     * @var AdminListConfiguratorInterface
-     */
-    protected $configurator;
-
-    /**
      * @param AdminListConfiguratorInterface $configurator The configurator
      */
-    public function __construct(AdminListConfiguratorInterface $configurator)
+    public function __construct(protected AdminListConfiguratorInterface $configurator)
     {
-        $this->configurator = $configurator;
         $this->configurator->buildFilters();
         $this->configurator->buildFields();
         $this->configurator->buildItemActions();

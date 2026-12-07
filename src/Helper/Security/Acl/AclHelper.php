@@ -26,21 +26,6 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  */
 class AclHelper
 {
-    /** @var ObjectIdentityRetrievalStrategy */
-    protected $oiaStrategy;
-
-    /** @var MutableAclProviderInterface */
-    protected $aclProvider;
-    /**
-     * @var EntityManager
-     */
-    private $em;
-
-    /**
-     * @var TokenStorageInterface
-     */
-    private $tokenStorage;
-
     /**
      * @var QuoteStrategy
      */
@@ -51,9 +36,6 @@ class AclHelper
      */
     private $roleHierarchy;
 
-    /** @var string */
-    private $publicAccessRole;
-
     /**
      * Constructor.
      *
@@ -61,15 +43,16 @@ class AclHelper
      * @param TokenStorageInterface  $tokenStorage The security token storage
      * @param RoleHierarchyInterface $rh           The role hierarchies
      */
-    public function __construct(EntityManager $em, TokenStorageInterface $tokenStorage, RoleHierarchyInterface $rh, ObjectIdentityRetrievalStrategy $oiaStrategy, MutableAclProviderInterface $aclProvider, string $publicAccessRole)
-    {
-        $this->em = $em;
-        $this->tokenStorage = $tokenStorage;
+    public function __construct(
+        private EntityManager $em,
+        private TokenStorageInterface $tokenStorage,
+        RoleHierarchyInterface $rh,
+        protected ObjectIdentityRetrievalStrategy $oiaStrategy,
+        protected MutableAclProviderInterface $aclProvider,
+        private string $publicAccessRole,
+    ) {
         $this->quoteStrategy = $em->getConfiguration()->getQuoteStrategy();
         $this->roleHierarchy = $rh;
-        $this->oiaStrategy = $oiaStrategy;
-        $this->aclProvider = $aclProvider;
-        $this->publicAccessRole = $publicAccessRole;
     }
 
     /**
@@ -110,7 +93,7 @@ class AclHelper
         $classMeta = $this->em->getClassMetadata($rootEntity);
         $entityRootTableName = $this->quoteStrategy->getTableName(
             $classMeta,
-            $this->em->getConnection()->getDatabasePlatform()
+            $this->em->getConnection()->getDatabasePlatform(),
         );
         $query->setHint('acl.entityRootTableName', $entityRootTableName);
         $query->setHint('acl.entityRootTableDqlAlias', $rootAlias);
@@ -156,7 +139,7 @@ class AclHelper
         $classMeta = $this->em->getClassMetadata($rootEntity);
         $entityRootTableName = $this->quoteStrategy->getTableName(
             $classMeta,
-            $this->em->getConnection()->getDatabasePlatform()
+            $this->em->getConnection()->getDatabasePlatform(),
         );
         $query->setHint('acl.entityRootTableName', $entityRootTableName);
         $query->setHint('acl.entityRootTableDqlAlias', $rootAlias);
@@ -280,7 +263,7 @@ class AclHelper
             $inString .= ' OR s.identifier = "' . str_replace(
                 '\\',
                 '\\\\',
-                \get_class($user)
+                \get_class($user),
             ) . '-' . $user->getUserIdentifier() . '"';
         }
 

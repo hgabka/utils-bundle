@@ -12,11 +12,6 @@ use Symfony\Contracts\EventDispatcher\Event;
 class AdaptSimpleFormEvent extends Event
 {
     /**
-     * @var Request
-     */
-    protected $request;
-
-    /**
      * @var string
      */
     protected $formType;
@@ -36,9 +31,12 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @param string $formType
      */
-    public function __construct(Request $request, $formType, $data, $options = [])
-    {
-        $this->request = $request;
+    public function __construct(
+        protected Request $request,
+        $formType,
+        $data,
+        $options = [],
+    ) {
         $this->formType = $formType;
         $this->data = $data;
         $this->options = $options;

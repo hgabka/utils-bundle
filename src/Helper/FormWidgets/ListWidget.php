@@ -13,17 +13,11 @@ use Symfony\Component\HttpFoundation\Request;
 class ListWidget extends FormWidget
 {
     /**
-     * @var FormWidget[]
-     */
-    protected $widgets;
-
-    /**
      * @param FormWidget[] $widgets
      */
-    public function __construct(array $widgets = [])
+    public function __construct(protected array $widgets = [])
     {
         parent::__construct([], []);
-        $this->widgets = $widgets;
     }
 
     /**

@@ -32,11 +32,6 @@ class TabPane
     protected $activeTab;
 
     /**
-     * @var FormFactoryInterface
-     */
-    protected $formFactory;
-
-    /**
      * @var Form
      */
     protected $form;
@@ -53,10 +48,12 @@ class TabPane
      * @param Request              $request     The request
      * @param FormFactoryInterface $formFactory The form factory
      */
-    public function __construct($identifier, Request $request, FormFactoryInterface $formFactory)
-    {
+    public function __construct(
+        $identifier,
+        Request $request,
+        protected FormFactoryInterface $formFactory,
+    ) {
         $this->identifier = $identifier;
-        $this->formFactory = $formFactory;
 
         $this->slugifier = new Slugifier();
         if ($request->request->get('currenttab')) {

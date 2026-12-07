@@ -8,11 +8,6 @@ namespace Hgabka\UtilsBundle\Helper\Menu;
 class MenuItem
 {
     /**
-     * @var MenuBuilder
-     */
-    private $menu;
-
-    /**
      * @var string
      */
     private $uniqueId;
@@ -80,10 +75,7 @@ class MenuItem
     /**
      * Construct the MenuItem.
      */
-    public function __construct(MenuBuilder $menu)
-    {
-        $this->menu = $menu;
-    }
+    public function __construct(private MenuBuilder $menu) {}
 
     /**
      * Get menu builder.

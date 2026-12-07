@@ -12,9 +12,6 @@ use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 
 class HgabkaUtils
 {
-    /** @var ContainerInterface */
-    protected $container;
-
     protected $roman_values = [
         'I' => 1,
         'V' => 5,
@@ -32,10 +29,7 @@ class HgabkaUtils
     /**
      * KumaUtils constructor.
      */
-    public function __construct(ContainerInterface $container)
-    {
-        $this->container = $container;
-    }
+    public function __construct(protected ContainerInterface $container) {}
 
     /**
      * @param null $baseLocale
@@ -916,7 +910,7 @@ class HgabkaUtils
         return str_replace(
             ['Á', 'É', 'Í', 'Ó', 'Ö', 'Ő', 'Ú', 'Ü', 'Ű', 'á', 'é', 'í', 'ó', 'ö', 'ő', 'ú', 'ü', 'ű'],
             ['A', 'E', 'I', 'O', 'O', 'O', 'U', 'U', 'U', 'a', 'e', 'i', 'o', 'o', 'o', 'u', 'u', 'u'],
-            $text
+            $text,
         );
     }
 
@@ -970,7 +964,7 @@ class HgabkaUtils
             $this->createDateTime($from),
             new \DateInterval($interval ?: 'P1D'),
             $this->createDateTime($to),
-            $intervalOptions ?? 0
+            $intervalOptions ?? 0,
         );
 
         if ($returnArray) {

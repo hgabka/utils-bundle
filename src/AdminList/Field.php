@@ -30,24 +30,23 @@ class Field
     private $template;
 
     /**
-     * @var null|FieldAlias
-     */
-    private $alias;
-
-    /**
      * @param string     $name     The name
      * @param string     $header   The header
      * @param bool       $sort     Sort or not
      * @param string     $template The template
      * @param FieldAlias $alias    The alias
      */
-    public function __construct($name, $header, $sort = false, $template = null, ?FieldAlias $alias = null)
-    {
+    public function __construct(
+        $name,
+        $header,
+        $sort = false,
+        $template = null,
+        private ?FieldAlias $alias = null,
+    ) {
         $this->name = $name;
         $this->header = $header;
         $this->sort = $sort;
         $this->template = $template;
-        $this->alias = $alias;
     }
 
     public function getName(): ?string

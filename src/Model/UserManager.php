@@ -14,18 +14,14 @@ use Hgabka\UtilsBundle\Util\PasswordUpdater;
  */
 class UserManager implements UserManagerInterface
 {
-    private $passwordUpdater;
-
-    /** @var EntityManagerInterface */
-    private $entityManager;
-
     private $userClass;
 
-    public function __construct(PasswordUpdater $passwordUpdater, EntityManagerInterface $entityManager, string $userClass)
-    {
-        $this->passwordUpdater = $passwordUpdater;
+    public function __construct(
+        private PasswordUpdater $passwordUpdater,
+        private EntityManagerInterface $entityManager,
+        string $userClass,
+    ) {
         $this->userClass = $userClass;
-        $this->entityManager = $entityManager;
     }
 
     /**

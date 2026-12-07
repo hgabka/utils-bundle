@@ -12,9 +12,6 @@ use Symfony\Component\HttpFoundation\RequestStack;
  */
 class DomainConfiguration implements DomainConfigurationInterface
 {
-    /** @var ContainerInterface */
-    protected $container;
-
     /** @var bool */
     protected $multiLanguage;
 
@@ -24,18 +21,17 @@ class DomainConfiguration implements DomainConfigurationInterface
     /** @var string */
     protected $defaultLocale;
 
-    public function __construct(ContainerInterface $container)
+    public function __construct(protected ContainerInterface $container)
     {
-        $this->container = $container;
         $this->multiLanguage = $this->container->getParameter(
-            'multilanguage'
+            'multilanguage',
         );
         $this->defaultLocale = $this->container->getParameter(
-            'defaultlocale'
+            'defaultlocale',
         );
         $this->requiredLocales = explode(
             '|',
-            $this->container->getParameter('requiredlocales')
+            $this->container->getParameter('requiredlocales'),
         );
     }
 

@@ -16,11 +16,6 @@ class Filter
     protected $columnName;
 
     /**
-     * @var array
-     */
-    protected $filterDefinition;
-
-    /**
      * @var string
      */
     protected $uniqueId;
@@ -35,10 +30,13 @@ class Filter
      * @param array  $filterDefinition The filter configuration
      * @param string $uniqueId         The unique id
      */
-    public function __construct($columnName, array $filterDefinition, $uniqueId)
-    {
+    public function __construct(
+        $columnName,
+        protected array $filterDefinition,
+        $uniqueId,
+    ) {
         $this->columnName = $columnName;
-        $this->filterDefinition = $filterDefinition;
+
         $this->uniqueId = $uniqueId;
     }
 

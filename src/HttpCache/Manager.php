@@ -13,11 +13,6 @@ class Manager
     protected $cacheDir;
 
     /**
-     * @var Filesystem
-     */
-    protected $filesystem;
-
-    /**
      * For the future...
      *
      * @var CacheManager
@@ -29,10 +24,13 @@ class Manager
      *
      * @param string       $cacheDir
      */
-    public function __construct($cacheDir, Filesystem $filesystem, CacheManager $fosHttpCacheManager = null)
-    {
+    public function __construct(
+        $cacheDir,
+        protected Filesystem $filesystem,
+        CacheManager $fosHttpCacheManager = null,
+    ) {
         $this->cacheDir = $cacheDir;
-        $this->filesystem = $filesystem;
+
         $this->fosHttpCacheManager = $fosHttpCacheManager;
     }
 

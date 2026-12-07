@@ -10,24 +10,10 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 class CloneHelper
 {
     /**
-     * @var EntityManager
-     */
-    private $em;
-
-    /**
-     * @var EventDispatcherInterface
-     */
-    private $eventDispatcher;
-
-    /**
      * @param EntityManager            $em              The EntityManager
      * @param EventDispatcherInterface $eventDispatcher The EventDispatchInterface
      */
-    public function __construct(EntityManager $em, EventDispatcherInterface $eventDispatcher)
-    {
-        $this->em = $em;
-        $this->eventDispatcher = $eventDispatcher;
-    }
+    public function __construct(private EntityManager $em, private EventDispatcherInterface $eventDispatcher) {}
 
     /**
      * @return mixed
