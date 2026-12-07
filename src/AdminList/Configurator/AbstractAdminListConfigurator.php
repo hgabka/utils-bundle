@@ -143,7 +143,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * Configure the fields you can filter on.
      */
-    public function buildFilters()
+    public function buildFilters(): void
     {
     }
 
@@ -157,7 +157,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * Configure the actions that can be executed on the whole list.
      */
-    public function buildListActions()
+    public function buildListActions(): void
     {
     }
 
@@ -254,7 +254,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return array
      */
-    public function getIndexUrl()
+    public function getIndexUrl(): array
     {
         $params = $this->getExtraParameters();
 
@@ -338,7 +338,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return bool
      */
-    public function canEdit($item)
+    public function canEdit($item): bool
     {
         return true;
     }
@@ -350,7 +350,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return bool
      */
-    public function canDelete($item)
+    public function canDelete($item): bool
     {
         return true;
     }
@@ -360,7 +360,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return bool
      */
-    public function canAdd()
+    public function canAdd(): bool
     {
         return true;
     }
@@ -868,7 +868,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return string
      */
-    public function getPathByConvention(?string $suffix = null)
+    public function getPathByConvention(?string $suffix = null): string
     {
         $entityName = strtolower($this->getEntityName());
         $entityName = str_replace('\\', '_', $entityName);
@@ -884,7 +884,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return string
      */
-    public function getControllerPath()
+    public function getControllerPath(): string
     {
         return sprintf('%s:%s', $this->getBundleName(), $this->getEntityName());
     }
@@ -904,7 +904,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return null|string
      */
-    public function getListTitle()
+    public function getListTitle(): ?string
     {
         return 'kuma_admin_list.list.title';
     }

@@ -9,21 +9,21 @@ interface DomainConfigurationInterface
      *
      * @return string
      */
-    public function getHost();
+    public function getHost(): string;
 
     /**
      * Return all known hosts.
      *
      * @return array
      */
-    public function getHosts();
+    public function getHosts(): array;
 
     /**
      * Get the default locale for the current host.
      *
      * @return string
      */
-    public function getDefaultLocale();
+    public function getDefaultLocale(): ?string;
 
     /**
      * Return if the current host or the host provided is multi language.
@@ -32,7 +32,7 @@ interface DomainConfigurationInterface
      *
      * @return bool
      */
-    public function isMultiLanguage($host = null);
+    public function isMultiLanguage($host = null): ?bool;
 
     /**
      * Return the frontend locales for the current host or the host provided.
@@ -41,7 +41,7 @@ interface DomainConfigurationInterface
      *
      * @return array
      */
-    public function getFrontendLocales($host = null);
+    public function getFrontendLocales($host = null): ?array;
 
     /**
      * Return the backend locales for the current host or the host provided.
@@ -50,7 +50,7 @@ interface DomainConfigurationInterface
      *
      * @return array
      */
-    public function getBackendLocales($host = null);
+    public function getBackendLocales($host = null): ?array;
 
     /**
      * Return the root node for the current host (should always be null when the
@@ -60,14 +60,14 @@ interface DomainConfigurationInterface
      *
      * @return null|\Kunstmaan\NodeBundle\Entity\Node
      */
-    public function getRootNode($host = null);
+    public function getRootNode($host = null): mixed;
 
     /**
      * Return true if we found multi domain configuration for the current host.
      *
      * @return bool
      */
-    public function isMultiDomainHost();
+    public function isMultiDomainHost(): bool;
 
     /**
      * Return optional extra data for the current host from the multi domain
@@ -75,7 +75,7 @@ interface DomainConfigurationInterface
      *
      * @return mixed
      */
-    public function getExtraData();
+    public function getExtraData(): array;
 
     /**
      * Return optional extra locales data for the current host from the multi domain
@@ -83,14 +83,14 @@ interface DomainConfigurationInterface
      *
      * @return mixed
      */
-    public function getLocalesExtraData();
+    public function getLocalesExtraData(): array;
 
     /**
      * Return the full host config.
      *
      * @return array
      */
-    public function getFullHostConfig();
+    public function getFullHostConfig(): array;
 
     /**
      * Return the full host.
@@ -99,7 +99,7 @@ interface DomainConfigurationInterface
      *
      * @return mixed
      */
-    public function getFullHost($host = null);
+    public function getFullHost($host = null): mixed;
 
     /**
      * Return the full host of a given id.
@@ -108,14 +108,14 @@ interface DomainConfigurationInterface
      *
      * @return mixed
      */
-    public function getFullHostById($id);
+    public function getFullHostById($id): mixed;
 
     /**
      * Return the host switched to from url chooser.
      *
      * @return mixed
      */
-    public function getHostSwitched();
+    public function getHostSwitched(): mixed;
 
     /**
      * Return the host name with the protocol.
@@ -124,5 +124,5 @@ interface DomainConfigurationInterface
      *
      * @return mixed
      */
-    public function getHostBaseUrl($host = null);
+    public function getHostBaseUrl($host = null): mixed;
 }

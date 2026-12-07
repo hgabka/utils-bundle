@@ -129,7 +129,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return mixed
      */
-    public function getIterator()
+    public function getIterator(): \Iterator
     {
         /** @var Statement $statement */
         $statement = $this->getQueryBuilder()->execute();

@@ -22,7 +22,7 @@ interface UserInterface
      *
      * @return AbstractEntity
      */
-    public function setId(?int $id);
+    public function setId(?int $id): static;
 
     /**
      * Returns the roles granted to the user.

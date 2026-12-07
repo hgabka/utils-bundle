@@ -7,12 +7,12 @@ interface ExportableInterface
     /**
      * @return array
      */
-    public function getExportColumns();
+    public function getExportColumns(): array;
 
     /**
      * @return \Iterator
      */
-    public function getIterator();
+    public function getIterator(): \Iterator;
 
     /**
      * @param array|object $item
@@ -20,5 +20,5 @@ interface ExportableInterface
      *
      * @return string
      */
-    public function getStringValue($item, $columnName);
+    public function getStringValue($item, $columnName): string;
 }

@@ -12,24 +12,24 @@ interface ItemActionInterface
      *
      * @return array
      */
-    public function getUrlFor($item);
+    public function getUrlFor($item): ?string;
 
     /**
      * @param mixed $item
      *
      * @return string
      */
-    public function getLabelFor($item);
+    public function getLabelFor($item): ?string;
 
     /**
      * @param mixed $item
      *
      * @return string
      */
-    public function getIconFor($item);
+    public function getIconFor($item): ?string;
 
     /**
      * @return string
      */
-    public function getTemplate();
+    public function getTemplate(): ?string;
 }

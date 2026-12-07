@@ -61,7 +61,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      *
      * @return array
      */
-    public function getEditUrlFor($item)
+    public function getEditUrlFor($item): array
     {
         $params = ['id' => $item->getId()];
         $params = array_merge($params, $this->getExtraParameters());
@@ -79,7 +79,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      *
      * @return array
      */
-    public function getDeleteUrlFor($item)
+    public function getDeleteUrlFor($item): array
     {
         $params = ['id' => $item->getId()];
         $params = array_merge($params, $this->getExtraParameters());
@@ -106,7 +106,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         return $this->pagerfanta;
     }
 
-    public function adaptQueryBuilder(QueryBuilder $queryBuilder)
+    public function adaptQueryBuilder(QueryBuilder $queryBuilder): void
     {
         $queryBuilder->where('1=1');
     }

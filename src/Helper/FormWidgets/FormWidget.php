@@ -61,7 +61,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @param FormBuilderInterface $builder The form builder
      */
-    public function buildForm(FormBuilderInterface $builder)
+    public function buildForm(FormBuilderInterface $builder): void
     {
         $data = $builder->getData();
 
@@ -73,11 +73,11 @@ class FormWidget implements FormWidgetInterface
         $builder->setData($data);
     }
 
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
     }
 
-    public function persist(EntityManager $em)
+    public function persist(EntityManager $em): void
     {
         foreach ($this->data as $item) {
             $em->persist($item);
@@ -87,7 +87,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getFormErrors(FormView $formView)
+    public function getFormErrors(FormView $formView): array
     {
         $formViews = [];
         foreach ($this->types as $name => $type) {
@@ -110,7 +110,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): ?string
     {
         return $this->template;
     }
@@ -120,7 +120,7 @@ class FormWidget implements FormWidgetInterface
      *
      * @return TabInterface
      */
-    public function setIdentifier($identifier)
+    public function setIdentifier($identifier): static
     {
         $this->identifier = $identifier;
 
@@ -130,7 +130,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return string
      */
-    public function getIdentifier()
+    public function getIdentifier(): ?string
     {
         return $this->identifier;
     }
@@ -175,7 +175,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getExtraParams(Request $request)
+    public function getExtraParams(Request $request): array
     {
         return [];
     }

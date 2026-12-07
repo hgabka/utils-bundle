@@ -12,19 +12,19 @@ interface UserManagerInterface
      *
      * @return UserInterface
      */
-    public function createUser();
+    public function createUser(): object;
 
     /**
      * Deletes a user.
      */
-    public function deleteUser(UserInterface $user);
+    public function deleteUser(UserInterface $user): void;
 
     /**
      * Finds one user by the given criteria.
      *
      * @return null|UserInterface
      */
-    public function findUserBy(array $criteria);
+    public function findUserBy(array $criteria): ?object;
 
     /**
      * Find a user by its username.
@@ -33,7 +33,7 @@ interface UserManagerInterface
      *
      * @return null|UserInterface
      */
-    public function findUserByUsername($username);
+    public function findUserByUsername($username): ?object;
 
     /**
      * Finds a user by its email.
@@ -42,7 +42,7 @@ interface UserManagerInterface
      *
      * @return null|UserInterface
      */
-    public function findUserByEmail($email);
+    public function findUserByEmail($email): ?object;
 
     /**
      * Finds a user by its username or email.
@@ -51,7 +51,7 @@ interface UserManagerInterface
      *
      * @return null|UserInterface
      */
-    public function findUserByUsernameOrEmail($usernameOrEmail);
+    public function findUserByUsernameOrEmail($usernameOrEmail): ?UserInterface;
 
     /**
      * Finds a user by its confirmationToken.
@@ -60,34 +60,34 @@ interface UserManagerInterface
      *
      * @return null|UserInterface
      */
-    public function findUserByConfirmationToken($token);
+    public function findUserByConfirmationToken($token): ?object;
 
     /**
      * Returns a collection with all user instances.
      *
      * @return \Traversable
      */
-    public function findUsers();
+    public function findUsers(): array;
 
     /**
      * Returns the user's fully qualified class name.
      *
      * @return string
      */
-    public function getClass();
+    public function getClass(): string;
 
     /**
      * Reloads a user.
      */
-    public function reloadUser(UserInterface $user);
+    public function reloadUser(UserInterface $user): void;
 
     /**
      * Updates a user.
      */
-    public function updateUser(UserInterface $user);
+    public function updateUser(UserInterface $user): void;
 
     /**
      * Updates a user password if a plain password is set.
      */
-    public function updatePassword(UserInterface $user);
+    public function updatePassword(UserInterface $user): void;
 }

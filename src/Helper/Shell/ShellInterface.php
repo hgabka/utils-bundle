@@ -13,14 +13,14 @@ interface ShellInterface
      *
      * @return string
      */
-    public function runInBackground($command, $priority = 0);
+    public function runInBackground($command, $priority = 0): string|false|null;
 
     /**
      * @param int $pid
      *
      * @return bool
      */
-    public function isRunning($pid);
+    public function isRunning($pid): bool;
 
     /**
      * BE AWARE: when you use this method, make sure you don't use for example a http parameter as $pid because then you have a security hole !!!
@@ -29,5 +29,5 @@ interface ShellInterface
      *
      * @return bool
      */
-    public function kill($pid);
+    public function kill($pid): bool;
 }

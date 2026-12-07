@@ -101,7 +101,7 @@ class MenuTest extends TestCase
     private function activeAdaptor(): MenuAdaptorInterface
     {
         return new class() implements MenuAdaptorInterface {
-            public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null)
+            public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
             {
                 if (null === $parent) {
                     $children[] = (new TopMenuItem($menu))->setLabel('Users')->setRoute('users')->setActive(true);
@@ -153,7 +153,7 @@ class MenuTest extends TestCase
                 {
                 }
 
-                public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null)
+                public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
                 {
                     $this->order[] = $this->name;
                 }

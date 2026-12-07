@@ -12,5 +12,5 @@ interface TabInterface extends FormWidgetInterface
     /**
      * @return string
      */
-    public function getTitle();
+    public function getTitle(): ?string;
 }

@@ -7,5 +7,5 @@ interface AdminPanelAdaptorInterface
     /**
      * @return AdminPanelActionInterface[]
      */
-    public function getAdminPanelActions();
+    public function getAdminPanelActions(): array;
 }

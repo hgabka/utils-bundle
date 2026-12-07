@@ -17,5 +17,5 @@ interface PasswordUpdaterInterface
      *
      * @return void
      */
-    public function hashPassword(UserInterface $user);
+    public function hashPassword(UserInterface $user): void;
 }

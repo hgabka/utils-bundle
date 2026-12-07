@@ -4,17 +4,17 @@ namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
 interface ExportListConfiguratorInterface
 {
-    public function getExportFields();
+    public function getExportFields(): array;
 
-    public function addExportField($name, $header);
+    public function addExportField($name, $header): AbstractAdminListConfigurator;
 
-    public function buildIterator();
+    public function buildIterator(): void;
 
-    public function getIterator();
+    public function getIterator(): \Iterator;
 
-    public function buildFilters();
+    public function buildFilters(): void;
 
-    public function buildExportFields();
+    public function buildExportFields(): void;
 
-    public function getStringValue($item, $columnName);
+    public function getStringValue($item, $columnName): string;
 }

@@ -14,7 +14,7 @@ interface CipherInterface
      *
      * @return string
      */
-    public function encrypt($value);
+    public function encrypt($value): string;
 
     /**
      * Decrypt the given value so that it's readable again.
@@ -23,5 +23,5 @@ interface CipherInterface
      *
      * @return string
      */
-    public function decrypt($value);
+    public function decrypt($value): string|false;
 }

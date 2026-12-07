@@ -25,17 +25,17 @@ class ExportList implements ExportableInterface
         $this->configurator->bindRequest($request);
     }
 
-    public function getExportColumns()
+    public function getExportColumns(): array
     {
         return $this->configurator->getExportFields();
     }
 
-    public function getIterator()
+    public function getIterator(): \Iterator
     {
         return $this->configurator->getIterator();
     }
 
-    public function getStringValue($item, $columnName)
+    public function getStringValue($item, $columnName): string
     {
         return $this->configurator->getStringValue($item, $columnName);
     }

@@ -4,9 +4,9 @@ namespace Hgabka\UtilsBundle\Export\Writer;
 
 interface WriterInterface
 {
-    public function open();
+    public function open(): void;
 
-    public function write(array $data);
+    public function write(array $data): void;
 
-    public function close();
+    public function close(): void;
 }
