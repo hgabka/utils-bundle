@@ -3678,7 +3678,7 @@ class BigInteger
      * @param $x String
      * @param $shift Integer
      *
-     * @return string
+     * @return string|null
      */
     protected function _base256_lshift(&$x, $shift): ?string
     {

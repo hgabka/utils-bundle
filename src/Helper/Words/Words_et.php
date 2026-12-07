@@ -203,7 +203,7 @@ class Words_et extends Words
      * @param int $powsuffix The power name to be added to the end of the return string.
      *                       Used internally. Optional, defaults to ''.
      *
-     * @return string The corresponding word representation
+     * @return string|null The corresponding word representation
      *
      * @since  Numbers_Words 0.16.3
      */

@@ -170,7 +170,7 @@ class Words_hu extends Words
      * @param mixed $options
      * @param mixed $gt2000
      *
-     * @return string The corresponding word representation
+     * @return string|null The corresponding word representation
      *
      * @author Nils Homp
      *

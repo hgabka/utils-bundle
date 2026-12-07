@@ -11,9 +11,9 @@ class Shell implements ShellInterface
      * @param string $command  The command
      * @param int    $priority The priority
      *
-     * @return string The process id
+     * @return string|null|false The process id
      */
-    public function runInBackground($command, $priority = 0): string
+    public function runInBackground($command, $priority = 0): string|false|null
     {
         if ($priority) {
             $pid = shell_exec("nohup nice -n $priority $command > /dev/null & echo $!");

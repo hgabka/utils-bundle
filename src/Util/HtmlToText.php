@@ -236,7 +236,7 @@ class HtmlToText
     /**
      * Get the source HTML
      *
-     * @return string
+     * @return string|null
      */
     public function getHtml(): ?string
     {
@@ -274,7 +274,7 @@ class HtmlToText
     /**
      * Returns the text, converted from HTML.
      *
-     * @return string Plain text
+     * @return string|null Plain text
      */
     public function getText(): ?string
     {
@@ -549,9 +549,9 @@ class HtmlToText
      *
      * @param array $matches PREG matches
      *
-     * @return string
+     * @return string|null
      */
-    protected function pregCallback($matches): string
+    protected function pregCallback($matches): ?string
     {
         switch (mb_strtolower($matches[1])) {
             case 'p':
@@ -628,7 +628,7 @@ class HtmlToText
      *
      * @param string $str Text to convert
      *
-     * @return string Converted text
+     * @return string|null Converted text
      */
     protected function strtoupper(?string $str): ?string
     {
@@ -645,7 +645,7 @@ class HtmlToText
      * @param string $text HTML content
      * @param mixed  $str
      *
-     * @return string Converted text
+     * @return string|null Converted text
      */
     protected function tostrike(?string $str): ?string
     {

@@ -121,7 +121,7 @@ class Words_de extends Words
      * @param int $powsuffix The power name to be added to the end of the return string.
      *                       Used internally. Optional, defaults to ''.
      *
-     * @return string The corresponding word representation
+     * @return string|null The corresponding word representation
      *
      * @author Piotr Klaban <makler@man.torun.pl>
      *

@@ -24,7 +24,7 @@ class Words
      *
      * @return string The corresponding word representation
      */
-    public function toWords($num, $locale = '', $options = []): string
+    public function toWords($num, $locale = '', $options = []): mixed
     {
         if (empty($locale)) {
             $locale = $this->locale;
@@ -95,7 +95,7 @@ class Words
      *
      * @return string The corresponding word representation
      */
-    public function toCurrency($num, $locale = 'en_US', $int_curr = ''): string
+    public function toCurrency($num, $locale = 'en_US', $int_curr = ''): mixed
     {
         $ret = $num;
 

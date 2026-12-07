@@ -258,7 +258,7 @@ class HgabkaUtils
      *
      * @param string $class_name_in_module classname and module pair
      *
-     * @return string module name
+     * @return string|null module name
      */
     public function demodulize($class_name_in_module): ?string
     {
@@ -326,9 +326,9 @@ class HgabkaUtils
      * @param mixed  $path     Single string path or an array of paths
      * @param string $position Either 'front' or 'back'
      *
-     * @return string The old include path
+     * @return string|false The old include path
      */
-    public function addIncludePath($path, $position = 'front'): ?string
+    public function addIncludePath($path, $position = 'front'): string|false
     {
         if (\is_array($path)) {
             foreach ('front' === $position ? array_reverse($path) : $path as $p) {
@@ -733,7 +733,7 @@ class HgabkaUtils
      *
      * @param string $filename a filename
      *
-     * @return string a class or interface name, if one can be extracted, otherwise null
+     * @return string|null a class or interface name, if one can be extracted, otherwise null
      */
     public function extractClassName($filename): ?string
     {

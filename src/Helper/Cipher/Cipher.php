@@ -50,9 +50,9 @@ class Cipher implements CipherInterface
      *
      * @param string $value
      *
-     * @return string
+     * @return string|false
      */
-    public function decrypt($value)
+    public function decrypt($value): string|false
     {
         $decoded = base64_decode((string) $value, true);
         if (false === $decoded) {

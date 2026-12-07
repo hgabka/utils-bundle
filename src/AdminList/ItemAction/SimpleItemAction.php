@@ -46,9 +46,9 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @param mixed $item
      *
-     * @return string
+     * @return string|null
      */
-    public function getUrlFor($item): string
+    public function getUrlFor($item): ?string
     {
         $routeGenerator = $this->routerGenerator;
         if (\is_callable($routeGenerator)) {
@@ -79,9 +79,9 @@ class SimpleItemAction implements ItemActionInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTemplate(): string
+    public function getTemplate(): ?string
     {
         return $this->template;
     }

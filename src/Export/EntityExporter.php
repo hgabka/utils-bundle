@@ -95,7 +95,7 @@ abstract class EntityExporter
     }
 
     /**
-     * @return array|string[]
+     * @return array|string[]|null
      */
     protected function getHeaders(): ?array
     {

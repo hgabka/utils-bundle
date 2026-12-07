@@ -46,9 +46,9 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      * @param string      $permission The permission
      * @param null|object $object     The object
      *
-     * @return array may return null if permission/object combination is not supported
+     * @return array|null may return null if permission/object combination is not supported
      */
-    public function getMasks($permission, $object): array
+    public function getMasks($permission, $object): ?array
     {
         if (!isset($this->map[$permission])) {
             return null;
