@@ -292,7 +292,6 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - A típusok a docblockokból és a kódból jönnek, de csak ahol a PHPStan (9-es szint), a bundle tesztjei, az osztály-betöltés és az öt projekt tesztjei nem találtak ellentmondást. Ahol a kód `null`-t vagy `false`-t is adhat, vagy a visszaadott property beállításig `null`, a típus ezt tükrözi (`?string`, `string|false` stb.), pl. `PermissionDefinition::getEntity(): ?string`, `Cipher::decrypt(): string|false` (`UrlSafeCipher::decrypt(): string|false`), `ClassLookup::getClass(): string|false`, `HgabkaUtils::getArrayValueForPath(): mixed`.
 - A Symfony 8-cal összeegyeztethetetlen, nem betölthető osztályok javítva: `ObjectAutocompleteItemViewTransformer` (`transform()`/`reverseTransform(): mixed`), `CountSqlWalker::walkSelectStatement(): string`, `DoctrineDBALAdapter` (`getNbResults(): int`, `getSlice(): iterable`).
 - Eltávolítva: `Query\ArrayAdminProxyQuery` (a Sonata `ProxyQuery` osztálya `final`, a bővítése nem tölthető be, és sehol nem volt használva).
-- Ismert, nem érintett: `Helper\UrlTransactionNamingStrategy` az opcionális `ekino/newrelic-bundle` nélkül nem tölthető be (szándékos).
 
 ## 8.4.0: visszatérési típusok az interfészeken és az absztrakt osztályokon (az implementálóknak törő változás)
 
@@ -300,4 +299,5 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - A `composer.json` `conflict` szakasza kizárja azokat a bundle-verziókat, amelyeknek a felülírói még típus nélküliek: `hgabka/node-bundle <8.3.3`, `hgabka/pagepart-bundle <8.3.0`, `hgabka/media-bundle <8.2.2`, `hgabka/seo-bundle <8.0.3`.
 - A típusokat a bundle-ek már típusos felülírói határozták meg (egységes típusok), a maradék a docblockokból; a bundle-ek tesztjei, az osztály-betöltés és az öt hgabka projekt tesztjei nem találtak ellentmondást. A hgabka projektekben egyetlen utils-metódust sem írnak felül.
 - `DomainConfigurationInterface::getRootNode()`, `getFullHost()`, `getFullHostById()`, `getHostSwitched()`, `getHostBaseUrl()`: `mixed` (az egyetlen implementáció `null`-t ad). `FormWidgetInterface::getTemplate(): ?string`, `setIdentifier(): static`, `UserManagerInterface::findUserBy*(): ?object`.
+- Eltávolítva: `Helper\UrlTransactionNamingStrategy` (az opcionális `ekino/newrelic-bundle` integrációja, sehol nem volt használva).
 - Nem típusozott (nincs egyértelmű típus): `AdminListConfiguratorInterface::getAdminType/getValue/decorateNewEntity/getItems/getDefaultSort`, `OAuthUserFinderInterface::findUserByGoogleSignInData`, `OAuthUserCreatorInterface::getOrCreateUser`, `SlugifierInterface::slugify`, `FormWidget::setIdentifier` paraméter-oldalon, `ConstantsChoiceLoader::getI18nPrefix`.
