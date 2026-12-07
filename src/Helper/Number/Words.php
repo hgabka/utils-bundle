@@ -22,7 +22,7 @@ class Words
      *                        current loaded driver or en_US if any.
      * @param array  $options Specific driver options
      *
-     * @return string The corresponding word representation
+     * @return mixed The corresponding word representation
      */
     public function toWords($num, $locale = '', $options = []): mixed
     {
@@ -93,7 +93,7 @@ class Words
      *                         E.g. 'EUR', 'USD', 'PLN'. Optional.
      *                         Defaults to $def_currency defined in the language class.
      *
-     * @return string The corresponding word representation
+     * @return mixed The corresponding word representation
      */
     public function toCurrency($num, $locale = 'en_US', $int_curr = ''): mixed
     {

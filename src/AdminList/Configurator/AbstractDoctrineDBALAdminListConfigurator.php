@@ -127,7 +127,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     /**
      * Return an iterator for all items that matches the current filtering.
      *
-     * @return \Iterator
+     * @return mixed
      */
     public function getIterator()
     {

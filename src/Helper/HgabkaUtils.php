@@ -328,7 +328,7 @@ class HgabkaUtils
      *
      * @return string|false The old include path
      */
-    public function addIncludePath($path, $position = 'front'): string|false
+    public function addIncludePath($path, $position = 'front'): string|false|null
     {
         if (\is_array($path)) {
             foreach ('front' === $position ? array_reverse($path) : $path as $p) {
