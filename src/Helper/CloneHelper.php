@@ -34,7 +34,7 @@ class CloneHelper
      *
      * @return mixed
      */
-    public function deepCloneAndSave($entity)
+    public function deepCloneAndSave($entity): object
     {
         $clonedEntity = clone $entity;
         $this->eventDispatcher->dispatch(new DeepCloneAndSaveEvent($entity, $clonedEntity, $this->em), Events::DEEP_CLONE_AND_SAVE);

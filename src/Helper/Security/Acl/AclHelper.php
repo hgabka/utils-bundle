@@ -174,7 +174,7 @@ class AclHelper
      *
      * @return array
      */
-    public function getAllowedEntityIds(PermissionDefinition $permissionDef)
+    public function getAllowedEntityIds(PermissionDefinition $permissionDef): array
     {
         $rootEntity = $permissionDef->getEntity();
         if (empty($rootEntity)) {
@@ -215,7 +215,7 @@ class AclHelper
      * @param $originalNode
      * @param $nodeNewPage
      */
-    public function updateAcl($originalNode, $nodeNewPage)
+    public function updateAcl($originalNode, $nodeNewPage): void
     {
         // @var MutableAclProviderInterface $aclProvider
         $aclProvider = $this->aclProvider;
@@ -263,7 +263,7 @@ class AclHelper
      *
      * @return string
      */
-    private function getPermittedAclIdsSQLForUser(Query $query)
+    private function getPermittedAclIdsSQLForUser(Query $query): string
     {
         $aclConnection = $this->em->getConnection();
         $databasePrefix = is_file($aclConnection->getDatabase()) ? '' : $aclConnection->getDatabase() . '.';

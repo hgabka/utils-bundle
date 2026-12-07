@@ -28,7 +28,7 @@ class SidebarTwigExtension extends AbstractExtension
      *
      * @return MenuBuilder
      */
-    public function hideSidebarInNodeEditAdmin($node)
+    public function hideSidebarInNodeEditAdmin($node): bool
     {
         return $node instanceof HideSidebarInNodeEditInterface;
     }

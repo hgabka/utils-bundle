@@ -26,7 +26,7 @@ class Breadcrumb
         return $this->route;
     }
 
-    public function setRoute($route)
+    public function setRoute($route): static
     {
         $this->route = $route ?? null;
 
@@ -46,7 +46,7 @@ class Breadcrumb
      *
      * @return Breadcrumb
      */
-    public function setRouteParams($routeParams)
+    public function setRouteParams($routeParams): static
     {
         $this->routeParams = $routeParams;
 
@@ -58,7 +58,7 @@ class Breadcrumb
         return $this->label;
     }
 
-    public function setLabel($label)
+    public function setLabel($label): static
     {
         if (empty($label)) {
             $label = static::LABEL_PREFIX . $this->getRoute() . static::LABEL_SUFFIX;
@@ -80,7 +80,7 @@ class Breadcrumb
     /**
      * @return $this
      */
-    public function setI18nParams(array $i18nParams)
+    public function setI18nParams(array $i18nParams): static
     {
         $this->i18nParams = $i18nParams;
 

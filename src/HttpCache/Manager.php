@@ -37,7 +37,7 @@ class Manager
         $this->fosHttpCacheManager = $fosHttpCacheManager;
     }
 
-    public function forcePurgeAll()
+    public function forcePurgeAll(): void
     {
         $cacheDir = $this->cacheDir . \DIRECTORY_SEPARATOR . 'http_cache';
         if ($this->filesystem->exists($cacheDir) && is_dir($cacheDir)) {

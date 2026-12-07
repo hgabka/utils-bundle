@@ -15,7 +15,7 @@ class AclChangesetRepository extends EntityRepository
      *
      * @return null|AclChangeset
      */
-    public function findRunningChangeset()
+    public function findRunningChangeset(): mixed
     {
         $qb = $this->createQueryBuilder('ac')
             ->select('ac')
@@ -32,7 +32,7 @@ class AclChangesetRepository extends EntityRepository
      *
      * @return null|AclChangeset
      */
-    public function findNewChangeset()
+    public function findNewChangeset(): mixed
     {
         $qb = $this->createQueryBuilder('ac')
             ->select('ac')
@@ -49,7 +49,7 @@ class AclChangesetRepository extends EntityRepository
      *
      * @return bool
      */
-    public function hasPendingChangesets()
+    public function hasPendingChangesets(): bool
     {
         $qb = $this->createQueryBuilder('ac')
             ->select('count(ac)')

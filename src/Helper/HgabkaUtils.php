@@ -83,7 +83,7 @@ class HgabkaUtils
     /**
      * @param string $adminLocale
      */
-    public function setAdminLocale($adminLocale)
+    public function setAdminLocale($adminLocale): void
     {
         if (\in_array($adminLocale, $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
             $this->container->get('session')->set('hgabka_utils.admin_locale', $adminLocale);
@@ -146,7 +146,10 @@ class HgabkaUtils
         return $slugifier->slugify($text, $default, $replace, $delimiter);
     }
 
-    public function entityToArray($entity, $maxLevel = 2, $currentLevel = 0)
+    /**
+     * @return mixed[]
+     */
+    public function entityToArray($entity, $maxLevel = 2, $currentLevel = 0): array
     {
         if ($currentLevel > $maxLevel || empty($entity)) {
             return [];
@@ -238,7 +241,7 @@ class HgabkaUtils
      *
      * @return string underscored string
      */
-    public function underscore($camel_cased_word)
+    public function underscore($camel_cased_word): string
     {
         $tmp = $camel_cased_word;
         $tmp = str_replace('::', '/', $tmp);
@@ -257,7 +260,7 @@ class HgabkaUtils
      *
      * @return string module name
      */
-    public function demodulize($class_name_in_module)
+    public function demodulize($class_name_in_module): ?string
     {
         return preg_replace('/^.*::/', '', $class_name_in_module);
     }
@@ -271,7 +274,7 @@ class HgabkaUtils
      *
      * @return strong Foreign key
      */
-    public function foreign_key($class_name, $separate_with_underscore = true)
+    public function foreign_key($class_name, $separate_with_underscore = true): string
     {
         return $this->underscore($this->demodulize($class_name)) . ($separate_with_underscore ? '_id' : 'id');
     }
@@ -308,7 +311,7 @@ class HgabkaUtils
      *
      * @return string human-readable string
      */
-    public function humanize($lower_case_and_underscored_word)
+    public function humanize($lower_case_and_underscored_word): string
     {
         if ('_id' === substr($lower_case_and_underscored_word, -3)) {
             $lower_case_and_underscored_word = substr($lower_case_and_underscored_word, 0, -3);
@@ -409,7 +412,7 @@ class HgabkaUtils
      *
      * @return string
      */
-    public function getPhpCli()
+    public function getPhpCli(): string
     {
         $path = getenv('PATH') ?: getenv('Path');
         $suffixes = \DIRECTORY_SEPARATOR === '\\' ? (getenv('PATHEXT') ? explode(\PATH_SEPARATOR, getenv('PATHEXT')) : ['.exe', '.bat', '.cmd', '.com']) : [''];
@@ -481,7 +484,7 @@ class HgabkaUtils
      *
      * @return bool true if $string is valid UTF-8 and false otherwise
      */
-    public function isUTF8($string)
+    public function isUTF8($string): bool
     {
         for ($idx = 0, $strlen = \strlen($string); $idx < $strlen; ++$idx) {
             $byte = \ord($string[$idx]);
@@ -646,7 +649,7 @@ class HgabkaUtils
      *
      * @return bool true, if the path is absolute, otherwise false
      */
-    public function isPathAbsolute($path)
+    public function isPathAbsolute($path): bool
     {
         if ('/' === $path[0] || '\\' === $path[0] ||
             (
@@ -666,7 +669,7 @@ class HgabkaUtils
      *
      * @param string $pattern an absolute filesystem pattern
      */
-    public function clearGlob($pattern)
+    public function clearGlob($pattern): void
     {
         if (false === $files = glob($pattern)) {
             return;
@@ -691,7 +694,7 @@ class HgabkaUtils
      *
      * @param string $directory an absolute filesystem path to a directory
      */
-    public function clearDirectory($directory)
+    public function clearDirectory($directory): void
     {
         if (!is_dir($directory)) {
             return;
@@ -732,7 +735,7 @@ class HgabkaUtils
      *
      * @return string a class or interface name, if one can be extracted, otherwise null
      */
-    public function extractClassName($filename)
+    public function extractClassName($filename): ?string
     {
         $retval = null;
 
@@ -749,7 +752,7 @@ class HgabkaUtils
         return $retval;
     }
 
-    public function isRomanNumber($roman)
+    public function isRomanNumber($roman): bool
     {
         return preg_match($this->roman_regex, $roman) > 0;
     }
@@ -782,7 +785,7 @@ class HgabkaUtils
         return $result;
     }
 
-    public function Int2Roman($integer)
+    public function Int2Roman($integer): string
     {
         $table = ['M' => 1000, 'CM' => 900, 'D' => 500, 'CD' => 400, 'C' => 100, 'XC' => 90, 'L' => 50, 'XL' => 40, 'X' => 10, 'IX' => 9, 'V' => 5, 'IV' => 4, 'I' => 1];
         $return = '';
@@ -800,12 +803,12 @@ class HgabkaUtils
         return $return;
     }
 
-    public function isSlug($slug)
+    public function isSlug($slug): bool
     {
         return preg_match('|^[a-zA-Z0-9_-]+$|', $slug) && \strlen($slug) >= 3;
     }
 
-    public function mbUcfirst($str, $encoding = 'UTF-8', $lower_str_end = false)
+    public function mbUcfirst($str, $encoding = 'UTF-8', $lower_str_end = false): string
     {
         $first_letter = mb_strtoupper(mb_substr($str, 0, 1, $encoding), $encoding);
         $str_end = '';
@@ -828,7 +831,7 @@ class HgabkaUtils
         return str_replace(["\r", "\n"], [], $string);
     }
 
-    public function num2text($nsz)
+    public function num2text($nsz): string
     {
         $hatv = [
             '',
@@ -890,7 +893,7 @@ class HgabkaUtils
         return ucfirst($ej . $tsz);
     }
 
-    public function getKozteruletJellegek()
+    public function getKozteruletJellegek(): array
     {
         return [
             'utca',
@@ -937,7 +940,7 @@ class HgabkaUtils
         ];
     }
 
-    public function removeAccents($text)
+    public function removeAccents($text): array|string
     {
         return str_replace(
             ['Á', 'É', 'Í', 'Ó', 'Ö', 'Ő', 'Ú', 'Ü', 'Ű', 'á', 'é', 'í', 'ó', 'ö', 'ő', 'ú', 'ü', 'ű'],
@@ -946,7 +949,7 @@ class HgabkaUtils
         );
     }
 
-    public function xmlEscape($string)
+    public function xmlEscape($string): array|string
     {
         return str_replace(['&', '<', '>', '\'', '"'], ['&amp;', '&lt;', '&gt;', '&apos;', '&quot;'], $string);
     }
@@ -1068,7 +1071,7 @@ class HgabkaUtils
      *
      * @return array
      */
-    public function replaceClass(array &$classes, $newClass)
+    public function replaceClass(array &$classes, $newClass): array
     {
         $sizes = [
             'xs',
@@ -1149,7 +1152,7 @@ class HgabkaUtils
      *
      * @return null|\DateTime
      */
-    public function createDateTime($date, $throwOnError = false)
+    public function createDateTime($date, $throwOnError = false): ?\DateTime
     {
         if (null !== $date && !($date instanceof \DateTime)) {
             try {
@@ -1180,7 +1183,7 @@ class HgabkaUtils
      *
      * @return array
      */
-    public function prefixArrayElements(array $choices, $prefix)
+    public function prefixArrayElements(array $choices, $prefix): array
     {
         $data = [];
         foreach ($choices as $choice) {
@@ -1190,7 +1193,7 @@ class HgabkaUtils
         return $data;
     }
 
-    public function htmlToText($html)
+    public function htmlToText($html): ?string
     {
         return preg_replace("/\n\s+/", "\n", rtrim(html_entity_decode(strip_tags($html))));
     }
@@ -1295,7 +1298,10 @@ class HgabkaUtils
         return $result;
     }
 
-    public function getTimezoneChoices($what = \DateTimeZone::ALL)
+    /**
+     * @return mixed[]
+     */
+    public function getTimezoneChoices($what = \DateTimeZone::ALL): array
     {
         $timezones = [];
         $zones = \DateTimeZone::listIdentifiers($what);
@@ -1306,7 +1312,10 @@ class HgabkaUtils
         return $timezones;
     }
 
-    public function getTimezones($what = \DateTimeZone::ALL)
+    /**
+     * @return mixed[]
+     */
+    public function getTimezones($what = \DateTimeZone::ALL): array
     {
         $timezones = [];
         $zones = \DateTimeZone::listIdentifiers($what);
@@ -1317,7 +1326,7 @@ class HgabkaUtils
         return $timezones;
     }
 
-    public function getGroupedTimezoneChoices()
+    public function getGroupedTimezoneChoices(): array
     {
         $regions = [
             'Africa' => \DateTimeZone::AFRICA,
@@ -1442,7 +1451,7 @@ class HgabkaUtils
         return $context->getHost() . ':' . $port;
     }
 
-    public function getIntlLocale($culture, $locale = null)
+    public function getIntlLocale($culture, $locale = null): string|false
     {
         $locale = $this->getCurrentLocale($locale);
 
@@ -1555,7 +1564,7 @@ class HgabkaUtils
         return $response;
     }
 
-    public function convertHtml(string $html, array $options = [])
+    public function convertHtml(string $html, array $options = []): ?string
     {
         $defaultOptions = ['width' => 0];
 

@@ -19,7 +19,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
     /**
      * @return AdminPanelActionInterface[]
      */
-    public function getAdminPanelActions()
+    public function getAdminPanelActions(): array
     {
         return [
             $this->getLanguageChooserAction(),
@@ -28,7 +28,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
         ];
     }
 
-    protected function getLanguageChooserAction()
+    protected function getLanguageChooserAction(): \Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanelAction
     {
         return new AdminPanelAction(
             [],
@@ -38,7 +38,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
         );
     }
 
-    protected function getChangePasswordAction()
+    protected function getChangePasswordAction(): \Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanelAction
     {
         $user = $this->tokenStorage->getToken()->getUser();
 
@@ -52,7 +52,7 @@ class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
         );
     }
 
-    protected function getLogoutAction()
+    protected function getLogoutAction(): \Hgabka\UtilsBundle\Helper\AdminPanel\AdminPanelAction
     {
         return new AdminPanelAction(
             [

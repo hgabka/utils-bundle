@@ -31,7 +31,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function createUser()
+    public function createUser(): object
     {
         $class = $this->getClass();
         $user = new $class();
@@ -81,7 +81,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function updatePassword(UserInterface $user)
+    public function updatePassword(UserInterface $user): void
     {
         $this->passwordUpdater->hashPassword($user);
     }
@@ -89,7 +89,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function deleteUser(UserInterface $user)
+    public function deleteUser(UserInterface $user): void
     {
         $this->entityManager->remove($user);
         $this->entityManager->flush();
@@ -111,7 +111,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserBy(array $criteria)
+    public function findUserBy(array $criteria): ?object
     {
         return $this->getRepository()->findOneBy($criteria);
     }
@@ -119,7 +119,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUsers()
+    public function findUsers(): array
     {
         return $this->getRepository()->findAll();
     }
@@ -127,7 +127,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function reloadUser(UserInterface $user)
+    public function reloadUser(UserInterface $user): void
     {
         $this->entityManager->refresh($user);
     }
@@ -135,7 +135,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function updateUser(UserInterface $user, $andFlush = true)
+    public function updateUser(UserInterface $user, $andFlush = true): void
     {
         $this->updatePassword($user);
 
@@ -156,7 +156,7 @@ class UserManager implements UserManagerInterface
     /**
      * @return ObjectRepository
      */
-    protected function getRepository()
+    protected function getRepository(): \Doctrine\ORM\EntityRepository
     {
         return $this->entityManager->getRepository($this->getClass());
     }

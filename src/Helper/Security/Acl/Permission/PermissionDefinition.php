@@ -45,7 +45,7 @@ class PermissionDefinition
      *
      * @param string $alias
      */
-    public function setAlias($alias)
+    public function setAlias($alias): void
     {
         $this->alias = $alias;
     }
@@ -65,7 +65,7 @@ class PermissionDefinition
      *
      * @param string $entity
      */
-    public function setEntity($entity)
+    public function setEntity($entity): void
     {
         $this->entity = $entity;
     }
@@ -85,7 +85,7 @@ class PermissionDefinition
      *
      * @throws InvalidArgumentException
      */
-    public function setPermissions(array $permissions)
+    public function setPermissions(array $permissions): void
     {
         if (!\is_array($permissions) || empty($permissions)) {
             throw new InvalidArgumentException('You have to provide at least one permission!');

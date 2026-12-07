@@ -33,7 +33,7 @@ class FilterBuilder
      *
      * @return FilterBuilder
      */
-    public function add($columnName, ?FilterTypeInterface $type = null, $filterName = null, array $options = [])
+    public function add($columnName, ?FilterTypeInterface $type = null, $filterName = null, array $options = []): static
     {
         $this->filterDefinitions[$columnName] = [
             'type' => $type,
@@ -63,7 +63,7 @@ class FilterBuilder
      *
      * @return FilterBuilder
      */
-    public function remove($columnName)
+    public function remove($columnName): static
     {
         if (isset($this->filterDefinitions[$columnName])) {
             unset($this->filterDefinitions[$columnName]);
@@ -77,7 +77,7 @@ class FilterBuilder
      *
      * @return bool
      */
-    public function has($columnName)
+    public function has($columnName): bool
     {
         return isset($this->filterDefinitions[$columnName]);
     }
@@ -90,7 +90,7 @@ class FilterBuilder
         return $this->filterDefinitions;
     }
 
-    public function bindRequest(Request $request, array $defaults = [])
+    public function bindRequest(Request $request, array $defaults = []): void
     {
         $filterBuilderName = 'filter_' . \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, '_route');
         $this->currentParameters = $request->query->all();

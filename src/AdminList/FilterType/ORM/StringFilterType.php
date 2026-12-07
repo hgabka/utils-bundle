@@ -14,7 +14,7 @@ class StringFilterType extends AbstractORMFilterType
      * @param array   &$data    The data
      * @param string  $uniqueId The unique identifier
      */
-    public function bindRequest(Request $request, array &$data, $uniqueId)
+    public function bindRequest(Request $request, array &$data, $uniqueId): void
     {
         $data['comparator'] = $request->query->get('filter_comparator_' . $uniqueId);
         $data['value'] = $request->query->get('filter_value_' . $uniqueId);
@@ -24,7 +24,7 @@ class StringFilterType extends AbstractORMFilterType
      * @param array  $data     The data
      * @param string $uniqueId The unique identifier
      */
-    public function apply(array $data, $uniqueId)
+    public function apply(array $data, $uniqueId): void
     {
         if (isset($data['value']) && isset($data['comparator'])) {
             $colName = false === stripos($this->columnName, '.') ? $this->getAlias() . $this->columnName : $this->columnName;
@@ -66,7 +66,7 @@ class StringFilterType extends AbstractORMFilterType
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return '@HgabkaUtils/FilterType/stringFilter.html.twig';
     }

@@ -87,7 +87,7 @@ class CsvWriter implements TypedWriterInterface
     /**
      * {@inheritdoc}
      */
-    final public function getDefaultMimeType()
+    final public function getDefaultMimeType(): string
     {
         return 'text/csv';
     }
@@ -95,7 +95,7 @@ class CsvWriter implements TypedWriterInterface
     /**
      * {@inheritdoc}
      */
-    final public function getFormat()
+    final public function getFormat(): string
     {
         return 'csv';
     }
@@ -103,7 +103,7 @@ class CsvWriter implements TypedWriterInterface
     /**
      * {@inheritdoc}
      */
-    public function open()
+    public function open(): void
     {
         $this->file = fopen($this->filename, 'w', false);
         if ("\n" !== $this->terminate) {
@@ -118,7 +118,7 @@ class CsvWriter implements TypedWriterInterface
     /**
      * {@inheritdoc}
      */
-    public function close()
+    public function close(): void
     {
         fclose($this->file);
     }
@@ -126,7 +126,7 @@ class CsvWriter implements TypedWriterInterface
     /**
      * {@inheritdoc}
      */
-    public function write(array $data)
+    public function write(array $data): void
     {
         if (0 === $this->position && $this->showHeaders) {
             $this->addHeaders($data);

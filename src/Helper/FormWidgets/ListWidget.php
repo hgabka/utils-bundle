@@ -37,14 +37,14 @@ class ListWidget extends FormWidget
     /**
      * @param FormBuilderInterface $builder The form builder
      */
-    public function buildForm(FormBuilderInterface $builder)
+    public function buildForm(FormBuilderInterface $builder): void
     {
         foreach ($this->widgets as $widget) {
             $widget->buildForm($builder);
         }
     }
 
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         foreach ($this->widgets as $widget) {
             $widget->bindRequest($request);
@@ -54,7 +54,7 @@ class ListWidget extends FormWidget
     /**
      * @param EntityManager $em The entity manager
      */
-    public function persist(EntityManager $em)
+    public function persist(EntityManager $em): void
     {
         foreach ($this->widgets as $widget) {
             $widget->persist($em);
@@ -78,7 +78,7 @@ class ListWidget extends FormWidget
     /**
      * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return '@HgabkaUtils/FormWidgets/ListWidget/widget.html.twig';
     }
@@ -86,7 +86,7 @@ class ListWidget extends FormWidget
     /**
      * @return array
      */
-    public function getExtraParams(Request $request)
+    public function getExtraParams(Request $request): array
     {
         $params = [];
         foreach ($this->widgets as $widget) {

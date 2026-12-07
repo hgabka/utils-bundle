@@ -17,7 +17,7 @@ class TopMenuItem extends MenuItem
      *
      * @return TopMenuItem
      */
-    public function setAppearInSidebar($appearInSidebar)
+    public function setAppearInSidebar($appearInSidebar): static
     {
         $this->appearInSidebar = $appearInSidebar;
 

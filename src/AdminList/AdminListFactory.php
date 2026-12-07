@@ -15,7 +15,7 @@ class AdminListFactory
      *
      * @return AdminList
      */
-    public function createList(AdminListConfiguratorInterface $configurator)
+    public function createList(AdminListConfiguratorInterface $configurator): \Hgabka\UtilsBundle\AdminList\AdminList
     {
         return new AdminList($configurator);
     }
@@ -25,7 +25,7 @@ class AdminListFactory
      *
      * @return ExportList
      */
-    public function createExportList(ExportListConfiguratorInterface $configurator)
+    public function createExportList(ExportListConfiguratorInterface $configurator): \Hgabka\UtilsBundle\AdminList\ExportList
     {
         return new ExportList($configurator);
     }

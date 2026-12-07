@@ -19,7 +19,7 @@ class PasswordUpdater implements PasswordUpdaterInterface
         $this->hasherFactory = $hasherFactory;
     }
 
-    public function hashPassword(UserInterface $user)
+    public function hashPassword(UserInterface $user): void
     {
         $plainPassword = $user->getPlainPassword();
 

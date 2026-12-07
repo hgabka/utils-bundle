@@ -42,7 +42,7 @@ class Filter
         $this->uniqueId = $uniqueId;
     }
 
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         // @var FilterTypeInterface $type
         $type = $this->filterDefinition['type'];
@@ -84,7 +84,7 @@ class Filter
     /**
      * Apply the filter.
      */
-    public function apply()
+    public function apply(): void
     {
         $this->getType()->apply($this->getData(), $this->getUniqueId());
     }

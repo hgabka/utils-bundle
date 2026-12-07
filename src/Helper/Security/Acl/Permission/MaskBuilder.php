@@ -35,7 +35,7 @@ class MaskBuilder extends AbstractMaskBuilder
      *
      * @return string
      */
-    public function getPattern()
+    public function getPattern(): string
     {
         $pattern = self::ALL_OFF;
         $length = \strlen($pattern);
@@ -64,7 +64,7 @@ class MaskBuilder extends AbstractMaskBuilder
      *
      * @return string
      */
-    public static function getCode($mask)
+    public static function getCode($mask): mixed
     {
         if (!\is_int($mask)) {
             throw new InvalidArgumentException('$mask must be an integer.');
@@ -97,7 +97,7 @@ class MaskBuilder extends AbstractMaskBuilder
      *
      * @return bool
      */
-    public function has($mask)
+    public function has($mask): bool
     {
         if (\is_string($mask) && \defined($name = 'static::MASK_' . strtoupper($mask))) {
             $mask = \constant($name);

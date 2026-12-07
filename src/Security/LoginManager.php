@@ -35,7 +35,7 @@ class LoginManager
         return $this->firewallMap->getFirewallConfig($request);
     }
 
-    public function loginUser(UserInterface $user, string $firewallName)
+    public function loginUser(UserInterface $user, string $firewallName): void
     {
         $currentFirewallName = $this->getFirewallConfig()?->getName();
         $token = new UsernamePasswordToken($user, $firewallName, $user->getRoles());

@@ -374,7 +374,7 @@ class Words_en_GB extends Words
      *
      * @since  Numbers_Words 0.13.1
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true)
+    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {

@@ -114,7 +114,7 @@ class PermissionAdmin
      * @param AbstractEntity         $resource      The object which has the permissions
      * @param PermissionMapInterface $permissionMap The permission map to use
      */
-    public function initialize(EntityInterface $resource, PermissionMapInterface $permissionMap)
+    public function initialize(EntityInterface $resource, PermissionMapInterface $permissionMap): void
     {
         $this->resource = $resource;
         $this->permissionMap = $permissionMap;
@@ -173,7 +173,7 @@ class PermissionAdmin
      *
      * @return Role[]
      */
-    public function getAllRoles()
+    public function getAllRoles(): array
     {
         return $this->em->getRepository(Role::class)->findAll();
     }
@@ -183,7 +183,7 @@ class PermissionAdmin
      *
      * @return Role[]
      */
-    public function getManageableRolesForPages()
+    public function getManageableRolesForPages(): mixed
     {
         $rolesQb = $this->em->getRepository(Role::class)->createQueryBuilder('r');
 
@@ -201,7 +201,7 @@ class PermissionAdmin
      *
      * @return array
      */
-    public function getPossiblePermissions()
+    public function getPossiblePermissions(): array
     {
         return $this->permissionMap->getPossiblePermissions();
     }
@@ -211,7 +211,7 @@ class PermissionAdmin
      *
      * @return bool
      */
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): bool
     {
         $changes = $request->request->all('permission-hidden-fields');
 
@@ -247,7 +247,7 @@ class PermissionAdmin
      *
      * @return AclChangeset
      */
-    public function createAclChangeSet($entity, $changes, UserInterface $user)
+    public function createAclChangeSet($entity, $changes, UserInterface $user): \Hgabka\UtilsBundle\Entity\AclChangeset
     {
         $aclChangeset = new AclChangeset();
         $aclChangeset->setRef($entity);
@@ -267,7 +267,7 @@ class PermissionAdmin
      * @param array          $changeset The changeset
      * @param bool           $recursive The recursive
      */
-    public function applyAclChangeset(EntityInterface $entity, $changeset, $recursive = true)
+    public function applyAclChangeset(EntityInterface $entity, $changeset, $recursive = true): void
     {
         if ($recursive) {
             if (!method_exists($entity, 'getChildren')) {

@@ -28,7 +28,7 @@ class MappingListener
     /**
      * Called when class meta data is fetched.
      */
-    public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs)
+    public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
     {
         $classMetadata = $eventArgs->getClassMetadata();
         $entityName = (string) ($classMetadata->getName());

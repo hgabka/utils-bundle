@@ -40,7 +40,7 @@ class UpdateAclCommand extends Command
         parent::__construct();
     }
 
-    public function setAclProvider(AclProviderInterface $provider)
+    public function setAclProvider(AclProviderInterface $provider): void
     {
         $this->aclProvider = $provider;
     }
@@ -50,7 +50,7 @@ class UpdateAclCommand extends Command
      *
      * @return InitAclCommand
      */
-    public function setOiaStrategy($oiaStrategy)
+    public function setOiaStrategy($oiaStrategy): static
     {
         $this->oiaStrategy = $oiaStrategy;
 

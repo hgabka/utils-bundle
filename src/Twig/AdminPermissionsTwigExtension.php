@@ -34,7 +34,7 @@ class AdminPermissionsTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function renderWidget(Environment $env, PermissionAdmin $permissionAdmin, FormView $form, array $parameters = [])
+    public function renderWidget(Environment $env, PermissionAdmin $permissionAdmin, FormView $form, array $parameters = []): string
     {
         $template = $env->load('@HgabkaUtils/PermissionsAdminTwigExtension/widget.html.twig');
 

@@ -32,7 +32,7 @@ class XmlWriter implements TypedWriterInterface
     /**
      * {@inheritdoc}
      */
-    final public function getDefaultMimeType()
+    final public function getDefaultMimeType(): string
     {
         return 'application/xml';
     }
@@ -40,17 +40,17 @@ class XmlWriter implements TypedWriterInterface
     /**
      * {@inheritdoc}
      */
-    final public function getFormat()
+    final public function getFormat(): string
     {
         return 'xml';
     }
 
-    public function open()
+    public function open(): void
     {
         $this->xml = new SimpleXmlElementExtended('<?xml version="1.0" encoding="utf-8" ?><' . $this->rootTag . ' />');
     }
 
-    public function write(array $data)
+    public function write(array $data): void
     {
         /** @var SimpleXmlElementExtended $product */
         $root = $this->xml->addChild($this->rowTag);
@@ -67,7 +67,7 @@ class XmlWriter implements TypedWriterInterface
         }
     }
 
-    public function close()
+    public function close(): void
     {
         $this->xml->asXML($this->filename);
     }

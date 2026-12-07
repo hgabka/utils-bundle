@@ -31,7 +31,7 @@ class TabsTwigExtension extends AbstractExtension
      *
      * @return string
      */
-    public function renderWidget(Environment $env, TabPane $tabPane, array $options = [], string $template = '@HgabkaUtils/TabsTwigExtension/widget.html.twig')
+    public function renderWidget(Environment $env, TabPane $tabPane, array $options = [], string $template = '@HgabkaUtils/TabsTwigExtension/widget.html.twig'): string
     {
         $template = $env->load($template);
 

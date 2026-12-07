@@ -17,7 +17,7 @@ class NumberToText
         return $nw->toWords($num, $lang);
     }
 
-    public function convertEuro($num, $lang)
+    public function convertEuro($num, $lang): string
     {
         $minus = '-' === $num[0];
 

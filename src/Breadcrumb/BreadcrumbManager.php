@@ -181,7 +181,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      *
      * @return string
      */
-    public function getPredefinedLabel($route)
+    public function getPredefinedLabel($route): string
     {
         $map = [
         ];
@@ -206,7 +206,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
         return \count($bc) === ($this->addHomepage ? 0 : 1);
     }
 
-    protected function getUser()
+    protected function getUser(): ?\Symfony\Component\Security\Core\User\UserInterface
     {
         $user = $this->security->getUser();
 

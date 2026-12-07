@@ -38,7 +38,7 @@ class DriveDownloader
         $this->clientSecret = $clientSecret;
     }
 
-    public function createDownloadContent($fileId, $token, $forcedFileName = null)
+    public function createDownloadContent($fileId, $token, $forcedFileName = null): array
     {
         $client = new Client();
         $client->setDeveloperKey($this->apiKey);
@@ -123,7 +123,7 @@ class DriveDownloader
         return $response;
     }
 
-    protected function guessDataFromExportLinks($service, $fileId, $exportLinks)
+    protected function guessDataFromExportLinks($service, $fileId, $exportLinks): ?array
     {
         foreach (
             [

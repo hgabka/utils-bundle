@@ -262,7 +262,7 @@ class HtmlToText
      * @param mixed $html
      * @param mixed $from_file
      */
-    public function set_html(mixed $html, bool $from_file = false)
+    public function set_html(mixed $html, bool $from_file = false): self
     {
         if ($from_file) {
             throw new \InvalidArgumentException('Argument from_file no longer supported');
@@ -276,7 +276,7 @@ class HtmlToText
      *
      * @return string Plain text
      */
-    public function getText()
+    public function getText(): ?string
     {
         if (!$this->converted) {
             $this->convert();
@@ -296,7 +296,7 @@ class HtmlToText
     /**
      * @deprecated
      */
-    public function print_text()
+    public function print_text(): void
     {
         echo $this->getText();
     }
@@ -314,7 +314,7 @@ class HtmlToText
      *
      * @param string $baseurl
      */
-    public function setBaseUrl($baseurl)
+    public function setBaseUrl($baseurl): void
     {
         $this->baseurl = $baseurl;
     }
@@ -596,7 +596,7 @@ class HtmlToText
      *
      * @return string
      */
-    protected function pregPreCallback(/** @noinspection PhpUnusedParameterInspection */ $matches)
+    protected function pregPreCallback(/** @noinspection PhpUnusedParameterInspection */ $matches): string
     {
         return $this->preContent;
     }

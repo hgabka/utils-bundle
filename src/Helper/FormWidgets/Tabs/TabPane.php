@@ -82,7 +82,7 @@ class TabPane
         return $this->form;
     }
 
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         $this->form->handleRequest($request);
 
@@ -94,7 +94,7 @@ class TabPane
     /**
      * @param EntityManager $em The entity manager
      */
-    public function persist(EntityManager $em)
+    public function persist(EntityManager $em): void
     {
         foreach ($this->tabs as $tab) {
             $tab->persist($em);
@@ -107,7 +107,7 @@ class TabPane
      *
      * @return TabPane
      */
-    public function addTab(TabInterface $tab, $position = null)
+    public function addTab(TabInterface $tab, $position = null): static
     {
         $identifier = $tab->getIdentifier();
         if (!$identifier || empty($identifier)) {
@@ -126,7 +126,7 @@ class TabPane
     /**
      * @return TabPane
      */
-    public function removeTab(TabInterface $tab)
+    public function removeTab(TabInterface $tab): static
     {
         if (\in_array($tab, $this->tabs, true)) {
             unset($this->tabs[array_search($tab, $this->tabs, true)]);
@@ -141,7 +141,7 @@ class TabPane
      *
      * @return TabPane
      */
-    public function removeTabByTitle($title)
+    public function removeTabByTitle($title): static
     {
         foreach ($this->tabs as $key => $tab) {
             if ($tab->getTitle() === $title) {
@@ -160,7 +160,7 @@ class TabPane
      *
      * @return TabPane
      */
-    public function removeTabByPosition($position)
+    public function removeTabByPosition($position): static
     {
         if (is_numeric($position) && $position < \count($this->tabs)) {
             array_splice($this->tabs, $position, 1);
@@ -246,7 +246,7 @@ class TabPane
     /**
      * @return array
      */
-    public function getExtraParams(Request $request)
+    public function getExtraParams(Request $request): array
     {
         $extraParams = [];
         foreach ($this->getTabs() as $tab) {
@@ -267,7 +267,7 @@ class TabPane
     /**
      * Reset the indexes of the tabs.
      */
-    private function reindexTabs()
+    private function reindexTabs(): void
     {
         $this->tabs = array_values($this->tabs);
     }

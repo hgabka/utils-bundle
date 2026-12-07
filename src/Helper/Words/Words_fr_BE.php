@@ -275,7 +275,7 @@ class Words_fr_BE extends Words
      *
      * @author Kouber Saparev <kouber@php.net>
      */
-    public function _showDigitsGroup($num, $last = false)
+    public function _showDigitsGroup($num, $last = false): string
     {
         $ret = '';
 

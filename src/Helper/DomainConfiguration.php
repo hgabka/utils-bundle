@@ -53,7 +53,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @return array
      */
-    public function getHosts()
+    public function getHosts(): array
     {
         return [$this->getHost()];
     }
@@ -99,7 +99,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @return bool
      */
-    public function isMultiDomainHost()
+    public function isMultiDomainHost(): bool
     {
         return false;
     }
@@ -107,7 +107,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @param null|string $host
      */
-    public function getRootNode($host = null)
+    public function getRootNode($host = null): null
     {
         return null;
     }
@@ -115,7 +115,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @return array
      */
-    public function getExtraData()
+    public function getExtraData(): array
     {
         return [];
     }
@@ -123,7 +123,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @return array
      */
-    public function getLocalesExtraData()
+    public function getLocalesExtraData(): array
     {
         return [];
     }
@@ -131,7 +131,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @return array
      */
-    public function getFullHostConfig()
+    public function getFullHostConfig(): array
     {
         return [];
     }
@@ -139,7 +139,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @param null|string $host
      */
-    public function getFullHost($host = null)
+    public function getFullHost($host = null): null
     {
         return null;
     }
@@ -147,12 +147,12 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @param int $id
      */
-    public function getFullHostById($id)
+    public function getFullHostById($id): null
     {
         return null;
     }
 
-    public function getHostSwitched()
+    public function getHostSwitched(): null
     {
         return null;
     }
@@ -160,7 +160,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @param null|string $host
      */
-    public function getHostBaseUrl($host = null)
+    public function getHostBaseUrl($host = null): null
     {
         return null;
     }
@@ -168,7 +168,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @return null|\Symfony\Component\HttpFoundation\Request
      */
-    protected function getMasterRequest()
+    protected function getMasterRequest(): ?\Symfony\Component\HttpFoundation\Request
     {
         /** @var RequestStack $requestStack */
         $requestStack = $this->container->get('request_stack');

@@ -20,7 +20,7 @@ class ExportList implements ExportableInterface
         $this->configurator->buildIterator();
     }
 
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         $this->configurator->bindRequest($request);
     }

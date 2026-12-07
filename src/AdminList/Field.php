@@ -93,7 +93,7 @@ class Field
     /**
      * @return bool
      */
-    public function hasAlias()
+    public function hasAlias(): bool
     {
         if (null === $this->alias) {
             return false;

@@ -57,7 +57,7 @@ class AdaptSimpleFormEvent extends Event
         return $this->tabPane;
     }
 
-    public function setTabPane(TabPane $tabPane)
+    public function setTabPane(TabPane $tabPane): void
     {
         $this->tabPane = $tabPane;
     }
@@ -70,7 +70,7 @@ class AdaptSimpleFormEvent extends Event
         return $this->request;
     }
 
-    public function setRequest(Request $request)
+    public function setRequest(Request $request): void
     {
         $this->request = $request;
     }
@@ -86,7 +86,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @param string $type
      */
-    public function setFormType($type)
+    public function setFormType($type): void
     {
         $this->formType = $type;
     }
@@ -102,7 +102,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @param $data
      */
-    public function setData($data)
+    public function setData($data): void
     {
         $this->data = $data;
     }
@@ -118,7 +118,7 @@ class AdaptSimpleFormEvent extends Event
     /**
      * @param $options
      */
-    public function setOptions($options)
+    public function setOptions($options): void
     {
         $this->options = $options;
     }

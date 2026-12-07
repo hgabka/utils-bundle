@@ -49,7 +49,7 @@ class AdminList
         return $this->configurator->getFilterBuilder();
     }
 
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         $this->configurator->bindRequest($request);
     }
@@ -101,7 +101,7 @@ class AdminList
      *
      * @return bool
      */
-    public function hasSort($columnName = null)
+    public function hasSort($columnName = null): bool
     {
         if (null === $columnName) {
             return \count($this->configurator->getSortFields()) > 0;

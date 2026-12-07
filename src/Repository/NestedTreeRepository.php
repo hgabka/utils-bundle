@@ -41,7 +41,7 @@ class NestedTreeRepository extends BaseTreeRepository
         }
     }
 
-    public function delete(NestedTreeEntityInterface $object)
+    public function delete(NestedTreeEntityInterface $object): void
     {
         $em = $this->getEntityManager();
 
@@ -171,7 +171,7 @@ class NestedTreeRepository extends BaseTreeRepository
     /**
      * @param $parent
      */
-    private function persistInOrderedTree(NestedTreeEntityInterface $object, $parent)
+    private function persistInOrderedTree(NestedTreeEntityInterface $object, $parent): void
     {
         // Find where to insert the new item
         $children = $parent->getChildren(true);
@@ -183,7 +183,7 @@ class NestedTreeRepository extends BaseTreeRepository
         }
     }
 
-    private function deleteChildren(NestedTreeEntityInterface $object)
+    private function deleteChildren(NestedTreeEntityInterface $object): void
     {
         $em = $this->getEntityManager();
 

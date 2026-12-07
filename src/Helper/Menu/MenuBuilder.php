@@ -50,7 +50,7 @@ class MenuBuilder
      *
      * @param mixed $priority
      */
-    public function addAdaptMenu(MenuAdaptorInterface $adaptor, $priority = 0)
+    public function addAdaptMenu(MenuAdaptorInterface $adaptor, $priority = 0): void
     {
         $this->adaptors[$priority][] = $adaptor;
         unset($this->sorted);
@@ -91,7 +91,7 @@ class MenuBuilder
      *
      * @return MenuItem[]
      */
-    public function getBreadCrumb()
+    public function getBreadCrumb(): array
     {
         $result = [];
         $current = $this->getCurrent();
@@ -108,7 +108,7 @@ class MenuBuilder
      *
      * @return null|TopMenuItem
      */
-    public function getLowestTopChild()
+    public function getLowestTopChild(): ?\Hgabka\UtilsBundle\Helper\Menu\TopMenuItem
     {
         $current = $this->getCurrent();
         while (null !== $current) {
@@ -174,7 +174,7 @@ class MenuBuilder
     /**
      * Sorts the internal list of adaptors by priority.
      */
-    private function sortAdaptors()
+    private function sortAdaptors(): void
     {
         $this->sorted = [];
 

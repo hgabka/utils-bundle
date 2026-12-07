@@ -152,7 +152,7 @@ class Words_tr extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords($num, $power = 0)
+    public function _toWords($num, $power = 0): ?string
     {
         // The return string;
         $ret = '';
@@ -304,7 +304,7 @@ class Words_tr extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true)
+    public function toCurrencyWords($int_curr, $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {

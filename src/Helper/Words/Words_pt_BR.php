@@ -290,7 +290,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.15.1
      */
-    public function _parseChunk($chunk)
+    public function _parseChunk($chunk): array
     {
         // Base Case
         if (!$chunk) {
@@ -327,7 +327,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.15.1
      */
-    public function _mustSeparate($chunks)
+    public function _mustSeparate($chunks): bool
     {
         $chunk = null;
 

@@ -32,7 +32,7 @@ class ClassLookup
      *
      * @return string
      */
-    public static function getClassName($reference)
+    public static function getClassName($reference): string
     {
         $reference = \is_string($reference) ? $reference : self::getClass($reference);
         $className = explode('\\', $reference);

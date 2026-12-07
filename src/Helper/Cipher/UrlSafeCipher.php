@@ -14,7 +14,7 @@ class UrlSafeCipher extends Cipher
      *
      * @return string
      */
-    public function encrypt($value)
+    public function encrypt($value): string
     {
         return bin2hex(parent::encrypt($value));
     }
@@ -39,7 +39,7 @@ class UrlSafeCipher extends Cipher
      *
      * @return string
      */
-    public function hex2bin($hexString)
+    public function hex2bin($hexString): string
     {
         $pos = 0;
         $result = '';

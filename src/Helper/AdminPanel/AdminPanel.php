@@ -24,7 +24,7 @@ class AdminPanel
      *
      * @param mixed $priority
      */
-    public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, $priority = 0)
+    public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, $priority = 0): void
     {
         $this->adaptors[$priority][] = $adaptor;
         unset($this->sorted);
@@ -63,7 +63,7 @@ class AdminPanel
     /**
      * Sorts the internal list of adaptors by priority.
      */
-    private function sortAdaptors()
+    private function sortAdaptors(): void
     {
         $this->sorted = [];
 

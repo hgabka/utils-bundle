@@ -36,7 +36,7 @@ class UserProcessor
     /**
      * @return array
      */
-    public function processRecord(array $record)
+    public function processRecord(array $record): array
     {
         if (null === $this->user) {
             // @var TokenStorageInterface $securityTokenStorage

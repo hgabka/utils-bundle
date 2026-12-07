@@ -15,7 +15,7 @@ class FormHelper
      *
      * @return bool
      */
-    public function hasRecursiveErrorMessages(FormView $formView)
+    public function hasRecursiveErrorMessages(FormView $formView): bool
     {
         $errors = $formView->vars['errors'];
 
@@ -46,7 +46,7 @@ class FormHelper
      *
      * @return array
      */
-    public function getRecursiveErrorMessages($formViews, array &$errors = [])
+    public function getRecursiveErrorMessages($formViews, array &$errors = []): array
     {
         if (\is_array($formViews)) {
             foreach ($formViews as $formView) {

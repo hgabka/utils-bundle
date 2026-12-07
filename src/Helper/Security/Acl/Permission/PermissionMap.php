@@ -74,7 +74,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      *
      * @return array
      */
-    public function getPossiblePermissions()
+    public function getPossiblePermissions(): array
     {
         return array_keys($this->map);
     }

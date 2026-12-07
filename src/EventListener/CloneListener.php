@@ -10,7 +10,7 @@ use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
  */
 class CloneListener
 {
-    public function onDeepCloneAndSave(DeepCloneAndSaveEvent $event)
+    public function onDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {
         $clonedEntity = $event->getClonedEntity();
 

@@ -23,7 +23,7 @@ class ObjectAutocompleteViewTransformer implements DataTransformerInterface
      *
      * @return mixed An array of entities
      */
-    public function transform($collection)
+    public function transform($collection): array
     {
         $result = [
                 'items' => [],
@@ -52,7 +52,7 @@ class ObjectAutocompleteViewTransformer implements DataTransformerInterface
      *
      * @return Collection A collection of entities
      */
-    public function reverseTransform($value)
+    public function reverseTransform($value): \Doctrine\Common\Collections\ArrayCollection
     {
         $collection = new ArrayCollection();
 

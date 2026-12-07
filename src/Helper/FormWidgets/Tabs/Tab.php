@@ -72,7 +72,7 @@ class Tab implements TabInterface
      *
      * @return TabInterface
      */
-    public function setTitle($title)
+    public function setTitle($title): static
     {
         $this->title = $title;
 
@@ -82,17 +82,17 @@ class Tab implements TabInterface
     /**
      * @param FormBuilderInterface $builder The form builder
      */
-    public function buildForm(FormBuilderInterface $builder)
+    public function buildForm(FormBuilderInterface $builder): void
     {
         $this->widget->buildForm($builder);
     }
 
-    public function bindRequest(Request $request)
+    public function bindRequest(Request $request): void
     {
         $this->widget->bindRequest($request);
     }
 
-    public function persist(EntityManager $em)
+    public function persist(EntityManager $em): void
     {
         $this->widget->persist($em);
     }
@@ -108,7 +108,7 @@ class Tab implements TabInterface
     /**
      * @param string $template
      */
-    public function setTemplate($template)
+    public function setTemplate($template): void
     {
         $this->template = $template;
     }
@@ -126,7 +126,7 @@ class Tab implements TabInterface
      *
      * @return TabInterface
      */
-    public function setIdentifier($identifier)
+    public function setIdentifier($identifier): static
     {
         $this->identifier = $identifier;
 

@@ -689,7 +689,7 @@ class BigInteger
      *
      * @internal Converts a base-2**26 number to base-2**8
      */
-    public function toHex($twos_compliment = false)
+    public function toHex($twos_compliment = false): string
     {
         return bin2hex($this->toBytes($twos_compliment));
     }
@@ -717,7 +717,7 @@ class BigInteger
      *
      * @internal Converts a base-2**26 number to base-2**2
      */
-    public function toBits($twos_compliment = false)
+    public function toBits($twos_compliment = false): string
     {
         $hex = $this->toHex($twos_compliment);
         $bits = '';
@@ -754,7 +754,7 @@ class BigInteger
      *
      * @internal Converts a base-2**26 number to base-10**7 (which is pretty much base-10)
      */
-    public function toString()
+    public function toString(): string
     {
         switch (MATH_BIGINTEGER_MODE) {
             case MATH_BIGINTEGER_MODE_GMP:
@@ -805,7 +805,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    public function copy()
+    public function copy(): self
     {
         $temp = new self();
         $temp->value = $this->value;
@@ -1049,7 +1049,7 @@ class BigInteger
      *
      * @internal This function is based off of {@link http://www.cacr.math.uwaterloo.ca/hac/about/chap14.pdf#page=9 HAC 14.20}.
      */
-    public function divide($y)
+    public function divide($y): array
     {
         switch (MATH_BIGINTEGER_MODE) {
             case MATH_BIGINTEGER_MODE_GMP:
@@ -1520,7 +1520,7 @@ class BigInteger
      *    {@link http://www.cacr.math.uwaterloo.ca/hac/about/chap14.pdf#page=19 HAC 14.61}.  As the text above 14.61 notes,
      *    the more traditional algorithim requires "relatively costly multiple-precision divisions".
      */
-    public function extendedGCD($n)
+    public function extendedGCD($n): array
     {
         switch (MATH_BIGINTEGER_MODE) {
             case MATH_BIGINTEGER_MODE_GMP:
@@ -1663,7 +1663,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    public function abs()
+    public function abs(): self
     {
         $temp = new self();
 
@@ -1726,7 +1726,7 @@ class BigInteger
      *
      * @see compare()
      */
-    public function equals($x)
+    public function equals($x): bool
     {
         switch (MATH_BIGINTEGER_MODE) {
             case MATH_BIGINTEGER_MODE_GMP:
@@ -1744,7 +1744,7 @@ class BigInteger
      *
      * @param int $bits
      */
-    public function setPrecision($bits)
+    public function setPrecision($bits): void
     {
         $this->precision = $bits;
         if (MATH_BIGINTEGER_MODE !== MATH_BIGINTEGER_MODE_BCMATH) {
@@ -2607,7 +2607,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _multiply($x_value, $x_negative, $y_value, $y_negative)
+    protected function _multiply($x_value, $x_negative, $y_value, $y_negative): array
     {
         // if ( $x_value == $y_value ) {
         //    return array(
@@ -2778,7 +2778,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _divide_digit($dividend, $divisor)
+    protected function _divide_digit($dividend, $divisor): array
     {
         $carry = 0;
         $result = [];
@@ -2806,7 +2806,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    protected function _slidingWindow($e, $n, $mode)
+    protected function _slidingWindow($e, $n, $mode): self
     {
         static $window_ranges = [7, 25, 81, 241, 673, 1793]; // from BigInteger.java's oddModPow function
         // static $window_ranges = array(0, 7, 36, 140, 450, 1303, 3529); // from MPM 7.3.1
@@ -3195,7 +3195,7 @@ class BigInteger
      *
      * @return array
      */
-    protected function _multiplyLower($x_value, $x_negative, $y_value, $y_negative, $stop)
+    protected function _multiplyLower($x_value, $x_negative, $y_value, $y_negative, $stop): array
     {
         $x_length = \count($x_value);
         $y_length = \count($y_value);
@@ -3411,7 +3411,7 @@ class BigInteger
      *
      * @return int
      */
-    protected function _modInverse67108864($x) // 2**26 == 67,108,864
+    protected function _modInverse67108864($x): int // 2**26 == 67,108,864
     {
         $x = -$x[0];
         $result = $x & 0x3; // x**-1 mod 2**2
@@ -3435,7 +3435,7 @@ class BigInteger
      *
      * @see compare()
      */
-    protected function _compare($x_value, $x_negative, $y_value, $y_negative)
+    protected function _compare($x_value, $x_negative, $y_value, $y_negative): int
     {
         if ($x_negative !== $y_negative) {
             return (!$x_negative && $y_negative) ? 1 : -1;
@@ -3470,7 +3470,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    protected function _random_number_helper($size)
+    protected function _random_number_helper($size): self
     {
         $crypt_random = \function_exists('crypt_random_string') || (!class_exists('Crypt_Random') && \function_exists('crypt_random_string'));
         if ($crypt_random) {
@@ -3709,7 +3709,7 @@ class BigInteger
      *
      * @return string
      */
-    protected function _base256_rshift(&$x, $shift)
+    protected function _base256_rshift(&$x, $shift): string
     {
         if (0 === $shift) {
             $x = ltrim($x, \chr(0));
@@ -3751,7 +3751,7 @@ class BigInteger
      *
      * @return string
      */
-    protected function _int2bytes($x)
+    protected function _int2bytes($x): string
     {
         return ltrim(pack('N', $x), \chr(0));
     }
@@ -3781,7 +3781,7 @@ class BigInteger
      *
      * @return string
      */
-    protected function _encodeASN1Length($length)
+    protected function _encodeASN1Length($length): string
     {
         if ($length <= 0x7F) {
             return \chr($length);

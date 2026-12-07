@@ -238,7 +238,7 @@ class Words_bg extends Words
      *
      * @see function _initDigits
      */
-    public function Numbers_Words_bg()
+    public function Numbers_Words_bg(): void
     {
         $this->_initDigits();
     }
@@ -249,7 +249,7 @@ class Words_bg extends Words
      *
      * @author Kouber Saparev <kouber@php.net>
      */
-    public function _initDigits()
+    public function _initDigits(): void
     {
         if (!$this->_digits_initialized) {
             for ($i = 3; $i <= 9; ++$i) {
@@ -312,7 +312,7 @@ class Words_bg extends Words
      *
      * @author Kouber Saparev <kouber@php.net>
      */
-    public function _showDigitsGroup($num, $gender = 0, $last = false)
+    public function _showDigitsGroup($num, $gender = 0, $last = false): string
     {
         /* A storage array for the return string.
              Positions 1, 3, 5 are intended for digit words

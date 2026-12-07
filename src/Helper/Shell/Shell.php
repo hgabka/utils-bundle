@@ -29,7 +29,7 @@ class Shell implements ShellInterface
      *
      * @return bool
      */
-    public function isRunning($pid)
+    public function isRunning($pid): bool
     {
         exec("ps $pid", $processState);
 
@@ -43,7 +43,7 @@ class Shell implements ShellInterface
      *
      * @return bool true when the process was successfully killed, false when the process wasn't running
      */
-    public function kill($pid)
+    public function kill($pid): bool
     {
         if ($this->isRunning($pid)) {
             exec("kill -KILL $pid");
