@@ -91,9 +91,9 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
     }
 
     /**
-     * @return Pagerfanta
+     * @return Pagerfanta|null
      */
-    public function getPagerfanta(): Pagerfanta
+    public function getPagerfanta(): ?Pagerfanta
     {
         if (null === $this->pagerfanta) {
             $adapter = new QueryAdapter($this->getQuery());

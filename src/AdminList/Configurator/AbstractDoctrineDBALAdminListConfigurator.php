@@ -82,9 +82,9 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     }
 
     /**
-     * @return Pagerfanta
+     * @return Pagerfanta|null
      */
-    public function getPagerfanta(): Pagerfanta
+    public function getPagerfanta(): ?Pagerfanta
     {
         if (null === $this->pagerfanta) {
             $adapter = new DoctrineDBALAdapter(

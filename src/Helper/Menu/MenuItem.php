@@ -98,9 +98,9 @@ class MenuItem
     /**
      * Get unique Id.
      *
-     * @return string
+     * @return string|null
      */
-    public function getUniqueId(): string
+    public function getUniqueId(): ?string
     {
         return $this->uniqueId;
     }
@@ -120,9 +120,9 @@ class MenuItem
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getLabel(): string
+    public function getLabel(): ?string
     {
         return $this->label;
     }
@@ -142,9 +142,9 @@ class MenuItem
     /**
      * Get role.
      *
-     * @return string
+     * @return string|null
      */
-    public function getRole(): string
+    public function getRole(): ?string
     {
         return $this->role;
     }
@@ -190,9 +190,9 @@ class MenuItem
     /**
      * Get route for menu item.
      *
-     * @return string
+     * @return string|null
      */
-    public function getRoute(): string
+    public function getRoute(): ?string
     {
         return $this->route;
     }
@@ -238,9 +238,9 @@ class MenuItem
     /**
      * Get children of current menu item.
      *
-     * @return MenuItem[]
+     * @return MenuItem[]|null
      */
-    public function getChildren(): array
+    public function getChildren(): ?array
     {
         if (null === $this->children) {
             $this->children = $this->menu->getChildren($this);

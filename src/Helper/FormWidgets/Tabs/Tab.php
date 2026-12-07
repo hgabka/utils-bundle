@@ -60,9 +60,9 @@ class Tab implements TabInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTitle(): string
+    public function getTitle(): ?string
     {
         return $this->title;
     }
@@ -114,9 +114,9 @@ class Tab implements TabInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTemplate(): string
+    public function getTemplate(): ?string
     {
         return $this->template;
     }
@@ -134,9 +134,9 @@ class Tab implements TabInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getIdentifier(): string
+    public function getIdentifier(): ?string
     {
         return $this->identifier;
     }
@@ -150,9 +150,9 @@ class Tab implements TabInterface
     }
 
     /**
-     * @return FormHelper
+     * @return FormHelper|null
      */
-    protected function getFormHelper(): FormHelper
+    protected function getFormHelper(): ?FormHelper
     {
         if (null === $this->formHelper) {
             $this->formHelper = new FormHelper();

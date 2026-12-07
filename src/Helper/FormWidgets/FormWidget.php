@@ -189,9 +189,9 @@ class FormWidget implements FormWidgetInterface
     }
 
     /**
-     * @return FormHelper
+     * @return FormHelper|null
      */
-    protected function getFormHelper(): FormHelper
+    protected function getFormHelper(): ?FormHelper
     {
         if (null === $this->formHelper) {
             $this->formHelper = new FormHelper();

@@ -61,9 +61,9 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @param mixed $item
      *
-     * @return string
+     * @return string|null
      */
-    public function getIconFor($item): string
+    public function getIconFor($item): ?string
     {
         return $this->icon;
     }
@@ -71,9 +71,9 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @param mixed $item
      *
-     * @return string
+     * @return string|null
      */
-    public function getLabelFor($item): string
+    public function getLabelFor($item): ?string
     {
         return $this->label;
     }

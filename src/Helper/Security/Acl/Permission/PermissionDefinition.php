@@ -53,9 +53,9 @@ class PermissionDefinition
     /**
      * Get alias.
      *
-     * @return string
+     * @return string|null
      */
-    public function getAlias(): string
+    public function getAlias(): ?string
     {
         return $this->alias;
     }
@@ -73,9 +73,9 @@ class PermissionDefinition
     /**
      * Get entity.
      *
-     * @return string
+     * @return string|null
      */
-    public function getEntity(): string
+    public function getEntity(): ?string
     {
         return $this->entity;
     }

@@ -124,9 +124,9 @@ class MenuBuilder
     /**
      * Get all top menu items.
      *
-     * @return MenuItem[]
+     * @return MenuItem[]|null
      */
-    public function getTopChildren(): array
+    public function getTopChildren(): ?array
     {
         if (null === $this->topMenuItems) {
             // @var $request Request

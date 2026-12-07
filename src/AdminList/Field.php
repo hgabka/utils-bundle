@@ -51,25 +51,25 @@ class Field
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getName(): string
+    public function getName(): ?string
     {
         return $this->name;
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getHeader(): string
+    public function getHeader(): ?string
     {
         return $this->header;
     }
 
     /**
-     * @return bool
+     * @return bool|null
      */
-    public function isSortable(): bool
+    public function isSortable(): ?bool
     {
         return $this->sort;
     }

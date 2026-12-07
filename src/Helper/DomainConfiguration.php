@@ -59,9 +59,9 @@ class DomainConfiguration implements DomainConfigurationInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getDefaultLocale(): string
+    public function getDefaultLocale(): ?string
     {
         return $this->defaultLocale;
     }
@@ -69,9 +69,9 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @param null|string $host
      *
-     * @return bool
+     * @return bool|null
      */
-    public function isMultiLanguage($host = null): bool
+    public function isMultiLanguage($host = null): ?bool
     {
         return $this->multiLanguage;
     }
@@ -79,9 +79,9 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @param null|string $host
      *
-     * @return array
+     * @return array|null
      */
-    public function getFrontendLocales($host = null): array
+    public function getFrontendLocales($host = null): ?array
     {
         return $this->requiredLocales;
     }
@@ -89,9 +89,9 @@ class DomainConfiguration implements DomainConfigurationInterface
     /**
      * @param null|string $host
      *
-     * @return array
+     * @return array|null
      */
-    public function getBackendLocales($host = null): array
+    public function getBackendLocales($host = null): ?array
     {
         return $this->requiredLocales;
     }

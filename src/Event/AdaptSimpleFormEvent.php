@@ -50,9 +50,9 @@ class AdaptSimpleFormEvent extends Event
     }
 
     /**
-     * @return TabPane
+     * @return TabPane|null
      */
-    public function getTabPane(): TabPane
+    public function getTabPane(): ?TabPane
     {
         return $this->tabPane;
     }
@@ -76,9 +76,9 @@ class AdaptSimpleFormEvent extends Event
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getFormType(): string
+    public function getFormType(): ?string
     {
         return $this->formType;
     }

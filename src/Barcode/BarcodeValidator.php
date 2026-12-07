@@ -81,12 +81,12 @@ class BarcodeValidator
         }
     }
 
-    public function getBarcode(): string
+    public function getBarcode(): ?string
     {
         return $this->barcode;
     }
 
-    public function getType(): string
+    public function getType(): ?string
     {
         return $this->type;
     }
@@ -96,7 +96,7 @@ class BarcodeValidator
         return (string) substr($this->gtin14, -14);
     }
 
-    public function isValid(): bool
+    public function isValid(): ?bool
     {
         return $this->valid;
     }

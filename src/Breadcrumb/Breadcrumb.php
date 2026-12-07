@@ -70,9 +70,9 @@ class Breadcrumb
     }
 
     /**
-     * @return array
+     * @return array|null
      */
-    public function getI18nParams(): array
+    public function getI18nParams(): ?array
     {
         return $this->i18nParams;
     }

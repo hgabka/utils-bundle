@@ -141,9 +141,9 @@ class PermissionAdmin
     /**
      * Get permissions.
      *
-     * @return MaskBuilder[]
+     * @return MaskBuilder[]|null
      */
-    public function getPermissions(): array
+    public function getPermissions(): ?array
     {
         return $this->permissions;
     }

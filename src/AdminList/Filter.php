@@ -50,9 +50,9 @@ class Filter
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getColumnName(): string
+    public function getColumnName(): ?string
     {
         return $this->columnName;
     }
@@ -90,9 +90,9 @@ class Filter
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getUniqueId(): string
+    public function getUniqueId(): ?string
     {
         return $this->uniqueId;
     }

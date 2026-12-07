@@ -739,9 +739,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
-     * @return FilterBuilder
+     * @return FilterBuilder|null
      */
-    public function getFilterBuilder(): FilterBuilder
+    public function getFilterBuilder(): ?FilterBuilder
     {
         if (null === $this->filterBuilder) {
             $this->filterBuilder = new FilterBuilder();
