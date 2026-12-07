@@ -267,7 +267,7 @@ class PermissionAdmin
      * @param array          $changeset The changeset
      * @param bool           $recursive The recursive
      */
-    public function applyAclChangeset(EntityInterface $entity, array $changeset, bool $recursive = true): void
+    public function applyAclChangeset(EntityInterface $entity, ?array $changeset, bool $recursive = true): void
     {
         if ($recursive) {
             if (!method_exists($entity, 'getChildren')) {
@@ -357,7 +357,7 @@ class PermissionAdmin
      *
      * @return bool|int
      */
-    private function getMaskAtIndex(AclInterface $acl, int $index)
+    private function getMaskAtIndex(AclInterface $acl, $index)
     {
         $objectAces = $acl->getObjectAces();
         // @var $ace AuditableEntryInterface

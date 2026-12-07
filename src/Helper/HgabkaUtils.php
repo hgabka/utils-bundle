@@ -241,7 +241,7 @@ class HgabkaUtils
      *
      * @return string underscored string
      */
-    public function underscore(string $camel_cased_word): string
+    public function underscore(?string $camel_cased_word): string
     {
         $tmp = $camel_cased_word;
         $tmp = str_replace('::', '/', $tmp);
