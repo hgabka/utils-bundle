@@ -285,3 +285,11 @@ A Doctrine DBAL 4.6 elavultnak jelölte a módosítható `datetime` típust, ez�
 - `Entity\AclChangeset`: `getCreated()`, `setCreated()`, `getLastModified()`, `setLastModified()`.
 
 A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új példányt adnak vissza, a visszatérési értéket el kell tárolni. Űrlapon a `DateTimeType` mezőkhöz `'input' => 'datetime_immutable'` kellhet.
+
+## 8.3.0: visszatérési típusok (a nem felülírt metódusokon)
+
+- A korábban típus nélküli metódusok kb. fele natív visszatérési típust kapott (602 → 273 típus nélküli). Csak azok a metódusok, amelyeket sem a bundle-ök, sem a hgabka projektek nem írnak felül; a felülírt metódusok (az interfészek, az absztrakt osztályok és az őket implementáló/bővítő osztályok: `AdminListConfiguratorInterface`, `FormWidgetInterface`/`FormWidget`, `DomainConfigurationInterface`, `UserManagerInterface` stb.) **változatlanok maradtak**, azokat a felülírókkal együtt, külön kiadásban típusozzuk.
+- A típusok a docblockokból és a kódból jönnek, de csak ahol a PHPStan (9-es szint), a bundle tesztjei, az osztály-betöltés és az öt projekt tesztjei nem találtak ellentmondást. Ahol a kód `null`-t vagy `false`-t is adhat, vagy a visszaadott property beállításig `null`, a típus ezt tükrözi (`?string`, `string|false` stb.), pl. `PermissionDefinition::getEntity(): ?string`, `Cipher::decrypt(): string|false` (`UrlSafeCipher::decrypt(): string|false`), `ClassLookup::getClass(): string|false`, `HgabkaUtils::getArrayValueForPath(): mixed`.
+- A Symfony 8-cal összeegyeztethetetlen, nem betölthető osztályok javítva: `ObjectAutocompleteItemViewTransformer` (`transform()`/`reverseTransform(): mixed`), `CountSqlWalker::walkSelectStatement(): string`, `DoctrineDBALAdapter` (`getNbResults(): int`, `getSlice(): iterable`).
+- Eltávolítva: `Query\ArrayAdminProxyQuery` (a Sonata `ProxyQuery` osztálya `final`, a bővítése nem tölthető be, és sehol nem volt használva).
+- Ismert, nem érintett: `Helper\UrlTransactionNamingStrategy` az opcionális `ekino/newrelic-bundle` nélkül nem tölthető be (szándékos).
