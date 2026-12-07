@@ -7,6 +7,8 @@ use Hgabka\UtilsBundle\Entity\AclChangeset;
 
 /**
  * ACL changeset repository.
+ *
+ * @extends EntityRepository<AclChangeset>
  */
 class AclChangesetRepository extends EntityRepository
 {

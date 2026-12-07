@@ -7,6 +7,11 @@ use Doctrine\ORM\QueryBuilder;
 use Gedmo\Tree\Entity\Repository\NestedTreeRepository as BaseTreeRepository;
 use Hgabka\UtilsBundle\Entity\NestedTreeEntityInterface;
 
+/**
+ * @template T of object
+ *
+ * @extends BaseTreeRepository<T>
+ */
 class NestedTreeRepository extends BaseTreeRepository
 {
     public function getRoot()
