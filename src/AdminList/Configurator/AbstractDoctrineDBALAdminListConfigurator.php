@@ -49,8 +49,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      * Return the url to edit the given $item.
      *
      * @param array $item
-     *
-     * @return array
      */
     public function getEditUrlFor($item): array
     {
@@ -67,8 +65,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      * Get the delete url for the given $item.
      *
      * @param object $item
-     *
-     * @return array
      */
     public function getDeleteUrlFor($item): array
     {
@@ -81,9 +77,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         ];
     }
 
-    /**
-     * @return Pagerfanta|null
-     */
     public function getPagerfanta(): ?Pagerfanta
     {
         if (null === $this->pagerfanta) {
@@ -108,9 +101,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         $queryBuilder->where('1=1');
     }
 
-    /**
-     * @return int
-     */
     public function getCount(): int
     {
         return $this->getPagerfanta()->getNbResults();
@@ -137,9 +127,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         return $statement;
     }
 
-    /**
-     * @return null|QueryBuilder
-     */
     public function getQueryBuilder(): ?QueryBuilder
     {
         if (null === $this->queryBuilder) {
@@ -167,10 +154,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 
     /**
      * Set count field (must include table alias!).
-     *
-     * @param string $countField
-     *
-     * @return AbstractDoctrineDBALAdminListConfigurator
      */
     public function setCountField(?string $countField): AbstractDoctrineDBALAdminListConfigurator
     {
@@ -181,8 +164,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 
     /**
      * Get current count field (including table alias).
-     *
-     * @return string
      */
     public function getCountField(): string
     {
@@ -191,10 +172,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 
     /**
      * When doing the count you can turn the distinct on or off.
-     *
-     * @param bool $value
-     *
-     * @return AbstractDoctrineDBALAdminListConfigurator
      */
     public function setUseDistinctCount(?bool $value): AbstractDoctrineDBALAdminListConfigurator
     {
@@ -205,8 +182,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 
     /**
      * Get current doDistinctCount.
-     *
-     * @return bool
      */
     public function getUseDistinctCount(): bool
     {

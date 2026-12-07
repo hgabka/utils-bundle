@@ -21,8 +21,6 @@ class AdminPanel
 
     /**
      * Add admin panel adaptor.
-     *
-     * @param mixed $priority
      */
     public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, $priority = 0): void
     {

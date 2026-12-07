@@ -24,9 +24,6 @@ class Instr extends FunctionNode
         $parser->match(TokenType::T_CLOSE_PARENTHESIS);
     }
 
-    /**
-     * @return string
-     */
     public function getSql(SqlWalker $sqlWalker): string
     {
         return 'INSTR(' .

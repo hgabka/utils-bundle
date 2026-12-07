@@ -26,8 +26,6 @@ class Shell implements ShellInterface
 
     /**
      * @param int $pid
-     *
-     * @return bool
      */
     public function isRunning($pid): bool
     {

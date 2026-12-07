@@ -28,8 +28,6 @@ abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
 
     /**
      * Sonata admin számára formázva a tömb.
-     *
-     * @return array
      */
     public function loadSonataChoices(): array
     {
@@ -38,10 +36,6 @@ abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
 
     /**
      * Egy elemhez css class csatolása.
-     *
-     * @param string $choice
-     *
-     * @return string
      */
     public function getCssClassForChoice(string $choice): string
     {

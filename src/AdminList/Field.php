@@ -50,49 +50,31 @@ class Field
         $this->alias = $alias;
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->name;
     }
 
-    /**
-     * @return string|null
-     */
     public function getHeader(): ?string
     {
         return $this->header;
     }
 
-    /**
-     * @return bool|null
-     */
     public function isSortable(): ?bool
     {
         return $this->sort;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTemplate(): ?string
     {
         return $this->template;
     }
 
-    /**
-     * @return null|FieldAlias
-     */
     public function getAlias(): ?FieldAlias
     {
         return $this->alias;
     }
 
-    /**
-     * @return bool
-     */
     public function hasAlias(): bool
     {
         if (null === $this->alias) {

@@ -42,8 +42,6 @@ class PermissionDefinition
 
     /**
      * Set alias.
-     *
-     * @param string $alias
      */
     public function setAlias(?string $alias): void
     {
@@ -52,8 +50,6 @@ class PermissionDefinition
 
     /**
      * Get alias.
-     *
-     * @return string|null
      */
     public function getAlias(): ?string
     {
@@ -62,8 +58,6 @@ class PermissionDefinition
 
     /**
      * Set entity.
-     *
-     * @param string $entity
      */
     public function setEntity(?string $entity): void
     {
@@ -72,8 +66,6 @@ class PermissionDefinition
 
     /**
      * Get entity.
-     *
-     * @return string|null
      */
     public function getEntity(): ?string
     {
@@ -95,8 +87,6 @@ class PermissionDefinition
 
     /**
      * Get permissions.
-     *
-     * @return array
      */
     public function getPermissions(): array
     {

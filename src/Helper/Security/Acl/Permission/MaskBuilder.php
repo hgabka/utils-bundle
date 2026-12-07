@@ -32,8 +32,6 @@ class MaskBuilder extends AbstractMaskBuilder
 
     /**
      * Returns a human-readable representation of the permission.
-     *
-     * @return string
      */
     public function getPattern(): string
     {
@@ -56,8 +54,6 @@ class MaskBuilder extends AbstractMaskBuilder
 
     /**
      * Returns the code for the passed mask.
-     *
-     * @param null|int $mask
      *
      * @throws InvalidArgumentException
      * @throws \RuntimeException
@@ -94,8 +90,6 @@ class MaskBuilder extends AbstractMaskBuilder
      * @param int|string $mask
      *
      * @throws InvalidArgumentException
-     *
-     * @return bool
      */
     public function has($mask): bool
     {
@@ -111,11 +105,7 @@ class MaskBuilder extends AbstractMaskBuilder
     /**
      * Returns the mask for the passed code.
      *
-     * @param mixed $code
-     *
      * @throws \InvalidArgumentException
-     *
-     * @return int
      */
     public function resolveMask($code): int
     {

@@ -10,23 +10,17 @@ class HtmlToText
 
     /**
      * Contains the HTML content to convert.
-     *
-     * @var string $html
      */
     protected ?string $html = null;
 
     /**
      * Contains the converted, formatted text.
-     *
-     * @var string $text
      */
     protected ?string $text = null;
 
     /**
      * List of preg* regular expression patterns to search for,
      * used in conjunction with $replace.
-     *
-     * @var array $search
      *
      * @see $replace
      */
@@ -57,8 +51,6 @@ class HtmlToText
 
     /**
      * List of pattern replacements corresponding to patterns searched.
-     *
-     * @var array $replace
      *
      * @see $search
      */
@@ -91,8 +83,6 @@ class HtmlToText
      * List of preg* regular expression patterns to search for,
      * used in conjunction with $entReplace.
      *
-     * @var array $entSearch
-     *
      * @see $entReplace
      */
     protected array $entSearch = [
@@ -105,8 +95,6 @@ class HtmlToText
 
     /**
      * List of pattern replacements corresponding to patterns searched.
-     *
-     * @var array $entReplace
      *
      * @see $entSearch
      */
@@ -121,8 +109,6 @@ class HtmlToText
     /**
      * List of preg* regular expression patterns to search for
      * and replace using callback function.
-     *
-     * @var array $callbackSearch
      */
     protected array $callbackSearch = [
         '/<(h)[123456]( [^>]*)?>(.*?)<\/h[123456]>/i',           // h1 - h6
@@ -139,8 +125,6 @@ class HtmlToText
      * List of preg* regular expression patterns to search for in PRE body,
      * used in conjunction with $preReplace.
      *
-     * @var array $preSearch
-     *
      * @see $preReplace
      */
     protected array $preSearch = [
@@ -154,8 +138,6 @@ class HtmlToText
     /**
      * List of pattern replacements corresponding to patterns searched for PRE body.
      *
-     * @var array $preReplace
-     *
      * @see $preSearch
      */
     protected array $preReplace = [
@@ -168,22 +150,16 @@ class HtmlToText
 
     /**
      * Temporary workspace used during PRE processing.
-     *
-     * @var string $preContent
      */
     protected string $preContent = '';
 
     /**
      * Contains the base URL that relative links should resolve to.
-     *
-     * @var string $baseurl
      */
     protected string $baseurl = '';
 
     /**
      * Indicates whether content in the $html variable has been converted yet.
-     *
-     * @var bool $converted
      *
      * @see $html, $text
      */
@@ -192,16 +168,12 @@ class HtmlToText
     /**
      * Contains URL addresses from links to be rendered in plain text.
      *
-     * @var array $linkList
-     *
      * @see buildlinkList()
      */
     protected array $linkList = [];
 
     /**
      * Various configuration options (able to be set in the constructor)
-     *
-     * @var array $options
      */
     protected array $options = [
         'do_links' => 'inline', // 'none'
@@ -235,8 +207,6 @@ class HtmlToText
 
     /**
      * Get the source HTML
-     *
-     * @return string|null
      */
     public function getHtml(): ?string
     {
@@ -259,7 +229,6 @@ class HtmlToText
     /**
      * @deprecated
      *
-     * @param mixed $html
      * @param mixed $from_file
      */
     public function set_html(mixed $html, bool $from_file = false): self
@@ -311,8 +280,6 @@ class HtmlToText
 
     /**
      * Sets a base URL to handle relative links.
-     *
-     * @param string $baseurl
      */
     public function setBaseUrl(?string $baseurl): void
     {
@@ -321,8 +288,6 @@ class HtmlToText
 
     /**
      * @deprecated
-     *
-     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {
@@ -399,8 +364,6 @@ class HtmlToText
      * @param string $link         URL of the link
      * @param string $display      Part of the text to associate number with
      * @param null   $linkOverride
-     *
-     * @return string
      */
     protected function buildlinkList(string $link, string $display, $linkOverride = null): string
     {
@@ -548,8 +511,6 @@ class HtmlToText
      * Callback function for preg_replace_callback use.
      *
      * @param array $matches PREG matches
-     *
-     * @return string|null
      */
     protected function pregCallback(array $matches): ?string
     {
@@ -593,8 +554,6 @@ class HtmlToText
      * Callback function for preg_replace_callback use in PRE content handler.
      *
      * @param array $matches PREG matches
-     *
-     * @return string
      */
     protected function pregPreCallback(/** @noinspection PhpUnusedParameterInspection */ array $matches): string
     {
@@ -642,7 +601,6 @@ class HtmlToText
     /**
      * Helper function for DEL conversion.
      *
-     * @param string $text HTML content
      * @param mixed  $str
      *
      * @return string|null Converted text

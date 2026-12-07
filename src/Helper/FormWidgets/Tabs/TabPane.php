@@ -137,8 +137,6 @@ class TabPane
     }
 
     /**
-     * @param string $title
-     *
      * @return TabPane
      */
     public function removeTabByTitle(string $title): static
@@ -156,8 +154,6 @@ class TabPane
     }
 
     /**
-     * @param int $position
-     *
      * @return TabPane
      */
     public function removeTabByPosition(int $position): static
@@ -177,11 +173,6 @@ class TabPane
         return $this->tabs;
     }
 
-    /**
-     * @param string $title
-     *
-     * @return null|TabInterface
-     */
     public function getTabByTitle(string $title): ?TabInterface
     {
         foreach ($this->tabs as $key => $tab) {
@@ -193,11 +184,6 @@ class TabPane
         return null;
     }
 
-    /**
-     * @param int $position
-     *
-     * @return null|TabInterface
-     */
     public function getTabByPosition(int $position): ?TabInterface
     {
         if (is_numeric($position) && $position < \count($this->tabs)) {
@@ -207,9 +193,6 @@ class TabPane
         return null;
     }
 
-    /**
-     * @return string
-     */
     public function getActiveTab(): string
     {
         return !empty($this->activeTab) ? $this->activeTab : $this->tabs[0]->getIdentifier();
@@ -235,17 +218,11 @@ class TabPane
         return $this->formView;
     }
 
-    /**
-     * @return bool
-     */
     public function isValid(): bool
     {
         return $this->form->isValid();
     }
 
-    /**
-     * @return array
-     */
     public function getExtraParams(Request $request): array
     {
         $extraParams = [];

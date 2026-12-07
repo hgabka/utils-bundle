@@ -33,9 +33,6 @@ class UserProcessor
         $this->container = $container;
     }
 
-    /**
-     * @return array
-     */
     public function processRecord(array $record): array
     {
         if (null === $this->user) {

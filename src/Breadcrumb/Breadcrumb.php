@@ -33,17 +33,12 @@ class Breadcrumb
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getRouteParams()
     {
         return $this->routeParams;
     }
 
     /**
-     * @param mixed $routeParams
-     *
      * @return Breadcrumb
      */
     public function setRouteParams($routeParams): static
@@ -69,9 +64,6 @@ class Breadcrumb
         return $this;
     }
 
-    /**
-     * @return array|null
-     */
     public function getI18nParams(): ?array
     {
         return $this->i18nParams;

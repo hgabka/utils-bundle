@@ -39,9 +39,6 @@ class DomainConfiguration implements DomainConfigurationInterface
         );
     }
 
-    /**
-     * @return string
-     */
     public function getHost(): string
     {
         $request = $this->getMasterRequest();
@@ -50,17 +47,11 @@ class DomainConfiguration implements DomainConfigurationInterface
         return $host;
     }
 
-    /**
-     * @return array
-     */
     public function getHosts(): array
     {
         return [$this->getHost()];
     }
 
-    /**
-     * @return string|null
-     */
     public function getDefaultLocale(): ?string
     {
         return $this->defaultLocale;
@@ -68,8 +59,6 @@ class DomainConfiguration implements DomainConfigurationInterface
 
     /**
      * @param null|string $host
-     *
-     * @return bool|null
      */
     public function isMultiLanguage($host = null): ?bool
     {
@@ -78,8 +67,6 @@ class DomainConfiguration implements DomainConfigurationInterface
 
     /**
      * @param null|string $host
-     *
-     * @return array|null
      */
     public function getFrontendLocales($host = null): ?array
     {
@@ -88,17 +75,12 @@ class DomainConfiguration implements DomainConfigurationInterface
 
     /**
      * @param null|string $host
-     *
-     * @return array|null
      */
     public function getBackendLocales($host = null): ?array
     {
         return $this->requiredLocales;
     }
 
-    /**
-     * @return bool
-     */
     public function isMultiDomainHost(): bool
     {
         return false;
@@ -112,25 +94,16 @@ class DomainConfiguration implements DomainConfigurationInterface
         return null;
     }
 
-    /**
-     * @return array
-     */
     public function getExtraData(): array
     {
         return [];
     }
 
-    /**
-     * @return array
-     */
     public function getLocalesExtraData(): array
     {
         return [];
     }
 
-    /**
-     * @return array
-     */
     public function getFullHostConfig(): array
     {
         return [];
@@ -165,9 +138,6 @@ class DomainConfiguration implements DomainConfigurationInterface
         return null;
     }
 
-    /**
-     * @return null|\Symfony\Component\HttpFoundation\Request
-     */
     protected function getMasterRequest(): ?\Symfony\Component\HttpFoundation\Request
     {
         /** @var RequestStack $requestStack */

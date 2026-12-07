@@ -21,9 +21,6 @@ class FitFilterLoader implements LoaderInterface
         $this->imagine = $imagine;
     }
 
-    /**
-     * @return mixed
-     */
     public function load(ImageInterface $image, array $options = [])
     {
         [$width, $height] = $options['size'];

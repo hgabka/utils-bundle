@@ -13,8 +13,6 @@ interface OAuthUserFinderInterface
      *
      * @param string email
      * @param string googleId
-     * @param mixed $email
-     * @param mixed $googleId
      *
      * @return mixed AbstractUser Implementation
      */

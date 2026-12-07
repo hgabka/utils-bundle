@@ -39,9 +39,6 @@ class HgabkaUtils
 
     /**
      * @param null $baseLocale
-     * @param bool $frontend
-     *
-     * @return null|string
      */
     public function getCurrentLocale($baseLocale = null): ?string
     {
@@ -64,25 +61,16 @@ class HgabkaUtils
         return $baseLocale ?? $this->container->getParameter('defaultlocale');
     }
 
-    /**
-     * @param bool $frontend
-     */
     public function getAvailableLocales(): array
     {
         return explode('|', $this->container->getParameter('requiredlocales'));
     }
 
-    /**
-     * @return string
-     */
     public function getAdminLocale(): string
     {
         return $this->container->get('session')->get('hgabka_utils.admin_locale', $this->container->getParameter('hgabka_utils.default_admin_locale'));
     }
 
-    /**
-     * @param string $adminLocale
-     */
     public function setAdminLocale(?string $adminLocale): void
     {
         if (\in_array($adminLocale, $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
@@ -90,10 +78,6 @@ class HgabkaUtils
         }
     }
 
-    /**
-     * @param bool   $frontend
-     * @param string $prefix
-     */
     public function getLocaleChoices(): array
     {
         $locales = $this->getAvailableLocales();
@@ -106,17 +90,11 @@ class HgabkaUtils
         return $result;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultLocale(): string
     {
         return $this->container->getParameter('defaultlocale');
     }
 
-    /**
-     * @return null|\Symfony\Component\HttpFoundation\Request
-     */
     public function getMasterRequest(): ?\Symfony\Component\HttpFoundation\Request
     {
         $requestStack = $this->container->get('request_stack');
@@ -200,8 +178,6 @@ class HgabkaUtils
      *
      * @param mixed $search       subject to search
      * @param array $replacePairs array of search => replace pairs
-     *
-     * @return mixed
      */
     public function pregtr($search, array $replacePairs)
     {
@@ -409,8 +385,6 @@ class HgabkaUtils
      * Get path to php cli.
      *
      * @throws sfException If no php cli found
-     *
-     * @return string
      */
     public function getPhpCli(): string
     {
@@ -435,8 +409,6 @@ class HgabkaUtils
      * @param array  $values  The values to search
      * @param string $name    The token name
      * @param array  $default Default if not found
-     *
-     * @return mixed
      */
     public function getArrayValueForPath(array $values, string $name, $default = null): mixed
     {
@@ -480,7 +452,6 @@ class HgabkaUtils
      * Licensed under the BSD open source license
      *
      * @param string
-     * @param mixed $string
      *
      * @return bool true if $string is valid UTF-8 and false otherwise
      */
@@ -957,11 +928,7 @@ class HgabkaUtils
     /**
      *  Egy tömb permutációja.
      *
-     * @param $items
-     * @param array $perms
      * @param array $return
-     *
-     * @return array|null
      */
     public function permuteUnique($items, array $perms = [], &$return = []): ?array
     {
@@ -992,9 +959,6 @@ class HgabkaUtils
      * DatePeriod hívás shortcut. Két dátum között visszaadja az összes, $interval paraméternek megfelelő dátumot.
      * Ha a végdátum 00:00:00 időpontot tartalmaz akkor nem lesz benne az eredményben, egyébként igen.
      *
-     * @param mixed      $from
-     * @param mixed      $to
-     * @param string     $interval
      * @param bool       $returnArray     Tömbben adja vissza a dátumokat?
      * @param null|mixed $intervalOptions
      *
@@ -1039,7 +1003,6 @@ class HgabkaUtils
      *
      * @param array|string $currentClass
      * @param array|string $newClasses
-     * @param bool         $returnAsString
      *
      * @return array|string
      */
@@ -1068,10 +1031,6 @@ class HgabkaUtils
     /**
      * Bootstrap osztályok cserélése. Ha pl btn-primary van egy gombon és btn-default-ra akarjuk
      * cserélni, akkor ez leveszi a primaryt előbb.
-     *
-     * @param string $newClass
-     *
-     * @return array
      */
     public function replaceClass(array &$classes, string $newClass): array
     {
@@ -1148,11 +1107,8 @@ class HgabkaUtils
      * DateTime készítése egy bejövő dátumból vagy timestampból.
      *
      * @param \DateTime|int|string $date
-     * @param bool                 $throwOnError
      *
      * @throws \Exception
-     *
-     * @return null|\DateTime
      */
     public function createDateTime($date, bool $throwOnError = false): ?\DateTime
     {
@@ -1180,10 +1136,6 @@ class HgabkaUtils
 
     /**
      * Egy tömb minden eleme elé rak egy szöveget.
-     *
-     * @param string $prefix
-     *
-     * @return array
      */
     public function prefixArrayElements(array $choices, string $prefix): array
     {
@@ -1235,11 +1187,8 @@ class HgabkaUtils
     /**
      * Szövegek rövidítése.
      *
-     * @param string $text
      * @param int    $max         Hány karakternél vágjuk le?
      * @param bool   $addEllipsis ... hozzáadása a végéhez, ha rövidítés történt?
-     *
-     * @return string
      */
     public function shortenText(string $text, int $max = 100, bool $addEllipsis = false): string
     {
@@ -1368,9 +1317,6 @@ class HgabkaUtils
         return $object->$property;
     }
 
-    /**
-     * @return string
-     */
     public function getSchemeAndHttpHost(): string
     {
         $router = $this->container->get('router');
@@ -1382,9 +1328,6 @@ class HgabkaUtils
         return $request ? $request->getSchemeAndHttpHost() : $context->getScheme() . '://' . $context->getHost();
     }
 
-    /**
-     * @return string
-     */
     public function getScheme(): string
     {
         $router = $this->container->get('router');
@@ -1396,9 +1339,6 @@ class HgabkaUtils
         return $request ? $request->getScheme() : $context->getScheme();
     }
 
-    /**
-     * @return string
-     */
     public function getHost(): string
     {
         $router = $this->container->get('router');
@@ -1429,8 +1369,6 @@ class HgabkaUtils
      * Returns the HTTP host being requested.
      *
      * The port name will be appended to the host if it's non-standard.
-     *
-     * @return string
      */
     public function getHttpHost(): string
     {
@@ -1549,9 +1487,6 @@ class HgabkaUtils
         return $string;
     }
 
-    /**
-     * @return null|Response
-     */
     public function setNoCacheResponseHeaders(?Response $response = null): ?Response
     {
         if (null === $response) {

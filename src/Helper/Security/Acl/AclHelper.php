@@ -77,8 +77,6 @@ class AclHelper
      *
      * @param QueryBuilder         $queryBuilder  The query builder
      * @param PermissionDefinition $permissionDef The permission definition
-     *
-     * @return Query
      */
     public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): Query
     {
@@ -123,7 +121,6 @@ class AclHelper
     /**
      * Apply the ACL constraints to the specified query builder, using the permission definition.
      *
-     * @param QueryBuilder         $queryBuilder  The query builder
      * @param PermissionDefinition $permissionDef The permission definition
      *
      * @return Query
@@ -171,8 +168,6 @@ class AclHelper
      * Returns valid IDs for a specific entity with ACL restrictions for current user applied.
      *
      * @throws InvalidArgumentException
-     *
-     * @return array
      */
     public function getAllowedEntityIds(PermissionDefinition $permissionDef): array
     {
@@ -203,18 +198,11 @@ class AclHelper
         return $result;
     }
 
-    /**
-     * @return null|TokenStorageInterface
-     */
     public function getTokenStorage(): ?TokenStorageInterface
     {
         return $this->tokenStorage;
     }
 
-    /**
-     * @param $originalNode
-     * @param $nodeNewPage
-     */
     public function updateAcl($originalNode, $nodeNewPage): void
     {
         // @var MutableAclProviderInterface $aclProvider
@@ -240,8 +228,6 @@ class AclHelper
 
     /**
      * Clone specified query with parameters.
-     *
-     * @return Query
      */
     protected function cloneQuery(Query $query): Query
     {
@@ -260,8 +246,6 @@ class AclHelper
      * http://www.scribd.com/doc/14683263/Efficient-Pagination-Using-MySQL
      * This will only check permissions on the first entity added in the from clause, it will not check permissions
      * By default the number of rows returned are 10 starting from 0.
-     *
-     * @return string
      */
     private function getPermittedAclIdsSQLForUser(Query $query): string
     {

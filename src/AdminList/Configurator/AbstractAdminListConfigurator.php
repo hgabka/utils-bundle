@@ -116,15 +116,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return current bundle name.
-     *
-     * @return string
      */
     abstract public function getBundleName(): string;
 
     /**
      * Return current entity name.
-     *
-     * @return string
      */
     abstract public function getEntityName(): string;
 
@@ -132,8 +128,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return default repository name.
-     *
-     * @return string
      */
     public function getRepositoryName(): string
     {
@@ -197,8 +191,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Configure the types of items you can add.
-     *
-     * @return array
      */
     public function getAddUrlFor(array $params = []): array
     {
@@ -220,8 +212,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Get the url to export the listed items.
-     *
-     * @return array
      */
     public function getExportUrl(): array
     {
@@ -251,8 +241,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return the url to list all the items.
-     *
-     * @return array
      */
     public function getIndexUrl(): array
     {
@@ -266,8 +254,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return the url to setting pagesize.
-     *
-     * @return array
      */
     public function getPagesizeUrl(): array
     {
@@ -299,11 +285,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         throw new InvalidArgumentException('You need to implement the getAdminType method in ' . static::class . ' or ' . \get_class($entity));
     }
 
-    /**
-     * @param string $type
-     *
-     * @return AbstractAdminListConfigurator
-     */
     public function setAdminType(?string $type): AbstractAdminListConfigurator
     {
         $this->type = $type;
@@ -311,11 +292,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @param array $typeOptions
-     *
-     * @return AbstractAdminListConfigurator
-     */
     public function setAdminTypeOptions(?array $typeOptions): AbstractAdminListConfigurator
     {
         $this->typeOptions = $typeOptions;
@@ -325,8 +301,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return the default form admin type options.
-     *
-     * @return array
      */
     public function getAdminTypeOptions(): array
     {
@@ -335,8 +309,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * @param array|object $item
-     *
-     * @return bool
      */
     public function canEdit($item): bool
     {
@@ -347,8 +319,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * Configure if it's possible to delete the given $item.
      *
      * @param array|object $item
-     *
-     * @return bool
      */
     public function canDelete($item): bool
     {
@@ -357,8 +327,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Configure if it's possible to add new items.
-     *
-     * @return bool
      */
     public function canAdd(): bool
     {
@@ -372,8 +340,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Configure if it's possible to add new items.
-     *
-     * @return bool
      */
     public function canExport(): bool
     {
@@ -386,8 +352,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param string     $sort     Sortable column or not
      * @param string     $template The template
      * @param FieldAlias $alias    The alias
-     *
-     * @return AbstractAdminListConfigurator
      */
     public function addField(string $name, string $header, $sort, ?string $template = null, ?FieldAlias $alias = null): AbstractAdminListConfigurator
     {
@@ -401,8 +365,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param string     $header   The header title
      * @param string     $template The template
      * @param FieldAlias $alias    The alias
-     *
-     * @return AbstractAdminListConfigurator
      */
     public function addExportField($name, $header, $template = null, ?FieldAlias $alias = null): AbstractAdminListConfigurator
     {
@@ -416,8 +378,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param FilterTypeInterface $type       The filter type
      * @param string              $filterName The name of the filter
      * @param array               $options    Options
-     *
-     * @return AbstractAdminListConfigurator
      */
     public function addFilter(
         string $columnName,
@@ -430,17 +390,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @return int
-     */
     public function getLimit(): int
     {
         return 10;
     }
 
-    /**
-     * @return array
-     */
     public function getSortFields(): array
     {
         $array = [];
@@ -479,17 +433,12 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *                                 be provided
      * @param string   $icon           The icon, only used when the template equals null
      * @param string   $template       The template, when not specified the label is shown
-     *
-     * @return AbstractAdminListConfigurator
      */
     public function addSimpleItemAction(string $label, $routeGenerator, string $icon, ?string $template = null): AbstractAdminListConfigurator
     {
         return $this->addItemAction(new SimpleItemAction($routeGenerator, $icon, $label, $template));
     }
 
-    /**
-     * @return AbstractAdminListConfigurator
-     */
     public function addItemAction(ItemActionInterface $itemAction): AbstractAdminListConfigurator
     {
         $this->itemActions[] = $itemAction;
@@ -497,9 +446,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function hasItemActions(): bool
     {
         return !empty($this->itemActions);
@@ -513,9 +459,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this->itemActions;
     }
 
-    /**
-     * @return AdminListConfiguratorInterface
-     */
     public function addListAction(ListActionInterface $listAction): AdminListConfiguratorInterface
     {
         $this->listActions[] = $listAction;
@@ -523,9 +466,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function hasListActions(): bool
     {
         return !empty($this->listActions);
@@ -539,9 +479,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this->listActions;
     }
 
-    /**
-     * @return AdminListConfiguratorInterface
-     */
     public function addBulkAction(BulkActionInterface $bulkAction): AdminListConfiguratorInterface
     {
         $this->bulkActions[] = $bulkAction;
@@ -549,9 +486,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function hasBulkActions(): bool
     {
         return !empty($this->bulkActions);
@@ -565,19 +499,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this->bulkActions;
     }
 
-    /**
-     * @return string
-     */
     public function getListTemplate(): string
     {
         return $this->listTemplate;
     }
 
-    /**
-     * @param string $template
-     *
-     * @return AdminListConfiguratorInterface
-     */
     public function setListTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->listTemplate = $template;
@@ -588,8 +514,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @param array|object $item       The item
      * @param string       $columnName The column name
-     *
-     * @return mixed
      */
     public function getValue($item, $columnName)
     {
@@ -615,8 +539,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @param array|object $item       The item
      * @param string       $columnName The column name
-     *
-     * @return string
      */
     public function getStringValue($item, $columnName): string
     {
@@ -646,19 +568,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $result;
     }
 
-    /**
-     * @return string
-     */
     public function getAddTemplate(): string
     {
         return $this->addTemplate;
     }
 
-    /**
-     * @param string $template
-     *
-     * @return AdminListConfiguratorInterface
-     */
     public function setAddTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->addTemplate = $template;
@@ -666,19 +580,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getViewTemplate(): string
     {
         return $this->viewTemplate;
     }
 
-    /**
-     * @param string $template
-     *
-     * @return AdminListConfiguratorInterface
-     */
     public function setViewTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->viewTemplate = $template;
@@ -686,19 +592,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getEditTemplate(): string
     {
         return $this->editTemplate;
     }
 
-    /**
-     * @param string $template
-     *
-     * @return AdminListConfiguratorInterface
-     */
     public function setEditTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->editTemplate = $template;
@@ -706,19 +604,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getDeleteTemplate(): string
     {
         return $this->deleteTemplate;
     }
 
-    /**
-     * @param string $template
-     *
-     * @return AdminListConfiguratorInterface
-     */
     public function setDeleteTemplate(?string $template): AdminListConfiguratorInterface
     {
         $this->deleteTemplate = $template;
@@ -730,17 +620,12 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * You can override this method to do some custom things you need to do when adding an entity.
      *
      * @param object $entity
-     *
-     * @return mixed
      */
     public function decorateNewEntity($entity)
     {
         return $entity;
     }
 
-    /**
-     * @return FilterBuilder|null
-     */
     public function getFilterBuilder(): ?FilterBuilder
     {
         if (null === $this->filterBuilder) {
@@ -750,9 +635,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this->filterBuilder;
     }
 
-    /**
-     * @return AbstractAdminListConfigurator
-     */
     public function setFilterBuilder(FilterBuilder $filterBuilder): AbstractAdminListConfigurator
     {
         $this->filterBuilder = $filterBuilder;
@@ -835,8 +717,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return current page.
-     *
-     * @return int
      */
     public function getPage(): int
     {
@@ -845,8 +725,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return current sorting column.
-     *
-     * @return string
      */
     public function getOrderBy(): string
     {
@@ -855,19 +733,12 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return current sorting direction.
-     *
-     * @return string
      */
     public function getOrderDirection(): string
     {
         return $this->orderDirection;
     }
 
-    /**
-     * @param string $suffix
-     *
-     * @return string
-     */
     public function getPathByConvention(?string $suffix = null): string
     {
         $entityName = strtolower($this->getEntityName());
@@ -881,8 +752,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Get controller path.
-     *
-     * @return string
      */
     public function getControllerPath(): string
     {
@@ -891,8 +760,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return extra parameters for use in list actions.
-     *
-     * @return array
      */
     public function getExtraParameters(): array
     {
@@ -901,8 +768,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return list title.
-     *
-     * @return null|string
      */
     public function getListTitle(): ?string
     {
@@ -911,8 +776,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns edit title.
-     *
-     * @return null|string
      */
     public function getViewTitle(): ?string
     {
@@ -921,8 +784,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns edit title.
-     *
-     * @return null|string
      */
     public function getEditTitle(): ?string
     {
@@ -931,8 +792,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns new title.
-     *
-     * @return null|string
      */
     public function getNewTitle(): ?string
     {
@@ -941,8 +800,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns entity name singular.
-     *
-     * @return string
      */
     public function getEntityNameSingular(): string
     {
@@ -951,8 +808,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns entity name plural.
-     *
-     * @return string
      */
     public function getEntityNamePlural(): string
     {
@@ -971,8 +826,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns tab fields.
-     *
-     * @return null|array
      */
     public function getTabFields(): ?array
     {
@@ -981,8 +834,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns pagesize options.
-     *
-     * @return null|array
      */
     public function getPagesizeOptions(): ?array
     {
@@ -991,8 +842,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns pagesize.
-     *
-     * @return int
      */
     public function getPagesize(): int
     {
@@ -1001,8 +850,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns default filters.
-     *
-     * @return array
      */
     public function getFilterDefaults(): array
     {
@@ -1011,8 +858,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Creates filter defaults in the required format.
-     *
-     * @return array
      */
     protected function createFilterDefaults(): array
     {

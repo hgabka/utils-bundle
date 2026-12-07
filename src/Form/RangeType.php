@@ -21,8 +21,6 @@ class RangeType extends AbstractType
 
     /**
      * Get parent.
-     *
-     * @return string
      */
     public function getParent(): ?string
     {
@@ -31,8 +29,6 @@ class RangeType extends AbstractType
 
     /**
      * Get name.
-     *
-     * @return string
      */
     public function getBlockPrefix(): string
     {

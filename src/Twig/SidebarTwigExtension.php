@@ -11,8 +11,6 @@ class SidebarTwigExtension extends AbstractExtension
 {
     /**
      * Get Twig functions defined in this extension.
-     *
-     * @return array
      */
     public function getFunctions(): array
     {
@@ -23,8 +21,6 @@ class SidebarTwigExtension extends AbstractExtension
 
     /**
      * Return the admin menu MenuBuilder.
-     *
-     * @param mixed $node
      *
      * @return MenuBuilder
      */

@@ -48,8 +48,6 @@ class ObjectAutocompleteViewTransformer implements DataTransformerInterface
     /**
      * Transforms choice keys into entities.
      *
-     * @param mixed $value
-     *
      * @return Collection A collection of entities
      */
     public function reverseTransform($value): \Doctrine\Common\Collections\ArrayCollection

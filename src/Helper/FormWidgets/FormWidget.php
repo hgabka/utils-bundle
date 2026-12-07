@@ -84,9 +84,6 @@ class FormWidget implements FormWidgetInterface
         }
     }
 
-    /**
-     * @return array
-     */
     public function getFormErrors(FormView $formView): array
     {
         $formViews = [];
@@ -99,17 +96,11 @@ class FormWidget implements FormWidgetInterface
         return $formHelper->getRecursiveErrorMessages($formViews);
     }
 
-    /**
-     * @param string $template
-     */
     public function setTemplate(?string $template): void
     {
         $this->template = $template;
     }
 
-    /**
-     * @return string
-     */
     public function getTemplate(): ?string
     {
         return $this->template;
@@ -127,21 +118,13 @@ class FormWidget implements FormWidgetInterface
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getIdentifier(): ?string
     {
         return $this->identifier;
     }
 
     /**
-     * @param string $name
-     * @param string $type
      * @param null   $data
-     * @param array  $options
-     *
-     * @return FormWidget
      */
     public function addType(string $name, ?string $type, $data = null, array $options = []): FormWidget
     {
@@ -164,33 +147,21 @@ class FormWidget implements FormWidgetInterface
         return $this->types;
     }
 
-    /**
-     * @return array
-     */
     public function getData(): array
     {
         return $this->data;
     }
 
-    /**
-     * @return array
-     */
     public function getExtraParams(Request $request): array
     {
         return [];
     }
 
-    /**
-     * @return array
-     */
     public function getOptions(): array
     {
         return $this->options;
     }
 
-    /**
-     * @return FormHelper|null
-     */
     protected function getFormHelper(): ?FormHelper
     {
         if (null === $this->formHelper) {

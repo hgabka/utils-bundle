@@ -44,9 +44,6 @@ class EnumerationFilterType extends AbstractORMFilterType
         }
     }
 
-    /**
-     * @return string
-     */
     public function getTemplate(): string
     {
         return '@HgabkaUtils/FilterType/enumerationFilter.html.twig';

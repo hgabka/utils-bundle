@@ -25,17 +25,11 @@ abstract class AbstractNestedTreeEntity implements NestedTreeEntityInterface, En
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function canHaveChildren(): bool
     {
         return true;
     }
 
-    /**
-     * @return bool
-     */
     public function isDeleteable(): bool
     {
         return !$this->isRoot();

@@ -48,8 +48,6 @@ class AclChangesetRepository extends EntityRepository
 
     /**
      * Check if there are pending changesets.
-     *
-     * @return bool
      */
     public function hasPendingChangesets(): bool
     {

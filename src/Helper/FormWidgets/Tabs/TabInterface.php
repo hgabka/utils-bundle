@@ -9,8 +9,5 @@ use Hgabka\UtilsBundle\Helper\FormWidgets\FormWidgetInterface;
  */
 interface TabInterface extends FormWidgetInterface
 {
-    /**
-     * @return string
-     */
     public function getTitle(): ?string;
 }

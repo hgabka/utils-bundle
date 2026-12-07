@@ -24,8 +24,6 @@ class FormToolsExtension extends AbstractExtension
 
     /**
      * Get Twig functions defined in this extension.
-     *
-     * @return array
      */
     public function getFunctions(): array
     {
@@ -37,8 +35,6 @@ class FormToolsExtension extends AbstractExtension
 
     /**
      * Return if there are error messages.
-     *
-     * @return bool
      */
     public function hasErrorMessages(FormView $formView): bool
     {
@@ -50,8 +46,6 @@ class FormToolsExtension extends AbstractExtension
      *
      * @param FormView|FormView[] $formViews The form views
      * @param array               &$errors   The errors
-     *
-     * @return array
      */
     public function getErrorMessages($formViews, array &$errors = []): array
     {

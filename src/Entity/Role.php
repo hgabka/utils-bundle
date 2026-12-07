@@ -26,8 +26,6 @@ class Role
 
     /**
      * Populate the role field.
-     *
-     * @param string $role
      */
     public function __construct(?string $role)
     {

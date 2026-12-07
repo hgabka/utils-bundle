@@ -45,8 +45,6 @@ class FilterBuilder
     }
 
     /**
-     * @param string $columnName
-     *
      * @return null|mixed
      */
     public function get(string $columnName)
@@ -59,8 +57,6 @@ class FilterBuilder
     }
 
     /**
-     * @param string $columnName
-     *
      * @return FilterBuilder
      */
     public function remove(string $columnName): static
@@ -72,19 +68,11 @@ class FilterBuilder
         return $this;
     }
 
-    /**
-     * @param string $columnName
-     *
-     * @return bool
-     */
     public function has(string $columnName): bool
     {
         return isset($this->filterDefinitions[$columnName]);
     }
 
-    /**
-     * @return array
-     */
     public function getFilterDefinitions(): array
     {
         return $this->filterDefinitions;
@@ -125,9 +113,6 @@ class FilterBuilder
         }
     }
 
-    /**
-     * @return array
-     */
     public function getCurrentParameters(): array
     {
         return $this->currentParameters;

@@ -35,8 +35,6 @@ class Cipher implements CipherInterface
      * Encrypt the given value to an unreadable string.
      *
      * @param string $value
-     *
-     * @return string
      */
     public function encrypt($value): string
     {
@@ -49,8 +47,6 @@ class Cipher implements CipherInterface
      * Decrypt the given value so that it's readable again.
      *
      * @param string $value
-     *
-     * @return string|false
      */
     public function decrypt($value): string|false
     {

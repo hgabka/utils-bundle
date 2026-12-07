@@ -31,7 +31,6 @@ class Paste implements FilterInterface
     /**
      * Paste constructor.
      *
-     * @param $imagine
      * @param null|int $width
      * @param null|int $height
      * @param string   $position

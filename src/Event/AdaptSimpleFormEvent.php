@@ -26,9 +26,6 @@ class AdaptSimpleFormEvent extends Event
      */
     protected $tabPane;
 
-    /**
-     * @var
-     */
     protected $data;
 
     /**
@@ -38,8 +35,6 @@ class AdaptSimpleFormEvent extends Event
 
     /**
      * @param string $formType
-     * @param $data
-     * @param mixed $options
      */
     public function __construct(Request $request, $formType, $data, $options = [])
     {
@@ -49,9 +44,6 @@ class AdaptSimpleFormEvent extends Event
         $this->options = $options;
     }
 
-    /**
-     * @return TabPane|null
-     */
     public function getTabPane(): ?TabPane
     {
         return $this->tabPane;
@@ -62,9 +54,6 @@ class AdaptSimpleFormEvent extends Event
         $this->tabPane = $tabPane;
     }
 
-    /**
-     * @return Request
-     */
     public function getRequest(): Request
     {
         return $this->request;
@@ -75,49 +64,31 @@ class AdaptSimpleFormEvent extends Event
         $this->request = $request;
     }
 
-    /**
-     * @return string|null
-     */
     public function getFormType(): ?string
     {
         return $this->formType;
     }
 
-    /**
-     * @param string $type
-     */
     public function setFormType(?string $type): void
     {
         $this->formType = $type;
     }
 
-    /**
-     * @return mixed
-     */
     public function getData()
     {
         return $this->data;
     }
 
-    /**
-     * @param $data
-     */
     public function setData($data): void
     {
         $this->data = $data;
     }
 
-    /**
-     * @return array
-     */
     public function getOptions(): array
     {
         return $this->options;
     }
 
-    /**
-     * @param $options
-     */
     public function setOptions($options): void
     {
         $this->options = $options;

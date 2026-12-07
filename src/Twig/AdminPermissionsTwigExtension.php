@@ -31,8 +31,6 @@ class AdminPermissionsTwigExtension extends AbstractExtension
      * @param PermissionAdmin $permissionAdmin The permission admin
      * @param FormView        $form            The form
      * @param array           $parameters      Extra parameters
-     *
-     * @return string
      */
     public function renderWidget(Environment $env, PermissionAdmin $permissionAdmin, FormView $form, array $parameters = []): string
     {

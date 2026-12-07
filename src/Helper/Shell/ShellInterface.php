@@ -17,8 +17,6 @@ interface ShellInterface
 
     /**
      * @param int $pid
-     *
-     * @return bool
      */
     public function isRunning($pid): bool;
 
@@ -26,8 +24,6 @@ interface ShellInterface
      * BE AWARE: when you use this method, make sure you don't use for example a http parameter as $pid because then you have a security hole !!!
      *
      * @param int $pid
-     *
-     * @return bool
      */
     public function kill($pid): bool;
 }

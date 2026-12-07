@@ -51,25 +51,17 @@ class Tab implements TabInterface
         $this->template = '@HgabkaUtils/Tabs/tab.html.twig';
     }
 
-    /**
-     * @return FormWidget
-     */
     public function getWidget(): FormWidget
     {
         return $this->widget;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTitle(): ?string
     {
         return $this->title;
     }
 
     /**
-     * @param string $title
-     *
      * @return TabInterface
      */
     public function setTitle(?string $title): static
@@ -97,25 +89,16 @@ class Tab implements TabInterface
         $this->widget->persist($em);
     }
 
-    /**
-     * @return array
-     */
     public function getFormErrors(FormView $formView): array
     {
         return $this->widget->getFormErrors($formView);
     }
 
-    /**
-     * @param string $template
-     */
     public function setTemplate(?string $template): void
     {
         $this->template = $template;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTemplate(): ?string
     {
         return $this->template;
@@ -133,25 +116,16 @@ class Tab implements TabInterface
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getIdentifier(): ?string
     {
         return $this->identifier;
     }
 
-    /**
-     * @return array
-     */
     public function getExtraParams(Request $request): array
     {
         return $this->widget->getExtraParams($request);
     }
 
-    /**
-     * @return FormHelper|null
-     */
     protected function getFormHelper(): ?FormHelper
     {
         if (null === $this->formHelper) {

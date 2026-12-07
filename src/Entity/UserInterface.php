@@ -10,8 +10,6 @@ interface UserInterface
 
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): ?int;
 

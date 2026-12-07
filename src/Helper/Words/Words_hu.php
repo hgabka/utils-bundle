@@ -167,8 +167,6 @@ class Words_hu extends Words
      *                         Optional, defaults to 0
      * @param int   $powsuffix The power name to be added to the end of the return string.
      *                         Used internally. Optional, defaults to ''.
-     * @param mixed $options
-     * @param mixed $gt2000
      *
      * @return string|null The corresponding word representation
      *

@@ -14,8 +14,6 @@ class OAuthUserFinder implements OAuthUserFinderInterface
 
     /**
      * OAuthUserCreator constructor.
-     *
-     * @param $userClass
      */
     public function __construct(EntityManagerInterface $em, $userClass)
     {

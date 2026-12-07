@@ -52,9 +52,6 @@ class DateTimeFilterType extends AbstractORMFilterType
         }
     }
 
-    /**
-     * @return string
-     */
     public function getTemplate(): string
     {
         return '@HgabkaUtils/FilterType/dateTimeFilter.html.twig';

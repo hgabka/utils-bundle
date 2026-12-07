@@ -22,7 +22,6 @@ class Fill implements FilterInterface
      *
      * @param null|int $width
      * @param null|int $height
-     * @param $position
      */
     public function __construct($width, $height, $position)
     {

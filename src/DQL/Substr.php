@@ -18,9 +18,6 @@ class Substr extends FunctionNode
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
     protected $for;
 
-    /**
-     * @return string
-     */
     public function getSql(SqlWalker $sqlWalker): string
     {
         return sprintf(

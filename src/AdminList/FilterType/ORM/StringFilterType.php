@@ -63,9 +63,6 @@ class StringFilterType extends AbstractORMFilterType
         }
     }
 
-    /**
-     * @return string
-     */
     public function getTemplate(): string
     {
         return '@HgabkaUtils/FilterType/stringFilter.html.twig';

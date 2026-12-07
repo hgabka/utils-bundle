@@ -13,8 +13,6 @@ class TopMenuItem extends MenuItem
     private $appearInSidebar = false;
 
     /**
-     * @param bool $appearInSidebar
-     *
      * @return TopMenuItem
      */
     public function setAppearInSidebar(?bool $appearInSidebar): static
@@ -24,9 +22,6 @@ class TopMenuItem extends MenuItem
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function getAppearInSidebar(): bool
     {
         return $this->appearInSidebar;

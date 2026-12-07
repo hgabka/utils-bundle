@@ -55,17 +55,12 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 
     /**
      * @param mixed[] $args
-     *
-     * @return mixed
      */
     public function __call(string $name, array $args)
     {
         return $this->queryBuilder->$name(...$args);
     }
 
-    /**
-     * @return mixed
-     */
     public function __get(string $name)
     {
         return $this->queryBuilder->$name;

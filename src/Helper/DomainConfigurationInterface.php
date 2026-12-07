@@ -6,22 +6,16 @@ interface DomainConfigurationInterface
 {
     /**
      * Return the current host (or the current host override if using the MultiDomainBundle).
-     *
-     * @return string
      */
     public function getHost(): string;
 
     /**
      * Return all known hosts.
-     *
-     * @return array
      */
     public function getHosts(): array;
 
     /**
      * Get the default locale for the current host.
-     *
-     * @return string
      */
     public function getDefaultLocale(): ?string;
 
@@ -29,8 +23,6 @@ interface DomainConfigurationInterface
      * Return if the current host or the host provided is multi language.
      *
      * @param null|string $host
-     *
-     * @return bool
      */
     public function isMultiLanguage($host = null): ?bool;
 
@@ -38,8 +30,6 @@ interface DomainConfigurationInterface
      * Return the frontend locales for the current host or the host provided.
      *
      * @param null|string $host
-     *
-     * @return array
      */
     public function getFrontendLocales($host = null): ?array;
 
@@ -47,8 +37,6 @@ interface DomainConfigurationInterface
      * Return the backend locales for the current host or the host provided.
      *
      * @param null|string $host
-     *
-     * @return array
      */
     public function getBackendLocales($host = null): ?array;
 
@@ -64,8 +52,6 @@ interface DomainConfigurationInterface
 
     /**
      * Return true if we found multi domain configuration for the current host.
-     *
-     * @return bool
      */
     public function isMultiDomainHost(): bool;
 
@@ -87,8 +73,6 @@ interface DomainConfigurationInterface
 
     /**
      * Return the full host config.
-     *
-     * @return array
      */
     public function getFullHostConfig(): array;
 
@@ -96,8 +80,6 @@ interface DomainConfigurationInterface
      * Return the full host.
      *
      * @param null|string $host
-     *
-     * @return mixed
      */
     public function getFullHost($host = null): mixed;
 
@@ -105,15 +87,11 @@ interface DomainConfigurationInterface
      * Return the full host of a given id.
      *
      * @param int $id
-     *
-     * @return mixed
      */
     public function getFullHostById($id): mixed;
 
     /**
      * Return the host switched to from url chooser.
-     *
-     * @return mixed
      */
     public function getHostSwitched(): mixed;
 
@@ -121,8 +99,6 @@ interface DomainConfigurationInterface
      * Return the host name with the protocol.
      *
      * @param null|string $host
-     *
-     * @return mixed
      */
     public function getHostBaseUrl($host = null): mixed;
 }

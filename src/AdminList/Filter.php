@@ -49,33 +49,21 @@ class Filter
         $type->bindRequest($request, $this->data, $this->uniqueId);
     }
 
-    /**
-     * @return string|null
-     */
     public function getColumnName(): ?string
     {
         return $this->columnName;
     }
 
-    /**
-     * @return array
-     */
     public function getData(): array
     {
         return $this->data;
     }
 
-    /**
-     * @return FilterTypeInterface
-     */
     public function getType(): FilterTypeInterface
     {
         return $this->filterDefinition['type'];
     }
 
-    /**
-     * @return array
-     */
     public function getOptions(): array
     {
         return $this->filterDefinition['options'];
@@ -89,9 +77,6 @@ class Filter
         $this->getType()->apply($this->getData(), $this->getUniqueId());
     }
 
-    /**
-     * @return string|null
-     */
     public function getUniqueId(): ?string
     {
         return $this->uniqueId;

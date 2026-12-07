@@ -29,12 +29,6 @@ class UpdateAclCommand extends Command
     /** @var AclProviderInterface */
     private $aclProvider;
 
-    /**
-     * @param ObjectIdentityRetrievalStrategy $oiaStrategy
-     * @param EntityManagerInterface          $entityManager
-     * @param AclProviderInterface            $aclProvider
-     * @param array                           $roles
-     */
     public function __construct(protected readonly EntityManagerInterface $entityManager, protected readonly PermissionMap $permissionMap, protected readonly array $roles)
     {
         parent::__construct();
@@ -46,8 +40,6 @@ class UpdateAclCommand extends Command
     }
 
     /**
-     * @param ObjectIdentityRetrievalStrategy $oiaStrategy
-     *
      * @return InitAclCommand
      */
     public function setOiaStrategy(?ObjectIdentityRetrievalStrategy $oiaStrategy): static

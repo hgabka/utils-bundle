@@ -47,8 +47,6 @@ class MenuBuilder
 
     /**
      * Add menu adaptor.
-     *
-     * @param mixed $priority
      */
     public function addAdaptMenu(MenuAdaptorInterface $adaptor, $priority = 0): void
     {
@@ -58,8 +56,6 @@ class MenuBuilder
 
     /**
      * Get current menu item.
-     *
-     * @return null|MenuItem
      */
     public function getCurrent(): ?MenuItem
     {
@@ -105,8 +101,6 @@ class MenuBuilder
 
     /**
      * Get top parent menu of current menu item.
-     *
-     * @return null|TopMenuItem
      */
     public function getLowestTopChild(): ?\Hgabka\UtilsBundle\Helper\Menu\TopMenuItem
     {
@@ -142,8 +136,6 @@ class MenuBuilder
 
     /**
      * Get immediate children of the specified menu item.
-     *
-     * @param MenuItem $parent
      *
      * @return MenuItem[]
      */

@@ -42,8 +42,6 @@ class ApplyAclCommand extends Command
      *
      * @param InputInterface  $input  The input
      * @param OutputInterface $output The output
-     *
-     * @return int
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
@@ -77,9 +75,6 @@ class ApplyAclCommand extends Command
         return Command::SUCCESS;
     }
 
-    /**
-     * @return bool
-     */
     private function isRunning(): bool
     {
         // Check if we have records in running state, if so read PID & check if process is active

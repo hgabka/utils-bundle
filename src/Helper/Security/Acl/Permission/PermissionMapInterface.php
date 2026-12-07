@@ -11,8 +11,6 @@ interface PermissionMapInterface extends BasePermissionMapInterface
 {
     /**
      * Returns an array of permissions.
-     *
-     * @return array
      */
     public function getPossiblePermissions(): array;
 }

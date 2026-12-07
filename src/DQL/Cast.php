@@ -16,9 +16,6 @@ class Cast extends FunctionNode
     /** @var string */
     protected $second;
 
-    /**
-     * @return string
-     */
     public function getSql(SqlWalker $sqlWalker): string
     {
         return sprintf(

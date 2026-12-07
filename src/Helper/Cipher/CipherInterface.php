@@ -11,8 +11,6 @@ interface CipherInterface
      * Encrypt the given value to an unreadable string.
      *
      * @param string $value
-     *
-     * @return string
      */
     public function encrypt($value): string;
 

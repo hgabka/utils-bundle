@@ -20,9 +20,6 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
 
     /**
      * OAuthUserCreator constructor.
-     *
-     * @param $hostedDomains
-     * @param $userClass
      */
     public function __construct(EntityManagerInterface $em, $hostedDomains, $userClass, OAuthUserFinderInterface $userFinder)
     {
@@ -69,8 +66,6 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
      * This method returns the access level coupled with the domain of the given email
      * If the given domain name has not been configured this function will return null.
      *
-     * @param string $email
-     *
      * @return null|string[]
      */
     private function getAccessLevels(string $email)
@@ -86,10 +81,6 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
 
     /**
      * This method returns wether a domain for the given email has been configured.
-     *
-     * @param string $email
-     *
-     * @return bool
      */
     private function isConfiguredDomain(string $email): bool
     {

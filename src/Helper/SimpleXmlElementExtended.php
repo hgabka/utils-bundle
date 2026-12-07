@@ -9,11 +9,7 @@ class SimpleXmlElementExtended extends SimpleXMLElement
     /**
      * Adds a child with $value inside CDATA.
      *
-     * @param string $name
-     * @param mixed  $value
      * @param null   $namespace
-     *
-     * @return SimpleXmlElementExtended
      */
     public function addChildWithCDATA(string $name, $value = null, $namespace = null): self
     {

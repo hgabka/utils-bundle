@@ -59,8 +59,6 @@ class NestedTreeRepository extends BaseTreeRepository
      * Used as querybuilder for Category entity selectors.
      *
      * @param Category $ignoreSubtree Category (with children) that has to be filtered out (optional)
-     *
-     * @return QueryBuilder
      */
     public function selectTreeQueryBuilder(?NestedTreeEntityInterface $ignoreSubtree = null): QueryBuilder
     {
@@ -104,12 +102,6 @@ class NestedTreeRepository extends BaseTreeRepository
         return isset($ids[0]) ? $this->getObject($ids[0]) : null;
     }
 
-    /**
-     * @param Category $rootCategory
-     * @param bool     $includeNode
-     *
-     * @return array|string
-     */
     public function getHierarchy(?NestedTreeEntityInterface $root = null, bool $includeNode = false): array|string
     {
         return $this->childrenHierarchy($root, false, [], $includeNode);
@@ -173,9 +165,6 @@ class NestedTreeRepository extends BaseTreeRepository
         return $ret;
     }
 
-    /**
-     * @param $parent
-     */
     private function persistInOrderedTree(NestedTreeEntityInterface $object, $parent): void
     {
         // Find where to insert the new item

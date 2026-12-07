@@ -9,13 +9,10 @@ use Symfony\Bundle\SecurityBundle\Security;
 
 class BreadcrumbManager implements IteratorAggregate, Countable
 {
-    /** @var array */
     protected array $breadCrumbs = [];
 
-    /** @var bool */
     protected bool $addHomepage = true;
 
-    /** @var array */
     protected array $predefinedLabels = [];
 
     private ?Breadcrumb $waitingForLabel = null;
@@ -46,7 +43,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      * Egy új breadcrumb hozzáadása.
      *
      * @param BreadCrumb|BreadcrumbInterface|string $bc
-     * @param string                                $label
      * @param mixed                                 $routeParams
      *
      * @return BreadcrumbManager
@@ -88,8 +84,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
     /**
      * Automatán megpróbálja kitalálni a route-ot.
      *
-     * @param string $label
-     *
      * @return BreadCrumbManager
      */
     public function addCurrentRoute(?string $label = null): static
@@ -122,8 +116,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Nyitólap breadcrumb.
-     *
-     * @return BreadCrumb
      */
     public function getHomepageBreadcrumb(): Breadcrumb
     {
@@ -132,8 +124,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Beállítja, hogy hozzáadja-e a manager automatán a nyitólapot a breadcrumb lista elejére?
-     *
-     * @param bool $switch
      *
      * @return BreadCrumbManager
      */
@@ -146,8 +136,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Ha egy breadcrumbnak labelre van szükséges mert nem adtunk meg neki előtte, akkor ezzel be lehet állítani neki a megfelelő labelt.
-     *
-     * @param string $label
      *
      * @return BreadCrumbManager
      */
@@ -163,8 +151,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
     /**
      * Törli az utolsó $count db breadcrumbot a lista végéről.
      *
-     * @param int $count
-     *
      * @return BreadCrumbManager
      */
     public function trim(int $count): static
@@ -176,10 +162,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Visszaadja a választott route-hoz az előre beállított labelt.
-     *
-     * @param string $route
-     *
-     * @return string
      */
     public function getPredefinedLabel(string $route): string
     {

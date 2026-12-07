@@ -15,8 +15,6 @@ class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
     /**
      * Transforms a string into an array.
      *
-     * @param mixed $value
-     *
      * @throws TransformationFailedException
      *
      * @return mixed An array of entities
@@ -40,10 +38,6 @@ class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
 
     /**
      * Transforms choice keys into entities.
-     *
-     * @param mixed $value
-     *
-     * @return mixed
      */
     public function reverseTransform($value): mixed
     {

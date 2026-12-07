@@ -13,9 +13,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class WysiwygType extends AbstractType
 {
-    /**
-     * @return string
-     */
     public function getParent(): ?string
     {
         return TextareaType::class;
@@ -35,9 +32,6 @@ class WysiwygType extends AbstractType
         $view->vars['customconfig'] = $options['config'] ?? null;
     }
 
-    /**
-     * @return string
-     */
     public function getBlockPrefix(): string
     {
         return 'wysiwyg';

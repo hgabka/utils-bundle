@@ -55,8 +55,6 @@ class AclNativeHelper
      *
      * @param QueryBuilder         $queryBuilder  The query builder
      * @param PermissionDefinition $permissionDef The permission definition
-     *
-     * @return QueryBuilder
      */
     public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): QueryBuilder
     {
@@ -127,9 +125,6 @@ class AclNativeHelper
         return $query;
     }
 
-    /**
-     * @return null|TokenStorageInterface
-     */
     public function getTokenStorage(): ?TokenStorageInterface
     {
         return $this->tokenStorage;

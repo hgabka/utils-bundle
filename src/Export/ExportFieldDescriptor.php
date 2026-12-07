@@ -28,11 +28,6 @@ class ExportFieldDescriptor
         $this->hgabkaUtils = $hgabkaUtils;
     }
 
-    /**
-     * @param bool $translateLabels
-     *
-     * @return ExportFieldDescriptor
-     */
     public function setTranslateLabels(bool $translateLabels): self
     {
         $this->translateLabels = $translateLabels;
@@ -41,10 +36,6 @@ class ExportFieldDescriptor
     }
 
     /**
-     * @param       $key
-     * @param null|string $type
-     * @param array $options
-     *
      * @return $this
      */
     public function add($key, ?string $type = null, array $options = []): self
@@ -72,17 +63,12 @@ class ExportFieldDescriptor
         return $this;
     }
 
-    /**
-     * @param $key
-     */
     public function remove($key): void
     {
         unset($this->fields[$key]);
     }
 
     /**
-     * @param $key
-     *
      * @return null|mixed
      */
     public function get($key)
@@ -94,11 +80,6 @@ class ExportFieldDescriptor
         return $this->fields[$key] ?? null;
     }
 
-    /**
-     * @param $key
-     * @param $option
-     * @param $value
-     */
     public function setFieldOption($key, $option, $value): void
     {
         $field = $this->get($key);
@@ -106,18 +87,11 @@ class ExportFieldDescriptor
         $field->setOption($option, $value);
     }
 
-    /**
-     * @param $key
-     * @param $label
-     */
     public function setLabel($key, $label): void
     {
         $this->setFieldOption($key, 'label', $label);
     }
 
-    /**
-     * @param $keys
-     */
     public function reorder($keys): void
     {
         $newFields = [];

@@ -22,8 +22,5 @@ interface FilterTypeInterface
      */
     public function apply(array $data, $uniqueId): void;
 
-    /**
-     * @return string
-     */
     public function getTemplate(): string;
 }

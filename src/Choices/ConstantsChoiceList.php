@@ -26,10 +26,6 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements \IteratorA
 
     /**
      * i18n string.
-     *
-     * @param string $choice
-     *
-     * @return string
      */
     public static function getPrefixedChoice(string $choice): string
     {

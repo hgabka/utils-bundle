@@ -25,10 +25,6 @@ class DriveDownloader
 
     /**
      * DriveDownloader constructor.
-     *
-     * @param mixed $apiKey
-     * @param mixed $clientId
-     * @param mixed $clientSecret
      */
     public function __construct(HgabkaUtils $utils, $apiKey, $clientId, $clientSecret)
     {

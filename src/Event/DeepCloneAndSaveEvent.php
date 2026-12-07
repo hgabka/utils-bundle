@@ -6,14 +6,8 @@ use Symfony\Contracts\EventDispatcher\Event;
 
 class DeepCloneAndSaveEvent extends Event
 {
-    /**
-     * @var mixed
-     */
     private $entity;
 
-    /**
-     * @var mixed
-     */
     private $clonedEntity;
 
     /**
@@ -27,8 +21,6 @@ class DeepCloneAndSaveEvent extends Event
     }
 
     /**
-     * @param mixed $clonedEntity
-     *
      * @return DeepCloneAndSaveEvent
      */
     public function setClonedEntity($clonedEntity): static
@@ -38,17 +30,12 @@ class DeepCloneAndSaveEvent extends Event
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getClonedEntity()
     {
         return $this->clonedEntity;
     }
 
     /**
-     * @param mixed $entity
-     *
      * @return DeepCloneAndSaveEvent
      */
     public function setEntity($entity): static
@@ -58,9 +45,6 @@ class DeepCloneAndSaveEvent extends Event
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getEntity()
     {
         return $this->entity;

@@ -48,8 +48,6 @@ interface UserManagerInterface
      * Finds a user by its username or email.
      *
      * @param string $usernameOrEmail
-     *
-     * @return null|UserInterface
      */
     public function findUserByUsernameOrEmail($usernameOrEmail): ?UserInterface;
 
@@ -71,8 +69,6 @@ interface UserManagerInterface
 
     /**
      * Returns the user's fully qualified class name.
-     *
-     * @return string
      */
     public function getClass(): string;
 

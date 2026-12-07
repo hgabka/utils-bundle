@@ -67,9 +67,6 @@ class NumberFilterType extends AbstractORMFilterType
         }
     }
 
-    /**
-     * @return string
-     */
     public function getTemplate(): string
     {
         return '@HgabkaUtils/FilterType/numberFilter.html.twig';

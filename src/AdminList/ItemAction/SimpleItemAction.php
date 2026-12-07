@@ -43,11 +43,6 @@ class SimpleItemAction implements ItemActionInterface
         $this->template = $template;
     }
 
-    /**
-     * @param mixed $item
-     *
-     * @return string|null
-     */
     public function getUrlFor($item): ?string
     {
         $routeGenerator = $this->routerGenerator;
@@ -58,29 +53,16 @@ class SimpleItemAction implements ItemActionInterface
         return null;
     }
 
-    /**
-     * @param mixed $item
-     *
-     * @return string|null
-     */
     public function getIconFor($item): ?string
     {
         return $this->icon;
     }
 
-    /**
-     * @param mixed $item
-     *
-     * @return string|null
-     */
     public function getLabelFor($item): ?string
     {
         return $this->label;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTemplate(): ?string
     {
         return $this->template;

@@ -60,7 +60,6 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
     #[ORM\Column(name: 'roles', type: 'json')]
     protected ?array $roles = null;
 
-    /** @var string */
     protected ?string $plainPassword = null;
 
     public function __construct()
@@ -69,9 +68,6 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         $this->roles = [];
     }
 
-    /**
-     * @return string
-     */
     public function __toString(): string
     {
         return (string) $this->getUsername();
@@ -151,8 +147,6 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
     }
 
     /**
-     * @param array $roles
-     *
      * @return User
      */
     public function setRoles(?array $roles): static
@@ -202,19 +196,11 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isEnabled(): bool
     {
         return $this->enabled;
     }
 
-    /**
-     * @param bool $enabled
-     *
-     * @return static
-     */
     public function setEnabled(bool $enabled): static
     {
         $this->enabled = $enabled;
@@ -289,17 +275,12 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         ] = $data;
     }
 
-    /**
-     * @return string
-     */
     public function getPlainPassword(): ?string
     {
         return $this->plainPassword;
     }
 
     /**
-     * @param string $plainPassword
-     *
      * @return AbstractUser
      */
     public function setPlainPassword(?string $plainPassword): static

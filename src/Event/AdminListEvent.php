@@ -49,9 +49,6 @@ class AdminListEvent extends Event
         return $this->entity;
     }
 
-    /**
-     * @return Request
-     */
     public function getRequest(): Request
     {
         return $this->request;
@@ -65,9 +62,6 @@ class AdminListEvent extends Event
         return $this->form;
     }
 
-    /**
-     * @return Response|null
-     */
     public function getResponse(): ?Response
     {
         return $this->response;

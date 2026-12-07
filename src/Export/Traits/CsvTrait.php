@@ -8,10 +8,8 @@ trait CsvTrait
 {
     protected array $rows = [];
 
-    /** @var string */
     protected string $separator = ';';
 
-    /** @var bool */
     protected bool $withBOM = false;
 
     protected ?string $encoding = null;
@@ -22,8 +20,6 @@ trait CsvTrait
 
     /**
      * Save Excel file.
-     *
-     * @param $filename
      */
     protected function saveContent(?string $filename): void
     {

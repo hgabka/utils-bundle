@@ -31,8 +31,6 @@ abstract class AbstractFilterType implements FilterTypeInterface
 
     /**
      * Returns empty string if no alias, otherwise make sure the alias has just one '.' after it.
-     *
-     * @return string
      */
     protected function getAlias(): string
     {

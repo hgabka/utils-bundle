@@ -81,10 +81,6 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      * Returns letter for number based on Excel columns.
-     *
-     * @param int $number
-     *
-     * @return string
      */
     public static function formatColumnName(int $number): string
     {
@@ -97,8 +93,6 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      *  Set labels.
-     *
-     * @param $data
      */
     protected function init($data): void
     {
@@ -114,9 +108,6 @@ class XlsxWriter implements TypedWriterInterface
         $this->setBoldLabels();
     }
 
-    /**
-     * @return Worksheet
-     */
     private function getActiveSheet(): \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet
     {
         return $this->phpExcelObject->getActiveSheet();
@@ -138,9 +129,6 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      * Sets cell value.
-     *
-     * @param string $column
-     * @param string $value
      */
     private function setCellValue(string $column, string $value): void
     {
@@ -149,9 +137,6 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      * Set column label and make column auto size.
-     *
-     * @param string $column
-     * @param string $value
      */
     private function setHeader(string $column, string $value): void
     {
@@ -162,10 +147,6 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      * Get column name.
-     *
-     * @param string $name
-     *
-     * @return string
      */
     private function getColumn(string $name): string
     {

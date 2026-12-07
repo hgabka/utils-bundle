@@ -12,8 +12,6 @@ class FormHelper
 {
     /**
      * Return if there are error messages.
-     *
-     * @return bool
      */
     public function hasRecursiveErrorMessages(FormView $formView): bool
     {
@@ -43,8 +41,6 @@ class FormHelper
      *
      * @param FormView|FormView[] $formViews The form views
      * @param array               &$errors   The errors
-     *
-     * @return array
      */
     public function getRecursiveErrorMessages($formViews, array &$errors = []): array
     {

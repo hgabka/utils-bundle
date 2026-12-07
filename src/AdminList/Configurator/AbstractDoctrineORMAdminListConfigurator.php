@@ -58,8 +58,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      * Return the url to edit the given $item.
      *
      * @param object $item
-     *
-     * @return array
      */
     public function getEditUrlFor($item): array
     {
@@ -76,8 +74,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      * Get the delete url for the given $item.
      *
      * @param object $item
-     *
-     * @return array
      */
     public function getDeleteUrlFor($item): array
     {
@@ -90,9 +86,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         ];
     }
 
-    /**
-     * @return Pagerfanta|null
-     */
     public function getPagerfanta(): ?Pagerfanta
     {
         if (null === $this->pagerfanta) {
@@ -111,9 +104,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         $queryBuilder->where('1=1');
     }
 
-    /**
-     * @return int
-     */
     public function getCount(): int
     {
         return $this->getPagerfanta()->getNbResults();
@@ -129,17 +119,12 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
 
     /**
      * Return an iterator for all items that matches the current filtering.
-     *
-     * @return \Iterator
      */
     public function getIterator(): \Iterator
     {
         return $this->getQuery()->iterate();
     }
 
-    /**
-     * @return null|Query
-     */
     public function getQuery(): ?Query
     {
         if (null === $this->query) {
@@ -178,8 +163,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
 
     /**
      * Get current permission definition.
-     *
-     * @return null|PermissionDefinition
      */
     public function getPermissionDefinition(): ?PermissionDefinition
     {
@@ -188,8 +171,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
 
     /**
      * Set permission definition.
-     *
-     * @return AbstractDoctrineORMAdminListConfigurator
      */
     public function setPermissionDefinition(PermissionDefinition $permissionDef): AbstractDoctrineORMAdminListConfigurator
     {
@@ -198,11 +179,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         return $this;
     }
 
-    /**
-     * @param EntityManager $em
-     *
-     * @return AbstractDoctrineORMAdminListConfigurator
-     */
     public function setEntityManager(?EntityManager $em): AbstractDoctrineORMAdminListConfigurator
     {
         $this->em = $em;
@@ -210,9 +186,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         return $this;
     }
 
-    /**
-     * @return EntityManager
-     */
     public function getEntityManager(): EntityManager
     {
         return $this->em;
@@ -235,9 +208,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         }
     }
 
-    /**
-     * @return QueryBuilder
-     */
     protected function getQueryBuilder(): QueryBuilder
     {
         $queryBuilder = $this->em

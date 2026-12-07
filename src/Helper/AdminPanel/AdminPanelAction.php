@@ -44,33 +44,21 @@ class AdminPanelAction implements AdminPanelActionInterface
         }
     }
 
-    /**
-     * @return array
-     */
     public function getUrl(): array
     {
         return $this->url;
     }
 
-    /**
-     * @return string|null
-     */
     public function getIcon(): ?string
     {
         return $this->icon;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLabel(): ?string
     {
         return $this->label;
     }
 
-    /**
-     * @return string
-     */
     public function getTemplate(): string
     {
         return $this->template;

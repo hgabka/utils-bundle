@@ -22,9 +22,6 @@ abstract class AdminExporter extends EntityExporter
         return $this->admin->getClass();
     }
 
-    /**
-     * @return Generator
-     */
     public function getData(): Generator
     {
         $query = $this->createQuery();

@@ -585,10 +585,6 @@ class BigInteger
      * ?>
      * </code>
      *
-     * @param bool $twos_compliment
-     *
-     * @return string
-     *
      * @internal Converts a base-2**26 number to base-2**8
      */
     public function toBytes(bool $twos_compliment = false): string
@@ -683,10 +679,6 @@ class BigInteger
      * ?>
      * </code>
      *
-     * @param bool $twos_compliment
-     *
-     * @return string
-     *
      * @internal Converts a base-2**26 number to base-2**8
      */
     public function toHex(bool $twos_compliment = false): string
@@ -710,10 +702,6 @@ class BigInteger
      *    echo $a->toBits(); // outputs '1000001'
      * ?>
      * </code>
-     *
-     * @param bool $twos_compliment
-     *
-     * @return string
      *
      * @internal Converts a base-2**26 number to base-2**2
      */
@@ -749,8 +737,6 @@ class BigInteger
      *    echo $a->toString(); // outputs 50
      * ?>
      * </code>
-     *
-     * @return string
      *
      * @internal Converts a base-2**26 number to base-10**7 (which is pretty much base-10)
      */
@@ -960,11 +946,6 @@ class BigInteger
      * Performs long multiplication on two BigIntegers.
      *
      * Modeled after 'multiply' in MutableBigInteger.java.
-     *
-     * @param array $x_value
-     * @param array $y_value
-     *
-     * @return array
      */
     public function _regularMultiply(array $x_value, array $y_value): array
     {
@@ -1044,8 +1025,6 @@ class BigInteger
      * </code>
      *
      * @param Math_BigInteger $y
-     *
-     * @return array
      *
      * @internal This function is based off of {@link http://www.cacr.math.uwaterloo.ca/hac/about/chap14.pdf#page=9 HAC 14.20}.
      */
@@ -1722,8 +1701,6 @@ class BigInteger
      *
      * @param Math_BigInteger $x
      *
-     * @return bool
-     *
      * @see compare()
      */
     public function equals($x): bool
@@ -1741,8 +1718,6 @@ class BigInteger
      *
      * Some bitwise operations give different results depending on the precision being used.  Examples include left
      * shift, not, and rotates.
-     *
-     * @param int $bits
      */
     public function setPrecision(?int $bits): void
     {
@@ -1922,8 +1897,6 @@ class BigInteger
      *
      * Shifts BigInteger's by $shift bits, effectively dividing by 2**$shift.
      *
-     * @param int $shift
-     *
      * @return Math_BigInteger
      *
      * @internal the only version that yields any speed increases is the internal version
@@ -1961,8 +1934,6 @@ class BigInteger
      *
      * Shifts BigInteger's by $shift bits, effectively multiplying by 2**$shift.
      *
-     * @param int $shift
-     *
      * @return Math_BigInteger
      *
      * @internal the only version that yields any speed increases is the internal version
@@ -1999,8 +1970,6 @@ class BigInteger
      * Logical Left Rotate.
      *
      * Instead of the top x bits being dropped they're appended to the shifted bit string.
-     *
-     * @param int $shift
      *
      * @return Math_BigInteger
      */
@@ -2046,8 +2015,6 @@ class BigInteger
      *
      * Instead of the bottom x bits being dropped they're prepended to the shifted bit string.
      *
-     * @param int $shift
-     *
      * @return Math_BigInteger
      */
     public function bitwise_rightRotate(int $shift)
@@ -2059,8 +2026,6 @@ class BigInteger
      * Set random number generator function.
      *
      * This function is deprecated.
-     *
-     * @param string $generator
      */
     public function setRandomGenerator(?string $generator): void
     {
@@ -2249,8 +2214,6 @@ class BigInteger
      *
      * @param optional Integer $t
      *
-     * @return bool
-     *
      * @internal Uses the
      *     {@link http://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test Miller-Rabin primality test}.  See
      *     {@link http://www.cacr.math.uwaterloo.ca/hac/about/chap4.pdf#page=8 HAC 4.24}.
@@ -2424,13 +2387,6 @@ class BigInteger
 
     /**
      * Performs addition.
-     *
-     * @param array $x_value
-     * @param bool  $x_negative
-     * @param array $y_value
-     * @param bool  $y_negative
-     *
-     * @return array
      */
     protected function _add(array $x_value, bool $x_negative, array $y_value, bool $y_negative): array
     {
@@ -2509,13 +2465,6 @@ class BigInteger
 
     /**
      * Performs subtraction.
-     *
-     * @param array $x_value
-     * @param bool  $x_negative
-     * @param array $y_value
-     * @param bool  $y_negative
-     *
-     * @return array
      */
     protected function _subtract(array $x_value, bool $x_negative, array $y_value, bool $y_negative): array
     {
@@ -2599,13 +2548,6 @@ class BigInteger
 
     /**
      * Performs multiplication.
-     *
-     * @param array $x_value
-     * @param bool  $x_negative
-     * @param array $y_value
-     * @param bool  $y_negative
-     *
-     * @return array
      */
     protected function _multiply(array $x_value, bool $x_negative, array $y_value, bool $y_negative): array
     {
@@ -2639,11 +2581,6 @@ class BigInteger
      *
      * See {@link http://en.wikipedia.org/wiki/Karatsuba_algorithm Karatsuba algorithm} and
      * {@link http://math.libtomcrypt.com/files/tommath.pdf#page=120 MPM 5.2.3}.
-     *
-     * @param array $x_value
-     * @param array $y_value
-     *
-     * @return array
      */
     protected function _karatsuba(array $x_value, array $y_value): array
     {
@@ -2680,8 +2617,6 @@ class BigInteger
      * Performs squaring.
      *
      * @param array $x
-     *
-     * @return array
      */
     protected function _square($x = false): array
     {
@@ -2696,10 +2631,6 @@ class BigInteger
      * Squaring can be done faster than multiplying a number by itself can be.  See
      * {@link http://www.cacr.math.uwaterloo.ca/hac/about/chap14.pdf#page=7 HAC 14.2.4} /
      * {@link http://math.libtomcrypt.com/files/tommath.pdf#page=141 MPM 5.3} for more information.
-     *
-     * @param array $value
-     *
-     * @return array
      */
     protected function _baseSquare(array $value): array
     {
@@ -2735,10 +2666,6 @@ class BigInteger
      *
      * See {@link http://en.wikipedia.org/wiki/Karatsuba_algorithm Karatsuba algorithm} and
      * {@link http://math.libtomcrypt.com/files/tommath.pdf#page=151 MPM 5.3.4}.
-     *
-     * @param array $value
-     *
-     * @return array
      */
     protected function _karatsubaSquare(array $value): array
     {
@@ -2772,11 +2699,6 @@ class BigInteger
      * Divides a BigInteger by a regular integer.
      *
      * abc / x = a00 / x + b0 / x + c / x
-     *
-     * @param array $dividend
-     * @param array $divisor
-     *
-     * @return array
      */
     protected function _divide_digit(array $dividend, array $divisor): array
     {
@@ -2802,7 +2724,6 @@ class BigInteger
      *
      * @param Math_BigInteger $e
      * @param Math_BigInteger $n
-     * @param int             $mode
      *
      * @return Math_BigInteger
      */
@@ -2876,12 +2797,6 @@ class BigInteger
      * For most $modes this will return the remainder.
      *
      * @see _slidingWindow()
-     *
-     * @param array $x
-     * @param array $n
-     * @param int   $mode
-     *
-     * @return array
      */
     protected function _reduce(array $x, array $n, int $mode): array
     {
@@ -2916,12 +2831,6 @@ class BigInteger
      * Modular reduction preperation.
      *
      * @see _slidingWindow()
-     *
-     * @param array $x
-     * @param array $n
-     * @param int   $mode
-     *
-     * @return array
      */
     protected function _prepareReduce(array $x, array $n, int $mode): array
     {
@@ -2936,13 +2845,6 @@ class BigInteger
      * Modular multiply.
      *
      * @see _slidingWindow()
-     *
-     * @param array $x
-     * @param array $y
-     * @param array $n
-     * @param int   $mode
-     *
-     * @return array
      */
     protected function _multiplyReduce(array $x, array $y, array $n, int $mode): array
     {
@@ -2958,12 +2860,6 @@ class BigInteger
      * Modular square.
      *
      * @see _slidingWindow()
-     *
-     * @param array $x
-     * @param array $n
-     * @param int   $mode
-     *
-     * @return array
      */
     protected function _squareReduce(array $x, array $n, int $mode): array
     {
@@ -2983,7 +2879,6 @@ class BigInteger
      * @see _slidingWindow()
      *
      * @param Math_BigInteger
-     * @param mixed $n
      *
      * @return Math_BigInteger
      */
@@ -3014,11 +2909,6 @@ class BigInteger
      * comments for details.
      *
      * @see _slidingWindow()
-     *
-     * @param array $n
-     * @param array $m
-     *
-     * @return array
      */
     protected function _barrett(array $n, array $m): array
     {
@@ -3113,11 +3003,6 @@ class BigInteger
      * is that this function does not fold the denominator into a smaller form.
      *
      * @see _slidingWindow()
-     *
-     * @param array $x
-     * @param array $n
-     *
-     * @return array
      */
     protected function _regularBarrett(array $x, array $n): array
     {
@@ -3186,14 +3071,6 @@ class BigInteger
      * If you're going to be doing array_slice($product->value, 0, $stop), some cycles can be saved.
      *
      * @see _regularBarrett()
-     *
-     * @param array $x_value
-     * @param bool  $x_negative
-     * @param array $y_value
-     * @param bool  $y_negative
-     * @param int   $stop
-     *
-     * @return array
      */
     protected function _multiplyLower(array $x_value, bool $x_negative, array $y_value, bool $y_negative, int $stop): array
     {
@@ -3269,11 +3146,6 @@ class BigInteger
      *
      * @see _prepMontgomery()
      * @see _slidingWindow()
-     *
-     * @param array $x
-     * @param array $n
-     *
-     * @return array
      */
     protected function _montgomery(array $x, array $n): array
     {
@@ -3317,12 +3189,6 @@ class BigInteger
      *
      * @see _prepMontgomery()
      * @see _montgomery()
-     *
-     * @param array $x
-     * @param array $y
-     * @param array $m
-     *
-     * @return array
      */
     protected function _montgomeryMultiply(array $x, array $y, array $m): array
     {
@@ -3366,11 +3232,6 @@ class BigInteger
      *
      * @see _montgomery()
      * @see _slidingWindow()
-     *
-     * @param array $x
-     * @param array $n
-     *
-     * @return array
      */
     protected function _prepMontgomery(array $x, array $n): array
     {
@@ -3406,10 +3267,6 @@ class BigInteger
      * Thanks to Pedro Gimeno Fortea for input!
      *
      * @see _montgomery()
-     *
-     * @param array $x
-     *
-     * @return int
      */
     protected function _modInverse67108864(array $x): int // 2**26 == 67,108,864
     {
@@ -3425,13 +3282,6 @@ class BigInteger
 
     /**
      * Compares two numbers.
-     *
-     * @param array $x_value
-     * @param bool  $x_negative
-     * @param array $y_value
-     * @param bool  $y_negative
-     *
-     * @return int
      *
      * @see compare()
      */
@@ -3464,9 +3314,6 @@ class BigInteger
      * Generates a random BigInteger.
      *
      * Byte length is equal to $length. Uses crypt_random if it's loaded and mt_rand if it's not.
-     *
-     * @param int   $length
-     * @param mixed $size
      *
      * @return Math_BigInteger
      */
@@ -3521,8 +3368,6 @@ class BigInteger
      * Logical Left Shift.
      *
      * Shifts BigInteger's by $shift bits.
-     *
-     * @param int $shift
      */
     protected function _lshift(int $shift): void
     {
@@ -3555,8 +3400,6 @@ class BigInteger
      * Logical Right Shift.
      *
      * Shifts BigInteger's by $shift bits.
-     *
-     * @param int $shift
      */
     protected function _rshift(int $shift): void
     {
@@ -3590,7 +3433,6 @@ class BigInteger
      * Removes leading zeros and truncates (if necessary) to maintain the appropriate precision
      *
      * @param Math_BigInteger
-     * @param mixed $result
      *
      * @return Math_BigInteger
      *
@@ -3641,8 +3483,6 @@ class BigInteger
      *
      * Removes leading zeros
      *
-     * @param array $value
-     *
      * @return Math_BigInteger
      */
     protected function _trim(array $value)
@@ -3662,8 +3502,6 @@ class BigInteger
      *
      * @param $input Array
      * @param $multiplier mixed
-     *
-     * @return array
      */
     protected function _array_repeat($input, $multiplier): array
     {
@@ -3677,8 +3515,6 @@ class BigInteger
      *
      * @param $x String
      * @param $shift Integer
-     *
-     * @return string|null
      */
     protected function _base256_lshift(&$x, $shift): ?string
     {
@@ -3706,8 +3542,6 @@ class BigInteger
      *
      * @param $x String
      * @param $shift Integer
-     *
-     * @return string
      */
     protected function _base256_rshift(&$x, $shift): string
     {
@@ -3746,10 +3580,6 @@ class BigInteger
 
     /**
      * Converts 32-bit integers to bytes.
-     *
-     * @param int $x
-     *
-     * @return string
      */
     protected function _int2bytes(int $x): string
     {
@@ -3758,10 +3588,6 @@ class BigInteger
 
     /**
      * Converts bytes to 32-bit integers.
-     *
-     * @param string $x
-     *
-     * @return int
      */
     protected function _bytes2int(string $x): int
     {
@@ -3776,10 +3602,6 @@ class BigInteger
      * The ability to DER-encode integers is needed to create RSA public keys for use with OpenSSL
      *
      * @see modPow()
-     *
-     * @param int $length
-     *
-     * @return string
      */
     protected function _encodeASN1Length(int $length): string
     {

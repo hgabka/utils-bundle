@@ -42,33 +42,21 @@ class SimpleBulkAction implements BulkActionInterface
         $this->template = $template;
     }
 
-    /**
-     * @return array
-     */
     public function getUrl(): array
     {
         return $this->url;
     }
 
-    /**
-     * @return string|null
-     */
     public function getIcon(): ?string
     {
         return $this->icon;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLabel(): ?string
     {
         return $this->label;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTemplate(): ?string
     {
         return $this->template;

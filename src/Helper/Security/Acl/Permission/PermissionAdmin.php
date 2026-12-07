@@ -152,8 +152,6 @@ class PermissionAdmin
      * Get permission for specified role.
      *
      * @param RoleInterface|string $role
-     *
-     * @return null|MaskBuilder
      */
     public function getPermission($role): ?MaskBuilder
     {
@@ -198,8 +196,6 @@ class PermissionAdmin
 
     /**
      * Get possible permissions.
-     *
-     * @return array
      */
     public function getPossiblePermissions(): array
     {
@@ -208,8 +204,6 @@ class PermissionAdmin
 
     /**
      * Handle form entry of permission changes.
-     *
-     * @return bool
      */
     public function bindRequest(Request $request): bool
     {
@@ -244,8 +238,6 @@ class PermissionAdmin
      * @param AbstractEntity $entity  The entity
      * @param array          $changes The changes
      * @param UserInterface  $user    The user
-     *
-     * @return AclChangeset
      */
     public function createAclChangeSet($entity, array $changes, UserInterface $user): \Hgabka\UtilsBundle\Entity\AclChangeset
     {

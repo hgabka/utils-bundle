@@ -42,12 +42,6 @@ class UserManipulator
     /**
      * Creates a user and returns it.
      *
-     * @param string $username
-     * @param string $password
-     * @param string $email
-     * @param bool   $active
-     * @param bool   $superadmin
-     *
      * @return Hgabka\UtilsBundle\Model\UserInterface
      */
     public function create(string $username, string $password, string $email, bool $active, bool $superadmin)
@@ -65,8 +59,6 @@ class UserManipulator
 
     /**
      * Activates the given user.
-     *
-     * @param string $username
      */
     public function activate(string $username): void
     {
@@ -77,8 +69,6 @@ class UserManipulator
 
     /**
      * Deactivates the given user.
-     *
-     * @param string $username
      */
     public function deactivate(string $username): void
     {
@@ -89,9 +79,6 @@ class UserManipulator
 
     /**
      * Changes the password for the given user.
-     *
-     * @param string $username
-     * @param string $password
      */
     public function changePassword(string $username, string $password): void
     {
@@ -102,8 +89,6 @@ class UserManipulator
 
     /**
      * Promotes the given user.
-     *
-     * @param string $username
      */
     public function promote(string $username): void
     {
@@ -114,8 +99,6 @@ class UserManipulator
 
     /**
      * Demotes the given user.
-     *
-     * @param string $username
      */
     public function demote(string $username): void
     {
@@ -126,9 +109,6 @@ class UserManipulator
 
     /**
      * Adds role to the given user.
-     *
-     * @param string $username
-     * @param string $role
      *
      * @return bool true if role was added, false if user already had the role
      */
@@ -147,9 +127,6 @@ class UserManipulator
     /**
      * Removes role from the given user.
      *
-     * @param string $username
-     * @param string $role
-     *
      * @return bool true if role was removed, false if user didn't have the role
      */
     public function removeRole(string $username, string $role): bool
@@ -167,8 +144,6 @@ class UserManipulator
     /**
      * Finds a user by his username and throws an exception if we can't find it.
      *
-     * @param string $username
-     *
      * @throws \InvalidArgumentException When user does not exist
      *
      * @return UserInterface
@@ -184,9 +159,6 @@ class UserManipulator
         return $user;
     }
 
-    /**
-     * @return null|Request
-     */
     private function getRequest(): ?\Symfony\Component\HttpFoundation\Request
     {
         return $this->requestStack->getCurrentRequest();

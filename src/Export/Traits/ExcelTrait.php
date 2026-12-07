@@ -57,8 +57,6 @@ trait ExcelTrait
     /**
      * Save Excel file.
      *
-     * @param $filename
-     *
      * @throws Exception
      * @throws \PhpOffice\PhpSpreadsheet\Writer\Exception
      */
@@ -136,9 +134,6 @@ trait ExcelTrait
     /**
      * Set column label and make column auto size.
      *
-     * @param mixed $column
-     * @param mixed $value
-     *
      * @throws Exception
      */
     protected function setHeader(&$column, $value): void
@@ -156,8 +151,6 @@ trait ExcelTrait
 
     /**
      * Sets cell value.
-     *
-     * @param mixed $column
      *
      * @throws Exception
      */

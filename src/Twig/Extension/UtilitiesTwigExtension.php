@@ -32,11 +32,6 @@ class UtilitiesTwigExtension extends AbstractExtension
         return trim(preg_replace('/>\s+</', '><', $content));
     }
 
-    /**
-     * @param string $text
-     *
-     * @return string
-     */
     public function slugify(?string $text): ?string
     {
         return null === $text ? null : $this->slugifier->slugify($text, '');

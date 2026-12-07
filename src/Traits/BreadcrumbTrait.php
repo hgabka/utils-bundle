@@ -7,7 +7,6 @@ use Symfony\Contracts\Service\Attribute\Required;
 
 trait BreadcrumbTrait
 {
-    /** @var BreadcrumbManager */
     protected ?BreadcrumbManager $breadcrumbManager = null;
 
     #[Required]

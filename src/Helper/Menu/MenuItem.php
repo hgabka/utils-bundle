@@ -87,8 +87,6 @@ class MenuItem
 
     /**
      * Get menu builder.
-     *
-     * @return MenuBuilder
      */
     public function getMenu(): MenuBuilder
     {
@@ -97,8 +95,6 @@ class MenuItem
 
     /**
      * Get unique Id.
-     *
-     * @return string|null
      */
     public function getUniqueId(): ?string
     {
@@ -107,10 +103,6 @@ class MenuItem
 
     /**
      * Set unique id.
-     *
-     * @param string $uniqueId
-     *
-     * @return MenuItem
      */
     public function setUniqueId(?string $uniqueId): MenuItem
     {
@@ -119,19 +111,11 @@ class MenuItem
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLabel(): ?string
     {
         return $this->label;
     }
 
-    /**
-     * @param string $label
-     *
-     * @return MenuItem
-     */
     public function setLabel(?string $label): MenuItem
     {
         $this->label = $label;
@@ -141,8 +125,6 @@ class MenuItem
 
     /**
      * Get role.
-     *
-     * @return string|null
      */
     public function getRole(): ?string
     {
@@ -151,10 +133,6 @@ class MenuItem
 
     /**
      * Set role.
-     *
-     * @param string $role
-     *
-     * @return MenuItem
      */
     public function setRole(?string $role): MenuItem
     {
@@ -165,8 +143,6 @@ class MenuItem
 
     /**
      * Get parent menu item.
-     *
-     * @return null|MenuItem
      */
     public function getParent(): ?MenuItem
     {
@@ -175,10 +151,6 @@ class MenuItem
 
     /**
      * Set parent menu item.
-     *
-     * @param null|MenuItem $parent
-     *
-     * @return MenuItem
      */
     public function setParent(?self $parent = null): MenuItem
     {
@@ -189,8 +161,6 @@ class MenuItem
 
     /**
      * Get route for menu item.
-     *
-     * @return string|null
      */
     public function getRoute(): ?string
     {
@@ -202,8 +172,6 @@ class MenuItem
      *
      * @param string $route  The route
      * @param array  $params The route parameters
-     *
-     * @return MenuItem
      */
     public function setRoute(string $route, array $params = []): MenuItem
     {
@@ -215,8 +183,6 @@ class MenuItem
 
     /**
      * Get route parameters for menu item.
-     *
-     * @return array
      */
     public function getRouteParams(): array
     {
@@ -225,8 +191,6 @@ class MenuItem
 
     /**
      * Set route parameters.
-     *
-     * @return MenuItem
      */
     public function setRouteParams(array $routeParams = []): MenuItem
     {
@@ -251,8 +215,6 @@ class MenuItem
 
     /**
      * Warning: the adaptChildren method on the menuadaptors will not be called anymore for this menuitem.
-     *
-     * @return MenuItem
      */
     public function setChildren(array $children = []): MenuItem
     {
@@ -299,10 +261,6 @@ class MenuItem
 
     /**
      * Add attributes.
-     *
-     * @param array $attributes
-     *
-     * @return MenuItem
      */
     public function addAttributes(array $attributes): MenuItem
     {
@@ -313,8 +271,6 @@ class MenuItem
 
     /**
      * Get attributes.
-     *
-     * @return array
      */
     public function getAttributes(): array
     {
@@ -323,8 +279,6 @@ class MenuItem
 
     /**
      * Get menu item active state.
-     *
-     * @return bool
      */
     public function getActive(): bool
     {
@@ -333,10 +287,6 @@ class MenuItem
 
     /**
      * Set menu item active state.
-     *
-     * @param bool $active
-     *
-     * @return MenuItem
      */
     public function setActive(?bool $active): MenuItem
     {
@@ -347,8 +297,6 @@ class MenuItem
 
     /**
      * Get menu item offline state.
-     *
-     * @return bool
      */
     public function getOffline(): bool
     {
@@ -357,10 +305,6 @@ class MenuItem
 
     /**
      * Set menu item offline state.
-     *
-     * @param bool $offline
-     *
-     * @return MenuItem
      */
     public function setOffline(?bool $offline): MenuItem
     {
@@ -371,8 +315,6 @@ class MenuItem
 
     /**
      * Get menu item folder state.
-     *
-     * @return bool
      */
     public function getFolder(): bool
     {
@@ -381,10 +323,6 @@ class MenuItem
 
     /**
      * Set menu item folder state.
-     *
-     * @param bool $folder
-     *
-     * @return MenuItem
      */
     public function setFolder(?bool $folder): MenuItem
     {
@@ -395,8 +333,6 @@ class MenuItem
 
     /**
      * Get appearInNavigation flag.
-     *
-     * @return bool
      */
     public function getAppearInNavigation(): bool
     {
@@ -405,10 +341,6 @@ class MenuItem
 
     /**
      * Set appearInNavigation flag.
-     *
-     * @param bool $appearInNavigation
-     *
-     * @return MenuItem
      */
     public function setAppearInNavigation(?bool $appearInNavigation): MenuItem
     {
@@ -419,8 +351,6 @@ class MenuItem
 
     /**
      * Get weight.
-     *
-     * @return int
      */
     public function getWeight(): int
     {
@@ -429,10 +359,6 @@ class MenuItem
 
     /**
      * Set weight.
-     *
-     * @param int $weight
-     *
-     * @return MenuItem
      */
     public function setWeight(?int $weight): MenuItem
     {

@@ -57,9 +57,6 @@ abstract class EntityExporter
 
     abstract public function getData(): Generator;
 
-    /**
-     * @param $filename
-     */
     public function save(string $filename): void
     {
         $this->write();
@@ -115,8 +112,6 @@ abstract class EntityExporter
 
     /**
      * Set column label and make column auto size.
-     *
-     * @param string $value
      */
     protected function setHeader(string &$column, string $value): void
     {
@@ -172,9 +167,6 @@ abstract class EntityExporter
         return true;
     }
 
-    /**
-     * @param $row
-     */
     protected function postWriteRow($row, object $entity): void
     {
     }

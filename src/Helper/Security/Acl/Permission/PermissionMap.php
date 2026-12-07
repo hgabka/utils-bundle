@@ -61,8 +61,6 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      * Whether this map contains the given permission.
      *
      * @param string $permission
-     *
-     * @return bool
      */
     public function contains($permission): bool
     {
@@ -71,8 +69,6 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
 
     /**
      * Returns the array of permissions.
-     *
-     * @return array
      */
     public function getPossiblePermissions(): array
     {
@@ -81,8 +77,6 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
 
     /**
      * Returns a new instance of the MaskBuilder used in the permissionMap.
-     *
-     * @return MaskBuilderInterface
      */
     public function getMaskBuilder(): MaskBuilderInterface
     {

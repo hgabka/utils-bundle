@@ -13,8 +13,6 @@ class DateByLocaleExtension extends AbstractExtension
 {
     /**
      * Get Twig filters defined in this extension.
-     *
-     * @return array
      */
     public function getFilters(): array
     {
@@ -31,8 +29,6 @@ class DateByLocaleExtension extends AbstractExtension
      * @param string $dateType The date type
      * @param string $timeType The time type
      * @param string $pattern  The pattern to use
-     *
-     * @return string|false
      */
     public static function localeDateFilter($date, string $locale = 'hu', string $dateType = 'medium', string $timeType = 'none', ?string $pattern = null): string|false
     {

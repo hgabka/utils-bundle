@@ -19,17 +19,11 @@ class FieldAlias
         $this->relation = $relation;
     }
 
-    /**
-     * @return string
-     */
     public function getAbbr(): string
     {
         return $this->abbr;
     }
 
-    /**
-     * @return string
-     */
     public function getRelation(): string
     {
         return $this->relation;

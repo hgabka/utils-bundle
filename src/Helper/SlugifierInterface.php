@@ -7,13 +7,5 @@ namespace Hgabka\UtilsBundle\Helper;
  */
 interface SlugifierInterface
 {
-    /**
-     * @param $text
-     * @param $default
-     * @param $replace
-     * @param $delimiter
-     *
-     * @return mixed
-     */
     public function slugify($text, $default = 'n-a', $replace = ["'"], $delimiter = '-');
 }

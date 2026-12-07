@@ -16,8 +16,6 @@ class MenuTwigExtension extends AbstractExtension
 
     /**
      * Get Twig functions defined in this extension.
-     *
-     * @return array
      */
     public function getFunctions(): array
     {

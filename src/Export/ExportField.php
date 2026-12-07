@@ -12,9 +12,6 @@ class ExportField
 
     /**
      * ExportField constructor.
-     *
-     * @param $type
-     * @param $options
      */
     public function __construct(?string $type = null, array $options = [])
     {
@@ -27,9 +24,6 @@ class ExportField
         return $this->type;
     }
 
-    /**
-     * @return ExportField
-     */
     public function setType(?string $type): self
     {
         $this->type = $type;
@@ -42,9 +36,6 @@ class ExportField
         return $this->options;
     }
 
-    /**
-     * @return ExportField
-     */
     public function setOptions(array $options): self
     {
         $this->options = $options;

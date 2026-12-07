@@ -66,34 +66,16 @@ class Formatter
         }
     }
 
-    /**
-     * @param null|string $text
-     *
-     * @return string
-     */
     public function convertToMetaText(?string $text): string
     {
         return $this->utils->convertToMetaText($text);
     }
 
-    /**
-     * @param string $text
-     * @param int    $max
-     * @param bool   $addEllipsis
-     *
-     * @return string
-     */
     public function shortenText(string $text, int $max = 100, bool $addEllipsis = false): string
     {
         return $this->utils->shortenText($text, $max, $addEllipsis);
     }
 
-    /**
-     * @param string $text
-     * @param int    $length
-     *
-     * @return string
-     */
     public function truncateToNearestWord(string $text, int $length): string
     {
         return $this->utils->truncateToNearestWord($text, $length);

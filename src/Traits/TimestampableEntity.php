@@ -16,8 +16,6 @@ use Gedmo\Mapping\Annotation as Gedmo;
 trait TimestampableEntity
 {
     /**
-     * @var DateTimeImmutable
-     *
      * @Gedmo\Timestampable(on="create")
      *
      * @ORM\Column(type="datetime_immutable", name="created_at")
@@ -27,8 +25,6 @@ trait TimestampableEntity
     protected ?DateTimeImmutable $createdAt;
 
     /**
-     * @var DateTimeImmutable
-     *
      * @Gedmo\Timestampable(on="update")
      *
      * @ORM\Column(type="datetime_immutable", name="updated_at")
@@ -51,8 +47,6 @@ trait TimestampableEntity
 
     /**
      * Returns createdAt.
-     *
-     * @return DateTimeImmutable
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -73,8 +67,6 @@ trait TimestampableEntity
 
     /**
      * Returns updatedAt.
-     *
-     * @return DateTimeImmutable
      */
     public function getUpdatedAt(): ?DateTimeImmutable
     {

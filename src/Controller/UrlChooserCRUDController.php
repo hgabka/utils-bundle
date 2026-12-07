@@ -11,10 +11,6 @@ class UrlChooserCRUDController extends CRUDController
 {
     /**
      * Create action.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     public function createAction(Request $request): Response
     {
@@ -55,8 +51,6 @@ class UrlChooserCRUDController extends CRUDController
 
     /**
      * Edit action.
-     *
-     * @param Request $request
      *
      * @return RedirectResponse|Response
      */
