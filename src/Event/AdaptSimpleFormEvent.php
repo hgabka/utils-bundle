@@ -11,22 +11,13 @@ use Symfony\Contracts\EventDispatcher\Event;
  */
 class AdaptSimpleFormEvent extends Event
 {
-    /**
-     * @var string
-     */
-    protected $formType;
+    protected ?string $formType = null;
 
-    /**
-     * @var TabPane
-     */
-    protected $tabPane;
+    protected ?TabPane $tabPane = null;
 
     protected $data;
 
-    /**
-     * @var array
-     */
-    protected $options = [];
+    protected array $options = [];
 
     /**
      * @param string $formType

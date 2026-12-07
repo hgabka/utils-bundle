@@ -25,24 +25,18 @@ class Words_et extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Estonian';
+    public ?string $lang = 'Estonian';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'eesti keel';
+    public ?string $lang_native = 'eesti keel';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'miinus'; // minus sign
+    public ?string $_minus = 'miinus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
@@ -50,10 +44,8 @@ class Words_et extends Words
      * http://home.earthlink.net/~mrob/pub/math/largenum.html
      * http://mathforum.org/dr.math/faq/faq.large.numbers.html
      * http://www.mazes.com/AmericanNumberingSystem.html.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['tuhat'],
         6 => ['miljon'],
@@ -169,10 +161,8 @@ class Words_et extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'null',
         'üks',
         'kaks',
@@ -187,10 +177,8 @@ class Words_et extends Words
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * Converts a number to its word representation

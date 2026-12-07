@@ -11,11 +11,10 @@ class Left extends FunctionNode
 {
     public const FUNCTION_NAME = 'LEFT';
 
-    /** @var string */
-    public $string;
+    public ?string $string = null;
 
     /** @var int */
-    public $offset;
+    public $offset = null;
 
     public function parse(Parser $parser): void
     {

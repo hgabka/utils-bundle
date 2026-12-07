@@ -41,8 +41,7 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 class HgabkaUtilsExtension extends Extension implements PrependExtensionInterface, CompilerPassInterface
 {
-    /** @var string */
-    protected $formTypeTemplate = '@HgabkaUtils/Form/fields.html.twig';
+    protected string $formTypeTemplate = '@HgabkaUtils/Form/fields.html.twig';
 
     /**
      * {@inheritdoc}

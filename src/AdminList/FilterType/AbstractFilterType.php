@@ -9,15 +9,9 @@ namespace Hgabka\UtilsBundle\AdminList\FilterType;
  */
 abstract class AbstractFilterType implements FilterTypeInterface
 {
-    /**
-     * @var null|string
-     */
-    protected $columnName;
+    protected ?string $columnName = null;
 
-    /**
-     * @var null|string
-     */
-    protected $alias;
+    protected ?string $alias = null;
 
     /**
      * @param string $columnName The column name

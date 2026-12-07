@@ -11,10 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class AdminList
 {
-    /**
-     * @var Request
-     */
-    protected $request;
+    protected ?Request $request = null;
 
     /**
      * @param AdminListConfiguratorInterface $configurator The configurator

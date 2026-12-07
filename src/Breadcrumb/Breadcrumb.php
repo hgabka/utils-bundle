@@ -11,7 +11,7 @@ class Breadcrumb
     protected $routeParams;
     protected $label;
     protected $i18nParams;
-    protected $forceLink = false;
+    protected bool $forceLink = false;
 
     public function __construct($route, $routeParams = [], $label = null, array $i18nParams = [])
     {

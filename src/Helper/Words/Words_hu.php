@@ -25,33 +25,25 @@ class Words_hu extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Hungarian';
+    public ?string $lang = 'Hungarian';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Magyar';
+    public ?string $lang_native = 'Magyar';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'Mínusz '; // minus sign
+    public ?string $_minus = 'Mínusz '; // minus sign
 
     /**
      * The suffixes for exponents (singular and plural)
      * Names based on:
      * http://mek.oszk.hu/adatbazis/lexikon/phplex/lexikon/d/kisokos/186.html.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['ezer'],
         6 => ['millió'],
@@ -79,39 +71,32 @@ class Words_hu extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'nulla', 'egy', 'kettő', 'három', 'négy',
         'öt', 'hat', 'hét', 'nyolc', 'kilenc',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = '';
+    public ?string $_sep = '';
 
     /**
      * The thousands word separator.
-     *
-     * @var string
      */
-    public $_thousand_sep = '-';
+    public ?string $_thousand_sep = '-';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'ALL' => [['lek'], ['qindarka']],
         'AUD' => [['Australian dollar'], ['cent']],
         'BAM' => [['convertible marka'], ['fenig']],
@@ -152,10 +137,8 @@ class Words_hu extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'HUF'; // forint
+    public ?string $def_currency = 'HUF'; // forint
 
     /**
      * Converts a number to its word representation

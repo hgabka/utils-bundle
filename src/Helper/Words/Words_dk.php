@@ -25,32 +25,24 @@ class Words_dk extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Danish';
+    public ?string $lang = 'Danish';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Dansk';
+    public ?string $lang_native = 'Dansk';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'minus'; // minus sign
+    public ?string $_minus = 'minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural).
      * From: http://da.wikipedia.org/wiki/Navne_p%E5_store_tal.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['tusind', 'tusinde'],
         6 => ['million', 'millioner'],
@@ -72,30 +64,25 @@ class Words_dk extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'nul', 'en', 'to', 'tre', 'fire',
         'fem', 'seks', 'syv', 'otte', 'ni',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://da.wikipedia.org/wiki/Valuta
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'AUD' => [['australsk dollar', 'australske dollars'], ['cent']],
         'CAD' => [['canadisk dollar', 'canadisk dollars'], ['cent']],
         'CHF' => [['schweitzer franc'], ['rappen']],
@@ -114,10 +101,8 @@ class Words_dk extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'DKK'; // Danish krone
+    public ?string $def_currency = 'DKK'; // Danish krone
 
     // }}}
     // {{{ _toWords()

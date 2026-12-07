@@ -15,10 +15,7 @@ class Cipher implements CipherInterface
      */
     private const METHOD = 'aes-256-cbc';
 
-    /**
-     * @var string
-     */
-    private $secret;
+    private ?string $secret = null;
 
     /**
      * @param string $secret

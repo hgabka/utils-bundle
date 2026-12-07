@@ -12,11 +12,11 @@ class Substr extends FunctionNode
     public const FUNCTION_NAME = 'SUBSTR';
 
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $str;
+    protected $str = null;
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $from;
+    protected $from = null;
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $for;
+    protected $for = null;
 
     public function getSql(SqlWalker $sqlWalker): string
     {

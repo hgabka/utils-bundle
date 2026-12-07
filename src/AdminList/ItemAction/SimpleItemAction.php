@@ -13,20 +13,11 @@ class SimpleItemAction implements ItemActionInterface
      */
     private $routerGenerator;
 
-    /**
-     * @var string
-     */
-    private $icon;
+    private ?string $icon = null;
 
-    /**
-     * @var string
-     */
-    private $label;
+    private ?string $label = null;
 
-    /**
-     * @var null|string
-     */
-    private $template;
+    private ?string $template = null;
 
     /**
      * @param callable $routerGenerator the generator used to generate the url of an item, when generating the item will

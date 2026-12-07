@@ -14,7 +14,7 @@ class TagRenderer extends BaseTagRenderer
 {
     private $entrypointLookupCollection;
 
-    private $renderedFiles = [];
+    private array $renderedFiles = [];
 
     public function __construct(
         $entrypointLookupCollection,

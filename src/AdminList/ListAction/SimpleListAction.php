@@ -8,20 +8,11 @@ namespace Hgabka\UtilsBundle\AdminList\ListAction;
  */
 class SimpleListAction implements ListActionInterface
 {
-    /**
-     * @var string
-     */
-    private $icon;
+    private ?string $icon = null;
 
-    /**
-     * @var string
-     */
-    private $label;
+    private ?string $label = null;
 
-    /**
-     * @var null|string
-     */
-    private $template;
+    private ?string $template = null;
 
     /**
      * @param array  $url      The url path and parameters

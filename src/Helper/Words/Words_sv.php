@@ -28,31 +28,23 @@ class Words_sv extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Swedish';
+    public ?string $lang = 'Swedish';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Svenska';
+    public ?string $lang_native = 'Svenska';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'Minus'; // minus sign
+    public ?string $_minus = 'Minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['tusen', 'tusen'],
         6 => ['miljon', 'miljoner'],
@@ -83,27 +75,21 @@ class Words_sv extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'noll', 'ett', 'tvĺ', 'tre', 'fyra',
         'fem', 'sex', 'sju', 'ĺtta', 'nio',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = '';
+    public ?string $_sep = '';
 
     /**
      * The exponent word separator.
-     *
-     * @var string
      */
-    public $_sep2 = ' ';
+    public ?string $_sep2 = ' ';
 
     // }}}
     // {{{ _toWords()

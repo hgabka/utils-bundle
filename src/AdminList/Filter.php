@@ -10,20 +10,11 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class Filter
 {
-    /**
-     * @var string
-     */
-    protected $columnName;
+    protected ?string $columnName = null;
 
-    /**
-     * @var string
-     */
-    protected $uniqueId;
+    protected ?string $uniqueId = null;
 
-    /**
-     * @var array
-     */
-    protected $data = [];
+    protected array $data = [];
 
     /**
      * @param string $columnName       The column name

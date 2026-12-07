@@ -10,10 +10,7 @@ use Symfony\Contracts\Service\Attribute\Required;
 
 abstract class AbstractLoginController extends AbstractController
 {
-    /**
-     * @var AuthenticationUtils
-     */
-    protected $authenticationUtils;
+    protected ?AuthenticationUtils $authenticationUtils = null;
 
     #[Required]
     public function setAuthenticationUtils(AuthenticationUtils $authenticationUtils): self

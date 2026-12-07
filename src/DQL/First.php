@@ -16,10 +16,7 @@ class First extends FunctionNode
 {
     public const FUNCTION_NAME = 'FIRST';
 
-    /**
-     * @var Subselect
-     */
-    private $subselect;
+    private ?Subselect $subselect = null;
 
     /**
      * {@inheritdoc}

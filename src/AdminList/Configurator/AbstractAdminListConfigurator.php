@@ -37,7 +37,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @var int
      */
-    protected $pagesize;
+    protected $pagesize = null;
 
     /**
      * @var string
@@ -52,32 +52,32 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @var Field[]
      */
-    private $fields = [];
+    private array $fields = [];
 
     /**
      * @var Field[]
      */
-    private $exportFields = [];
+    private array $exportFields = [];
 
     /**
      * @var ItemActionInterface[]
      */
-    private $itemActions = [];
+    private array $itemActions = [];
 
     /**
      * @var ListActionInterface[]
      */
-    private $listActions = [];
+    private array $listActions = [];
 
     /**
      * @var BulkActionInterface[]
      */
-    private $bulkActions = [];
+    private array $bulkActions = [];
 
     /**
      * @var AbstractType
      */
-    private $type;
+    private $type = null;
 
     /**
      * @var array
@@ -109,10 +109,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      */
     private $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
 
-    /**
-     * @var FilterBuilder
-     */
-    private $filterBuilder;
+    private ?FilterBuilder $filterBuilder = null;
 
     /**
      * Return current bundle name.

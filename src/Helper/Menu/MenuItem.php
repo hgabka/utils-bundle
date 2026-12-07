@@ -7,35 +7,17 @@ namespace Hgabka\UtilsBundle\Helper\Menu;
  */
 class MenuItem
 {
-    /**
-     * @var string
-     */
-    private $uniqueId;
+    private ?string $uniqueId = null;
 
-    /**
-     * @var string
-     */
-    private $label;
+    private ?string $label = null;
 
-    /**
-     * @var string
-     */
-    private $role;
+    private ?string $role = null;
 
-    /**
-     * @var MenuItem
-     */
-    private $parent;
+    private ?MenuItem $parent = null;
 
-    /**
-     * @var string
-     */
-    private $route;
+    private ?string $route = null;
 
-    /**
-     * @var array
-     */
-    private $routeParams = [];
+    private array $routeParams = [];
 
     /**
      * @var bool
@@ -55,12 +37,9 @@ class MenuItem
     /**
      * @var MenuItem[]
      */
-    private $children;
+    private ?array $children = null;
 
-    /**
-     * @var array
-     */
-    private $attributes = [];
+    private array $attributes = [];
 
     /**
      * @var bool

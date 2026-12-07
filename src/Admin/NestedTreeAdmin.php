@@ -13,7 +13,7 @@ use Symfony\Component\Form\FormBuilderInterface;
  */
 abstract class NestedTreeAdmin extends AbstractAdmin
 {
-    protected $accessMapping = [
+    protected array $accessMapping = [
         'reorder' => 'REORDER',
     ];
 

@@ -4,20 +4,11 @@ namespace Hgabka\UtilsBundle\Helper\AdminPanel;
 
 class AdminPanelAction implements AdminPanelActionInterface
 {
-    /**
-     * @var string
-     */
-    private $icon;
+    private ?string $icon = null;
 
-    /**
-     * @var string
-     */
-    private $label;
+    private ?string $label = null;
 
-    /**
-     * @var string
-     */
-    private $template = '@HgabkaUtils/AdminPanel/_admin_panel_action.html.twig';
+    private string $template = '@HgabkaUtils/AdminPanel/_admin_panel_action.html.twig';
 
     /**
      * @param array  $url      The url path and parameters

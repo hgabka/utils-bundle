@@ -9,25 +9,13 @@ use Symfony\Component\PropertyAccess\PropertyAccess;
  */
 class Field
 {
-    /**
-     * @var string
-     */
-    private $header;
+    private ?string $header = null;
 
-    /**
-     * @var string
-     */
-    private $name;
+    private ?string $name = null;
 
-    /**
-     * @var bool
-     */
-    private $sort;
+    private ?bool $sort = null;
 
-    /**
-     * @var null|string
-     */
-    private $template;
+    private ?string $template = null;
 
     /**
      * @param string     $name     The name

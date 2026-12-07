@@ -26,24 +26,18 @@ class Words_ru extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Russian';
+    public ?string $lang = 'Russian';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Русский';
+    public ?string $lang_native = 'Русский';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'минус'; // minus sign
+    public ?string $_minus = 'минус'; // minus sign
 
     /**
      * The sufixes for exponents (singular)
@@ -51,10 +45,8 @@ class Words_ru extends Words
      * http://home.earthlink.net/~mrob/pub/math/largenum.html
      * http://mathforum.org/dr.math/faq/faq.large.numbers.html
      * http://www.mazes.com/AmericanNumberingSystem.html.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => '',
         6 => 'миллион',
         9 => 'миллиард',
@@ -160,10 +152,8 @@ class Words_ru extends Words
 
     /**
      * The array containing the teens' :) names.
-     *
-     * @var array
      */
-    public $_teens = [
+    public ?array $_teens = [
         11 => 'одиннадцать',
         12 => 'двенадцать',
         13 => 'тринадцать',
@@ -177,10 +167,8 @@ class Words_ru extends Words
 
     /**
      * The array containing the tens' names.
-     *
-     * @var array
      */
-    public $_tens = [
+    public ?array $_tens = [
         2 => 'двадцать',
         3 => 'тридцать',
         4 => 'сорок',
@@ -193,10 +181,8 @@ class Words_ru extends Words
 
     /**
      * The array containing the hundreds' names.
-     *
-     * @var array
      */
-    public $_hundreds = [
+    public ?array $_hundreds = [
         1 => 'сто',
         2 => 'двести',
         3 => 'триста',
@@ -211,10 +197,8 @@ class Words_ru extends Words
     /**
      * The array containing the digits
      * for neutral, male and female.
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         ['ноль', 'одно', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'],
         ['ноль', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'],
         ['ноль', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'],
@@ -222,22 +206,19 @@ class Words_ru extends Words
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.rusimpex.ru/Content/Reference/Refinfo/valuta.htm Foreign currencies names
      * @see http://www.cofe.ru/Finance/money.asp Currencies names
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'ALL' => [
             [1, 'лек', 'лека', 'леков'],
             [2, 'киндарка', 'киндарки', 'киндарок'],
@@ -383,10 +364,8 @@ class Words_ru extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'RUB'; // Russian rouble
+    public ?string $def_currency = 'RUB'; // Russian rouble
 
     // }}}
     // {{{ _toWords()

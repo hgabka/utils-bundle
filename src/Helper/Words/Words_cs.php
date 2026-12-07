@@ -25,24 +25,18 @@ class Words_cs extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Czech';
+    public ?string $lang = 'Czech';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Czech';
+    public ?string $lang_native = 'Czech';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'mínus'; // minus sign
+    public ?string $_minus = 'mínus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
@@ -51,10 +45,8 @@ class Words_cs extends Words
      * the rest was translated from lang.en_GB.php
      * names verified by "Ustav pro jazyk cesky" only up to Septilion
      * (they could verify only the lingual matter - not the mathematical one).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['tisíc', 'tisíce', 'tisíc'],
         6 => ['milion', 'miliony', 'milionů'],
@@ -89,29 +81,23 @@ class Words_cs extends Words
 
     /**
      * The array containing the forms of Czech word for "hundred".
-     *
-     * @var array
      */
-    public $_hundreds = [
+    public ?array $_hundreds = [
         0 => 'sto', 'stě', 'sta', 'set',
     ];
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'nula', 'jedna', 'dva', 'tři', 'čtyři',
         'pět', 'ąest', 'sedm', 'osm', 'devět',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     // }}}
     // {{{ _toWords()

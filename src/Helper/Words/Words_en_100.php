@@ -25,34 +25,26 @@ class Words_en_100 extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'English (Donald Knuth system)';
+    public ?string $lang = 'English (Donald Knuth system)';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'English (Donald Knuth system)';
+    public ?string $lang_native = 'English (Donald Knuth system)';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'minus'; // minus sign
+    public ?string $_minus = 'minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
      * Names based on:
      * http://home.earthlink.net/~mrob/pub/math/largenum.html
      * Donald Knuth system (power of 2).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         2 => ['hundred'],
         4 => ['myriad'],
@@ -80,20 +72,16 @@ class Words_en_100 extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'zero', 'one', 'two', 'three', 'four',
         'five', 'six', 'seven', 'eight', 'nine',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
     // }}}
     // {{{ _toWords()
 

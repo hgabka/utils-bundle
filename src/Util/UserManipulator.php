@@ -20,10 +20,8 @@ class UserManipulator
 {
     /**
      * User manager.
-     *
-     * @var UserManager
      */
-    private $userManager;
+    private ?UserManager $userManager = null;
 
     /**
      * UserManipulator constructor.

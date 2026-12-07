@@ -25,24 +25,18 @@ class Words_he extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Hebrew';
+    public ?string $lang = 'Hebrew';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'עברית';
+    public ?string $lang_native = 'עברית';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'minus'; // minus sign
+    public ?string $_minus = 'minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
@@ -50,10 +44,8 @@ class Words_he extends Words
      * http://home.earthlink.net/~mrob/pub/math/largenum.html
      * http://mathforum.org/dr.math/faq/faq.large.numbers.html
      * http://www.mazes.com/AmericanNumberingSystem.html.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['אלפים'],
         6 => ['מיליון'],
@@ -172,51 +164,46 @@ class Words_he extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'אפס', 'אחד', 'שניים', 'שלושה', 'ארבעה',
         'חמישה', 'שישה', 'שבעה', 'שמונה', 'תשעה',
     ];
 
-    public $_digits_ten = [
+    public ?array $_digits_ten = [
         2 => 'עשרים', 'שלושים', 'ארבעים', 'חמישים',
         'שישים', 'שבעים', 'שמונים', 'תשעים',
     ];
 
-    public $_digits_female = [
+    public ?array $_digits_female = [
         0 => 'אפס', 'אחת', 'שתיים', 'שלוש', 'ארבע',
         'חמש', 'שש', 'שבע', 'שמונה', 'תשע',
     ];
 
-    public $digits_hundreds = [
+    public ?array $digits_hundreds = [
         0 => '', 'מאה', 'שני-מאות', 'שלוש-מאות', 'ארבע-מאות',
         'חמש-מאות', 'שש-מאות', 'שבע-מאות', 'שמונה-מאות', 'תשע-מאות',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
-    public $_sep_hundred = '-';
+    public ?string $_sep_hundred = '-';
 
-    public $_sep_ten = ' ו';
+    public ?string $_sep_ten = ' ו';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'ALL' => [['lek'], ['qindarka']],
         'AUD' => [['Australian dollar'], ['cent']],
         'BAM' => [['convertible marka'], ['fenig']],
@@ -258,10 +245,8 @@ class Words_he extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'NIS';
+    public ?string $def_currency = 'NIS';
 
     // }}}
     // {{{ _toWords()

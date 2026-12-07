@@ -6,11 +6,9 @@ use Doctrine\ORM\EntityManagerInterface;
 
 class OAuthUserCreator implements OAuthUserCreatorInterface
 {
-    /** @var array */
-    private $hostedDomains;
+    private ?array $hostedDomains = null;
 
-    /** @var string */
-    private $userClass;
+    private ?string $userClass = null;
 
     /**
      * OAuthUserCreator constructor.

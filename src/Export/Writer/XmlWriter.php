@@ -6,20 +6,15 @@ use Hgabka\UtilsBundle\Helper\SimpleXmlElementExtended;
 
 class XmlWriter implements TypedWriterInterface
 {
-    /** @var SimpleXmlElementExtended */
-    protected $xml;
+    protected ?SimpleXmlElementExtended $xml = null;
 
-    /** @var string */
-    protected $rootTag;
+    protected ?string $rootTag = null;
 
-    /** @var string */
-    protected $rowTag;
+    protected ?string $rowTag = null;
 
-    /** @var bool */
-    protected $useCDATA;
+    protected ?bool $useCDATA = null;
 
-    /** @var string */
-    private $filename;
+    private ?string $filename = null;
 
     public function __construct($filename, $rootTag, $rowTag, $useCDATA = true)
     {

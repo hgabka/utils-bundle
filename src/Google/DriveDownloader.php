@@ -11,14 +11,11 @@ use Throwable;
 
 class DriveDownloader
 {
-    /** @var string */
-    protected $apiKey;
+    protected ?string $apiKey = null;
 
-    /** @var string */
-    protected $clientId;
+    protected ?string $clientId = null;
 
-    /** @var string */
-    protected $clientSecret;
+    protected ?string $clientSecret = null;
 
     /**
      * DriveDownloader constructor.

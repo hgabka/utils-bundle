@@ -10,15 +10,12 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class FilterBuilder
 {
-    /**
-     * @var array
-     */
-    private $filterDefinitions = [];
+    private array $filterDefinitions = [];
 
     /**
      * @var Filter[]
      */
-    private $currentFilters = [];
+    private array $currentFilters = [];
 
     /**
      * @var array

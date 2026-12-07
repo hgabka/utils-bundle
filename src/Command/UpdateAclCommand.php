@@ -23,11 +23,9 @@ use Symfony\Component\Security\Acl\Model\ObjectIdentityRetrievalStrategyInterfac
 #[AsCommand(name: 'hgabka:acl:update', description: 'Permissions update of ACL entries for all nodes for given role', hidden: false)]
 class UpdateAclCommand extends Command
 {
-    /** @var ObjectIdentityRetrievalStrategy */
-    protected $oiaStrategy;
+    protected ?ObjectIdentityRetrievalStrategy $oiaStrategy = null;
 
-    /** @var AclProviderInterface */
-    private $aclProvider;
+    private ?AclProviderInterface $aclProvider = null;
 
     public function __construct(protected readonly EntityManagerInterface $entityManager, protected readonly PermissionMap $permissionMap, protected readonly array $roles)
     {

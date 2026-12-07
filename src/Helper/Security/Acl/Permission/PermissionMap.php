@@ -16,7 +16,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
     public const PERMISSION_PUBLISH = 'PUBLISH';
     public const PERMISSION_UNPUBLISH = 'UNPUBLISH';
 
-    private $map = [
+    private array $map = [
         self::PERMISSION_VIEW => [
             MaskBuilder::MASK_VIEW,
         ],

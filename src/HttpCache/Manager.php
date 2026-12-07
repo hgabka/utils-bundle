@@ -7,10 +7,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 class Manager
 {
-    /**
-     * @var string
-     */
-    protected $cacheDir;
+    protected ?string $cacheDir = null;
 
     /**
      * For the future...

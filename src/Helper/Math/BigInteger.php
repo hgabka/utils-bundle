@@ -167,24 +167,20 @@ class BigInteger
 {
     /**
      * Holds the BigInteger's value.
-     *
-     * @var array
      */
-    protected $value;
+    protected ?array $value = null;
 
     /**
      * Holds the BigInteger's magnitude.
-     *
-     * @var bool
      */
-    protected $is_negative = false;
+    protected bool $is_negative = false;
 
     /**
      * Random number generator function.
      *
      * @see setRandomGenerator()
      */
-    protected $generator = 'mt_rand';
+    protected string $generator = 'mt_rand';
 
     /**
      * Precision.
@@ -198,7 +194,7 @@ class BigInteger
      *
      * @see setPrecision()
      */
-    protected $bitmask = false;
+    protected bool $bitmask = false;
 
     /**
      * Mode independent value used for serialization.
@@ -209,10 +205,8 @@ class BigInteger
      *
      * @see __sleep()
      * @see __wakeup()
-     *
-     * @var string
      */
-    protected $hex;
+    protected ?string $hex = null;
 
     /**
      * Converts base-2, base-10, base-16, and binary strings (base-256) to BigIntegers.

@@ -13,7 +13,7 @@ class MenuBuilder
     /**
      * @var MenuAdaptorInterface[]
      */
-    private $adaptors = [];
+    private array $adaptors = [];
 
     /**
      * @var MenuAdaptorInterface[]
@@ -23,12 +23,9 @@ class MenuBuilder
     /**
      * @var TopMenuItem[]
      */
-    private $topMenuItems;
+    private ?array $topMenuItems = null;
 
-    /**
-     * @var null|MenuItem
-     */
-    private $currentCache;
+    private ?MenuItem $currentCache = null;
 
     /**
      * Constructor.

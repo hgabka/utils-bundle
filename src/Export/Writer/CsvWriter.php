@@ -7,50 +7,26 @@ use RuntimeException;
 
 class CsvWriter implements TypedWriterInterface
 {
-    /**
-     * @var string
-     */
-    protected $filename;
+    protected ?string $filename = null;
 
-    /**
-     * @var string
-     */
-    protected $delimiter;
+    protected ?string $delimiter = null;
 
-    /**
-     * @var string
-     */
-    protected $enclosure;
+    protected ?string $enclosure = null;
 
-    /**
-     * @var string
-     */
-    protected $escape;
+    protected ?string $escape = null;
 
     /**
      * @var resource
      */
     protected $file;
 
-    /**
-     * @var bool
-     */
-    protected $showHeaders;
+    protected ?bool $showHeaders = null;
 
-    /**
-     * @var int
-     */
-    protected $position;
+    protected ?int $position = null;
 
-    /**
-     * @var bool
-     */
-    protected $withBom;
+    protected ?bool $withBom = null;
 
-    /**
-     * @var string
-     */
-    private $terminate;
+    private ?string $terminate = null;
 
     /**
      * @param string $filename

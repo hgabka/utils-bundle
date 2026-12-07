@@ -8,10 +8,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ExportFieldDescriptor
 {
-    /** @var array */
-    protected $fields = [];
+    protected array $fields = [];
 
-    protected $translateLabels = true;
+    protected bool $translateLabels = true;
 
     /**
      * ExportFieldDescriptor constructor.

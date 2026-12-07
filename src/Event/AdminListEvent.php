@@ -14,10 +14,7 @@ class AdminListEvent extends Event
      */
     protected $entity;
 
-    /**
-     * @var Response
-     */
-    protected $response;
+    protected ?Response $response = null;
 
     /**
      * AdminListEvent constructor.

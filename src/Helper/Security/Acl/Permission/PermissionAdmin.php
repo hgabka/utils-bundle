@@ -37,12 +37,9 @@ class PermissionAdmin
     /**
      * @var PermissionMap
      */
-    protected $permissionMap;
+    protected $permissionMap = null;
 
-    /**
-     * @var array
-     */
-    protected $permissions;
+    protected ?array $permissions = null;
 
     /**
      * Constructor.

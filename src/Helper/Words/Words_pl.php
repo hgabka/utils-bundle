@@ -25,34 +25,26 @@ class Words_pl extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Polish';
+    public ?string $lang = 'Polish';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'polski';
+    public ?string $lang_native = 'polski';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'minus'; // minus sign
+    public ?string $_minus = 'minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
      * Names based on:
      * mathematical tables, my memory, and also:
      * http://ux1.math.us.edu.pl/~szyjewski/FAQ/liczby/iony.htm.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         // potęga dziesi±tki => liczba pojedyncza, podwójna, mnoga
         0 => ['', '', ''],
         3 => ['tysi±c', 'tysi±ce', 'tysięcy'],
@@ -101,32 +93,27 @@ class Words_pl extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'zero', 'jeden', 'dwa', 'trzy', 'cztery',
         'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://www.xe.com/iso4217.htm Currency codes
      * @see http://www.republika.pl/geographia/peuropy.htm Europe review
      * @see http://pieniadz.hoga.pl/waluty_objasnienia.asp Currency service
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'ALL' => [['lek', 'leki', 'leków'], ['quindarka', 'quindarki', 'quindarek']],
         'AUD' => [['dolar australijski', 'dolary australijskie', 'dolarów australijskich'], ['cent', 'centy', 'centów']],
         'BAM' => [['marka', 'marki', 'marek'], ['fenig', 'fenigi', 'fenigów']],
@@ -167,10 +154,8 @@ class Words_pl extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'PLN'; // Polish zloty
+    public ?string $def_currency = 'PLN'; // Polish zloty
 
     /**
      * Converts a number to its word representation

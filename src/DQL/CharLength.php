@@ -11,8 +11,7 @@ class CharLength extends FunctionNode
 {
     public const FUNCTION_NAME = 'CHAR_LENGTH';
 
-    /** @var string */
-    public $string;
+    public ?string $string = null;
 
     public function parse(Parser $parser): void
     {

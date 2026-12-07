@@ -26,33 +26,25 @@ class Words_id extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Indonesia Language';
+    public ?string $lang = 'Indonesia Language';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Bahasa Indonesia';
+    public ?string $lang_native = 'Bahasa Indonesia';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'minus'; // minus sign
+    public ?string $_minus = 'minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
      * Names partly based on:
      * http://www.users.dircon.co.uk/~shaunf/shaun/numbers/millions.htm.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['ribu'],
         6 => ['juta'],
@@ -81,20 +73,16 @@ class Words_id extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'nol', 'satu', 'dua', 'tiga', 'empat',
         'lima', 'enam', 'tujuh', 'delapan', 'sembilan',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     // }}}
     // {{{ _toWords()

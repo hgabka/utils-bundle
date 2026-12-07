@@ -19,25 +19,13 @@ use Traversable;
  */
 abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminListConfigurator
 {
-    /**
-     * @var EntityManager
-     */
-    protected $em;
+    protected ?EntityManager $em = null;
 
-    /**
-     * @var Query
-     */
-    private $query;
+    private ?Query $query = null;
 
-    /**
-     * @var Pagerfanta
-     */
-    private $pagerfanta;
+    private ?Pagerfanta $pagerfanta = null;
 
-    /**
-     * @var PermissionDefinition
-     */
-    private $permissionDef;
+    private ?PermissionDefinition $permissionDef = null;
 
     /**
      * @param EntityManager $em        The entity manager

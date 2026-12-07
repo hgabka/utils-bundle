@@ -9,20 +9,11 @@ use InvalidArgumentException;
  */
 class PermissionDefinition
 {
-    /**
-     * @var string
-     */
-    private $entity;
+    private ?string $entity = null;
 
-    /**
-     * @var string
-     */
-    private $alias;
+    private ?string $alias = null;
 
-    /**
-     * @var array
-     */
-    private $permissions = [];
+    private array $permissions = [];
 
     /**
      * Construct the PermissionDefinition.

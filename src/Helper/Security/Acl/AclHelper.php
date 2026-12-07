@@ -26,15 +26,9 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  */
 class AclHelper
 {
-    /**
-     * @var QuoteStrategy
-     */
-    private $quoteStrategy;
+    private ?QuoteStrategy $quoteStrategy = null;
 
-    /**
-     * @var RoleHierarchyInterface
-     */
-    private $roleHierarchy;
+    private ?RoleHierarchyInterface $roleHierarchy = null;
 
     /**
      * Constructor.

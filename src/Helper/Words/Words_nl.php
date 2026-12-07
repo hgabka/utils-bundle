@@ -26,33 +26,25 @@ class Words_nl extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Dutch';
+    public ?string $lang = 'Dutch';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Nederlands';
+    public ?string $lang_native = 'Nederlands';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'Minus'; // minus sign
+    public ?string $_minus = 'Minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
      * Names partly based on:
      * http://nl.wikipedia.org/wiki/Quadriljoen.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['Duizend', 'Duizend'],
         6 => ['Miljoen', 'Miljoen'],
@@ -89,39 +81,32 @@ class Words_nl extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'nul', 'een', 'twee', 'drie', 'vier',
         'vijf', 'zes', 'zeven', 'acht', 'negen',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = '';
+    public ?string $_sep = '';
 
     /**
      * The exponent word separator.
-     *
-     * @var string
      */
-    public $_sep2 = '-';
+    public ?string $_sep2 = '-';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'ALL' => [['lek'], ['qindarka']],
         'AUD' => [['Australian dollar'], ['cent']],
         'BAM' => [['convertible marka'], ['fenig']],
@@ -160,7 +145,7 @@ class Words_nl extends Words
         'ZAR' => [['rand'], ['cent']],
     ];
 
-    public $def_currency = 'EUR';
+    public ?string $def_currency = 'EUR';
 
     /**
      * Converts a number to its word representation

@@ -13,20 +13,15 @@ class UserProcessor
 {
     /**
      * Use container else we have a continous loop in our dependency.
-     *
-     * @var ContainerInterface
      */
-    private $container;
+    private ?ContainerInterface $container = null;
 
     /**
      * @var UserInterface
      */
-    private $user;
+    private $user = null;
 
-    /**
-     * @var array
-     */
-    private $record = [];
+    private array $record = [];
 
     public function __construct(ContainerInterface $container)
     {

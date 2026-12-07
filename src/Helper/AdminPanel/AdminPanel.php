@@ -7,7 +7,7 @@ class AdminPanel
     /**
      * @var AdminPanelAdaptorInterface[]
      */
-    private $adaptors = [];
+    private array $adaptors = [];
 
     /**
      * @var AdminPanelAdaptorInterface[]
@@ -17,7 +17,7 @@ class AdminPanel
     /**
      * @var AdminPanelActionInterface[]
      */
-    private $actions;
+    private ?array $actions = null;
 
     /**
      * Add admin panel adaptor.

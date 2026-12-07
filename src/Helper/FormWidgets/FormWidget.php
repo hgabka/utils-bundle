@@ -23,27 +23,15 @@ class FormWidget implements FormWidgetInterface
     /**
      * @var AbstractType[]
      */
-    protected $types;
+    protected $types = null;
 
-    /**
-     * @var array
-     */
-    protected $data;
+    protected ?array $data = null;
 
-    /**
-     * @var array
-     */
-    protected $options;
+    protected ?array $options = null;
 
-    /**
-     * @var string
-     */
-    protected $template;
+    protected ?string $template = null;
 
-    /**
-     * @var FormHelper
-     */
-    private $formHelper;
+    private ?FormHelper $formHelper = null;
 
     /**
      * @param array $types The types

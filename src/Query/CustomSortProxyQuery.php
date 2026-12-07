@@ -14,37 +14,28 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 {
     private $queryBuilder;
 
-    /**
-     * @var null|string
-     */
-    private $sortBy;
+    private ?string $sortBy = null;
 
     /**
      * @var null|string
      */
-    private $customSortBy;
+    private $customSortBy = null;
 
-    /**
-     * @var null|string
-     */
-    private $sortOrder;
+    private ?string $sortOrder = null;
 
-    /**
-     * @var int
-     */
-    private $uniqueParameterId;
+    private ?int $uniqueParameterId = null;
 
     /**
      * @var string[]
      */
-    private $entityJoinAliases;
+    private ?array $entityJoinAliases = null;
 
     /**
      * The map of query hints.
      *
      * @var array<string,mixed>
      */
-    private $hints = [];
+    private array $hints = [];
 
     public function __construct(QueryBuilder $queryBuilder)
     {

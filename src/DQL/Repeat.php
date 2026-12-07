@@ -16,11 +16,10 @@ class Repeat extends FunctionNode
 {
     public const FUNCTION_NAME = 'REPEAT';
 
-    /** @var string */
-    public $repeatString;
+    public ?string $repeatString = null;
 
     /** @var int */
-    public $repetition;
+    public $repetition = null;
 
     public function parse(Parser $parser): void
     {

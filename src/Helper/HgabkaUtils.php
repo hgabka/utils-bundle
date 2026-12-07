@@ -12,7 +12,7 @@ use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 
 class HgabkaUtils
 {
-    protected $roman_values = [
+    protected array $roman_values = [
         'I' => 1,
         'V' => 5,
         'X' => 10,
@@ -22,9 +22,9 @@ class HgabkaUtils
         'M' => 1000,
     ];
     // values that should evaluate as 0
-    protected $roman_zero = ['N', 'nulla'];
+    protected array $roman_zero = ['N', 'nulla'];
     // Regex - checking for valid Roman numerals
-    protected $roman_regex = '/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/';
+    protected string $roman_regex = '/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/';
 
     /**
      * KumaUtils constructor.

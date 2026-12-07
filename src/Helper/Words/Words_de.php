@@ -27,34 +27,26 @@ class Words_de extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'German';
+    public ?string $lang = 'German';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Deutsch';
+    public ?string $lang_native = 'Deutsch';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'Minus'; // minus sign
+    public ?string $_minus = 'Minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
      * Names partly based on:
      * http://german.about.com/library/blzahlenaud.htm
      * http://www3.osk.3web.ne.jp/~nagatani/common/zahlwort.htm.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['tausend', 'tausend'],
         6 => ['Million', 'Millionen'],
@@ -85,27 +77,21 @@ class Words_de extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'null', 'ein', 'zwei', 'drei', 'vier',
         'fünf', 'sechs', 'sieben', 'acht', 'neun',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = '';
+    public ?string $_sep = '';
 
     /**
      * The exponent word separator.
-     *
-     * @var string
      */
-    public $_sep2 = ' ';
+    public ?string $_sep2 = ' ';
 
     // }}}
     // {{{ _toWords()

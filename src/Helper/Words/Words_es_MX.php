@@ -30,31 +30,23 @@ class Words_es_MX extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Spanish';
+    public ?string $lang = 'Spanish';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Español';
+    public ?string $lang_native = 'Español';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'menos';
+    public ?string $_minus = 'menos';
 
     /**
      * The sufixes for exponents (singular and plural).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => ['', ''],
         3 => ['mil', 'mil'],
         6 => ['millón', 'millones'],
@@ -70,31 +62,26 @@ class Words_es_MX extends Words
     ];
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'cero', 'un', 'dos', 'tres', 'cuatro',
         'cinco', 'seis', 'siete', 'ocho', 'nueve',
     ];
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'ALL' => [['lek'], ['qindarka']],
         'AUD' => [['Australian dollar'], ['cent']],
         'ARS' => [['Peso'], ['centavo']],
@@ -137,10 +124,8 @@ class Words_es_MX extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'MXN'; // Mexican Peso
+    public ?string $def_currency = 'MXN'; // Mexican Peso
 
     // }}}
     // {{{ _toWords()

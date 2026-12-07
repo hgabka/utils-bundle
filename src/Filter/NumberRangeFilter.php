@@ -12,7 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 
 class NumberRangeFilter extends Filter
 {
-    protected $range = true;
+    protected bool $range = true;
 
     /**
      * {@inheritdoc}

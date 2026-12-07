@@ -27,31 +27,23 @@ class Words_it extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Italian';
+    public ?string $lang = 'Italian';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Italiano';
+    public ?string $lang_native = 'Italiano';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'meno ';
+    public ?string $_minus = 'meno ';
 
     /**
      * The sufixes for exponents (singular and plural).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => ['', ''],
         3 => ['mille', 'mila'],
         6 => ['milione', 'miloni'],
@@ -61,20 +53,16 @@ class Words_it extends Words
     ];
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'zero', 'uno', 'due', 'tre', 'quattro',
         'cinque', 'sei', 'sette', 'otto', 'nove',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = '';
+    public ?string $_sep = '';
 
     /**
      * Converts a number to its word representation

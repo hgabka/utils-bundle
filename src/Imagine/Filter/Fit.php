@@ -11,14 +11,11 @@ class Fit implements FilterInterface
     public const MODE_OUTBOUND = 'outbound';
     public const MODE_INSET = 'inset';
 
-    /** @var null|int */
-    private $width;
+    private ?int $width = null;
 
-    /** @var null|int */
-    private $height;
+    private ?int $height = null;
 
-    /** @var string */
-    private $mode;
+    private ?string $mode = null;
 
     /**
      * Fit constructor.

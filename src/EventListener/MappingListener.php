@@ -10,10 +10,7 @@ use Hgabka\UtilsBundle\Entity\AclChangeset;
  */
 class MappingListener
 {
-    /**
-     * @var string
-     */
-    private $className;
+    private ?string $className = null;
 
     /**
      * Constructor.

@@ -17,10 +17,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  */
 class AclNativeHelper
 {
-    /**
-     * @var RoleHierarchyInterface
-     */
-    private $roleHierarchy;
+    private ?RoleHierarchyInterface $roleHierarchy = null;
 
     /**
      * Constructor.

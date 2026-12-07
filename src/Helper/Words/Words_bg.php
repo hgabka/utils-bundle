@@ -25,17 +25,13 @@ class Words_bg extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Bulgarian';
+    public ?string $lang = 'Bulgarian';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Български';
+    public ?string $lang_native = 'Български';
 
     /**
      * Some miscellaneous words and language constructs.
@@ -81,52 +77,38 @@ class Words_bg extends Words
 
     /**
      * The word for zero.
-     *
-     * @var string
      */
-    public $_zero = 'нула';
+    public ?string $_zero = 'нула';
 
     /**
      * The word for infinity.
-     *
-     * @var string
      */
-    public $_infinity = 'безкрайност';
+    public ?string $_infinity = 'безкрайност';
 
     /**
      * The word for the "and" language construct.
-     *
-     * @var string
      */
-    public $_and = 'и';
+    public ?string $_and = 'и';
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'минус'; // minus sign
+    public ?string $_minus = 'минус'; // minus sign
 
     /**
      * The plural suffix (except for thousand).
-     *
-     * @var string
      */
-    public $_plural = 'а'; // plural suffix
+    public ?string $_plural = 'а'; // plural suffix
 
     /**
      * The suffixes for exponents (singular).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => '',
         3 => 'хиляда',
         6 => 'милион',

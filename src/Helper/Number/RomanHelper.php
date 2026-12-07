@@ -5,7 +5,7 @@ namespace Hgabka\UtilsBundle\Helper\Number;
 class RomanHelper
 {
     // array of roman values
-    protected $romanValues = [
+    protected array $romanValues = [
         'I' => 1,
         'V' => 5,
         'X' => 10,
@@ -16,9 +16,9 @@ class RomanHelper
     ];
 
     // values that should evaluate as 0
-    protected $romanZero = ['N', 'nulla'];
+    protected array $romanZero = ['N', 'nulla'];
     // Regex - checking for valid Roman numerals
-    protected $romanRegex = '/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/';
+    protected string $romanRegex = '/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/';
 
     // Roman numeral validation function - is the string a valid Roman Number?
     public function validate($roman): bool

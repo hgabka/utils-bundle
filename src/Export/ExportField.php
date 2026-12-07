@@ -4,8 +4,7 @@ namespace Hgabka\UtilsBundle\Export;
 
 class ExportField
 {
-    /** @var array */
-    protected $options = [];
+    protected array $options = [];
 
     /**
      * ExportField constructor.

@@ -12,9 +12,8 @@ class Cast extends FunctionNode
     public const FUNCTION_NAME = 'CAST';
 
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected $first;
-    /** @var string */
-    protected $second;
+    protected $first = null;
+    protected ?string $second = null;
 
     public function getSql(SqlWalker $sqlWalker): string
     {

@@ -10,10 +10,7 @@ use Hgabka\UtilsBundle\AdminList\FilterType\AbstractFilterType;
  */
 abstract class AbstractORMFilterType extends AbstractFilterType
 {
-    /**
-     * @var QueryBuilder
-     */
-    protected $queryBuilder;
+    protected ?QueryBuilder $queryBuilder = null;
 
     public function setQueryBuilder(QueryBuilder $queryBuilder): void
     {

@@ -26,47 +26,35 @@ class Words_pt_BR extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Brazilian Portuguese';
+    public ?string $lang = 'Brazilian Portuguese';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Portuguęs Brasileiro';
+    public ?string $lang_native = 'Portuguęs Brasileiro';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'negativo';
+    public ?string $_minus = 'negativo';
 
     /**
      * The word separator for numerals.
-     *
-     * @var string
      */
-    public $_sep = ' e ';
+    public ?string $_sep = ' e ';
 
     /**
      * The special separator for numbers and currency names.
-     *
-     * @var string
      */
-    public $_curr_sep = ' de ';
+    public ?string $_curr_sep = ' de ';
 
     /**
      * The array containing numbers 11-19.
      * In Brazilian Portuguese numbers in that range are contracted
      * in a single word.
-     *
-     * @var array
      */
-    public $_contractions = [
+    public ?array $_contractions = [
         '',
         'onze',
         'doze',
@@ -79,7 +67,7 @@ class Words_pt_BR extends Words
         'dezenove',
     ];
 
-    public $_words = [
+    public ?array $_words = [
         /*
          * The array containing the digits (indexed by the digits themselves).
          * @var array
@@ -137,10 +125,8 @@ class Words_pt_BR extends Words
 
     /**
      * The sufixes for exponents (singular).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         '',         // 0: not displayed
         'mil',
         'milhăo',
@@ -165,11 +151,10 @@ class Words_pt_BR extends Words
     /**
      * The currency names (based on Wikipedia) and plurals.
      *
-     * @var array
      *
      * @see http://pt.wikipedia.org/wiki/ISO_4217
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
         'BRL' => [['real', 'reais'], ['centavo', 'centavos']],
         'USD' => [['dólar', 'dólares'], ['centavo', 'centavos']],
         'EUR' => [['euro', 'euros'], ['centavo', 'centavos']],
@@ -187,10 +172,8 @@ class Words_pt_BR extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'BRL'; // Real
+    public ?string $def_currency = 'BRL'; // Real
 
     // {{{ _toWords()
 

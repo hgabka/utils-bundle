@@ -37,33 +37,25 @@ class Words_en_GB extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'British English';
+    public ?string $lang = 'British English';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'British English';
+    public ?string $lang_native = 'British English';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'minus'; // minus sign
+    public ?string $_minus = 'minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural)
      * Names partly based on:
      * http://www.users.dircon.co.uk/~shaunf/shaun/numbers/millions.htm.
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['thousand'],
         6 => ['million'],
@@ -92,32 +84,27 @@ class Words_en_GB extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'zero', 'one', 'two', 'three', 'four',
         'five', 'six', 'seven', 'eight', 'nine',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The currency names (based on the below links,
      * informations from central bank websites and on encyclopedias).
      *
-     * @var array
      *
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
      */
-    public $_currency_names = [
+    public ?array $_currency_names = [
       'ALL' => [['lek'], ['qindarka']],
       'AUD' => [['Australian dollar'], ['cent']],
       'BAM' => [['convertible marka'], ['fenig']],
@@ -158,10 +145,8 @@ class Words_en_GB extends Words
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'GBP'; // English pound
+    public ?string $def_currency = 'GBP'; // English pound
 
     // }}}
     // {{{ _toWords()

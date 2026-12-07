@@ -14,25 +14,13 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class Tab implements TabInterface
 {
-    /**
-     * @var string
-     */
-    protected $title;
+    protected ?string $title = null;
 
-    /**
-     * @var string
-     */
-    protected $identifier;
+    protected ?string $identifier = null;
 
-    /**
-     * @var string
-     */
-    protected $template;
+    protected ?string $template = null;
 
-    /**
-     * @var FormHelper
-     */
-    private $formHelper;
+    private ?FormHelper $formHelper = null;
 
     /**
      * @param string     $title  The title

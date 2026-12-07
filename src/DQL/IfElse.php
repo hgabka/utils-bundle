@@ -11,7 +11,7 @@ class IfElse extends FunctionNode
 {
     public const FUNCTION_NAME = 'IF';
 
-    private $expr = [];
+    private array $expr = [];
 
     public function parse(Parser $parser): void
     {

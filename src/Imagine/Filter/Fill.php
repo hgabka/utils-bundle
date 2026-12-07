@@ -9,11 +9,9 @@ use Imagine\Image\Point;
 
 class Fill implements FilterInterface
 {
-    /** @var null|int */
-    private $width;
+    private ?int $width = null;
 
-    /** @var null|int */
-    private $height;
+    private ?int $height = null;
 
     private $position;
 

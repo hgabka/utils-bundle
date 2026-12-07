@@ -10,23 +10,17 @@ use Imagine\Image\Point;
 
 class Paste implements FilterInterface
 {
-    /** @var null|int */
-    private $width;
+    private ?int $width = null;
 
-    /** @var null|int */
-    private $height;
+    private ?int $height = null;
 
-    /** @var string */
-    private $color;
+    private ?string $color = null;
 
-    /** @var string */
-    private $position;
+    private ?string $position = null;
 
-    /** @var int */
-    private $transparency;
+    private ?int $transparency = null;
 
-    /** @var ImagineInterface */
-    private $imagine;
+    private ?ImagineInterface $imagine = null;
 
     /**
      * Paste constructor.

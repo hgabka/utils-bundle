@@ -26,17 +26,13 @@ class Words_fr_BE extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'French';
+    public ?string $lang = 'French';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Français';
+    public ?string $lang_native = 'Français';
 
     /**
      * The words for some numbers.
@@ -70,59 +66,43 @@ class Words_fr_BE extends Words
 
     /**
      * The word for zero.
-     *
-     * @var string
      */
-    public $_zero = 'zéro';
+    public ?string $_zero = 'zéro';
 
     /**
      * The word for infinity.
-     *
-     * @var string
      */
-    public $_infinity = 'infini';
+    public ?string $_infinity = 'infini';
 
     /**
      * The word for the "and" language construct.
-     *
-     * @var string
      */
-    public $_and = 'et';
+    public ?string $_and = 'et';
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The dash liaison.
-     *
-     * @var string
      */
-    public $_dash = '-';
+    public ?string $_dash = '-';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'moins'; // minus sign
+    public ?string $_minus = 'moins'; // minus sign
 
     /**
      * The plural suffix (except for hundred).
-     *
-     * @var string
      */
-    public $_plural = 's'; // plural suffix
+    public ?string $_plural = 's'; // plural suffix
 
     /**
      * The suffixes for exponents (singular).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => '',
         3 => 'mille',
         6 => 'million',

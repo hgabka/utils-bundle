@@ -15,15 +15,9 @@ use Traversable;
  */
 abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminListConfigurator
 {
-    /**
-     * @var QueryBuilder
-     */
-    protected $queryBuilder;
+    protected ?QueryBuilder $queryBuilder = null;
 
-    /**
-     * @var Pagerfanta
-     */
-    private $pagerfanta;
+    private ?Pagerfanta $pagerfanta = null;
 
     /**
      * @var string

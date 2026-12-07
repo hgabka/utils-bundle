@@ -16,30 +16,24 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class TabPane
 {
-    /**
-     * @var string
-     */
-    protected $identifier;
+    protected ?string $identifier = null;
 
     /**
      * @var TabInterface[]
      */
-    protected $tabs = [];
+    protected array $tabs = [];
 
     /**
      * @var string
      */
-    protected $activeTab;
+    protected $activeTab = null;
 
     /**
      * @var Form
      */
-    protected $form;
+    protected $form = null;
 
-    /**
-     * @var FormView
-     */
-    protected $formView;
+    protected ?FormView $formView = null;
 
     protected ?Slugifier $slugifier = null;
 

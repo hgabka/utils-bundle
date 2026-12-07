@@ -27,31 +27,23 @@ class Words_lt extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Lithuanian';
+    public ?string $lang = 'Lithuanian';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'lietuviđkai';
+    public ?string $lang_native = 'lietuviđkai';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'minus'; // minus sign
+    public ?string $_minus = 'minus'; // minus sign
 
     /**
      * The sufixes for exponents (singular and plural).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => [''],
         3 => ['tűkstantis', 'tűkstančiai', 'tűkstančiř'],
         6 => ['milijonas', 'milijonai', 'milijonř'],
@@ -63,27 +55,21 @@ class Words_lt extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'nulis', 'vienas', 'du', 'trys', 'keturi',
         'penki', 'đeđi', 'septyni', 'ađtuoni', 'devyni',
     ];
 
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * The default currency name.
-     *
-     * @var string
      */
-    public $def_currency = 'LTL';
+    public ?string $def_currency = 'LTL';
 
     // }}}
     // {{{ _toWords()

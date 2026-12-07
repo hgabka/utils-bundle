@@ -9,14 +9,10 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 class XlsxWriter implements TypedWriterInterface
 {
     public const LABEL_COLUMN = 1;
-    /** @var int */
-    protected $position;
-    /** @var Spreadsheet */
-    private $phpExcelObject;
-    /** @var array */
-    private $headerColumns = [];
-    /** @var string */
-    private $filename;
+    protected ?int $position = null;
+    private ?Spreadsheet $phpExcelObject = null;
+    private array $headerColumns = [];
+    private ?string $filename = null;
 
     public function __construct($filename)
     {

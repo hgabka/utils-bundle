@@ -18,27 +18,15 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
      */
     protected $sortField = 'position';
 
-    /**
-     * @var bool
-     */
-    protected $descending = false;
+    protected bool $descending = false;
 
-    /**
-     * @var array
-     */
-    protected $datagridValues = [
+    protected array $datagridValues = [
         '_per_page' => \PHP_INT_MAX,
     ];
 
-    /**
-     * @var array
-     */
-    protected $perPageOptions = [\PHP_INT_MAX];
+    protected array $perPageOptions = [\PHP_INT_MAX];
 
-    /**
-     * @var int
-     */
-    protected $maxPerPage = \PHP_INT_MAX;
+    protected ?int $maxPerPage = \PHP_INT_MAX;
 
     public function getSortField(): string
     {

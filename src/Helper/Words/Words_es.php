@@ -27,31 +27,23 @@ class Words_es extends Words
 
     /**
      * Language name in English.
-     *
-     * @var string
      */
-    public $lang = 'Spanish';
+    public ?string $lang = 'Spanish';
 
     /**
      * Native language name.
-     *
-     * @var string
      */
-    public $lang_native = 'Espańol';
+    public ?string $lang_native = 'Espańol';
 
     /**
      * The word for the minus sign.
-     *
-     * @var string
      */
-    public $_minus = 'menos';
+    public ?string $_minus = 'menos';
 
     /**
      * The sufixes for exponents (singular and plural).
-     *
-     * @var array
      */
-    public $_exponent = [
+    public ?array $_exponent = [
         0 => ['', ''],
         3 => ['mil', 'mil'],
         6 => ['millón', 'millones'],
@@ -67,19 +59,15 @@ class Words_es extends Words
     ];
     /**
      * The array containing the digits (indexed by the digits themselves).
-     *
-     * @var array
      */
-    public $_digits = [
+    public ?array $_digits = [
         0 => 'cero', 'uno', 'dos', 'tres', 'cuatro',
         'cinco', 'seis', 'siete', 'ocho', 'nueve',
     ];
     /**
      * The word separator.
-     *
-     * @var string
      */
-    public $_sep = ' ';
+    public ?string $_sep = ' ';
 
     /**
      * Converts a number to its word representation
