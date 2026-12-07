@@ -16,10 +16,7 @@ class UserProcessor
      */
     private ?ContainerInterface $container = null;
 
-    /**
-     * @var UserInterface
-     */
-    private $user = null;
+private ?UserInterface $user = null;
 
     private array $record = [];
 

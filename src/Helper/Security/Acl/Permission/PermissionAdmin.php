@@ -34,10 +34,7 @@ class PermissionAdmin
      */
     protected $resource;
 
-    /**
-     * @var PermissionMap
-     */
-    protected $permissionMap = null;
+protected ?PermissionMapInterface $permissionMap = null;
 
     protected ?array $permissions = null;
 

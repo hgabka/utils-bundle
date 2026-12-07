@@ -19,20 +19,11 @@ class MenuItem
 
     private array $routeParams = [];
 
-    /**
-     * @var bool
-     */
-    private $active = false;
+private ?bool $active = false;
 
-    /**
-     * @var bool
-     */
-    private $offline = false;
+private ?bool $offline = false;
 
-    /**
-     * @var bool
-     */
-    private $folder = false;
+private ?bool $folder = false;
 
     /**
      * @var MenuItem[]
@@ -41,10 +32,7 @@ class MenuItem
 
     private array $attributes = [];
 
-    /**
-     * @var bool
-     */
-    private $appearInNavigation = true;
+private ?bool $appearInNavigation = true;
 
     /**
      * @var int

@@ -74,40 +74,19 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      */
     private array $bulkActions = [];
 
-    /**
-     * @var AbstractType
-     */
-    private $type = null;
+private \Symfony\Component\Form\AbstractType|string|null $type = null;
 
-    /**
-     * @var array
-     */
-    private $typeOptions = [];
+private ?array $typeOptions = [];
 
-    /**
-     * @var string
-     */
-    private $listTemplate = '@HgabkaUtils/Default/list.html.twig';
+private ?string $listTemplate = '@HgabkaUtils/Default/list.html.twig';
 
-    /**
-     * @var string
-     */
-    private $addTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
+private ?string $addTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
 
-    /**
-     * @var string
-     */
-    private $editTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
+private ?string $editTemplate = '@HgabkaUtils/Default/add_or_edit.html.twig';
 
-    /**
-     * @var string
-     */
-    private $viewTemplate = '@HgabkaUtils/Default/view.html.twig';
+private ?string $viewTemplate = '@HgabkaUtils/Default/view.html.twig';
 
-    /**
-     * @var string
-     */
-    private $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
+private ?string $deleteTemplate = '@HgabkaUtils/Default/delete.html.twig';
 
     private ?FilterBuilder $filterBuilder = null;
 

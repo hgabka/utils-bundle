@@ -28,10 +28,7 @@ class TabPane
      */
     protected $activeTab = null;
 
-    /**
-     * @var Form
-     */
-    protected $form = null;
+protected ?FormInterface $form = null;
 
     protected ?FormView $formView = null;
 

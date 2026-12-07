@@ -19,15 +19,9 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 
     private ?Pagerfanta $pagerfanta = null;
 
-    /**
-     * @var string
-     */
-    private $countField = 'b.id';
+private ?string $countField = 'b.id';
 
-    /**
-     * @var bool
-     */
-    private $useDistinctCount = true;
+private ?bool $useDistinctCount = true;
 
     public function __construct(protected Connection $connection) {}
 

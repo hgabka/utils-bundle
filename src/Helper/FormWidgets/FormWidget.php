@@ -20,10 +20,7 @@ class FormWidget implements FormWidgetInterface
      */
     protected $identifier;
 
-    /**
-     * @var AbstractType[]
-     */
-    protected $types = null;
+protected ?array $types = null;
 
     protected ?array $data = null;
 
