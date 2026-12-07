@@ -301,3 +301,9 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - `DomainConfigurationInterface::getRootNode()`, `getFullHost()`, `getFullHostById()`, `getHostSwitched()`, `getHostBaseUrl()`: `mixed` (az egyetlen implementáció `null`-t ad). `FormWidgetInterface::getTemplate(): ?string`, `setIdentifier(): static`, `UserManagerInterface::findUserBy*(): ?object`.
 - Eltávolítva: `Helper\UrlTransactionNamingStrategy` (az opcionális `ekino/newrelic-bundle` integrációja, sehol nem volt használva).
 - Nem típusozott (nincs egyértelmű típus): `AdminListConfiguratorInterface::getAdminType/getValue/decorateNewEntity/getItems/getDefaultSort`, `OAuthUserFinderInterface::findUserByGoogleSignInData`, `OAuthUserCreatorInterface::getOrCreateUser`, `SlugifierInterface::slugify`, `FormWidget::setIdentifier` paraméter-oldalon, `ConstantsChoiceLoader::getI18nPrefix`.
+
+## 8.5.0: PHP 8.4 és típusos property-k
+
+- Minimum PHP 8.4.
+- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
+- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). A `conflict` szakasz a bundle-ök régebbi verzióit kizárja (az öröklött property-k típusa egyeznie kell).
