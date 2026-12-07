@@ -61,7 +61,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @param FormBuilderInterface $builder The form builder
      */
-    public function buildForm(FormBuilderInterface $builder): void
+    public function buildForm(FormBuilderInterface $builder)
     {
         $data = $builder->getData();
 
@@ -77,7 +77,7 @@ class FormWidget implements FormWidgetInterface
     {
     }
 
-    public function persist(EntityManager $em): void
+    public function persist(EntityManager $em)
     {
         foreach ($this->data as $item) {
             $em->persist($item);
@@ -87,7 +87,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getFormErrors(FormView $formView): array
+    public function getFormErrors(FormView $formView)
     {
         $formViews = [];
         foreach ($this->types as $name => $type) {
@@ -120,7 +120,7 @@ class FormWidget implements FormWidgetInterface
      *
      * @return TabInterface
      */
-    public function setIdentifier($identifier): static
+    public function setIdentifier($identifier)
     {
         $this->identifier = $identifier;
 
@@ -175,7 +175,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @return array
      */
-    public function getExtraParams(Request $request): array
+    public function getExtraParams(Request $request)
     {
         return [];
     }
