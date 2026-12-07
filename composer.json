@@ -87,6 +87,12 @@
         "symfony/security-acl": "^7.1|^8.0",
         "symfony/yaml": "^7.0|^8.0"
     },
+    "conflict": {
+        "hgabka/node-bundle": "<8.3.3",
+        "hgabka/pagepart-bundle": "<8.3.0",
+        "hgabka/media-bundle": "<8.2.2",
+        "hgabka/seo-bundle": "<8.0.3"
+    },
     "suggest": {
         "phpoffice/phpspreadsheet": "Required for the XLSX export (XlsxWriter, ExcelTrait): ^2.4 or ^5.0"
     },
