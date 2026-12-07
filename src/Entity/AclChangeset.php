@@ -13,8 +13,11 @@ use Hgabka\UtilsBundle\Repository\AclChangesetRepository;
  * will execute these changesets and change their status when finished.
  *
  * @ORM\Entity(repositoryClass="Hgabka\UtilsBundle\Repository\AclChangesetRepository")
+ *
  * @ORM\Table(name="hg_utils_acl_changesets", indexes={@ORM\Index(name="idx_acl_changeset_ref", columns={"ref_id", "ref_entity_name"})})
+ *
  * @ORM\HasLifecycleCallbacks()
+ *
  * @ORM\ChangeTrackingPolicy("DEFERRED_EXPLICIT")
  */
 #[ORM\Entity(repositoryClass: AclChangesetRepository::class)]

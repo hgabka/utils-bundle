@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Traits;
 
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -15,29 +16,33 @@ use Gedmo\Mapping\Annotation as Gedmo;
 trait TimestampableEntity
 {
     /**
-     * @var \DateTimeImmutable
+     * @var DateTimeImmutable
+     *
      * @Gedmo\Timestampable(on="create")
+     *
      * @ORM\Column(type="datetime_immutable", name="created_at")
      */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, name: 'created_at')]
     #[Gedmo\Timestampable(on: 'create')]
-    protected ?\DateTimeImmutable $createdAt;
+    protected ?DateTimeImmutable $createdAt;
 
     /**
-     * @var \DateTimeImmutable
+     * @var DateTimeImmutable
+     *
      * @Gedmo\Timestampable(on="update")
+     *
      * @ORM\Column(type="datetime_immutable", name="updated_at")
      */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, name: 'updated_at')]
     #[Gedmo\Timestampable(on: 'update')]
-    protected ?\DateTimeImmutable $updatedAt;
+    protected ?DateTimeImmutable $updatedAt;
 
     /**
      * Sets createdAt.
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTimeImmutable $createdAt): self
+    public function setCreatedAt(?DateTimeImmutable $createdAt): self
     {
         $this->createdAt = $createdAt;
 
@@ -47,9 +52,9 @@ trait TimestampableEntity
     /**
      * Returns createdAt.
      *
-     * @return \DateTimeImmutable
+     * @return DateTimeImmutable
      */
-    public function getCreatedAt(): ?\DateTimeImmutable
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
@@ -59,7 +64,7 @@ trait TimestampableEntity
      *
      * @return $this
      */
-    public function setUpdatedAt(?\DateTimeImmutable $updatedAt): self
+    public function setUpdatedAt(?DateTimeImmutable $updatedAt): self
     {
         $this->updatedAt = $updatedAt;
 
@@ -69,9 +74,9 @@ trait TimestampableEntity
     /**
      * Returns updatedAt.
      *
-     * @return \DateTimeImmutable
+     * @return DateTimeImmutable
      */
-    public function getUpdatedAt(): ?\DateTimeImmutable
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
