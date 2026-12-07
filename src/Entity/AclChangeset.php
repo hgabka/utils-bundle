@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
@@ -69,11 +69,11 @@ class AclChangeset
     #[ORM\Column(name: 'status', type: Types::INTEGER)]
     protected ?int $status = null;
 
-    #[ORM\Column(name: 'created', type: Types::DATETIME_MUTABLE, nullable: true)]
-    protected ?DateTime $created = null;
+    #[ORM\Column(name: 'created', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    protected ?DateTimeImmutable $created = null;
 
-    #[ORM\Column(name: 'last_modified', type: Types::DATETIME_MUTABLE, nullable: true)]
-    protected ?DateTime $lastModified = null;
+    #[ORM\Column(name: 'last_modified', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    protected ?DateTimeImmutable $lastModified = null;
 
     /**
      * Constructor, sets default status to STATUS_NEW & timestamps to current datetime.
@@ -81,7 +81,7 @@ class AclChangeset
     public function __construct()
     {
         $this->status = self::STATUS_NEW;
-        $this->lastModified = $this->created = new DateTime('now');
+        $this->lastModified = $this->created = new DateTimeImmutable('now');
     }
 
     /**
@@ -111,26 +111,26 @@ class AclChangeset
         return $this->changeset;
     }
 
-    public function setCreated(?DateTime $created): self
+    public function setCreated(?DateTimeImmutable $created): self
     {
         $this->created = $created;
 
         return $this;
     }
 
-    public function getCreated(): ?DateTime
+    public function getCreated(): ?DateTimeImmutable
     {
         return $this->created;
     }
 
-    public function setLastModified(?DateTime $lastModified): self
+    public function setLastModified(?DateTimeImmutable $lastModified): self
     {
         $this->lastModified = $lastModified;
 
         return $this;
     }
 
-    public function getLastModified(): ?DateTime
+    public function getLastModified(): ?DateTimeImmutable
     {
         return $this->lastModified;
     }
@@ -158,7 +158,7 @@ class AclChangeset
     public function setStatus(?int $status): self
     {
         $this->status = $status;
-        $this->setLastModified(new DateTime('now'));
+        $this->setLastModified(new DateTimeImmutable('now'));
 
         return $this;
     }

@@ -18,8 +18,8 @@ class EntityTraitsTest extends TestCase
         $entity = new class() {
             use TimestampableEntity;
         };
-        $created = new \DateTime('2024-01-01');
-        $updated = new \DateTime('2024-02-02');
+        $created = new \DateTimeImmutable('2024-01-01');
+        $updated = new \DateTimeImmutable('2024-02-02');
 
         $this->assertSame($entity, $entity->setCreatedAt($created)->setUpdatedAt($updated));
         $this->assertSame([$created, $updated], [$entity->getCreatedAt(), $entity->getUpdatedAt()]);

@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Traits;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
@@ -14,29 +15,29 @@ use Gedmo\Mapping\Annotation as Gedmo;
 trait TimestampableEntity
 {
     /**
-     * @var \DateTime
+     * @var \DateTimeImmutable
      * @Gedmo\Timestampable(on="create")
-     * @ORM\Column(type="datetime", name="created_at")
+     * @ORM\Column(type="datetime_immutable", name="created_at")
      */
-    #[ORM\Column(type: 'datetime', name: 'created_at')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, name: 'created_at')]
     #[Gedmo\Timestampable(on: 'create')]
-    protected ?\DateTime $createdAt;
+    protected ?\DateTimeImmutable $createdAt;
 
     /**
-     * @var \DateTime
+     * @var \DateTimeImmutable
      * @Gedmo\Timestampable(on="update")
-     * @ORM\Column(type="datetime", name="updated_at")
+     * @ORM\Column(type="datetime_immutable", name="updated_at")
      */
-    #[ORM\Column(type: 'datetime', name: 'updated_at')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, name: 'updated_at')]
     #[Gedmo\Timestampable(on: 'update')]
-    protected ?\DateTime $updatedAt;
+    protected ?\DateTimeImmutable $updatedAt;
 
     /**
      * Sets createdAt.
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTime $createdAt): self
+    public function setCreatedAt(?\DateTimeImmutable $createdAt): self
     {
         $this->createdAt = $createdAt;
 
@@ -46,9 +47,9 @@ trait TimestampableEntity
     /**
      * Returns createdAt.
      *
-     * @return \DateTime
+     * @return \DateTimeImmutable
      */
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
     }
@@ -58,7 +59,7 @@ trait TimestampableEntity
      *
      * @return $this
      */
-    public function setUpdatedAt(?\DateTime $updatedAt): self
+    public function setUpdatedAt(?\DateTimeImmutable $updatedAt): self
     {
         $this->updatedAt = $updatedAt;
 
@@ -68,9 +69,9 @@ trait TimestampableEntity
     /**
      * Returns updatedAt.
      *
-     * @return \DateTime
+     * @return \DateTimeImmutable
      */
-    public function getUpdatedAt(): ?\DateTime
+    public function getUpdatedAt(): ?\DateTimeImmutable
     {
         return $this->updatedAt;
     }
