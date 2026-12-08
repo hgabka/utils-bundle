@@ -19,11 +19,7 @@ class Field
     private ?string $template = null;
 
     /**
-     * @param string     $name     The name
-     * @param string     $header   The header
      * @param bool       $sort     Sort or not
-     * @param string     $template The template
-     * @param FieldAlias $alias    The alias
      */
     public function __construct(
         string $name,

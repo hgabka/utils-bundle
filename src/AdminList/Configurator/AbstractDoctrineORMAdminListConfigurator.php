@@ -31,7 +31,6 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
 
     /**
      * @param EntityManager $em        The entity manager
-     * @param AclHelper     $aclHelper The acl helper
      */
     public function __construct(EntityManager $em, protected ?AclHelper $aclHelper = null)
     {

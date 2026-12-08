@@ -22,10 +22,6 @@ class Tab implements TabInterface
 
     private ?FormHelper $formHelper = null;
 
-    /**
-     * @param string     $title  The title
-     * @param FormWidget $widget The widget
-     */
     public function __construct(string $title, protected FormWidget $widget)
     {
         $this->title = $title;

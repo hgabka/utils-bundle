@@ -31,7 +31,6 @@ class FormWidget implements FormWidgetInterface
     private ?FormHelper $formHelper = null;
 
     /**
-     * @param array $types The types
      * @param array $data  The data attached to the types
      */
     public function __construct(array $types = [], array $data = [], array $options = [])

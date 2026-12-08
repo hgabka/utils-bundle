@@ -18,7 +18,6 @@ class SimpleMenuAdaptor implements MenuAdaptorInterface
      * @param MenuBuilder   $menu      The MenuBuilder
      * @param MenuItem[]    &$children The current children
      * @param null|MenuItem $parent    The parent Menu item
-     * @param Request       $request   The Request
      */
     public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
     {

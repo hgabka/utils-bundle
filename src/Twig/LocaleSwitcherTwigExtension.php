@@ -32,8 +32,6 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
     /**
      * Render locale switcher widget.
      *
-     * @param array  $locales    The locales
-     * @param string $route      The route
      * @param array  $parameters The route parameters
      */
     public function renderWidget(Environment $env, array $locales, string $route, array $parameters = []): string

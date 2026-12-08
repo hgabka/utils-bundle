@@ -10,14 +10,11 @@ use Symfony\Component\HttpFoundation\Request;
 interface FilterTypeInterface
 {
     /**
-     * @param Request $request  The request
-     * @param array   &$data    The data
      * @param string  $uniqueId The unique identifier
      */
     public function bindRequest(Request $request, array &$data, string $uniqueId): void;
 
     /**
-     * @param array  $data     Data
      * @param string $uniqueId The identifier
      */
     public function apply(array $data, string $uniqueId): void;

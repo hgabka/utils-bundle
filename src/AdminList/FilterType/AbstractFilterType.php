@@ -13,10 +13,6 @@ abstract class AbstractFilterType implements FilterTypeInterface
 
     protected ?string $alias = null;
 
-    /**
-     * @param string $columnName The column name
-     * @param string $alias      The alias
-     */
     public function __construct(?string $columnName, ?string $alias = 'b')
     {
         $this->columnName = $columnName;

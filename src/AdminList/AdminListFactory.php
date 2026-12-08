@@ -10,9 +10,6 @@ use KHgabka\UtilsBundle\AdminList\Configurator\ExportListConfiguratorInterface;
  */
 class AdminListFactory
 {
-    /**
-     * @param AdminListConfiguratorInterface $configurator The configurator
-     */
     public function createList(AdminListConfiguratorInterface $configurator): AdminList
     {
         return new AdminList($configurator);

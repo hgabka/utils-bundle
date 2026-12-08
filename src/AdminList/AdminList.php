@@ -17,9 +17,6 @@ class AdminList
 {
     protected ?Request $request = null;
 
-    /**
-     * @param AdminListConfiguratorInterface $configurator The configurator
-     */
     public function __construct(protected AdminListConfiguratorInterface $configurator)
     {
         $this->configurator->buildFilters();
@@ -146,19 +143,11 @@ class AdminList
         return $this->configurator->getExportUrl();
     }
 
-    /**
-     * @param array|object $object    The object
-     * @param string       $attribute The attribute
-     */
     public function getValue(array|object $object, string $attribute)
     {
         return $this->configurator->getValue($object, $attribute);
     }
 
-    /**
-     * @param array|object $object    The object
-     * @param string       $attribute The attribute
-     */
     public function getStringValue(array|object $object, string $attribute): string
     {
         return $this->configurator->getStringValue($object, $attribute);

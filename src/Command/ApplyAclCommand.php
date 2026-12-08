@@ -39,9 +39,6 @@ class ApplyAclCommand extends Command
 
     /**
      * Apply the {@link AclChangeSet} with status {@link AclChangeSet::STATUS_NEW} to their entities.
-     *
-     * @param InputInterface  $input  The input
-     * @param OutputInterface $output The output
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {

@@ -24,9 +24,6 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @param callable $routerGenerator the generator used to generate the url of an item, when generating the item will
      *                                  be provided
-     * @param string   $icon            The icon
-     * @param string   $label           The label
-     * @param string   $template        The template
      */
     public function __construct($routerGenerator, string $icon, string $label, ?string $template = null)
     {

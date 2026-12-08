@@ -126,16 +126,8 @@ interface AdminListConfiguratorInterface
      */
     public function getBulkActions(): array;
 
-    /**
-     * @param array|object $item       The item
-     * @param string       $columnName The column name
-     */
     public function getValue(array|object $item, string $columnName);
 
-    /**
-     * @param array|object $item       The item
-     * @param string       $columnName The column name
-     */
     public function getStringValue(array|object $item, string $columnName): string;
 
     public function getListTemplate(): string;

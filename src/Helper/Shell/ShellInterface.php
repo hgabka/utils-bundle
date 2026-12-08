@@ -8,9 +8,6 @@ namespace Hgabka\UtilsBundle\Helper\Shell;
 interface ShellInterface
 {
     /**
-     * @param string $command  The command
-     * @param int    $priority The priority
-     *
      * @return string
      */
     public function runInBackground(string $command, int $priority = 0): string|false|null;

@@ -54,9 +54,6 @@ class AclHelper
 
     /**
      * Apply the ACL constraints to the specified query builder, using the permission definition.
-     *
-     * @param QueryBuilder         $queryBuilder  The query builder
-     * @param PermissionDefinition $permissionDef The permission definition
      */
     public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): Query
     {
@@ -101,7 +98,6 @@ class AclHelper
     /**
      * Apply the ACL constraints to the specified query builder, using the permission definition.
      *
-     * @param PermissionDefinition $permissionDef The permission definition
      *
      * @return Query
      */

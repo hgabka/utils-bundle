@@ -39,7 +39,6 @@ class FormToolsExtension extends AbstractExtension
      * Get the error messages.
      *
      * @param FormView|FormView[] $formViews The form views
-     * @param array               &$errors   The errors
      */
     public function getErrorMessages(FormView|array $formViews, array &$errors = []): array
     {

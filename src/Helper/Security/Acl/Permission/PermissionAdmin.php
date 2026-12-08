@@ -43,12 +43,7 @@ class PermissionAdmin
      * Constructor.
      *
      * @param EntityManager                            $em                   The EntityManager
-     * @param TokenStorageInterface                    $tokenStorage         The token storage
-     * @param AclProviderInterface                     $aclProvider          The ACL provider
      * @param ObjectIdentityRetrievalStrategyInterface $oidRetrievalStrategy The object retrieval strategy
-     * @param EventDispatcherInterface                 $eventDispatcher      The event dispatcher
-     * @param Shell                                    $shellHelper          The shell helper
-     * @param KernelInterface                          $kernel               The kernel
      */
     public function __construct(
         protected EntityManager $em,
@@ -189,8 +184,6 @@ class PermissionAdmin
      * Create a new ACL changeset.
      *
      * @param AbstractEntity $entity  The entity
-     * @param array          $changes The changes
-     * @param UserInterface  $user    The user
      */
     public function createAclChangeSet($entity, array $changes, UserInterface $user): AclChangeset
     {
@@ -207,10 +200,6 @@ class PermissionAdmin
 
     /**
      * Apply the specified ACL changeset.
-     *
-     * @param AbstractEntity $entity    The entity
-     * @param array          $changeset The changeset
-     * @param bool           $recursive The recursive
      */
     public function applyAclChangeset(EntityInterface $entity, ?array $changeset, bool $recursive = true): void
     {
@@ -274,7 +263,6 @@ class PermissionAdmin
      * Get current object ACE index for specified role.
      *
      * @param AclInterface $acl  The AclInterface
-     * @param string       $role The role
      */
     private function getObjectAceIndex(AclInterface $acl, string $role): int|bool
     {
@@ -296,7 +284,6 @@ class PermissionAdmin
      * Get object ACE mask at specified index.
      *
      * @param AclInterface $acl   The acl interface
-     * @param int          $index The index
      */
     private function getMaskAtIndex(AclInterface $acl, int $index): int|bool
     {

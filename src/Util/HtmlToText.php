@@ -370,7 +370,6 @@ class HtmlToText
      *
      * @param string $link         URL of the link
      * @param string $display      Part of the text to associate number with
-     * @param null   $linkOverride
      */
     protected function buildlinkList(string $link, string $display, ?string $linkOverride = null): string
     {

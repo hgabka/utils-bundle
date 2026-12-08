@@ -44,7 +44,6 @@ class FormHelper
      * Get the error messages.
      *
      * @param FormView|FormView[] $formViews The form views
-     * @param array               &$errors   The errors
      */
     public function getRecursiveErrorMessages(FormView|array $formViews, array &$errors = []): array
     {

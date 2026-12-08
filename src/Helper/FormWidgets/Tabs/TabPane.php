@@ -37,11 +37,6 @@ class TabPane
 
     protected ?Slugifier $slugifier = null;
 
-    /**
-     * @param string               $identifier  The identifier
-     * @param Request              $request     The request
-     * @param FormFactoryInterface $formFactory The form factory
-     */
     public function __construct(
         string $identifier,
         Request $request,
@@ -89,10 +84,6 @@ class TabPane
         }
     }
 
-    /**
-     * @param TabInterface $tab      The tab
-     * @param null|int     $position The position
-     */
     public function addTab(TabInterface $tab, ?int $position = null): static
     {
         $identifier = $tab->getIdentifier();

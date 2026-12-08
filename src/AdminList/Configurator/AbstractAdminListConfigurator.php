@@ -326,8 +326,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param string     $name     The field name
      * @param string     $header   The header title
      * @param string     $sort     Sortable column or not
-     * @param string     $template The template
-     * @param FieldAlias $alias    The alias
      */
     public function addField(string $name, string $header, string $sort, ?string $template = null, ?FieldAlias $alias = null): self
     {
@@ -339,8 +337,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @param string     $name     The field name
      * @param string     $header   The header title
-     * @param string     $template The template
-     * @param FieldAlias $alias    The alias
      */
     public function addExportField(string $name, string $header, ?string $template = null, ?FieldAlias $alias = null): self
     {
@@ -350,10 +346,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
-     * @param string              $columnName The column name
      * @param FilterTypeInterface $type       The filter type
-     * @param string              $filterName The name of the filter
-     * @param array               $options    Options
      */
     public function addFilter(
         string $columnName,
@@ -487,10 +480,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
-    /**
-     * @param array|object $item       The item
-     * @param string       $columnName The column name
-     */
     public function getValue(array|object $item, string $columnName)
     {
         if (is_array($item)) {
@@ -512,10 +501,6 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $result;
     }
 
-    /**
-     * @param array|object $item       The item
-     * @param string       $columnName The column name
-     */
     public function getStringValue(array|object $item, string $columnName): string
     {
         $result = $this->getValue($item, $columnName);

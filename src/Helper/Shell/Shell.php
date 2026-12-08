@@ -10,9 +10,6 @@ use function count;
 class Shell implements ShellInterface
 {
     /**
-     * @param string $command  The command
-     * @param int    $priority The priority
-     *
      * @return null|false|string The process id
      */
     public function runInBackground(string $command, int $priority = 0): string|false|null
