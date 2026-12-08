@@ -1266,6 +1266,9 @@ class HgabkaUtils
         return $timezones;
     }
 
+    /**
+     * @return array<string, array<string, string>> the timezone identifiers (as keys and values) grouped by region
+     */
     public function getGroupedTimezoneChoices(): array
     {
         $regions = [
@@ -1282,14 +1285,6 @@ class HgabkaUtils
         foreach ($regions as $name => $mask) {
             $zones = DateTimeZone::listIdentifiers($mask);
             foreach ($zones as $timezone) {
-                // Lets sample the time there right now
-                $time = new DateTime(null, new DateTimeZone($timezone));
-                // Us dumb Americans can't handle millitary time
-                $ampm = $time->format('H') > 12 ? ' (' . $time->format('g:i a') . ')' : '';
-                // Remove region name and add a sample time
-                if (empty($timezones[$name])) {
-                    $timezones[$name] = [];
-                }
                 $timezones[$name][$timezone] = $timezone;
             }
         }
