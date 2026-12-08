@@ -17,7 +17,7 @@ class Breadcrumb
 
     protected bool $forceLink = false;
 
-    public function __construct($route, array $routeParams = [], $label = null, array $i18nParams = [])
+    public function __construct($route, array $routeParams = [], ?string $label = null, array $i18nParams = [])
     {
         $this->setRoute($route);
         $this->setRouteParams($routeParams);
@@ -43,8 +43,6 @@ class Breadcrumb
     }
 
     /**
-     * @param mixed $routeParams
-     *
      * @return Breadcrumb
      */
     public function setRouteParams($routeParams): static

@@ -169,7 +169,7 @@ class NestedTreeRepository extends BaseTreeRepository
         return $ret;
     }
 
-    private function persistInOrderedTree(NestedTreeEntityInterface $object, $parent): void
+    private function persistInOrderedTree(NestedTreeEntityInterface $object, NestedTreeEntityInterface $parent): void
     {
         // Find where to insert the new item
         $children = $parent->getChildren(true);

@@ -201,7 +201,7 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $container->prependExtensionConfig('doctrine', ['dbal' => $dbal]);
     }
 
-    protected function configureTwigBundle(ContainerBuilder $container, $config): void
+    protected function configureTwigBundle(ContainerBuilder $container, array $config): void
     {
         foreach (array_keys($container->getExtensions()) as $name) {
             switch ($name) {

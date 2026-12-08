@@ -297,8 +297,6 @@ class HtmlToText
 
     /**
      * @deprecated
-     *
-     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {
@@ -376,7 +374,7 @@ class HtmlToText
      * @param string $display      Part of the text to associate number with
      * @param null   $linkOverride
      */
-    protected function buildlinkList(string $link, string $display, $linkOverride = null): string
+    protected function buildlinkList(string $link, string $display, ?string $linkOverride = null): string
     {
         $linkMethod = ($linkOverride) ?: $this->options['do_links'];
         if ('none' === $linkMethod) {

@@ -47,7 +47,7 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAg
         return $refl->getConstants();
     }
 
-    protected function prefixElements($array, $prefix = null): array
+    protected function prefixElements(array $array, $prefix = null): array
     {
         $prefix = $prefix ?: static::getI18nPrefix();
 

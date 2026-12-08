@@ -176,7 +176,7 @@ abstract class EntityExporter
         return true;
     }
 
-    protected function postWriteRow($row, object $entity): void
+    protected function postWriteRow(int $row, object $entity): void
     {
     }
 

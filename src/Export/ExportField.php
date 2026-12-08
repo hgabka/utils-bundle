@@ -38,7 +38,7 @@ class ExportField
         return $this;
     }
 
-    public function getOption($key)
+    public function getOption(string $key)
     {
         return $this->options[$key] ?? null;
     }

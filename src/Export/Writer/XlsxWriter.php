@@ -97,7 +97,7 @@ class XlsxWriter implements TypedWriterInterface
     /**
      *  Set labels.
      */
-    protected function init($data): void
+    protected function init(array $data): void
     {
         if ($this->position > 2) {
             return;

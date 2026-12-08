@@ -211,7 +211,7 @@ class HgabkaUtils
      * @param mixed $search       subject to search
      * @param array $replacePairs array of search => replace pairs
      */
-    public function pregtr($search, array $replacePairs)
+    public function pregtr(string $search, array $replacePairs)
     {
         foreach ($replacePairs as $pattern => $replacement) {
             if (preg_match('/(.*)e$/', $pattern, $matches)) {

@@ -125,7 +125,7 @@ class DriveDownloader
         return $response;
     }
 
-    protected function guessDataFromExportLinks($service, $fileId, array $exportLinks): ?array
+    protected function guessDataFromExportLinks(Google_Service_Drive $service, $fileId, array $exportLinks): ?array
     {
         foreach (
             [
