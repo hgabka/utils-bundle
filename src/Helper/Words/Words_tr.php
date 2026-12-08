@@ -187,9 +187,9 @@ class Words_tr extends Words
         }
 
         // values for digits, tens and hundreds
-        $h = floor(($num / 100) % 10);
-        $t = floor(($num / 10) % 10);
-        $d = floor($num % 10);
+        $h = intdiv((int) $num, 100) % 10;
+        $t = intdiv((int) $num, 10) % 10;
+        $d = (int) $num % 10;
 
         if ($h) {
             $ret .= $this->_sep . $this->_digits[$h] . $this->_sep . 'yüz';
@@ -279,7 +279,7 @@ class Words_tr extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in English language.
      *
-     * @param int $int_curr         An international currency symbol
+     * @param string $int_curr         An international currency symbol
      *                              as defined by the ISO 4217 standard (three characters)
      * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
      * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
@@ -293,7 +293,7 @@ class Words_tr extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {

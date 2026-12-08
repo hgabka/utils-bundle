@@ -556,7 +556,7 @@ class Words_ru extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in Russian language.
      *
-     * @param int $int_curr         An international currency symbol
+     * @param string $int_curr         An international currency symbol
      *                              as defined by the ISO 4217 standard (three characters)
      * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
      * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
@@ -568,7 +568,7 @@ class Words_ru extends Words
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {

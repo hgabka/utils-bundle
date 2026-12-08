@@ -315,16 +315,11 @@ class Words_pt_BR extends Words
      */
     public function _mustSeparate(array $chunks): bool
     {
-        $chunk = null;
-
         /*
          * Find first occurrence != 0.
          * (first chunk in array but last logical chunk)
          */
-        reset($chunks);
-        do {
-            [, $chunk] = each($chunks);
-        } while ('000' === $chunk);
+        $chunk = array_find($chunks, static fn ($chunk): bool => '000' !== $chunk);
 
         if (($chunk < 100) || !($chunk % 100)) {
             return true;
@@ -337,7 +332,7 @@ class Words_pt_BR extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in Portuguese Brazilian.
      *
-     * @param int $int_curr         An international currency symbol
+     * @param string $int_curr         An international currency symbol
      *                              as defined by the ISO 4217 standard (three characters)
      * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
      * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
@@ -351,7 +346,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.11.0
      */
-    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $neg = 0;
         $ret = [];

@@ -3,7 +3,6 @@
 namespace Hgabka\UtilsBundle\Helper\Number;
 
 use Exception;
-use Hgabka\UtilsBundle\Helper\Math\BigInteger;
 
 use function in_array;
 use function is_float;
@@ -122,10 +121,8 @@ class Words
 
         @$obj = new $classname();
 
-        // round if a float is passed, use Math_BigInteger otherwise
-        if (is_float($num)) {
-            $num = round($num, 2);
-        }
+        // the amount has at most two decimals from here on (rounded half away from zero)
+        $num = round($num, 2);
 
         if (!str_contains($num, '.')) {
             return trim($obj->toCurrencyWords($int_curr, $num));
@@ -138,28 +135,6 @@ class Words
         if (1 === $len) {
             // add leading zero
             $currency[1] .= '0';
-        } elseif ($len > 2) {
-            // get the 3rd digit after the comma
-            $round_digit = substr($currency[1], 2, 1);
-
-            // cut everything after the 2nd digit
-            $currency[1] = substr($currency[1], 0, 2);
-
-            if ($round_digit >= 5) {
-                // round up without losing precision
-
-                $int = new BigInteger(implode('', $currency));
-                $int = $int->add(new BigInteger(1));
-                $int_str = $int->toString();
-
-                $currency[0] = substr($int_str, 0, -2);
-                $currency[1] = substr($int_str, -2);
-
-                // check if the rounded decimal part became zero
-                if ('00' === $currency[1]) {
-                    $currency[1] = false;
-                }
-            }
         }
 
         return trim($obj->toCurrencyWords($int_curr, $currency[0], $currency[1]));

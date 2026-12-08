@@ -198,9 +198,9 @@ class Words_es_AR extends Words
         }
 
         // values for digits, tens and hundreds
-        $h = floor(($num / 100) % 10);
-        $t = floor(($num / 10) % 10);
-        $d = floor($num % 10);
+        $h = intdiv((int) $num, 100) % 10;
+        $t = intdiv((int) $num, 10) % 10;
+        $d = (int) $num % 10;
 
         // cientos: doscientos, trescientos, etc...
         switch ($h) {
@@ -365,7 +365,7 @@ class Words_es_AR extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in Agentinian Spanish language.
      *
-     * @param int $int_curr         An international currency symbol
+     * @param string $int_curr         An international currency symbol
      *                              as defined by the ISO 4217 standard (three characters)
      * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
      * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
@@ -377,7 +377,7 @@ class Words_es_AR extends Words
      *
      * @author Martin Marrese
      */
-    public function toCurrencyWords(int $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {

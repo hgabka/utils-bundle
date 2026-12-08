@@ -330,3 +330,9 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - Javítva: `num2text()` negatív számra TypeError-t dobott; a `getGroupedTimezoneChoices()` felesleges, elavult `new DateTime(null)`-t hívott.
 - A `SlugifierInterface`, `AdminListConfiguratorInterface` és társai a pontos visszatérési típust kapták; a felesleges `@param`/`@return` docblock-sorok kikerültek.
 - BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. A `conflict` szakasz a bundle-ök régebbi verzióit kizárja.
+
+## Következő kiadás: PHP 8 hibák a Words/BigInteger kódban
+
+- BC: a `Helper\Math\BigInteger` (a PHP 4-es `Math_BigInteger` portja, PHP 8-on `array * int` TypeError) törölve; egyetlen használója a `Number\Words::toCurrency()` elérhetetlen kerekítő ága volt, a kerekítést a `round($num, 2)` végzi.
+- A `Words_*::toCurrencyWords()` első paramétere `string $int_curr` (a 8.5.x-ben a téves docblock miatt `int` lett: bármilyen pénznemkóddal TypeError volt).
+- `Words_pt_BR::_mustSeparate()` a PHP 8-ban megszűnt `each()` helyett `array_find()`-ot használ; `Words_dk` inicializálja a `$ret`-et; `Words_es_AR/es_MX/tr` nem konvertál implicit float→int-et.
