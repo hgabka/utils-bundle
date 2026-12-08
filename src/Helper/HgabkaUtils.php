@@ -1307,7 +1307,7 @@ class HgabkaUtils
         return $timezones;
     }
 
-    public function getObjectProperty($object, $property, $default = null)
+    public function getObjectProperty(?object $object, string $property, mixed $default = null): mixed
     {
         if (!is_object($object) || !property_exists($object, $property)) {
             return $default;
