@@ -8,6 +8,7 @@ use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManager;
 use Exception;
+use Hgabka\UtilsBundle\Helper\Number\RomanHelper;
 use Hgabka\UtilsBundle\Util\HtmlToText;
 use InvalidArgumentException;
 use Locale;
@@ -45,22 +46,6 @@ use const T_DOC_COMMENT;
 
 class HgabkaUtils
 {
-    protected array $roman_values = [
-        'I' => 1,
-        'V' => 5,
-        'X' => 10,
-        'L' => 50,
-        'C' => 100,
-        'D' => 500,
-        'M' => 1000,
-    ];
-
-    // values that should evaluate as 0
-    protected array $roman_zero = ['N', 'nulla'];
-
-    // Regex - checking for valid Roman numerals
-    protected string $roman_regex = '/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/';
-
     /**
      * KumaUtils constructor.
      */
@@ -710,53 +695,19 @@ class HgabkaUtils
 
     public function isRomanNumber(string $roman): bool
     {
-        return preg_match($this->roman_regex, $roman) > 0;
+        return new RomanHelper()->validate($roman);
     }
 
     // Conversion: Roman Numeral to Integer
-    public function Roman2Int(string $roman): bool|int|float
+    public function Roman2Int(string $roman): int|false
     {
-        // checking for zero values
-        if (in_array($roman, $this->roman_zero, true)) {
-            return 0;
-        }
-
-        // validating string
-        if (!$this->isRomanNumber($roman)) {
-            return false;
-        }
-
-        $values = $this->roman_values;
-        $result = 0;
-        // iterating through characters LTR
-        for ($i = 0, $length = strlen($roman); $i < $length; ++$i) {
-            // getting value of current char
-            $value = $values[$roman[$i]];
-            // getting value of next char - null if there is no next char
-            $nextvalue = !isset($roman[$i + 1]) ? null : $values[$roman[$i + 1]];
-            // adding/subtracting value from result based on $nextvalue
-            $result += (null !== $nextvalue && $nextvalue > $value) ? -$value : $value;
-        }
-
-        return $result;
+        return new RomanHelper()->parse($roman);
     }
 
+    // Conversion: Integer to Roman Numeral
     public function Int2Roman(int $integer): string
     {
-        $table = ['M' => 1000, 'CM' => 900, 'D' => 500, 'CD' => 400, 'C' => 100, 'XC' => 90, 'L' => 50, 'XL' => 40, 'X' => 10, 'IX' => 9, 'V' => 5, 'IV' => 4, 'I' => 1];
-        $return = '';
-        while ($integer > 0) {
-            foreach ($table as $rom => $arb) {
-                if ($integer >= $arb) {
-                    $integer -= $arb;
-                    $return .= $rom;
-
-                    break;
-                }
-            }
-        }
-
-        return $return;
+        return new RomanHelper()->convert($integer);
     }
 
     public function isSlug(string $slug): bool
