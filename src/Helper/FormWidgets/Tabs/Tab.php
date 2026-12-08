@@ -43,9 +43,6 @@ class Tab implements TabInterface
         return $this->title;
     }
 
-    /**
-     * @return TabInterface
-     */
     public function setTitle(?string $title): static
     {
         $this->title = $title;
@@ -86,9 +83,6 @@ class Tab implements TabInterface
         return $this->template;
     }
 
-    /**
-     * @return TabInterface
-     */
     public function setIdentifier(string $identifier): static
     {
         $this->identifier = $identifier;

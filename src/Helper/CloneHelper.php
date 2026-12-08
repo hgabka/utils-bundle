@@ -17,11 +17,6 @@ class CloneHelper
     {
     }
 
-    /**
-     * @param mixed $entity
-     *
-     * @return mixed
-     */
     public function deepCloneAndSave($entity): object
     {
         $clonedEntity = clone $entity;

@@ -35,9 +35,6 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
         return $this->sortField;
     }
 
-    /**
-     * @return AbstractSortableAdmin
-     */
     public function setSortField(string $sortField): static
     {
         $this->sortField = $sortField;

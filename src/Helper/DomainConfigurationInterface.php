@@ -50,16 +50,12 @@ interface DomainConfigurationInterface
     /**
      * Return optional extra data for the current host from the multi domain
      * configuration. Returns an empty array if no data was defined...
-     *
-     * @return mixed
      */
     public function getExtraData(): array;
 
     /**
      * Return optional extra locales data for the current host from the multi domain
      * configuration. Returns an empty array if no data was defined...
-     *
-     * @return mixed
      */
     public function getLocalesExtraData(): array;
 

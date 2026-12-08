@@ -9,9 +9,6 @@ class TopMenuItem extends MenuItem
 {
     private ?bool $appearInSidebar = false;
 
-    /**
-     * @return TopMenuItem
-     */
     public function setAppearInSidebar(?bool $appearInSidebar): static
     {
         $this->appearInSidebar = $appearInSidebar;

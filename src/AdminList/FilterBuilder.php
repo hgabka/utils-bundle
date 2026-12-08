@@ -29,8 +29,6 @@ class FilterBuilder
      * @param FilterTypeInterface $type       The filter type
      * @param string              $filterName The name of the filter
      * @param array               $options    Options
-     *
-     * @return FilterBuilder
      */
     public function add(string $columnName, ?FilterTypeInterface $type = null, ?string $filterName = null, array $options = []): static
     {
@@ -55,9 +53,6 @@ class FilterBuilder
         return null;
     }
 
-    /**
-     * @return FilterBuilder
-     */
     public function remove(string $columnName): static
     {
         if (isset($this->filterDefinitions[$columnName])) {

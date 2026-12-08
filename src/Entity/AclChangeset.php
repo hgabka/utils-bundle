@@ -87,9 +87,6 @@ class AclChangeset
         $this->lastModified = $this->created = new DateTimeImmutable('now');
     }
 
-    /**
-     * @return mixed
-     */
     public function getId(): ?int
     {
         return $this->id;

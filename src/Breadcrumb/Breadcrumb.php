@@ -42,11 +42,6 @@ class Breadcrumb
         return $this->routeParams;
     }
 
-    /**
-     * @param mixed $routeParams
-     *
-     * @return Breadcrumb
-     */
     public function setRouteParams($routeParams): static
     {
         $this->routeParams = $routeParams;
@@ -75,9 +70,6 @@ class Breadcrumb
         return $this->i18nParams;
     }
 
-    /**
-     * @return $this
-     */
     public function setI18nParams(array $i18nParams): static
     {
         $this->i18nParams = $i18nParams;
@@ -90,9 +82,6 @@ class Breadcrumb
         return $this->forceLink;
     }
 
-    /**
-     * @return Breadcrumb
-     */
     public function setForceLink(bool $forceLink): static
     {
         $this->forceLink = $forceLink;

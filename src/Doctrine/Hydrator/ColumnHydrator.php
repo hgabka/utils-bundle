@@ -10,8 +10,6 @@ class ColumnHydrator extends AbstractHydrator
 
     /**
      * Hydrators all data at once.
-     *
-     * @return array|mixed
      */
     protected function hydrateAllData(): mixed
     {

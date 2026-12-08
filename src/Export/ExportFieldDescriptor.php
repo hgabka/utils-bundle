@@ -26,11 +26,6 @@ class ExportFieldDescriptor
         return $this;
     }
 
-    /**
-     * @param mixed $key
-     *
-     * @return $this
-     */
     public function add($key, ?string $type = null, array $options = []): self
     {
         if (!isset($options['label'])) {
@@ -62,8 +57,6 @@ class ExportFieldDescriptor
     }
 
     /**
-     * @param mixed $key
-     *
      * @return null|mixed
      */
     public function get($key)

@@ -75,19 +75,11 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return (string) $this->getUsername();
     }
 
-    /**
-     * @return mixed
-     */
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    /**
-     * @param mixed $id
-     *
-     * @return User
-     */
     public function setId(?int $id): static
     {
         $this->id = $id;
@@ -95,19 +87,11 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getEmail(): ?string
     {
         return $this->email;
     }
 
-    /**
-     * @param mixed $email
-     *
-     * @return User
-     */
     public function setEmail(?string $email): static
     {
         $this->email = $email;
@@ -115,19 +99,11 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getPassword(): ?string
     {
         return $this->password;
     }
 
-    /**
-     * @param mixed $password
-     *
-     * @return User
-     */
     public function setPassword(?string $password): static
     {
         $this->password = $password;
@@ -148,9 +124,6 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return array_values(array_unique($roles));
     }
 
-    /**
-     * @return User
-     */
     public function setRoles(?array $roles): static
     {
         $this->roles = $roles;
@@ -158,19 +131,11 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getUsername(): ?string
     {
         return $this->username;
     }
 
-    /**
-     * @param mixed $username
-     *
-     * @return User
-     */
     public function setUsername(?string $username): static
     {
         $this->username = $username;
@@ -178,19 +143,11 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getSalt(): ?string
     {
         return $this->salt;
     }
 
-    /**
-     * @param mixed $salt
-     *
-     * @return User
-     */
     public function setSalt(?string $salt): static
     {
         $this->salt = $salt;
@@ -282,9 +239,6 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return $this->plainPassword;
     }
 
-    /**
-     * @return AbstractUser
-     */
     public function setPlainPassword(?string $plainPassword): static
     {
         $this->plainPassword = $plainPassword;
@@ -292,19 +246,11 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
     public function getConfirmationToken(): ?string
     {
         return $this->confirmationToken;
     }
 
-    /**
-     * @param mixed $confirmationToken
-     *
-     * @return AbstractUser
-     */
     public function setConfirmationToken(?string $confirmationToken): static
     {
         $this->confirmationToken = $confirmationToken;

@@ -92,8 +92,6 @@ class TabPane
     /**
      * @param TabInterface $tab      The tab
      * @param null|int     $position The position
-     *
-     * @return TabPane
      */
     public function addTab(TabInterface $tab, ?int $position = null): static
     {
@@ -111,9 +109,6 @@ class TabPane
         return $this;
     }
 
-    /**
-     * @return TabPane
-     */
     public function removeTab(TabInterface $tab): static
     {
         if (in_array($tab, $this->tabs, true)) {
@@ -124,9 +119,6 @@ class TabPane
         return $this;
     }
 
-    /**
-     * @return TabPane
-     */
     public function removeTabByTitle(string $title): static
     {
         foreach ($this->tabs as $key => $tab) {
@@ -141,9 +133,6 @@ class TabPane
         return $this;
     }
 
-    /**
-     * @return TabPane
-     */
     public function removeTabByPosition(int $position): static
     {
         if (is_numeric($position) && $position < count($this->tabs)) {

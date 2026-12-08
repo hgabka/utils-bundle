@@ -48,11 +48,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Egy új breadcrumb hozzáadása.
-     *
-     * @param BreadCrumb|BreadcrumbInterface|string $bc
-     * @param mixed                                 $routeParams
-     *
-     * @return BreadcrumbManager
      */
     public function add(BreadCrumb|BreadcrumbInterface|string|null $bc = null, ?string $label = null, array $routeParams = []): static
     {
@@ -90,8 +85,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Automatán megpróbálja kitalálni a route-ot.
-     *
-     * @return BreadCrumbManager
      */
     public function addCurrentRoute(?string $label = null): static
     {
@@ -131,8 +124,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Beállítja, hogy hozzáadja-e a manager automatán a nyitólapot a breadcrumb lista elejére?
-     *
-     * @return BreadCrumbManager
      */
     public function setAddHomepage(?bool $switch): static
     {
@@ -143,8 +134,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Ha egy breadcrumbnak labelre van szükséges mert nem adtunk meg neki előtte, akkor ezzel be lehet állítani neki a megfelelő labelt.
-     *
-     * @return BreadCrumbManager
      */
     public function setExternalLabel(?string $label): static
     {
@@ -157,8 +146,6 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Törli az utolsó $count db breadcrumbot a lista végéről.
-     *
-     * @return BreadCrumbManager
      */
     public function trim(int $count): static
     {

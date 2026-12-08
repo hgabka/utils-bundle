@@ -91,9 +91,6 @@ class FormWidget implements FormWidgetInterface
         return $this->template;
     }
 
-    /**
-     * @return TabInterface
-     */
     public function setIdentifier(string $identifier): static
     {
         $this->identifier = $identifier;

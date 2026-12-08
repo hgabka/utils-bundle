@@ -12,9 +12,6 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
 
     /**
      * OAuthUserCreator constructor.
-     *
-     * @param mixed $hostedDomains
-     * @param mixed $userClass
      */
     public function __construct(
         private EntityManagerInterface $em,

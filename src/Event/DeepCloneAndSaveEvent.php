@@ -20,11 +20,6 @@ class DeepCloneAndSaveEvent extends Event
         $this->clonedEntity = $clonedEntity;
     }
 
-    /**
-     * @param mixed $clonedEntity
-     *
-     * @return DeepCloneAndSaveEvent
-     */
     public function setClonedEntity($clonedEntity): static
     {
         $this->clonedEntity = $clonedEntity;
@@ -37,11 +32,6 @@ class DeepCloneAndSaveEvent extends Event
         return $this->clonedEntity;
     }
 
-    /**
-     * @param mixed $entity
-     *
-     * @return DeepCloneAndSaveEvent
-     */
     public function setEntity($entity): static
     {
         $this->entity = $entity;

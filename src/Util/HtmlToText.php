@@ -237,8 +237,6 @@ class HtmlToText
 
     /**
      * @deprecated
-     *
-     * @param mixed $from_file
      */
     public function set_html(mixed $html, bool $from_file = false): self
     {
@@ -297,8 +295,6 @@ class HtmlToText
 
     /**
      * @deprecated
-     *
-     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {
@@ -612,7 +608,6 @@ class HtmlToText
     /**
      * Helper function for DEL conversion.
      *
-     * @param mixed $str
      *
      * @return null|string Converted text
      */

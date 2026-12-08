@@ -797,8 +797,6 @@ class BigInteger
      * {@link http://php.net/language.oop5.basic#51624}
      *
      * @see __clone()
-     *
-     * @return Math_BigInteger
      */
     public function copy(): self
     {
@@ -1648,8 +1646,6 @@ class BigInteger
 
     /**
      * Absolute value.
-     *
-     * @return Math_BigInteger
      */
     public function abs(): self
     {
@@ -2733,8 +2729,6 @@ class BigInteger
      *
      * @param Math_BigInteger $e
      * @param Math_BigInteger $n
-     *
-     * @return Math_BigInteger
      */
     protected function _slidingWindow($e, $n, int $mode): self
     {
@@ -2888,7 +2882,6 @@ class BigInteger
      * @see _slidingWindow()
      *
      * @param Math_BigInteger
-     * @param mixed $n
      *
      * @return Math_BigInteger
      */
@@ -3324,10 +3317,6 @@ class BigInteger
      * Generates a random BigInteger.
      *
      * Byte length is equal to $length. Uses crypt_random if it's loaded and mt_rand if it's not.
-     *
-     * @param mixed $size
-     *
-     * @return Math_BigInteger
      */
     protected function _random_number_helper($size): self
     {
@@ -3445,7 +3434,6 @@ class BigInteger
      * Removes leading zeros and truncates (if necessary) to maintain the appropriate precision
      *
      * @param Math_BigInteger
-     * @param mixed $result
      *
      * @return Math_BigInteger
      *

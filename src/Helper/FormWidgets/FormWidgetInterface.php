@@ -28,9 +28,6 @@ interface FormWidgetInterface
 
     public function getIdentifier(): ?string;
 
-    /**
-     * @return TabInterface
-     */
     public function setIdentifier(string $identifier): static;
 
     public function getTemplate(): ?string;
