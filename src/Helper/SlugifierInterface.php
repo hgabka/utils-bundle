@@ -7,5 +7,5 @@ namespace Hgabka\UtilsBundle\Helper;
  */
 interface SlugifierInterface
 {
-    public function slugify($text, string $default = 'n-a', array $replace = ["'"], string $delimiter = '-');
+    public function slugify(?string $text, string $default = 'n-a', array $replace = ["'"], string $delimiter = '-'): string;
 }

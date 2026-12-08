@@ -149,7 +149,7 @@ class HgabkaUtils
         return $this->container->getParameter('kernel.project_dir') . '/web';
     }
 
-    public function slugify($text, string $default = '', array $replace = ["'"], string $delimiter = '-')
+    public function slugify(?string $text, string $default = '', array $replace = ["'"], string $delimiter = '-'): string
     {
         $slugifier = new Slugifier();
 
