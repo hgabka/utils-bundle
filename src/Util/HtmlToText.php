@@ -204,7 +204,7 @@ class HtmlToText
     {
         // for backwards compatibility
         if (!is_array($options)) {
-            return call_user_func_array([$this, 'legacyConstruct'], func_get_args());
+            return $this->legacyConstruct(...func_get_args());
         }
 
         $this->html = $html;
@@ -336,7 +336,7 @@ class HtmlToText
         $this->convertBlockquotes($text);
         $this->convertPre($text);
         $text = preg_replace($this->search, $this->replace, $text);
-        $text = preg_replace_callback($this->callbackSearch, [$this, 'pregCallback'], $text);
+        $text = preg_replace_callback($this->callbackSearch, $this->pregCallback(...), $text);
         $text = strip_tags($text);
         $text = preg_replace($this->entSearch, $this->entReplace, $text);
         $text = html_entity_decode($text, $this->htmlFuncFlags, self::ENCODING);
@@ -432,7 +432,7 @@ class HtmlToText
             // Run our defined tags search-and-replace with callback
             $this->preContent = preg_replace_callback(
                 $this->callbackSearch,
-                [$this, 'pregCallback'],
+                $this->pregCallback(...),
                 $this->preContent
             );
 
@@ -445,7 +445,7 @@ class HtmlToText
             // replace the content (use callback because content can contain $0 variable)
             $text = preg_replace_callback(
                 '/<pre[^>]*>.*<\/pre>/ismU',
-                [$this, 'pregPreCallback'],
+                $this->pregPreCallback(...),
                 $text,
                 1
             );

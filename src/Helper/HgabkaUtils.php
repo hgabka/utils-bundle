@@ -69,10 +69,7 @@ class HgabkaUtils
     {
     }
 
-    /**
-     * @param null $baseLocale
-     */
-    public function getCurrentLocale($baseLocale = null): ?string
+    public function getCurrentLocale(?string $baseLocale = null): ?string
     {
         $availableLocales = $this->getAvailableLocales();
 
@@ -607,7 +604,7 @@ class HgabkaUtils
      */
     public function stripslashesDeep($value): array|string
     {
-        return is_array($value) ? array_map([$this, 'stripslashesDeep'], $value) : stripslashes($value);
+        return is_array($value) ? array_map($this->stripslashesDeep(...), $value) : stripslashes($value);
     }
 
     /**
