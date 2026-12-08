@@ -281,8 +281,6 @@ class HgabkaUtils
      *
      * @param string $class_name               class name
      * @param bool   $separate_with_underscore separate with underscore
-     *
-     * @return strong Foreign key
      */
     public function foreign_key(string $class_name, bool $separate_with_underscore = true): string
     {
