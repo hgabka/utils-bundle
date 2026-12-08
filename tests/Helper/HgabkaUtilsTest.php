@@ -333,6 +333,34 @@ class HgabkaUtilsTest extends TestCase
         $this->assertSame('First&hellip;', $utils->shortenText('First sentence. Second sentence.', 8, true));
     }
 
+    public function testNumberToHungarianText(): void
+    {
+        $utils = $this->utils();
+
+        $this->assertSame('Nulla', $utils->num2text(0));
+        $this->assertSame('Tizenkettő', $utils->num2text('12'));
+        $this->assertSame('Egyezerkettőszázharmincnégy', $utils->num2text(1234));
+        $this->assertSame('Egymillió', $utils->num2text(1000000));
+        // the sign is written separately, the digits come from the absolute value
+        $this->assertSame('- öt', $utils->num2text(-5));
+        $this->assertSame('- egyezerkettőszázharmincnégy', $utils->num2text(-1234));
+    }
+
+    public function testDateHelpersAcceptTimestampsAndStrings(): void
+    {
+        $utils = $this->utils();
+        $date = new \DateTime('2024-01-02');
+
+        $this->assertNull($utils->createDateTime(null));
+        $this->assertSame($date, $utils->createDateTime($date));
+        $this->assertSame('1970-01-02', $utils->createDateTime(86400)?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'));
+        $this->assertSame('1970-01-02', $utils->createDateTime('86400')?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'));
+        $this->assertSame('2024-03-04', $utils->createDateTime('2024-03-04')?->format('Y-m-d'));
+        $this->assertNull($utils->createDateTime('not a date'));
+        $this->assertSame(10, $utils->getDateDiff('2024-01-01', '2024-01-11'));
+        $this->assertSame(['2024-01-01', '2024-01-02'], $utils->getDatePeriod('2024-01-01', '2024-01-03', null, true));
+    }
+
     public function testReplaceExtension(): void
     {
         $utils = $this->utils();

@@ -215,7 +215,7 @@ class HgabkaUtils
      *
      * @param array<string, string> $replacePairs array of search => replace pairs
      */
-    public function pregtr(string $search, array $replacePairs)
+    public function pregtr(string $search, array $replacePairs): string
     {
         foreach ($replacePairs as $pattern => $replacement) {
             if (preg_match('/(.*)e$/', $pattern, $matches)) {
@@ -587,7 +587,7 @@ class HgabkaUtils
      *
      * @return array|string clean value with slashes stripped
      */
-    public function stripslashesDeep($value): array|string
+    public function stripslashesDeep(array|string $value): array|string
     {
         return is_array($value) ? array_map($this->stripslashesDeep(...), $value) : stripslashes($value);
     }
@@ -730,13 +730,13 @@ class HgabkaUtils
         return $retval;
     }
 
-    public function isRomanNumber($roman): bool
+    public function isRomanNumber(string $roman): bool
     {
         return preg_match($this->roman_regex, $roman) > 0;
     }
 
     // Conversion: Roman Numeral to Integer
-    public function Roman2Int($roman): bool|int|float
+    public function Roman2Int(string $roman): bool|int|float
     {
         // checking for zero values
         if (in_array($roman, $this->roman_zero, true)) {
@@ -763,7 +763,7 @@ class HgabkaUtils
         return $result;
     }
 
-    public function Int2Roman($integer): string
+    public function Int2Roman(int $integer): string
     {
         $table = ['M' => 1000, 'CM' => 900, 'D' => 500, 'CD' => 400, 'C' => 100, 'XC' => 90, 'L' => 50, 'XL' => 40, 'X' => 10, 'IX' => 9, 'V' => 5, 'IV' => 4, 'I' => 1];
         $return = '';
@@ -781,12 +781,12 @@ class HgabkaUtils
         return $return;
     }
 
-    public function isSlug($slug): bool
+    public function isSlug(string $slug): bool
     {
         return preg_match('|^[a-zA-Z0-9_-]+$|', $slug) && strlen($slug) >= 3;
     }
 
-    public function mbUcfirst($str, string $encoding = 'UTF-8', bool $lower_str_end = false): string
+    public function mbUcfirst(string $str, string $encoding = 'UTF-8', bool $lower_str_end = false): string
     {
         $first_letter = mb_strtoupper(mb_substr($str, 0, 1, $encoding), $encoding);
         $str_end = '';
@@ -809,7 +809,7 @@ class HgabkaUtils
         return str_replace(["\r", "\n"], [], $string);
     }
 
-    public function num2text($nsz): string
+    public function num2text(float|int|string $nsz): string
     {
         $hatv = [
             '',
@@ -842,7 +842,7 @@ class HgabkaUtils
 
         $tsz = '';
         $ej = ($nsz < 0 ? '- ' : '');
-        $sz = trim('' . floor($nsz));
+        $sz = trim('' . floor(abs($nsz)));
         $hj = 0;
         if ('0' === $sz) {
             $tsz = 'nulla';
@@ -918,7 +918,7 @@ class HgabkaUtils
         ];
     }
 
-    public function removeAccents($text): array|string
+    public function removeAccents(array|string $text): array|string
     {
         return str_replace(
             ['Á', 'É', 'Í', 'Ó', 'Ö', 'Ő', 'Ú', 'Ü', 'Ű', 'á', 'é', 'í', 'ó', 'ö', 'ő', 'ú', 'ü', 'ű'],
@@ -927,7 +927,7 @@ class HgabkaUtils
         );
     }
 
-    public function xmlEscape($string): array|string
+    public function xmlEscape(array|string $string): array|string
     {
         return str_replace(['&', '<', '>', '\'', '"'], ['&amp;', '&lt;', '&gt;', '&apos;', '&quot;'], $string);
     }
@@ -937,7 +937,7 @@ class HgabkaUtils
      *
      * @param array $return
      */
-    public function permuteUnique($items, array $perms = [], &$return = []): ?array
+    public function permuteUnique(array $items, array $perms = [], array &$return = []): ?array
     {
         if (empty($items)) {
             $return[] = $perms;
@@ -966,10 +966,9 @@ class HgabkaUtils
      * DatePeriod hívás shortcut. Két dátum között visszaadja az összes, $interval paraméternek megfelelő dátumot.
      * Ha a végdátum 00:00:00 időpontot tartalmaz akkor nem lesz benne az eredményben, egyébként igen.
      *
-     * @param bool       $returnArray     Tömbben adja vissza a dátumokat?
-     * @param null|mixed $intervalOptions
+     * @param bool $returnArray Tömbben adja vissza a dátumokat?
      */
-    public function getDatePeriod($from, $to, ?string $interval = null, bool $returnArray = false, $intervalOptions = null): DatePeriod|array
+    public function getDatePeriod(DateTime|int|string $from, DateTime|int|string $to, ?string $interval = null, bool $returnArray = false, ?int $intervalOptions = null): DatePeriod|array
     {
         $period = new DatePeriod(
             $this->createDateTime($from),
@@ -989,7 +988,7 @@ class HgabkaUtils
         return $period;
     }
 
-    public function getDateDiff($from, $to, $format = null): int|string
+    public function getDateDiff(DateTime|int|string $from, DateTime|int|string $to, ?string $format = null): int|string
     {
         $from = $this->createDateTime($from);
         $to = $this->createDateTime($to);
@@ -1006,7 +1005,7 @@ class HgabkaUtils
     /**
      * Css osztályok összefésülése, főleg generátorhoz.
      */
-    public function mergeClasses(array|string $currentClass, $newClasses, bool $returnAsString = false): string|array
+    public function mergeClasses(array|string $currentClass, array|string|null $newClasses, bool $returnAsString = false): string|array
     {
         if (!is_array($currentClass)) {
             $currentClass = array_filter(array_map('trim', explode(' ', $currentClass)));
@@ -1104,18 +1103,17 @@ class HgabkaUtils
     }
 
     /**
-     * DateTime készítése egy bejövő dátumból vagy timestampból.
-     *
+     * DateTime készítése egy bejövő dátumból vagy timestampból (egész szám vagy számjegyekből álló szöveg).
      *
      * @throws Exception
      */
-    public function createDateTime($date, bool $throwOnError = false): ?DateTime
+    public function createDateTime(DateTime|int|string|null $date, bool $throwOnError = false): ?DateTime
     {
         if (null !== $date && !($date instanceof DateTime)) {
             try {
-                if (ctype_digit($date)) {
+                if (ctype_digit((string) $date)) {
                     $dt = new DateTime();
-                    $dt->setTimestamp($date);
+                    $dt->setTimestamp((int) $date);
 
                     $date = $dt;
                 } else {
@@ -1146,12 +1144,12 @@ class HgabkaUtils
         return $data;
     }
 
-    public function htmlToText($html): ?string
+    public function htmlToText(string $html): ?string
     {
         return preg_replace("/\n\s+/", "\n", rtrim(html_entity_decode(strip_tags($html))));
     }
 
-    public function truncateToNearestWord($text, $length, string $encoding = 'UTF-8')
+    public function truncateToNearestWord(string $text, int $length, string $encoding = 'UTF-8'): string
     {
         if (mb_strlen($text, $encoding) <= $length) {
             return $text;
@@ -1178,7 +1176,7 @@ class HgabkaUtils
         return $newtext;
     }
 
-    public function convertToMetaText($text): bool|string
+    public function convertToMetaText(?string $text): bool|string
     {
         return empty($text) ? false : trim(preg_replace('/\s\s+/', ' ', str_replace("\n", ' ', strip_tags(html_entity_decode(str_replace(['<br />', '<br>'], ' ', $text), null, 'utf-8')))));
     }
@@ -1219,7 +1217,7 @@ class HgabkaUtils
         return $text;
     }
 
-    public function curlPost($url, $params): bool|string
+    public function curlPost(string $url, array $params): bool|string
     {
         $ch = curl_init();
 
@@ -1231,7 +1229,7 @@ class HgabkaUtils
         return curl_exec($ch);
     }
 
-    public function curlGet($url, $params): bool|string
+    public function curlGet(string $url, array $params): bool|string
     {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url . (empty($params) ? '' : ('?' . http_build_query($params))));
@@ -1429,7 +1427,7 @@ class HgabkaUtils
         return $disposition . '; ' . HeaderUtils::toString($params, ';');
     }
 
-    public function sanitizeXML($string, string $encoding = 'UTF-8')
+    public function sanitizeXML(?string $string, string $encoding = 'UTF-8'): ?string
     {
         if (!empty($string)) {
             $string = htmlspecialchars($string, ENT_XML1 | ENT_COMPAT, $encoding);
