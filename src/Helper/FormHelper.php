@@ -29,15 +29,7 @@ class FormHelper
             return true;
         }
 
-        if ($formView->count()) {
-            foreach ($formView->children as $child) {
-                if ($this->hasRecursiveErrorMessages($child)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return array_any($formView->children, fn (FormView $child): bool => $this->hasRecursiveErrorMessages($child));
     }
 
     /**

@@ -78,12 +78,6 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
      */
     private function isConfiguredDomain(string $email): bool
     {
-        foreach ($this->hostedDomains as $hostedDomain) {
-            if (preg_match('/' . $hostedDomain['domain_name'] . '$/', $email)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->hostedDomains ?? [], static fn (array $hostedDomain): bool => (bool) preg_match('/' . $hostedDomain['domain_name'] . '$/', $email));
     }
 }
