@@ -102,7 +102,7 @@ class FormWidget implements FormWidgetInterface
     }
 
     /**
-     * @param null $data
+     * @param mixed $data the data of the type (a form model, an entity ...)
      */
     public function addType(string $name, ?string $type, $data = null, array $options = []): self
     {
