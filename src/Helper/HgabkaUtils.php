@@ -1349,10 +1349,7 @@ class HgabkaUtils
         return $request ? $request->getHost() : $context->getHost();
     }
 
-    /**
-     * @return int|string
-     */
-    public function getPort()
+    public function getPort(): int|string|null
     {
         $router = $this->container->get('router');
         $requestStack = $this->container->get('request_stack');
