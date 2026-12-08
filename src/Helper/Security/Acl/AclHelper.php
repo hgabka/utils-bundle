@@ -2,10 +2,10 @@
 
 namespace Hgabka\UtilsBundle\Helper\Security\Acl;
 
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping\QuoteStrategy;
 use Doctrine\ORM\Query;
-use Doctrine\ORM\Query\Parameter;
 use Doctrine\ORM\Query\ResultSetMapping;
 use Doctrine\ORM\QueryBuilder;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\MaskBuilder;
@@ -16,123 +16,55 @@ use Symfony\Component\Security\Acl\Domain\ObjectIdentityRetrievalStrategy;
 use Symfony\Component\Security\Acl\Domain\RoleSecurityIdentity;
 use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
-use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
 use function constant;
-use function is_object;
 
 /**
  * AclHelper is a helper class to help setting the permissions when querying using ORM.
  *
  * @see https://gist.github.com/1363377
  */
-class AclHelper
+readonly class AclHelper
 {
-    private ?QuoteStrategy $quoteStrategy = null;
+    private QuoteStrategy $quoteStrategy;
 
-    private ?RoleHierarchyInterface $roleHierarchy = null;
+    private PermittedAclIdsSqlBuilder $permittedIdsSql;
 
-    /**
-     * Constructor.
-     *
-     * @param EntityManager          $em           The entity manager
-     * @param TokenStorageInterface  $tokenStorage The security token storage
-     * @param RoleHierarchyInterface $rh           The role hierarchies
-     */
     public function __construct(
         private EntityManager $em,
         private TokenStorageInterface $tokenStorage,
         RoleHierarchyInterface $rh,
         protected ObjectIdentityRetrievalStrategy $oiaStrategy,
         protected MutableAclProviderInterface $aclProvider,
-        private string $publicAccessRole,
+        string $publicAccessRole,
     ) {
         $this->quoteStrategy = $em->getConfiguration()->getQuoteStrategy();
-        $this->roleHierarchy = $rh;
+        $this->permittedIdsSql = new PermittedAclIdsSqlBuilder($em, $tokenStorage, $rh, $publicAccessRole);
     }
 
     /**
      * Apply the ACL constraints to the specified query builder, using the permission definition.
+     *
+     * @throws Exception
      */
     public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): Query
     {
-        $whereQueryParts = $queryBuilder->getDQLPart('where');
-        if (empty($whereQueryParts)) {
-            $queryBuilder->where('1 = 1'); // this will help in cases where no where query is specified
-        }
-
-        $query = $this->cloneQuery($queryBuilder->getQuery());
-
-        $builder = new MaskBuilder();
-        foreach ($permissionDef->getPermissions() as $permission) {
-            $mask = constant($builder::class . '::MASK_' . strtoupper($permission));
-            $builder->add($mask);
-        }
-        $query->setHint('acl.mask', $builder->get());
-        $query->setHint(Query::HINT_CUSTOM_OUTPUT_WALKER, AclWalker::class);
-
-        $rootEntity = $permissionDef->getEntity();
-        $rootAlias = $permissionDef->getAlias();
-        // If either alias or entity was not specified - use default from QueryBuilder
-        if (empty($rootEntity) || empty($rootAlias)) {
-            $rootEntities = $queryBuilder->getRootEntities();
-            $rootAliases = $queryBuilder->getRootAliases();
-            $rootEntity = $rootEntities[0];
-            $rootAlias = $rootAliases[0];
-        }
-        $query->setHint('acl.root.entity', $rootEntity);
-        $query->setHint('acl.extra.query', $this->getPermittedAclIdsSQLForUser($query));
-
-        $classMeta = $this->em->getClassMetadata($rootEntity);
-        $entityRootTableName = $this->quoteStrategy->getTableName(
-            $classMeta,
-            $this->em->getConnection()->getDatabasePlatform(),
-        );
-        $query->setHint('acl.entityRootTableName', $entityRootTableName);
-        $query->setHint('acl.entityRootTableDqlAlias', $rootAlias);
+        $query = $this->cloneQuery($this->prepareQueryBuilder($queryBuilder)->getQuery());
+        $this->applyHints($query, $queryBuilder, $permissionDef);
 
         return $query;
     }
 
     /**
-     * Apply the ACL constraints to the specified query builder, using the permission definition.
+     * Apply the ACL constraints to the specified proxy query, using the permission definition.
+     *
+     * @throws Exception
      */
     public function applyToProxyQuery(ProxyQueryInterface $query, PermissionDefinition $permissionDef): ProxyQueryInterface
     {
-        $queryBuilder = $query->getQueryBuilder();
-        $whereQueryParts = $queryBuilder->getDQLPart('where');
-        if (empty($whereQueryParts)) {
-            $queryBuilder->where('1 = 1'); // this will help in cases where no where query is specified
-        }
-
-        $builder = new MaskBuilder();
-        foreach ($permissionDef->getPermissions() as $permission) {
-            $mask = constant($builder::class . '::MASK_' . strtoupper($permission));
-            $builder->add($mask);
-        }
-        $query->setHint('acl.mask', $builder->get());
-        $query->setHint(Query::HINT_CUSTOM_OUTPUT_WALKER, AclWalker::class);
-
-        $rootEntity = $permissionDef->getEntity();
-        $rootAlias = $permissionDef->getAlias();
-        // If either alias or entity was not specified - use default from QueryBuilder
-        if (empty($rootEntity) || empty($rootAlias)) {
-            $rootEntities = $queryBuilder->getRootEntities();
-            $rootAliases = $queryBuilder->getRootAliases();
-            $rootEntity = $rootEntities[0];
-            $rootAlias = $rootAliases[0];
-        }
-        $query->setHint('acl.root.entity', $rootEntity);
-        $query->setHint('acl.extra.query', $this->getPermittedAclIdsSQLForUser($query));
-
-        $classMeta = $this->em->getClassMetadata($rootEntity);
-        $entityRootTableName = $this->quoteStrategy->getTableName(
-            $classMeta,
-            $this->em->getConnection()->getDatabasePlatform(),
-        );
-        $query->setHint('acl.entityRootTableName', $entityRootTableName);
-        $query->setHint('acl.entityRootTableDqlAlias', $rootAlias);
+        $queryBuilder = $this->prepareQueryBuilder($query->getQueryBuilder());
+        $this->applyHints($query, $queryBuilder, $permissionDef);
 
         return $query;
     }
@@ -141,6 +73,7 @@ class AclHelper
      * Returns valid IDs for a specific entity with ACL restrictions for current user applied.
      *
      * @throws InvalidArgumentException
+     * @throws Exception
      */
     public function getAllowedEntityIds(PermissionDefinition $permissionDef): array
     {
@@ -148,27 +81,12 @@ class AclHelper
         if (empty($rootEntity)) {
             throw new InvalidArgumentException('You have to provide an entity class name!');
         }
-        $builder = new MaskBuilder();
-        foreach ($permissionDef->getPermissions() as $permission) {
-            $mask = constant($builder::class . '::MASK_' . strtoupper($permission));
-            $builder->add($mask);
-        }
-
-        $query = new Query($this->em);
-        $query->setHint('acl.mask', $builder->get());
-        $query->setHint('acl.root.entity', $rootEntity);
-        $sql = $this->getPermittedAclIdsSQLForUser($query);
 
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('id', 'id');
-        $nativeQuery = $this->em->createNativeQuery($sql, $rsm);
+        $nativeQuery = $this->em->createNativeQuery($this->permittedIdsSql->build($this->getMask($permissionDef), $rootEntity), $rsm);
 
-        $transform = static function ($item) {
-            return $item['id'];
-        };
-        $result = array_map($transform, $nativeQuery->getScalarResult());
-
-        return $result;
+        return array_map(static fn (array $item) => $item['id'], $nativeQuery->getScalarResult());
     }
 
     public function getTokenStorage(): ?TokenStorageInterface
@@ -176,27 +94,21 @@ class AclHelper
         return $this->tokenStorage;
     }
 
-    public function updateAcl($originalNode, $nodeNewPage): void
+    public function updateAcl(object $originalNode, object $nodeNewPage): void
     {
-        // @var MutableAclProviderInterface $aclProvider
-        $aclProvider = $this->aclProvider;
-        // @var ObjectIdentityRetrievalStrategyInterface $strategy
-        $strategy = $this->oiaStrategy;
-        $originalIdentity = $strategy->getObjectIdentity($originalNode);
-        $originalAcl = $aclProvider->findAcl($originalIdentity);
+        $originalIdentity = $this->oiaStrategy->getObjectIdentity($originalNode);
+        $originalAcl = $this->aclProvider->findAcl($originalIdentity);
 
-        $newIdentity = $strategy->getObjectIdentity($nodeNewPage);
-        $newAcl = $aclProvider->createAcl($newIdentity);
+        $newIdentity = $this->oiaStrategy->getObjectIdentity($nodeNewPage);
+        $newAcl = $this->aclProvider->createAcl($newIdentity);
 
-        $aces = $originalAcl->getObjectAces();
-        // @var EntryInterface $ace
-        foreach ($aces as $ace) {
+        foreach ($originalAcl->getObjectAces() as $ace) {
             $securityIdentity = $ace->getSecurityIdentity();
             if ($securityIdentity instanceof RoleSecurityIdentity) {
                 $newAcl->insertObjectAce($securityIdentity, $ace->getMask());
             }
         }
-        $aclProvider->updateAcl($newAcl);
+        $this->aclProvider->updateAcl($newAcl);
     }
 
     /**
@@ -205,73 +117,60 @@ class AclHelper
     protected function cloneQuery(Query $query): Query
     {
         $aclAppliedQuery = clone $query;
-        $params = $query->getParameters();
-        // @var $param Parameter
-        foreach ($params as $param) {
+        foreach ($query->getParameters() as $param) {
             $aclAppliedQuery->setParameter($param->getName(), $param->getValue(), $param->getType());
         }
 
         return $aclAppliedQuery;
     }
 
-    /**
-     * This query works well with small offset, but if want to use it with large offsets please refer to the link on how to implement
-     * http://www.scribd.com/doc/14683263/Efficient-Pagination-Using-MySQL
-     * This will only check permissions on the first entity added in the from clause, it will not check permissions
-     * By default the number of rows returned are 10 starting from 0.
-     */
-    private function getPermittedAclIdsSQLForUser(Query $query): string
+    private function prepareQueryBuilder(QueryBuilder $queryBuilder): QueryBuilder
     {
-        $aclConnection = $this->em->getConnection();
-        $databasePrefix = is_file($aclConnection->getDatabase()) ? '' : $aclConnection->getDatabase() . '.';
-        $mask = $query->getHint('acl.mask');
-        $rootEntity = '"' . str_replace('\\', '\\\\', $query->getHint('acl.root.entity')) . '"';
-
-        // @var $token TokenInterface
-        $token = $this->tokenStorage->getToken();
-        $userRoles = [];
-        $user = null;
-        if (null !== $token) {
-            $user = $token->getUser();
-            $userRoles = $this->roleHierarchy->getReachableRoleNames($token->getRoleNames());
+        if (empty($queryBuilder->getDQLPart('where'))) {
+            $queryBuilder->where('1 = 1'); // this will help in cases where no where query is specified
         }
 
-        // Security context does not provide anonymous role automatically.
-        $uR = ['"' . $this->publicAccessRole . '"'];
+        return $queryBuilder;
+    }
 
-        // @var $role RoleInterface
-        foreach ($userRoles as $role) {
-            // The reason we ignore this is because by default FOSUserBundle adds ROLE_USER for every user
-            if ('ROLE_USER' !== $role) {
-                $uR[] = '"' . $role . '"';
-            }
-        }
-        $uR = array_unique($uR);
-        $inString = implode(' OR s.identifier = ', $uR);
-
-        if (is_object($user)) {
-            $inString .= ' OR s.identifier = "' . str_replace(
-                '\\',
-                '\\\\',
-                $user::class,
-            ) . '-' . $user->getUserIdentifier() . '"';
+    private function getMask(PermissionDefinition $permissionDef): int
+    {
+        $builder = new MaskBuilder();
+        foreach ($permissionDef->getPermissions() as $permission) {
+            $builder->add(constant($builder::class . '::MASK_' . strtoupper($permission)));
         }
 
-        $selectQuery = <<<SELECTQUERY
-            SELECT DISTINCT o.object_identifier as id FROM {$databasePrefix}acl_object_identities as o
-            INNER JOIN {$databasePrefix}acl_classes c ON c.id = o.class_id
-            LEFT JOIN {$databasePrefix}acl_entries e ON (
-                e.class_id = o.class_id AND (e.object_identity_id = o.id
-                OR e.object_identity_id IS NULL)
-            )
-            LEFT JOIN {$databasePrefix}acl_security_identities s ON (
-            s.id = e.security_identity_id
-            )
-            WHERE c.class_type = {$rootEntity}
-            AND (s.identifier = {$inString})
-            AND e.mask & {$mask} > 0
-            SELECTQUERY;
+        return $builder->get();
+    }
 
-        return $selectQuery;
+    /**
+     * Sets the ACL hints on a Doctrine query or on a Sonata proxy query (both have setHint()).
+     *
+     * @param Query|ProxyQueryInterface $query
+     *
+     * @throws Exception
+     */
+    private function applyHints(object $query, QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): void
+    {
+        $mask = $this->getMask($permissionDef);
+        $query->setHint('acl.mask', $mask);
+        $query->setHint(Query::HINT_CUSTOM_OUTPUT_WALKER, AclWalker::class);
+
+        $rootEntity = $permissionDef->getEntity();
+        $rootAlias = $permissionDef->getAlias();
+        // If either alias or entity was not specified - use default from QueryBuilder
+        if (empty($rootEntity) || empty($rootAlias)) {
+            $rootEntity = $queryBuilder->getRootEntities()[0];
+            $rootAlias = $queryBuilder->getRootAliases()[0];
+        }
+        $query->setHint('acl.root.entity', $rootEntity);
+        $query->setHint('acl.extra.query', $this->permittedIdsSql->build($mask, $rootEntity));
+
+        $entityRootTableName = $this->quoteStrategy->getTableName(
+            $this->em->getClassMetadata($rootEntity),
+            $this->em->getConnection()->getDatabasePlatform(),
+        );
+        $query->setHint('acl.entityRootTableName', $entityRootTableName);
+        $query->setHint('acl.entityRootTableDqlAlias', $rootAlias);
     }
 }
