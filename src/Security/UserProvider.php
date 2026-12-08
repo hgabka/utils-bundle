@@ -10,7 +10,7 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 use function is_subclass_of;
 
-final class UserProvider implements UserProviderInterface
+final readonly class UserProvider implements UserProviderInterface
 {
     public function __construct(private EntityManagerInterface $entityManager, private string $userClass)
     {

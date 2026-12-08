@@ -4,7 +4,7 @@ namespace Hgabka\UtilsBundle\Helper\AdminPanel;
 
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
+readonly class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
 {
     public function __construct(protected TokenStorageInterface $tokenStorage)
     {

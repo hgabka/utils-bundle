@@ -8,7 +8,7 @@ use Imagine\Image\ImageInterface;
 use Imagine\Image\ImagineInterface;
 use Liip\ImagineBundle\Imagine\Filter\Loader\LoaderInterface;
 
-class FitFilterLoader implements LoaderInterface
+readonly class FitFilterLoader implements LoaderInterface
 {
     /**
      * FitFilterLoader constructor.

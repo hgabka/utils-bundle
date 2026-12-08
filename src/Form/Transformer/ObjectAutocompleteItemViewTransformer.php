@@ -9,7 +9,7 @@ use Symfony\Component\Form\Exception\TransformationFailedException;
 use function is_array;
 use function is_string;
 
-class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
+readonly class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
 {
     public function __construct(protected EntityRepository $repository, protected ?string $callback)
     {

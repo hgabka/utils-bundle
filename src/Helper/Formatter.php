@@ -6,7 +6,7 @@ use DateTimeInterface;
 use IntlDateFormatter;
 use IntlTimeZone;
 
-class Formatter
+readonly class Formatter
 {
     public function __construct(protected HgabkaUtils $utils)
     {

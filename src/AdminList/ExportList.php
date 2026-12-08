@@ -6,7 +6,7 @@ use Hgabka\UtilsBundle\AdminList\Configurator\ExportListConfiguratorInterface;
 use Iterator;
 use Symfony\Component\HttpFoundation\Request;
 
-class ExportList implements ExportableInterface
+readonly class ExportList implements ExportableInterface
 {
     public function __construct(private ExportListConfiguratorInterface $configurator)
     {

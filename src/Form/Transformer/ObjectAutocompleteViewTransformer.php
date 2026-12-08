@@ -8,7 +8,7 @@ use Doctrine\ORM\EntityRepository;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
-class ObjectAutocompleteViewTransformer implements DataTransformerInterface
+readonly class ObjectAutocompleteViewTransformer implements DataTransformerInterface
 {
     public function __construct(protected EntityRepository $repository, protected ?string $callback)
     {

@@ -5,7 +5,7 @@ namespace Hgabka\UtilsBundle\Helper\Menu;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
-class SimpleMenuAdaptor implements MenuAdaptorInterface
+readonly class SimpleMenuAdaptor implements MenuAdaptorInterface
 {
     public function __construct(private AuthorizationCheckerInterface $authorizationChecker, private array $menuItems)
     {

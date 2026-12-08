@@ -44,7 +44,7 @@ use const PATH_SEPARATOR;
 use const T_COMMENT;
 use const T_DOC_COMMENT;
 
-class HgabkaUtils
+readonly class HgabkaUtils
 {
     /**
      * KumaUtils constructor.

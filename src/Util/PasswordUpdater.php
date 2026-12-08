@@ -10,7 +10,7 @@ use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
  *
  * @author Christophe Coevoet <stof@notk.org>
  */
-class PasswordUpdater implements PasswordUpdaterInterface
+readonly class PasswordUpdater implements PasswordUpdaterInterface
 {
     public function __construct(private PasswordHasherFactoryInterface $hasherFactory)
     {

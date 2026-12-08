@@ -13,14 +13,14 @@ use Symfony\Component\Security\Http\SecurityEvents;
 use Symfony\Component\Security\Http\Session\SessionAuthenticationStrategyInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
-class LoginManager
+readonly class LoginManager
 {
     public function __construct(
-        private readonly TokenStorageInterface $tokenStorage,
-        private readonly RequestStack $requestStack,
-        private readonly EventDispatcherInterface $eventDispatcher,
-        private readonly SessionAuthenticationStrategyInterface $sessionStrategy,
-        private readonly FirewallMapInterface $firewallMap,
+        private TokenStorageInterface $tokenStorage,
+        private RequestStack $requestStack,
+        private EventDispatcherInterface $eventDispatcher,
+        private SessionAuthenticationStrategyInterface $sessionStrategy,
+        private FirewallMapInterface $firewallMap,
     ) {
     }
 
