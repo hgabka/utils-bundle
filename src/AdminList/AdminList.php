@@ -61,7 +61,10 @@ class AdminList
         return $this->configurator->getCount();
     }
 
-    public function getItems(): ?array
+    /**
+     * @return iterable the items of the current page (the pager hands out a Traversable)
+     */
+    public function getItems(): iterable
     {
         return $this->configurator->getItems();
     }

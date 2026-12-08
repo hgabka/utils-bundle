@@ -92,10 +92,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         return $this->getPagerfanta()->getNbResults();
     }
 
-    /**
-     * @return array|Traversable
-     */
-    public function getItems()
+    public function getItems(): iterable
     {
         return $this->getPagerfanta()->getCurrentPageResults();
     }

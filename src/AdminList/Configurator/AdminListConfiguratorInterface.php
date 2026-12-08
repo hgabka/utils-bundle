@@ -151,7 +151,7 @@ interface AdminListConfiguratorInterface
     /**
      * Return items on current page.
      */
-    public function getItems();
+    public function getItems(): iterable;
 
     /**
      * Bind request.

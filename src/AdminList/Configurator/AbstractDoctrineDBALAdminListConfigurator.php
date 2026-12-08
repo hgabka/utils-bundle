@@ -88,10 +88,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         return $this->getPagerfanta()->getNbResults();
     }
 
-    /**
-     * @return array|mixed|Traversable
-     */
-    public function getItems()
+    public function getItems(): iterable
     {
         return $this->getPagerfanta()->getCurrentPageResults();
     }
