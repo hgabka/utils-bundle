@@ -1236,11 +1236,7 @@ class HgabkaUtils
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($params));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
-        $result = curl_exec($ch);
-
-        curl_close($ch);
-
-        return $result;
+        return curl_exec($ch);
     }
 
     public function curlGet($url, $params): bool|string
@@ -1249,11 +1245,7 @@ class HgabkaUtils
         curl_setopt($ch, CURLOPT_URL, $url . (empty($params) ? '' : ('?' . http_build_query($params))));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
-        $result = curl_exec($ch);
-
-        curl_close($ch);
-
-        return $result;
+        return curl_exec($ch);
     }
 
     /**
