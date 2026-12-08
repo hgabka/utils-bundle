@@ -404,17 +404,18 @@ class HgabkaUtils
     {
         $path = getenv('PATH') ?: getenv('Path');
         $suffixes = DIRECTORY_SEPARATOR === '\\' ? (getenv('PATHEXT') ? explode(PATH_SEPARATOR, getenv('PATHEXT')) : ['.exe', '.bat', '.cmd', '.com']) : [''];
+
+        $candidates = [];
         foreach (['php5', 'php'] as $phpCli) {
             foreach ($suffixes as $suffix) {
                 foreach (explode(PATH_SEPARATOR, $path) as $dir) {
-                    if (is_file($file = $dir . DIRECTORY_SEPARATOR . $phpCli . $suffix) && is_executable($file)) {
-                        return $file;
-                    }
+                    $candidates[] = $dir . DIRECTORY_SEPARATOR . $phpCli . $suffix;
                 }
             }
         }
 
-        throw new Exception('Unable to find PHP executable.');
+        return array_find($candidates, static fn (string $file): bool => is_file($file) && is_executable($file))
+            ?? throw new Exception('Unable to find PHP executable.');
     }
 
     /**
