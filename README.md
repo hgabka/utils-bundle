@@ -312,3 +312,8 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 
 - Újabb natív visszatérési típusok (a kódból, PHPStan-nal levezetve), paramétertípusok (a nem felülírt metódusokon) és property-típusok.
 - BC: ha egy osztály felülír egy ilyen metódust vagy property-t, a deklarációnak kompatibilisnek kell lennie (a property-típusok invariánsak). A `conflict` szakasz a bundle-ök régebbi verzióit kizárja (a típusos öröklési lánc miatt).
+
+## 8.7.0: paramétertípusok az öröklési családokon
+
+- A bundle-ek belső felülírási családjainak paraméterei egyszerre kaptak natív típust (a tagok docblockjából), néhány metódus visszatérési típusa is (`LayoutVarInterface::getValue(): ?string`, `getI18nPrefix(): string`).
+- BC: a felülíró osztályok paraméterei nem lehetnek szűkebbek a szülőnél. A `conflict` szakasz a bundle-ök régebbi verzióit kizárja.
