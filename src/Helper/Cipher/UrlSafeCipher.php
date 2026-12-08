@@ -21,7 +21,6 @@ class UrlSafeCipher extends Cipher
     /**
      * Decrypt the given value so that it's readable again.
      *
-     *
      * @return string
      */
     public function decrypt(string $value): string|false

@@ -36,7 +36,6 @@ class Shell implements ShellInterface
     /**
      * BE AWARE: when you use this method, make sure you don't use for example a http parameter as $pid because then you have a security hole !!!
      *
-     *
      * @return bool true when the process was successfully killed, false when the process wasn't running
      */
     public function kill(int $pid): bool

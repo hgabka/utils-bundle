@@ -59,6 +59,8 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
 
     /**
      * Whether this map contains the given permission.
+     *
+     * @param mixed $permission
      */
     public function contains($permission): bool
     {

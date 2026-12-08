@@ -96,6 +96,8 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      *  Set labels.
+     *
+     * @param mixed $data
      */
     protected function init($data): void
     {

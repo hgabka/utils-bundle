@@ -38,7 +38,6 @@ interface DomainConfigurationInterface
      * Return the root node for the current host (should always be null when the
      * root node does not exist OR you don't use the MultiDomainBundle).
      *
-     *
      * @return null|\Kunstmaan\NodeBundle\Entity\Node
      */
     public function getRootNode(?string $host = null): mixed;

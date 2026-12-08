@@ -31,14 +31,12 @@ interface UserManagerInterface
     /**
      * Find a user by its username.
      *
-     *
      * @return null|UserInterface
      */
     public function findUserByUsername(string $username): ?object;
 
     /**
      * Finds a user by its email.
-     *
      *
      * @return null|UserInterface
      */
@@ -51,7 +49,6 @@ interface UserManagerInterface
 
     /**
      * Finds a user by its confirmationToken.
-     *
      *
      * @return null|UserInterface
      */
