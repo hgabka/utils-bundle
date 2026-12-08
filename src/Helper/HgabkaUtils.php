@@ -800,7 +800,10 @@ class HgabkaUtils
         return $str;
     }
 
-    public function stripNewlines($string)
+    /**
+     * Removes the line breaks of a string; anything else is returned as it is.
+     */
+    public function stripNewlines(mixed $string): mixed
     {
         if (!is_string($string)) {
             return $string;
