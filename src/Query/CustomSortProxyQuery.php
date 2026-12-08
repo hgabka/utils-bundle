@@ -20,7 +20,7 @@ use function is_string;
 
 class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 {
-    private $queryBuilder;
+    private object $queryBuilder;
 
     private ?string $sortBy = null;
 

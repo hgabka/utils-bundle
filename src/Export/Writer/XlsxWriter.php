@@ -21,7 +21,7 @@ class XlsxWriter implements TypedWriterInterface
 
     private ?string $filename = null;
 
-    public function __construct($filename)
+    public function __construct(?string $filename)
     {
         $this->filename = $filename;
         $this->position = 2;
@@ -96,8 +96,6 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      *  Set labels.
-     *
-     * @param mixed $data
      */
     protected function init($data): void
     {

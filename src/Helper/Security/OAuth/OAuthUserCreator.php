@@ -18,8 +18,8 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
      */
     public function __construct(
         private EntityManagerInterface $em,
-        $hostedDomains,
-        $userClass,
+        ?array $hostedDomains,
+        ?string $userClass,
         private OAuthUserFinderInterface $userFinder,
     ) {
         $this->hostedDomains = $hostedDomains;

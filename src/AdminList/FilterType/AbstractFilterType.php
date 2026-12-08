@@ -17,7 +17,7 @@ abstract class AbstractFilterType implements FilterTypeInterface
      * @param string $columnName The column name
      * @param string $alias      The alias
      */
-    public function __construct($columnName, $alias = 'b')
+    public function __construct(?string $columnName, ?string $alias = 'b')
     {
         $this->columnName = $columnName;
         $this->alias = $alias;

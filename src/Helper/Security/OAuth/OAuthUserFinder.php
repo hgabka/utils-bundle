@@ -13,7 +13,7 @@ class OAuthUserFinder implements OAuthUserFinderInterface
      *
      * @param mixed $userClass
      */
-    public function __construct(private EntityManagerInterface $em, $userClass)
+    public function __construct(private EntityManagerInterface $em, ?string $userClass)
     {
         $this->userClass = $userClass;
     }

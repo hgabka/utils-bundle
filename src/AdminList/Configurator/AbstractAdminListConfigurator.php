@@ -206,7 +206,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         ];
     }
 
-    public function getViewUrlFor($item): array
+    public function getViewUrlFor(array $item): array
     {
         if (is_object($item)) {
             $id = $item->getid();

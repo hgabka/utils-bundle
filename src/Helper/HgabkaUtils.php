@@ -157,8 +157,6 @@ class HgabkaUtils
     }
 
     /**
-     * @param mixed $entity
-     *
      * @return mixed[]
      */
     public function entityToArray($entity, int $maxLevel = 2, int $currentLevel = 0): array
@@ -218,7 +216,7 @@ class HgabkaUtils
         foreach ($replacePairs as $pattern => $replacement) {
             if (preg_match('/(.*)e$/', $pattern, $matches)) {
                 $pattern = $matches[1];
-                $search = preg_replace_callback($pattern, static function ($matches) use ($replacement) {
+                $search = preg_replace_callback($pattern, static function (array $matches) use ($replacement) {
                     preg_match("/('::'\.)?([a-z]*)\('\\\\([0-9]{1})'\)/", $replacement, $match);
 
                     return ('' === $match[1] ? '' : '::') . call_user_func($match[2], $matches[$match[3]]);
@@ -486,7 +484,6 @@ class HgabkaUtils
      * Licensed under the BSD open source license
      *
      * @param string
-     * @param mixed $string
      *
      * @return bool true if $string is valid UTF-8 and false otherwise
      */
@@ -655,7 +652,7 @@ class HgabkaUtils
      *
      * @return bool true, if the path is absolute, otherwise false
      */
-    public function isPathAbsolute($path): bool
+    public function isPathAbsolute(array $path): bool
     {
         if ('/' === $path[0] || '\\' === $path[0]
             || (
@@ -964,7 +961,6 @@ class HgabkaUtils
      *  Egy tömb permutációja.
      *
      * @param array $return
-     * @param mixed $items
      */
     public function permuteUnique($items, array $perms = [], &$return = []): ?array
     {
@@ -997,8 +993,6 @@ class HgabkaUtils
      *
      * @param bool       $returnArray     Tömbben adja vissza a dátumokat?
      * @param null|mixed $intervalOptions
-     * @param mixed      $from
-     * @param mixed      $to
      */
     public function getDatePeriod($from, $to, ?string $interval = null, bool $returnArray = false, $intervalOptions = null): DatePeriod|array
     {
@@ -1036,8 +1030,6 @@ class HgabkaUtils
 
     /**
      * Css osztályok összefésülése, főleg generátorhoz.
-     *
-     * @param mixed $newClasses
      */
     public function mergeClasses(array|string $currentClass, $newClasses, bool $returnAsString = false): string|array
     {
@@ -1139,7 +1131,6 @@ class HgabkaUtils
     /**
      * DateTime készítése egy bejövő dátumból vagy timestampból.
      *
-     * @param mixed $date
      *
      * @throws Exception
      */
@@ -1283,8 +1274,6 @@ class HgabkaUtils
     }
 
     /**
-     * @param mixed $what
-     *
      * @return mixed[]
      */
     public function getTimezoneChoices($what = DateTimeZone::ALL): array
@@ -1299,8 +1288,6 @@ class HgabkaUtils
     }
 
     /**
-     * @param mixed $what
-     *
      * @return mixed[]
      */
     public function getTimezones($what = DateTimeZone::ALL): array

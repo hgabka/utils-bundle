@@ -31,9 +31,9 @@ class DriveDownloader
      */
     public function __construct(
         protected HgabkaUtils $utils,
-        $apiKey,
-        $clientId,
-        $clientSecret,
+        ?string $apiKey,
+        ?string $clientId,
+        ?string $clientSecret,
     ) {
         $this->apiKey = $apiKey;
         $this->clientId = $clientId;
@@ -125,7 +125,7 @@ class DriveDownloader
         return $response;
     }
 
-    protected function guessDataFromExportLinks($service, $fileId, $exportLinks): ?array
+    protected function guessDataFromExportLinks($service, $fileId, array $exportLinks): ?array
     {
         foreach (
             [
