@@ -27,7 +27,7 @@ class Words_lt extends Words
      *
      * @var string
      */
-    public $locale = 'lt';
+    public string $locale = 'lt';
 
     /**
      * Language name in English.

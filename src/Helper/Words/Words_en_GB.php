@@ -37,7 +37,7 @@ class Words_en_GB extends Words
      *
      * @var string
      */
-    public $locale = 'en_GB';
+    public string $locale = 'en_GB';
 
     /**
      * Language name in English.

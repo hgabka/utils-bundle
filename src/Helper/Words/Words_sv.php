@@ -28,7 +28,7 @@ class Words_sv extends Words
      *
      * @var string
      */
-    public $locale = 'sv';
+    public string $locale = 'sv';
 
     /**
      * Language name in English.

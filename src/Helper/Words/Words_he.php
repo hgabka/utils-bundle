@@ -25,7 +25,7 @@ class Words_he extends Words
      *
      * @var string
      */
-    public $locale = 'he';
+    public string $locale = 'he';
 
     /**
      * Language name in English.

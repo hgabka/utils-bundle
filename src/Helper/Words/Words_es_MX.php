@@ -30,7 +30,7 @@ class Words_es_MX extends Words
      *
      * @var string
      */
-    public $locale = 'es_MX';
+    public string $locale = 'es_MX';
 
     /**
      * Language name in English.

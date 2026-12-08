@@ -25,7 +25,7 @@ class Words_en_100 extends Words
      *
      * @var string
      */
-    public $locale = 'en_100';
+    public string $locale = 'en_100';
 
     /**
      * Language name in English.

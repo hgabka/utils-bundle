@@ -25,7 +25,7 @@ class Words_cs extends Words
      *
      * @var string
      */
-    public $locale = 'cs';
+    public string $locale = 'cs';
 
     /**
      * Language name in English.

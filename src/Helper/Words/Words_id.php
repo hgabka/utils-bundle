@@ -26,7 +26,7 @@ class Words_id extends Words
      *
      * @var string
      */
-    public $locale = 'id';
+    public string $locale = 'id';
 
     /**
      * Language name in English.

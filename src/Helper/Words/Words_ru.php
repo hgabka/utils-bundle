@@ -27,7 +27,7 @@ class Words_ru extends Words
      *
      * @var string
      */
-    public $locale = 'ru';
+    public string $locale = 'ru';
 
     /**
      * Language name in English.

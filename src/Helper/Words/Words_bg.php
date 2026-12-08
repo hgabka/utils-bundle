@@ -25,7 +25,7 @@ class Words_bg extends Words
      *
      * @var string
      */
-    public $locale = 'bg';
+    public string $locale = 'bg';
 
     /**
      * Language name in English.

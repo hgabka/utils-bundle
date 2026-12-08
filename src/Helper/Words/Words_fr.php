@@ -25,7 +25,7 @@ class Words_fr extends Words
      *
      * @var string
      */
-    public $locale = 'fr';
+    public string $locale = 'fr';
 
     /**
      * Language name in English.

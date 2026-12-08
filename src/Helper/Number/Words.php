@@ -5,21 +5,14 @@ namespace Hgabka\UtilsBundle\Helper\Number;
 use Exception;
 
 use function in_array;
-use function is_float;
-use function is_int;
-use function is_string;
 use function strlen;
-
-use const DIRECTORY_SEPARATOR;
 
 class Words
 {
     /**
      * Default Locale name.
-     *
-     * @var string
      */
-    protected $locale = 'en_US';
+    protected string $locale = 'en_US';
 
     /**
      * Converts a number to its word representation.
@@ -30,64 +23,32 @@ class Words
      *                        current loaded driver or en_US if any.
      * @param array  $options Specific driver options
      *
-     * @return mixed The corresponding word representation
+     * @throws Exception when the language class does not exist or cannot spell out numbers
+     *
+     * @return string The corresponding word representation
      */
-    public function toWords(int $num, string $locale = '', array $options = []): mixed
+    public function toWords(int $num, string $locale = '', array $options = []): string
     {
         if (empty($locale)) {
             $locale = $this->locale;
         }
 
-        if (empty($locale)) {
-            $locale = 'en_US';
-        }
-
-        $classname = "Hgabka\UtilsBundle\Helper\Words\Words_{$locale}";
+        $classname = "Hgabka\\UtilsBundle\\Helper\\Words\\Words_{$locale}";
 
         if (!class_exists($classname)) {
-            return $this->raiseError("Unable to include the Numbers/Words/lang.{$locale}.php file");
+            $this->raiseError("Unable to include the Numbers/Words/lang.{$locale}.php file");
         }
 
         $methods = get_class_methods($classname);
 
         if (!in_array('_toWords', $methods, true) && !in_array('_towords', $methods, true)) {
-            return $this->raiseError("Unable to find _toWords method in '$classname' class");
+            $this->raiseError("Unable to find _toWords method in '$classname' class");
         }
 
-        if (!is_int($num)) {
-            // cast (sanitize) to int without losing precision
-            $num = preg_replace('/^[^\d]*?(-?)[ \t\n]*?(\d+)([^\d].*?)?$/', '$1$2', $num);
-        }
+        // a language driver spells out the number itself, the parent class asks the driver of the language
+        $driver = static::class === $classname ? $this : new $classname();
 
-        $truth_table = ($classname === static::class) ? 'T' : 'F';
-        $truth_table .= (empty($options)) ? 'T' : 'F';
-
-        switch ($truth_table) {
-            // We are a language driver
-            case 'TT':
-                return trim($this->_toWords($num));
-
-                break;
-                // We are a language driver with custom options
-            case 'TF':
-                return trim($this->_toWords($num, $options));
-
-                break;
-                // We are the parent class
-            case 'FT':
-                @$obj = new $classname();
-
-                return trim($obj->_toWords($num));
-
-                break;
-                // We are the parent class and should pass driver options
-            case 'FF':
-                @$obj = new $classname();
-
-                return trim($obj->_toWords($num, $options));
-
-                break;
-        }
+        return trim(empty($options) ? $driver->_toWords($num) : $driver->_toWords($num, $options));
     }
 
     /**
@@ -101,97 +62,48 @@ class Words
      *                         E.g. 'EUR', 'USD', 'PLN'. Optional.
      *                         Defaults to $def_currency defined in the language class.
      *
-     * @return mixed The corresponding word representation
+     * @throws Exception when the language class does not exist or cannot spell out currencies
+     *
+     * @return string The corresponding word representation
      */
-    public function toCurrency(float $num, string $locale = 'en_US', string $int_curr = ''): mixed
+    public function toCurrency(float $num, string $locale = 'en_US', string $int_curr = ''): string
     {
-        $ret = $num;
-
-        $classname = "Hgabka\UtilsBundle\Helper\Words\Words_{$locale}";
+        $classname = "Hgabka\\UtilsBundle\\Helper\\Words\\Words_{$locale}";
 
         if (!class_exists($classname)) {
-            return $this->raiseError("Unable to include the Numbers/Words/lang.{$locale}.php file");
+            $this->raiseError("Unable to include the Numbers/Words/lang.{$locale}.php file");
         }
 
         $methods = get_class_methods($classname);
 
         if (!in_array('toCurrencyWords', $methods, true) && !in_array('tocurrencywords', $methods, true)) {
-            return $this->raiseError("Unable to find toCurrencyWords method in '$classname' class");
+            $this->raiseError("Unable to find toCurrencyWords method in '$classname' class");
         }
 
-        @$obj = new $classname();
+        $obj = new $classname();
 
         // the amount has at most two decimals from here on (rounded half away from zero)
-        $num = round($num, 2);
+        $amount = (string) round($num, 2);
 
-        if (!str_contains($num, '.')) {
-            return trim($obj->toCurrencyWords($int_curr, $num));
+        if (!str_contains($amount, '.')) {
+            return trim($obj->toCurrencyWords($int_curr, (int) $amount));
         }
 
-        $currency = explode('.', $num, 2);
+        $currency = explode('.', $amount, 2);
 
-        $len = strlen($currency[1]);
-
-        if (1 === $len) {
+        if (1 === strlen($currency[1])) {
             // add leading zero
             $currency[1] .= '0';
         }
 
-        return trim($obj->toCurrencyWords($int_curr, $currency[0], $currency[1]));
+        return trim($obj->toCurrencyWords($int_curr, (int) $currency[0], $currency[1]));
     }
 
     /**
-     * Trigger a PEAR error.
-     *
-     * To improve performances, the PEAR.php file is included dynamically.
-     *
-     * @param string $msg error message
-     *
-     * @return PEAR_Error
+     * @throws Exception
      */
-    public function raiseError(string $msg): void
+    public function raiseError(string $msg): never
     {
         throw new Exception($msg);
     }
-
-    /**
-     * Lists available locales for Numbers_Words.
-     *
-     * @param mixed $locale string/array of strings $locale
-     *                      Optional searched language name abbreviation.
-     *                      Default: all available locales
-     *
-     * @return array   The available locales (optionaly only the requested ones)
-     * @return mixed[]
-     */
-    protected function getLocales($locale = null): array
-    {
-        $ret = [];
-        if (isset($locale) && is_string($locale)) {
-            $locale = [$locale];
-        }
-
-        $dname = __DIR__ . DIRECTORY_SEPARATOR . 'Words' . DIRECTORY_SEPARATOR;
-
-        $dh = opendir($dname);
-
-        if ($dh) {
-            while ($fname = readdir($dh)) {
-                if (preg_match('#^Words_\.([a-z_]+)\.php$#i', $fname, $matches)) {
-                    if (is_file($dname . $fname) && is_readable($dname . $fname)
-                        && (!isset($locale) || in_array($matches[1], $locale, true))) {
-                        $ret[] = $matches[1];
-                    }
-                }
-            }
-            closedir($dh);
-            sort($ret);
-        }
-
-        return $ret;
-    }
-
-    // }}}
 }
-
-// }}}

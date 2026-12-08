@@ -21,7 +21,7 @@ class Words_tr extends Words
      *
      * @var string
      */
-    public $locale = 'tr';
+    public string $locale = 'tr';
 
     /**
      * Language name in English.

@@ -25,7 +25,7 @@ class Words_dk extends Words
      *
      * @var string
      */
-    public $locale = 'dk';
+    public string $locale = 'dk';
 
     /**
      * Language name in English.

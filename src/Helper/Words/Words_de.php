@@ -27,7 +27,7 @@ class Words_de extends Words
      *
      * @var string
      */
-    public $locale = 'de';
+    public string $locale = 'de';
 
     /**
      * Language name in English.

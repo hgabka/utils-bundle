@@ -26,7 +26,7 @@ class Words_pt_BR extends Words
      *
      * @var string
      */
-    public $locale = 'pt_BR';
+    public string $locale = 'pt_BR';
 
     /**
      * Language name in English.
@@ -226,7 +226,7 @@ class Words_pt_BR extends Words
         foreach ($chunks as $index => $chunk) {
             // Testing Range
             if (!array_key_exists($index, $this->_exponent)) {
-                return Numbers_Words::raiseError('Number out of range.');
+                return $this->raiseError('Number out of range.');
             }
 
             // Testing Zero
@@ -412,7 +412,7 @@ class Words_pt_BR extends Words
 
             // Testing Range
             if ($num < 0 || $num > 99) {
-                return Numbers_Words::raiseError('Fraction out of range.');
+                return $this->raiseError('Fraction out of range.');
             }
 
             // Have we got decimal?

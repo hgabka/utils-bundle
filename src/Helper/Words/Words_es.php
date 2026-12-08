@@ -26,7 +26,7 @@ class Words_es extends Words
      *
      * @var string
      */
-    public $locale = 'es';
+    public string $locale = 'es';
 
     /**
      * Language name in English.
@@ -136,9 +136,9 @@ class Words_es extends Words
         }
 
         // values for digits, tens and hundreds
-        $h = floor(($num / 100) % 10);
-        $t = floor(($num / 10) % 10);
-        $d = floor($num % 10);
+        $h = intdiv((int) $num, 100) % 10;
+        $t = intdiv((int) $num, 10) % 10;
+        $d = (int) $num % 10;
 
         // cientos: doscientos, trescientos, etc...
         switch ($h) {

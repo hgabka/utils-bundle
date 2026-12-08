@@ -26,7 +26,7 @@ class Words_nl extends Words
      *
      * @var string
      */
-    public $locale = 'nl';
+    public string $locale = 'nl';
 
     /**
      * Language name in English.

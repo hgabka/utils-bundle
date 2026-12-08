@@ -25,7 +25,7 @@ class Words_pl extends Words
      *
      * @var string
      */
-    public $locale = 'pl';
+    public string $locale = 'pl';
 
     /**
      * Language name in English.

@@ -45,4 +45,21 @@ class WordsTest extends TestCase
 
         $this->assertGreaterThan(40, $tested);
     }
+
+    public function testEveryLanguageSpellsOutNumbers(): void
+    {
+        $words = new Words();
+        $tested = 0;
+
+        foreach (glob(__DIR__ . '/../../src/Helper/Words/Words_*.php') as $file) {
+            $locale = substr(basename($file, '.php'), 6);
+
+            foreach ([21, 100, 1000000] as $number) {
+                $this->assertNotSame('', $words->toWords($number, $locale), $locale . ' ' . $number);
+                ++$tested;
+            }
+        }
+
+        $this->assertGreaterThan(50, $tested);
+    }
 }
