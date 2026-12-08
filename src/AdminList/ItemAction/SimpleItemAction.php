@@ -22,8 +22,8 @@ class SimpleItemAction implements ItemActionInterface
     private ?string $template = null;
 
     /**
-     * @param callable $routerGenerator the generator used to generate the url of an item, when generating the item will
-     *                                  be provided
+     * @param callable $routerGenerator the generator of the route of an item (it gets the item and returns
+     *                                  ['path' => route name, 'params' => route parameters])
      */
     public function __construct($routerGenerator, string $icon, string $label, ?string $template = null)
     {
@@ -33,7 +33,7 @@ class SimpleItemAction implements ItemActionInterface
         $this->template = $template;
     }
 
-    public function getUrlFor($item): ?string
+    public function getUrlFor($item): ?array
     {
         $routeGenerator = $this->routerGenerator;
         if (is_callable($routeGenerator)) {

@@ -7,7 +7,10 @@ namespace Hgabka\UtilsBundle\AdminList\ItemAction;
  */
 interface ItemActionInterface
 {
-    public function getUrlFor($item): ?string;
+    /**
+     * @return null|array{path: string, params: array<string, mixed>} the route of the action (the template makes the url of it)
+     */
+    public function getUrlFor($item): ?array;
 
     public function getLabelFor($item): ?string;
 
