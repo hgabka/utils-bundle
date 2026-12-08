@@ -21,7 +21,7 @@ class ObjectAutocompleteViewTransformer implements DataTransformerInterface
      *
      * @throws TransformationFailedException
      *
-     * @return mixed An array of entities
+     * @return array{items: array, labels: array} the ids and the labels of the entities
      */
     public function transform($collection): array
     {
@@ -48,9 +48,8 @@ class ObjectAutocompleteViewTransformer implements DataTransformerInterface
     /**
      * Transforms choice keys into entities.
      *
-     * @param mixed $value
      *
-     * @return Collection A collection of entities
+     * @return ArrayCollection a collection of entities
      */
     public function reverseTransform($value): ArrayCollection
     {

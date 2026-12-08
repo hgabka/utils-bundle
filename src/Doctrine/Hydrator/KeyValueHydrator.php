@@ -22,10 +22,6 @@ class KeyValueHydrator extends AbstractHydrator
 
     /**
      * Hydrates a row.
-     *
-     * @SuppressWarnings(PMD.ElseExpression)
-     *
-     * @return bool
      */
     protected function hydrateRowData(array $row, array &$result): void
     {

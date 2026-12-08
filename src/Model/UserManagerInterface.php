@@ -57,7 +57,7 @@ interface UserManagerInterface
     /**
      * Returns a collection with all user instances.
      *
-     * @return Traversable
+     * @return list<UserInterface>
      */
     public function findUsers(): array;
 

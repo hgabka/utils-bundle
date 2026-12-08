@@ -62,7 +62,7 @@ class NestedTreeRepository extends BaseTreeRepository
     /**
      * Used as querybuilder for Category entity selectors.
      *
-     * @param Category $ignoreSubtree Category (with children) that has to be filtered out (optional)
+     * @param null|NestedTreeEntityInterface $ignoreSubtree Category (with children) that has to be filtered out (optional)
      */
     public function selectTreeQueryBuilder(?NestedTreeEntityInterface $ignoreSubtree = null): QueryBuilder
     {

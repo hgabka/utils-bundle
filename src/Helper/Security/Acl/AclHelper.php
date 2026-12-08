@@ -97,9 +97,6 @@ class AclHelper
 
     /**
      * Apply the ACL constraints to the specified query builder, using the permission definition.
-     *
-     *
-     * @return Query
      */
     public function applyToProxyQuery(ProxyQueryInterface $query, PermissionDefinition $permissionDef): ProxyQueryInterface
     {

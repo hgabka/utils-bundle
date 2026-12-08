@@ -141,17 +141,11 @@ class UserManager implements UserManagerInterface
         }
     }
 
-    /**
-     * @return PasswordUpdaterInterface
-     */
     protected function getPasswordUpdater(): PasswordUpdater
     {
         return $this->passwordUpdater;
     }
 
-    /**
-     * @return ObjectRepository
-     */
     protected function getRepository(): \Doctrine\ORM\EntityRepository
     {
         return $this->entityManager->getRepository($this->getClass());

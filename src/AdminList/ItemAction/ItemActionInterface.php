@@ -7,11 +7,6 @@ namespace Hgabka\UtilsBundle\AdminList\ItemAction;
  */
 interface ItemActionInterface
 {
-    /**
-     * @param mixed $item
-     *
-     * @return array
-     */
     public function getUrlFor($item): ?string;
 
     public function getLabelFor($item): ?string;

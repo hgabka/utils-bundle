@@ -30,9 +30,6 @@ class PermissionAdmin
     public const string ADD = 'ADD';
     public const string DELETE = 'DEL';
 
-    /**
-     * @var AbstractEntity
-     */
     protected ?EntityInterface $resource = null;
 
     protected ?PermissionMapInterface $permissionMap = null;
@@ -59,7 +56,6 @@ class PermissionAdmin
     /**
      * Initialize permission admin with specified entity.
      *
-     * @param AbstractEntity         $resource      The object which has the permissions
      * @param PermissionMapInterface $permissionMap The permission map to use
      */
     public function initialize(EntityInterface $resource, PermissionMapInterface $permissionMap): void

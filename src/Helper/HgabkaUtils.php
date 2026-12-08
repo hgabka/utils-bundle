@@ -213,8 +213,7 @@ class HgabkaUtils
     /**
      * Returns subject replaced with regular expression matchs.
      *
-     * @param mixed $search       subject to search
-     * @param array $replacePairs array of search => replace pairs
+     * @param array<string, string> $replacePairs array of search => replace pairs
      */
     public function pregtr(string $search, array $replacePairs)
     {
@@ -248,11 +247,7 @@ class HgabkaUtils
     }
 
     /**
-     * Returns an underscore-syntaxed version or the CamelCased string.
-     *
-     * @param string $camel_cased_word string to underscore
-     *
-     * @return string underscored string
+     * Returns the underscore-syntaxed version of the CamelCased string (null gives an empty string).
      */
     public function underscore(?string $camel_cased_word): string
     {
@@ -473,11 +468,9 @@ class HgabkaUtils
      * Copyright (c) 2007 Yahoo! Inc. All rights reserved.
      * Licensed under the BSD open source license
      *
-     * @param string
-     *
      * @return bool true if $string is valid UTF-8 and false otherwise
      */
-    public function isUTF8($string): bool
+    public function isUTF8(string $string): bool
     {
         for ($idx = 0, $strlen = strlen($string); $idx < $strlen; ++$idx) {
             $byte = ord($string[$idx]);

@@ -63,7 +63,7 @@ interface AdminListConfiguratorInterface
     /**
      * Get the url to export the listed items.
      *
-     * @return string
+     * @return array{path: string, params: array<string, mixed>}
      */
     public function getExportUrl(): array;
 
