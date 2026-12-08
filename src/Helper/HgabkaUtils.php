@@ -1387,11 +1387,11 @@ class HgabkaUtils
         return $context->getHost() . ':' . $port;
     }
 
-    public function getIntlLocale($culture, $locale = null): string|false
+    public function getIntlLocale(?string $culture, ?string $locale = null): string|false
     {
         $locale = $this->getCurrentLocale($locale);
 
-        return Locale::getDisplayName($culture, $locale);
+        return Locale::getDisplayName($culture ?? '', $locale);
     }
 
     /**
