@@ -323,3 +323,10 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - Minden literális értékű osztálykonstans natív típust kapott (`public const string X = ...`, PHP 8.3+).
 - További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
 - BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. A `conflict` szakasz a bundle-ök régebbi verzióit kizárja.
+
+## 8.9.0: további típusok, hibajavítások
+
+- `HgabkaUtils`: minden metódusa típusos; `addIncludePath(string $path): string|false` (a tömb-ág megszűnt), `slugify(?string, ...): string`, `getObjectProperty(?object, string, mixed)`, `createDateTime(DateTime|int|string|null)` (az egész timestamp is működik), `entityToArray(?object)`, `entityFromArray(object): object`.
+- Javítva: `num2text()` negatív számra TypeError-t dobott; a `getGroupedTimezoneChoices()` felesleges, elavult `new DateTime(null)`-t hívott.
+- A `SlugifierInterface`, `AdminListConfiguratorInterface` és társai a pontos visszatérési típust kapták; a felesleges `@param`/`@return` docblock-sorok kikerültek.
+- BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. A `conflict` szakasz a bundle-ök régebbi verzióit kizárja.

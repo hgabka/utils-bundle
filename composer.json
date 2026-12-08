@@ -88,12 +88,12 @@
         "symfony/yaml": "^7.0|^8.0"
     },
     "conflict": {
-        "hgabka/email-bundle": "<8.7.0",
-        "hgabka/media-bundle": "<8.8.0",
-        "hgabka/node-bundle": "<8.7.0",
-        "hgabka/pagepart-bundle": "<8.7.0",
-        "hgabka/seo-bundle": "<8.3.0",
-        "hgabka/settings-bundle": "<8.4.0",
+        "hgabka/email-bundle": "<8.8.0",
+        "hgabka/media-bundle": "<8.9.0",
+        "hgabka/node-bundle": "<8.8.0",
+        "hgabka/pagepart-bundle": "<8.8.0",
+        "hgabka/seo-bundle": "<8.4.0",
+        "hgabka/settings-bundle": "<8.5.0",
         "hgabka/simple-content-bundle": "<8.2.0"
     },
     "suggest": {
