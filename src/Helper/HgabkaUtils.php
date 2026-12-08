@@ -154,9 +154,9 @@ class HgabkaUtils
     }
 
     /**
-     * @return mixed[]
+     * @return array<string, mixed> the fields of the entity, the associations (up to $maxLevel deep) as nested arrays
      */
-    public function entityToArray($entity, int $maxLevel = 2, int $currentLevel = 0): array
+    public function entityToArray(?object $entity, int $maxLevel = 2, int $currentLevel = 0): array
     {
         if ($currentLevel > $maxLevel || empty($entity)) {
             return [];
@@ -168,21 +168,19 @@ class HgabkaUtils
         $md = $em->getClassMetadata($entity::class);
 
         $result = [];
-        if ($md) {
-            foreach ($md->getFieldNames() as $field) {
-                $result[$field] = $md->getFieldValue($entity, $field);
-            }
-            if ($currentLevel < $maxLevel) {
-                foreach ($md->getAssociationMappings() as $field => $data) {
-                    $mapping = $md->getFieldValue($entity, $field);
-                    if ($mapping instanceof Traversable) {
-                        $result[$field] = [];
-                        foreach ($mapping as $ent) {
-                            $result[$field][] = $this->entityToArray($ent, $maxLevel, $currentLevel + 1);
-                        }
-                    } else {
-                        $result[$field] = $this->entityToArray($mapping, $maxLevel, $currentLevel + 1);
+        foreach ($md->getFieldNames() as $field) {
+            $result[$field] = $md->getFieldValue($entity, $field);
+        }
+        if ($currentLevel < $maxLevel) {
+            foreach ($md->getAssociationMappings() as $field => $data) {
+                $mapping = $md->getFieldValue($entity, $field);
+                if ($mapping instanceof Traversable) {
+                    $result[$field] = [];
+                    foreach ($mapping as $ent) {
+                        $result[$field][] = $this->entityToArray($ent, $maxLevel, $currentLevel + 1);
                     }
+                } else {
+                    $result[$field] = $this->entityToArray($mapping, $maxLevel, $currentLevel + 1);
                 }
             }
         }
