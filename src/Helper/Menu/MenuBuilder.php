@@ -3,9 +3,6 @@
 namespace Hgabka\UtilsBundle\Helper\Menu;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\HttpFoundation\Request;
-
-use function call_user_func_array;
 
 /**
  * The MenuBuilder will build the top menu and the side menu of the admin interface.
@@ -13,14 +10,14 @@ use function call_user_func_array;
 class MenuBuilder
 {
     /**
-     * @var MenuAdaptorInterface[]
+     * @var array<int, MenuAdaptorInterface[]> the adaptors by priority
      */
     private array $adaptors = [];
 
     /**
-     * @var MenuAdaptorInterface[]
+     * @var null|MenuAdaptorInterface[] the adaptors ordered by priority, null until they are needed (or after a new one is added)
      */
-    private $sorted = [];
+    private ?array $sorted = null;
 
     /**
      * @var TopMenuItem[]
@@ -32,19 +29,17 @@ class MenuBuilder
     /**
      * Constructor.
      */
-    public function __construct(private ContainerInterface $container)
+    public function __construct(private readonly ContainerInterface $container)
     {
     }
 
     /**
      * Add menu adaptor.
-     *
-     * @param mixed $priority
      */
-    public function addAdaptMenu(MenuAdaptorInterface $adaptor, $priority = 0): void
+    public function addAdaptMenu(MenuAdaptorInterface $adaptor, int $priority = 0): void
     {
         $this->adaptors[$priority][] = $adaptor;
-        unset($this->sorted);
+        $this->sorted = null;
     }
 
     /**
@@ -55,10 +50,8 @@ class MenuBuilder
         if (null !== $this->currentCache) {
             return $this->currentCache;
         }
-        // @var $active MenuItem
         $active = null;
         do {
-            // @var MenuItem[] $children
             $children = $this->getChildren($active);
             $foundActiveChild = false;
             foreach ($children as $child) {
@@ -111,20 +104,11 @@ class MenuBuilder
     /**
      * Get all top menu items.
      *
-     * @return null|MenuItem[]
+     * @return MenuItem[]
      */
-    public function getTopChildren(): ?array
+    public function getTopChildren(): array
     {
-        if (null === $this->topMenuItems) {
-            // @var $request Request
-            $request = $this->container->get('request_stack')->getCurrentRequest();
-            $this->topMenuItems = [];
-            foreach ($this->getAdaptors() as $menuAdaptor) {
-                $menuAdaptor->adaptChildren($this, $this->topMenuItems, null, $request);
-            }
-        }
-
-        return $this->topMenuItems;
+        return $this->topMenuItems ??= $this->collectChildren(null);
     }
 
     /**
@@ -134,38 +118,37 @@ class MenuBuilder
      */
     public function getChildren(?MenuItem $parent = null): array
     {
-        if (null === $parent) {
-            return $this->getTopChildren();
-        }
-        // @var $request Request
-        $request = $this->container->get('request_stack')->getCurrentRequest();
-        $result = [];
-        foreach ($this->getAdaptors() as $menuAdaptor) {
-            $menuAdaptor->adaptChildren($this, $result, $parent, $request);
-        }
-
-        return $result;
-    }
-
-    private function getAdaptors()
-    {
-        if (!isset($this->sorted)) {
-            $this->sortAdaptors();
-        }
-
-        return $this->sorted;
+        return null === $parent ? $this->getTopChildren() : $this->collectChildren($parent);
     }
 
     /**
-     * Sorts the internal list of adaptors by priority.
+     * Asks every adaptor (by priority) for the children of the parent (null: the top menu items).
+     *
+     * @return MenuItem[]
      */
-    private function sortAdaptors(): void
+    private function collectChildren(?MenuItem $parent): array
     {
-        $this->sorted = [];
-
-        if (isset($this->adaptors)) {
-            krsort($this->adaptors);
-            $this->sorted = call_user_func_array('array_merge', $this->adaptors);
+        $request = $this->container->get('request_stack')->getCurrentRequest();
+        $children = [];
+        foreach ($this->getAdaptors() as $menuAdaptor) {
+            $menuAdaptor->adaptChildren($this, $children, $parent, $request);
         }
+
+        return $children;
+    }
+
+    /**
+     * The adaptors ordered by priority (the higher the priority, the earlier).
+     *
+     * @return MenuAdaptorInterface[]
+     */
+    private function getAdaptors(): array
+    {
+        if (null === $this->sorted) {
+            krsort($this->adaptors);
+            $this->sorted = array_merge(...$this->adaptors);
+        }
+
+        return $this->sorted;
     }
 }
