@@ -336,3 +336,10 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - BC: a `Helper\Math\BigInteger` (a PHP 4-es `Math_BigInteger` portja, PHP 8-on `array * int` TypeError) törölve; egyetlen használója a `Number\Words::toCurrency()` elérhetetlen kerekítő ága volt, a kerekítést a `round($num, 2)` végzi.
 - A `Words_*::toCurrencyWords()` első paramétere `string $int_curr` (a 8.5.x-ben a téves docblock miatt `int` lett: bármilyen pénznemkóddal TypeError volt).
 - `Words_pt_BR::_mustSeparate()` a PHP 8-ban megszűnt `each()` helyett `array_find()`-ot használ; `Words_dk` inicializálja a `$ret`-et; `Words_es_AR/es_MX/tr` nem konvertál implicit float→int-et.
+
+## 8.9.1
+
+- BC: `ClassLookup::getClass(object)` csak objektumot fogad (nem objektumra eddig `false` volt), `getClass()` mindig `string`.
+- BC: a `Helper\Math\BigInteger` törölve (PHP 8-on használhatatlan volt, egyetlen használója a `Words::toCurrency()` elérhetetlen ága volt).
+- BC: `readonly class` lett több szolgáltatásosztály (pl. `CloneHelper`, `AclHelper`, `AclNativeHelper`, `DoctrineDBALAdapter`, `HgabkaUtils`, `Formatter` ...): nem származtathatók le nem readonly osztállyal.
+- Javítások: `Words_*::toCurrencyWords(string $int_curr)`, PHP 8 hibák a nyelvi osztályokban, `AclNativeHelper` (`getUserIdentifier`), `AclHelper::applyToProxyQuery`, DBAL 4 kompatibilis `DoctrineDBALAdapter` és DBAL admin lista konfigurátor, `CloneHelper`, `MenuBuilder`, `Slugifier`.
