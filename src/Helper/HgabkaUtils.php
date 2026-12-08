@@ -1031,10 +1031,9 @@ class HgabkaUtils
     /**
      * Css osztályok összefésülése, főleg generátorhoz.
      *
-     * @param array|string $currentClass
      * @param array|string $newClasses
      */
-    public function mergeClasses($currentClass, $newClasses, bool $returnAsString = false): string|array
+    public function mergeClasses(array|string $currentClass, $newClasses, bool $returnAsString = false): string|array
     {
         if (!is_array($currentClass)) {
             $currentClass = array_filter(array_map('trim', explode(' ', $currentClass)));

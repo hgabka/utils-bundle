@@ -23,11 +23,9 @@ class Manager
 
     /**
      * Manager constructor.
-     *
-     * @param string $cacheDir
      */
     public function __construct(
-        $cacheDir,
+        string $cacheDir,
         protected Filesystem $filesystem,
         ?CacheManager $fosHttpCacheManager = null,
     ) {

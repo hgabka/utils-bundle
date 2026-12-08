@@ -18,11 +18,9 @@ class AdminListEvent extends Event
 
     /**
      * AdminListEvent constructor.
-     *
-     * @param object $entity
      */
     public function __construct(
-        $entity,
+        object $entity,
         protected Request $request,
         protected ?FormInterface $form = null,
     ) {

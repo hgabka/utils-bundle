@@ -24,7 +24,7 @@ class AdminPanel
     /**
      * Add admin panel adaptor.
      */
-    public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, $priority = 0): void
+    public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, int $priority = 0): void
     {
         $this->adaptors[$priority][] = $adaptor;
         unset($this->sorted);

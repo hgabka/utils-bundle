@@ -36,7 +36,7 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
      * @param string $route      The route
      * @param array  $parameters The route parameters
      */
-    public function renderWidget(Environment $env, $locales, $route, array $parameters = []): string
+    public function renderWidget(Environment $env, array $locales, string $route, array $parameters = []): string
     {
         $template = $env->load(
             '@HgabkaUtils/LocaleSwitcherTwigExtension/widget.html.twig'

@@ -28,7 +28,7 @@ class SimpleItemAction implements ItemActionInterface
      * @param string   $label           The label
      * @param string   $template        The template
      */
-    public function __construct($routerGenerator, $icon, $label, $template = null)
+    public function __construct($routerGenerator, string $icon, string $label, ?string $template = null)
     {
         $this->routerGenerator = $routerGenerator;
         $this->icon = $icon;

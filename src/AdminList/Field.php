@@ -26,10 +26,10 @@ class Field
      * @param FieldAlias $alias    The alias
      */
     public function __construct(
-        $name,
-        $header,
-        $sort = false,
-        $template = null,
+        string $name,
+        string $header,
+        bool $sort = false,
+        ?string $template = null,
         private ?FieldAlias $alias = null,
     ) {
         $this->name = $name;

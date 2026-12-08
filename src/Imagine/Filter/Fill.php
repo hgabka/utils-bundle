@@ -17,11 +17,8 @@ class Fill implements FilterInterface
 
     /**
      * Fill constructor.
-     *
-     * @param null|int $width
-     * @param null|int $height
      */
-    public function __construct($width, $height, $position)
+    public function __construct(?int $width, ?int $height, $position)
     {
         $this->width = $width;
         $this->height = $height;

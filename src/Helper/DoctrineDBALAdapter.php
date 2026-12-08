@@ -30,8 +30,8 @@ class DoctrineDBALAdapter implements AdapterInterface
      */
     public function __construct(
         private QueryBuilder $queryBuilder,
-        $countField,
-        $useDistinct = true,
+        string $countField,
+        bool $useDistinct = true,
     ) {
         if (!str_contains($countField, '.')) {
             throw new LogicException('The $countField must contain a table alias in the string.');

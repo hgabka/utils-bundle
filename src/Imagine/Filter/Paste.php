@@ -24,14 +24,8 @@ class Paste implements FilterInterface
 
     /**
      * Paste constructor.
-     *
-     * @param null|int $width
-     * @param null|int $height
-     * @param string   $position
-     * @param string   $color
-     * @param int      $transparency
      */
-    public function __construct($imagine, $width, $height, $position = 'center', $color = '#fff', $transparency = 0)
+    public function __construct($imagine, ?int $width, ?int $height, string $position = 'center', string $color = '#fff', int $transparency = 0)
     {
         $this->imagine = $imagine;
         $this->width = $width ?? 0;

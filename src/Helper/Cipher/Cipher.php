@@ -19,10 +19,7 @@ class Cipher implements CipherInterface
 
     private ?string $secret = null;
 
-    /**
-     * @param string $secret
-     */
-    public function __construct($secret)
+    public function __construct(string $secret)
     {
         if (empty($secret)) {
             throw new InvalidArgumentException('You need to configure a Cipher secret in your parameters.yaml before you can use this!');

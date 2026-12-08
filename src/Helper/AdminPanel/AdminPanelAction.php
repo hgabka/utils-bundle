@@ -18,9 +18,9 @@ class AdminPanelAction implements AdminPanelActionInterface
      */
     public function __construct(
         private array $url,
-        $label,
-        $icon = null,
-        $template = null,
+        string $label,
+        ?string $icon = null,
+        ?string $template = null,
     ) {
         $this->icon = $icon;
         $this->label = $label;

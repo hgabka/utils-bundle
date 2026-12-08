@@ -200,7 +200,7 @@ class HtmlToText
      * @param string $html    Source HTML
      * @param array  $options Set configuration options
      */
-    public function __construct($html = '', $options = [])
+    public function __construct(string $html = '', array $options = [])
     {
         // for backwards compatibility
         if (!is_array($options)) {
@@ -297,8 +297,6 @@ class HtmlToText
 
     /**
      * @deprecated
-     *
-     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {

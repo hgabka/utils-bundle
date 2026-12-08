@@ -150,7 +150,7 @@ class AdminList
      * @param array|object $object    The object
      * @param string       $attribute The attribute
      */
-    public function getValue($object, string $attribute)
+    public function getValue(array|object $object, string $attribute)
     {
         return $this->configurator->getValue($object, $attribute);
     }
@@ -159,7 +159,7 @@ class AdminList
      * @param array|object $object    The object
      * @param string       $attribute The attribute
      */
-    public function getStringValue($object, string $attribute): string
+    public function getStringValue(array|object $object, string $attribute): string
     {
         return $this->configurator->getStringValue($object, $attribute);
     }

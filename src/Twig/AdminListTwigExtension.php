@@ -51,7 +51,7 @@ class AdminListTwigExtension extends AbstractExtension
      *
      * @return string The html markup
      */
-    public function renderWidget(Environment $env, AdminList $view, $basepath, array $urlparams = [], array $addparams = []): string
+    public function renderWidget(Environment $env, AdminList $view, string $basepath, array $urlparams = [], array $addparams = []): string
     {
         $template = $env->load('@HgabkaUtils/AdminListTwigExtension/widget.html.twig');
 

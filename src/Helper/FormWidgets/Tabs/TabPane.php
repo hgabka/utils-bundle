@@ -43,7 +43,7 @@ class TabPane
      * @param FormFactoryInterface $formFactory The form factory
      */
     public function __construct(
-        $identifier,
+        string $identifier,
         Request $request,
         protected FormFactoryInterface $formFactory,
     ) {

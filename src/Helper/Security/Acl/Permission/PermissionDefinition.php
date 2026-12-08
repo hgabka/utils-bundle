@@ -26,7 +26,7 @@ class PermissionDefinition
      *
      * @throws InvalidArgumentException
      */
-    public function __construct(array $permissions, $entity = null, $alias = null)
+    public function __construct(array $permissions, ?string $entity = null, ?string $alias = null)
     {
         $this->setPermissions($permissions);
         $this->entity = $entity;

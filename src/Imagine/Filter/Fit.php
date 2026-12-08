@@ -19,12 +19,8 @@ class Fit implements FilterInterface
 
     /**
      * Fit constructor.
-     *
-     * @param null|int $width
-     * @param null|int $height
-     * @param string   $mode
      */
-    public function __construct($width, $height, $mode = self::MODE_INSET)
+    public function __construct(?int $width, ?int $height, string $mode = self::MODE_INSET)
     {
         $this->width = $width;
         $this->height = $height;

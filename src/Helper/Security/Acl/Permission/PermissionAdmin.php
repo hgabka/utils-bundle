@@ -298,7 +298,7 @@ class PermissionAdmin
      * @param AclInterface $acl   The acl interface
      * @param int          $index The index
      */
-    private function getMaskAtIndex(AclInterface $acl, $index): int|bool
+    private function getMaskAtIndex(AclInterface $acl, int $index): int|bool
     {
         $objectAces = $acl->getObjectAces();
         // @var $ace AuditableEntryInterface

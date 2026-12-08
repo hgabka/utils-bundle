@@ -19,14 +19,9 @@ class AdaptSimpleFormEvent extends Event
 
     protected array $options = [];
 
-    /**
-     * @param string $formType
-     * @param mixed  $data
-     * @param mixed  $options
-     */
     public function __construct(
         protected Request $request,
-        $formType,
+        string $formType,
         $data,
         $options = [],
     ) {

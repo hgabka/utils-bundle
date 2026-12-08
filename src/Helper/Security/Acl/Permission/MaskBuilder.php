@@ -98,11 +98,10 @@ class MaskBuilder extends AbstractMaskBuilder
     /**
      * Checks if a specific permission or mask value is set in the current mask.
      *
-     * @param int|string $mask
      *
      * @throws InvalidArgumentException
      */
-    public function has($mask): bool
+    public function has(int|string $mask): bool
     {
         if (is_string($mask) && defined($name = 'static::MASK_' . strtoupper($mask))) {
             $mask = constant($name);
@@ -116,7 +115,6 @@ class MaskBuilder extends AbstractMaskBuilder
     /**
      * Returns the mask for the passed code.
      *
-     * @param mixed $code
      *
      * @throws InvalidArgumentException
      */

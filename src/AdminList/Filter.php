@@ -22,9 +22,9 @@ class Filter
      * @param string $uniqueId         The unique id
      */
     public function __construct(
-        $columnName,
+        string $columnName,
         protected array $filterDefinition,
-        $uniqueId,
+        string $uniqueId,
     ) {
         $this->columnName = $columnName;
 

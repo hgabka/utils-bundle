@@ -22,7 +22,7 @@ class XmlWriter implements TypedWriterInterface
 
     private ?string $filename = null;
 
-    public function __construct($filename, $rootTag, $rowTag, $useCDATA = true)
+    public function __construct($filename, $rootTag, $rowTag, bool $useCDATA = true)
     {
         $this->filename = $filename;
         $this->rootTag = $rootTag;

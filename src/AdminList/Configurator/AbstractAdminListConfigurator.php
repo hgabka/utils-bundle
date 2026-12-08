@@ -336,7 +336,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param string     $template The template
      * @param FieldAlias $alias    The alias
      */
-    public function addField(string $name, string $header, $sort, ?string $template = null, ?FieldAlias $alias = null): self
+    public function addField(string $name, string $header, string $sort, ?string $template = null, ?FieldAlias $alias = null): self
     {
         $this->fields[] = new Field($name, $header, $sort, $template, $alias);
 
