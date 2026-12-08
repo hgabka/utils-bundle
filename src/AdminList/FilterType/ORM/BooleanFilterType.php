@@ -4,6 +4,8 @@ namespace Hgabka\UtilsBundle\AdminList\FilterType\ORM;
 
 use Symfony\Component\HttpFoundation\Request;
 
+use function in_array;
+
 /**
  * BooleanFilterType.
  */
@@ -24,15 +26,8 @@ class BooleanFilterType extends AbstractORMFilterType
     {
         if (isset($data['value'])) {
             $colName = false === stripos($this->columnName, '.') ? $this->getAlias() . $this->columnName : $this->columnName;
-            switch ($data['value']) {
-                case 'true':
-                    $this->queryBuilder->andWhere($this->queryBuilder->expr()->eq($colName, 'true'));
-
-                    break;
-                case 'false':
-                    $this->queryBuilder->andWhere($this->queryBuilder->expr()->eq($colName, 'false'));
-
-                    break;
+            if (in_array($data['value'], ['true', 'false'], true)) {
+                $this->queryBuilder->andWhere($this->queryBuilder->expr()->eq($colName, $data['value']));
             }
         }
     }

@@ -522,40 +522,30 @@ class HtmlToText
      */
     protected function pregCallback(array $matches): ?string
     {
-        switch (mb_strtolower($matches[1])) {
-            case 'p':
-                // Replace newlines with spaces.
-                $para = str_replace("\n", ' ', $matches[3]);
+        return match (mb_strtolower($matches[1])) {
+            // newlines become spaces, the whitespace around the text is trimmed, the paragraph gets trailing newlines
+            'p' => "\n" . trim(str_replace("\n", ' ', $matches[3])) . "\n",
+            'br' => "\n",
+            'b', 'strong' => $this->toupper($matches[3]),
+            'del' => $this->tostrike($matches[3]),
+            'th' => $this->toupper("\t\t" . $matches[3] . "\n"),
+            'h' => $this->toupper("\n\n" . $matches[3] . "\n\n"),
+            'a' => $this->linkCallback($matches),
+            default => '',
+        };
+    }
 
-                // Trim trailing and leading whitespace within the tag.
-                $para = trim($para);
-
-                // Add trailing newlines for this para.
-                return "\n" . $para . "\n";
-            case 'br':
-                return "\n";
-            case 'b':
-            case 'strong':
-                return $this->toupper($matches[3]);
-            case 'del':
-                return $this->tostrike($matches[3]);
-            case 'th':
-                return $this->toupper("\t\t" . $matches[3] . "\n");
-            case 'h':
-                return $this->toupper("\n\n" . $matches[3] . "\n\n");
-            case 'a':
-                // override the link method
-                $linkOverride = null;
-                if (preg_match('/_html2text_link_(\w+)/', $matches[4], $linkOverrideMatch)) {
-                    $linkOverride = $linkOverrideMatch[1];
-                }
-                // Remove spaces in URL (#1487805)
-                $url = str_replace(' ', '', $matches[3]);
-
-                return $this->buildlinkList($url, $matches[5], $linkOverride);
+    /**
+     * Callback for the link tags: the link method can be overridden from the tag, the spaces are removed from the URL (#1487805).
+     */
+    private function linkCallback(array $matches): string
+    {
+        $linkOverride = null;
+        if (preg_match('/_html2text_link_(\w+)/', $matches[4], $linkOverrideMatch)) {
+            $linkOverride = $linkOverrideMatch[1];
         }
 
-        return '';
+        return $this->buildlinkList(str_replace(' ', '', $matches[3]), $matches[5], $linkOverride);
     }
 
     /**

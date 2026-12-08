@@ -234,16 +234,11 @@ class PermissionAdmin
                 foreach ($permissions as $permission) {
                     $maskChange->add($permission);
                 }
-                switch ($type) {
-                    case self::ADD:
-                        $mask = $mask | $maskChange->get();
-
-                        break;
-                    case self::DELETE:
-                        $mask = $mask & ~$maskChange->get();
-
-                        break;
-                }
+                $mask = match ($type) {
+                    self::ADD => $mask | $maskChange->get(),
+                    self::DELETE => $mask & ~$maskChange->get(),
+                    default => $mask,
+                };
             }
             if (false !== $index) {
                 $acl->updateObjectAce($index, $mask);
