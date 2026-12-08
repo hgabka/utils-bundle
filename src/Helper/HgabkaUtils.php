@@ -157,6 +157,8 @@ class HgabkaUtils
     }
 
     /**
+     * @param mixed $entity
+     *
      * @return mixed[]
      */
     public function entityToArray($entity, int $maxLevel = 2, int $currentLevel = 0): array
@@ -484,6 +486,7 @@ class HgabkaUtils
      * Licensed under the BSD open source license
      *
      * @param string
+     * @param mixed $string
      *
      * @return bool true if $string is valid UTF-8 and false otherwise
      */
@@ -961,6 +964,7 @@ class HgabkaUtils
      *  Egy tömb permutációja.
      *
      * @param array $return
+     * @param mixed $items
      */
     public function permuteUnique($items, array $perms = [], &$return = []): ?array
     {
@@ -993,6 +997,8 @@ class HgabkaUtils
      *
      * @param bool       $returnArray     Tömbben adja vissza a dátumokat?
      * @param null|mixed $intervalOptions
+     * @param mixed      $from
+     * @param mixed      $to
      */
     public function getDatePeriod($from, $to, ?string $interval = null, bool $returnArray = false, $intervalOptions = null): DatePeriod|array
     {
@@ -1277,6 +1283,8 @@ class HgabkaUtils
     }
 
     /**
+     * @param mixed $what
+     *
      * @return mixed[]
      */
     public function getTimezoneChoices($what = DateTimeZone::ALL): array
@@ -1291,6 +1299,8 @@ class HgabkaUtils
     }
 
     /**
+     * @param mixed $what
+     *
      * @return mixed[]
      */
     public function getTimezones($what = DateTimeZone::ALL): array

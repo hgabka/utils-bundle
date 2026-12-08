@@ -25,7 +25,7 @@ class DatepickerType extends AbstractType
         $builder->addModelTransformer(new CallbackTransformer(
             static function ($transform) {
                 if (null !== $transform) {
-                    /** @var \DateTime $transform */
+                    /** @var DateTime $transform */
                     $transform = $transform->format('Y-m-d');
                 }
 

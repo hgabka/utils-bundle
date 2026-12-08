@@ -98,7 +98,6 @@ class MaskBuilder extends AbstractMaskBuilder
     /**
      * Checks if a specific permission or mask value is set in the current mask.
      *
-     *
      * @throws InvalidArgumentException
      */
     public function has(int|string $mask): bool
@@ -115,6 +114,7 @@ class MaskBuilder extends AbstractMaskBuilder
     /**
      * Returns the mask for the passed code.
      *
+     * @param mixed $code
      *
      * @throws InvalidArgumentException
      */

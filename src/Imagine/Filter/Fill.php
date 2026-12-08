@@ -17,6 +17,8 @@ class Fill implements FilterInterface
 
     /**
      * Fill constructor.
+     *
+     * @param mixed $position
      */
     public function __construct(?int $width, ?int $height, $position)
     {

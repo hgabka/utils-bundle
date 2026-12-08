@@ -297,6 +297,8 @@ class HtmlToText
 
     /**
      * @deprecated
+     *
+     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {

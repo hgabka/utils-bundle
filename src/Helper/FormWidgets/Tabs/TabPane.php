@@ -57,7 +57,7 @@ class TabPane
         }
     }
 
-    public function buildForm(): ?\Symfony\Component\Form\FormInterface
+    public function buildForm(): ?FormInterface
     {
         $builder = $this->formFactory->createBuilder(FormType::class, null);
 
@@ -189,12 +189,12 @@ class TabPane
     /**
      * @return Form
      */
-    public function getForm(): ?\Symfony\Component\Form\FormInterface
+    public function getForm(): ?FormInterface
     {
         return $this->form;
     }
 
-    public function getFormView(): ?\Symfony\Component\Form\FormView
+    public function getFormView(): ?FormView
     {
         if (null === $this->formView) {
             $this->formView = $this->form->createView();

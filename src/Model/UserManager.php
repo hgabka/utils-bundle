@@ -144,7 +144,7 @@ class UserManager implements UserManagerInterface
     /**
      * @return PasswordUpdaterInterface
      */
-    protected function getPasswordUpdater(): \Hgabka\UtilsBundle\Util\PasswordUpdater
+    protected function getPasswordUpdater(): PasswordUpdater
     {
         return $this->passwordUpdater;
     }
