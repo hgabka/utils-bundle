@@ -16,10 +16,8 @@ class Manager
 
     /**
      * For the future...
-     *
-     * @var CacheManager
      */
-    protected $fosHttpCacheManager;
+    protected ?CacheManager $fosHttpCacheManager = null;
 
     /**
      * Manager constructor.

@@ -16,7 +16,7 @@ use const E_USER_DEPRECATED;
 
 class TagRenderer extends BaseTagRenderer
 {
-    private $entrypointLookupCollection;
+    private ?EntrypointLookupCollection $entrypointLookupCollection = null;
 
     private array $renderedFiles = [];
 

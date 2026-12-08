@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\DQL;
 
+use Doctrine\ORM\Query\AST\ArithmeticExpression;
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
@@ -11,9 +12,9 @@ class IfNull extends FunctionNode
 {
     public const FUNCTION_NAME = 'IFNULL';
 
-    private $expr1;
+    private ?ArithmeticExpression $expr1 = null;
 
-    private $expr2;
+    private ?ArithmeticExpression $expr2 = null;
 
     public function parse(Parser $parser): void
     {

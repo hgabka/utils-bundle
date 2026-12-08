@@ -14,7 +14,7 @@ use Hgabka\UtilsBundle\Util\PasswordUpdater;
  */
 class UserManager implements UserManagerInterface
 {
-    private $userClass;
+    private ?string $userClass = null;
 
     public function __construct(
         private PasswordUpdater $passwordUpdater,

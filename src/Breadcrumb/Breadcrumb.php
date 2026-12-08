@@ -13,7 +13,7 @@ class Breadcrumb
 
     protected $label;
 
-    protected $i18nParams;
+    protected ?array $i18nParams = null;
 
     protected bool $forceLink = false;
 

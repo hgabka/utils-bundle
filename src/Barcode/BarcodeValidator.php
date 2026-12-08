@@ -15,9 +15,9 @@ class BarcodeValidator
 
     private $type;
 
-    private $gtin14;
+    private ?string $gtin14 = null;
 
-    private $valid;
+    private ?bool $valid = null;
 
     public function __construct($barcode)
     {

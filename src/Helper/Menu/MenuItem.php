@@ -34,10 +34,7 @@ class MenuItem
 
     private ?bool $appearInNavigation = true;
 
-    /**
-     * @var int
-     */
-    private $weight = -50;
+    private ?int $weight = -50;
 
     /**
      * Construct the MenuItem.

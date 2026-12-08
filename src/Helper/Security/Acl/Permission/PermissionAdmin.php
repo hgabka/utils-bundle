@@ -33,7 +33,7 @@ class PermissionAdmin
     /**
      * @var AbstractEntity
      */
-    protected $resource;
+    protected ?EntityInterface $resource = null;
 
     protected ?PermissionMapInterface $permissionMap = null;
 

@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
+use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
@@ -11,7 +12,7 @@ class Month extends FunctionNode
 {
     public const FUNCTION_NAME = 'MONTH';
 
-    protected $date;
+    protected Node|string|null $date = null;
 
     public function getSql(SqlWalker $sqlWalker): string
     {

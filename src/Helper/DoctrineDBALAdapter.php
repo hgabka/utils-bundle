@@ -15,9 +15,9 @@ use Pagerfanta\Exception\LogicException;
  */
 class DoctrineDBALAdapter implements AdapterInterface
 {
-    private $countField;
+    private ?string $countField = null;
 
-    private $useDistinct;
+    private ?bool $useDistinct = null;
 
     /**
      * Constructor.

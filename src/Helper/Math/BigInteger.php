@@ -202,7 +202,7 @@ class BigInteger
      *
      * @see setPrecision()
      */
-    protected $precision = -1;
+    protected ?int $precision = -1;
 
     /**
      * Precision Bitmask.
