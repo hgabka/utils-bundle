@@ -31,36 +31,31 @@ interface UserManagerInterface
     /**
      * Find a user by its username.
      *
-     * @param string $username
      *
      * @return null|UserInterface
      */
-    public function findUserByUsername($username): ?object;
+    public function findUserByUsername(string $username): ?object;
 
     /**
      * Finds a user by its email.
      *
-     * @param string $email
      *
      * @return null|UserInterface
      */
-    public function findUserByEmail($email): ?object;
+    public function findUserByEmail(string $email): ?object;
 
     /**
      * Finds a user by its username or email.
-     *
-     * @param string $usernameOrEmail
      */
-    public function findUserByUsernameOrEmail($usernameOrEmail): ?UserInterface;
+    public function findUserByUsernameOrEmail(string $usernameOrEmail): ?UserInterface;
 
     /**
      * Finds a user by its confirmationToken.
      *
-     * @param string $token
      *
      * @return null|UserInterface
      */
-    public function findUserByConfirmationToken($token): ?object;
+    public function findUserByConfirmationToken(string $token): ?object;
 
     /**
      * Returns a collection with all user instances.

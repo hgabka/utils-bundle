@@ -14,7 +14,7 @@ class EnumerationFilterType extends AbstractORMFilterType
      * @param array   &$data    The data
      * @param string  $uniqueId The unique identifier
      */
-    public function bindRequest(Request $request, array &$data, $uniqueId): void
+    public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {
         $data['comparator'] = $request->query->get('filter_comparator_' . $uniqueId);
         $data['value'] = $request->query->get('filter_value_' . $uniqueId);
@@ -24,7 +24,7 @@ class EnumerationFilterType extends AbstractORMFilterType
      * @param array  $data     The data
      * @param string $uniqueId The unique identifier
      */
-    public function apply(array $data, $uniqueId): void
+    public function apply(array $data, string $uniqueId): void
     {
         if (isset($data['value']) && isset($data['comparator'])) {
             $colName = false === stripos($this->columnName, '.') ? $this->getAlias() . $this->columnName : $this->columnName;

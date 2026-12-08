@@ -63,12 +63,8 @@ abstract class RoleCommand extends Command
 
     /**
      * @see Command
-     *
-     * @param string $username
-     * @param bool   $super
-     * @param string $role
      */
-    abstract protected function executeRoleCommand(UserManipulator $manipulator, OutputInterface $output, $username, $super, $role): void;
+    abstract protected function executeRoleCommand(UserManipulator $manipulator, OutputInterface $output, string $username, bool $super, string $role): void;
 
     /**
      * {@inheritdoc}

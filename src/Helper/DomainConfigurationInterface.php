@@ -21,34 +21,27 @@ interface DomainConfigurationInterface
 
     /**
      * Return if the current host or the host provided is multi language.
-     *
-     * @param null|string $host
      */
-    public function isMultiLanguage($host = null): ?bool;
+    public function isMultiLanguage(?string $host = null): ?bool;
 
     /**
      * Return the frontend locales for the current host or the host provided.
-     *
-     * @param null|string $host
      */
-    public function getFrontendLocales($host = null): ?array;
+    public function getFrontendLocales(?string $host = null): ?array;
 
     /**
      * Return the backend locales for the current host or the host provided.
-     *
-     * @param null|string $host
      */
-    public function getBackendLocales($host = null): ?array;
+    public function getBackendLocales(?string $host = null): ?array;
 
     /**
      * Return the root node for the current host (should always be null when the
      * root node does not exist OR you don't use the MultiDomainBundle).
      *
-     * @param null|string $host
      *
      * @return null|\Kunstmaan\NodeBundle\Entity\Node
      */
-    public function getRootNode($host = null): mixed;
+    public function getRootNode(?string $host = null): mixed;
 
     /**
      * Return true if we found multi domain configuration for the current host.
@@ -78,17 +71,13 @@ interface DomainConfigurationInterface
 
     /**
      * Return the full host.
-     *
-     * @param null|string $host
      */
-    public function getFullHost($host = null): mixed;
+    public function getFullHost(?string $host = null): mixed;
 
     /**
      * Return the full host of a given id.
-     *
-     * @param int $id
      */
-    public function getFullHostById($id): mixed;
+    public function getFullHostById(int $id): mixed;
 
     /**
      * Return the host switched to from url chooser.
@@ -97,8 +86,6 @@ interface DomainConfigurationInterface
 
     /**
      * Return the host name with the protocol.
-     *
-     * @param null|string $host
      */
-    public function getHostBaseUrl($host = null): mixed;
+    public function getHostBaseUrl(?string $host = null): mixed;
 }

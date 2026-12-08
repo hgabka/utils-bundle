@@ -29,10 +29,8 @@ class Cipher implements CipherInterface
 
     /**
      * Encrypt the given value to an unreadable string.
-     *
-     * @param string $value
      */
-    public function encrypt($value): string
+    public function encrypt(string $value): string
     {
         $encrypted = openssl_encrypt((string) $value, self::METHOD, $this->getKey(), OPENSSL_RAW_DATA, $this->getIv());
 
@@ -41,10 +39,8 @@ class Cipher implements CipherInterface
 
     /**
      * Decrypt the given value so that it's readable again.
-     *
-     * @param string $value
      */
-    public function decrypt($value): string|false
+    public function decrypt(string $value): string|false
     {
         $decoded = base64_decode((string) $value, true);
         if (false === $decoded) {

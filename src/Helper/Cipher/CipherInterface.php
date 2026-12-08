@@ -9,17 +9,14 @@ interface CipherInterface
 {
     /**
      * Encrypt the given value to an unreadable string.
-     *
-     * @param string $value
      */
-    public function encrypt($value): string;
+    public function encrypt(string $value): string;
 
     /**
      * Decrypt the given value so that it's readable again.
      *
-     * @param string $value
      *
      * @return string
      */
-    public function decrypt($value): string|false;
+    public function decrypt(string $value): string|false;
 }

@@ -24,7 +24,7 @@ class PromoteUserCommand extends RoleCommand
     /**
      * {@inheritdoc}
      */
-    protected function executeRoleCommand(UserManipulator $manipulator, OutputInterface $output, $username, $super, $role): void
+    protected function executeRoleCommand(UserManipulator $manipulator, OutputInterface $output, string $username, bool $super, string $role): void
     {
         if ($super) {
             $manipulator->promote($username);

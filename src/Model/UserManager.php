@@ -38,7 +38,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByEmail($email): ?object
+    public function findUserByEmail(string $email): ?object
     {
         return $this->findUserBy(['email' => $email]);
     }
@@ -46,7 +46,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByUsername($username): ?object
+    public function findUserByUsername(string $username): ?object
     {
         return $this->findUserBy(['username' => $username]);
     }
@@ -54,7 +54,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByUsernameOrEmail($usernameOrEmail): ?UserInterface
+    public function findUserByUsernameOrEmail(string $usernameOrEmail): ?UserInterface
     {
         if (preg_match('/^.+\@\S+\.\S+$/', $usernameOrEmail)) {
             $user = $this->findUserByEmail($usernameOrEmail);
@@ -69,7 +69,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByConfirmationToken($token): ?object
+    public function findUserByConfirmationToken(string $token): ?object
     {
         return $this->findUserBy(['confirmationToken' => $token]);
     }
@@ -131,7 +131,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function updateUser(UserInterface $user, $andFlush = true): void
+    public function updateUser(UserInterface $user, bool $andFlush = true): void
     {
         $this->updatePassword($user);
 

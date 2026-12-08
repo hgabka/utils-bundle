@@ -15,7 +15,7 @@ class Shell implements ShellInterface
      *
      * @return null|false|string The process id
      */
-    public function runInBackground($command, $priority = 0): string|false|null
+    public function runInBackground(string $command, int $priority = 0): string|false|null
     {
         if ($priority) {
             $pid = shell_exec("nohup nice -n $priority $command > /dev/null & echo $!");
@@ -26,10 +26,7 @@ class Shell implements ShellInterface
         return $pid;
     }
 
-    /**
-     * @param int $pid
-     */
-    public function isRunning($pid): bool
+    public function isRunning(int $pid): bool
     {
         exec("ps $pid", $processState);
 
@@ -39,11 +36,10 @@ class Shell implements ShellInterface
     /**
      * BE AWARE: when you use this method, make sure you don't use for example a http parameter as $pid because then you have a security hole !!!
      *
-     * @param int $pid
      *
      * @return bool true when the process was successfully killed, false when the process wasn't running
      */
-    public function kill($pid): bool
+    public function kill(int $pid): bool
     {
         if ($this->isRunning($pid)) {
             exec("kill -KILL $pid");

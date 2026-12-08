@@ -8,7 +8,7 @@ interface ExportListConfiguratorInterface
 {
     public function getExportFields(): array;
 
-    public function addExportField($name, $header): AbstractAdminListConfigurator;
+    public function addExportField(string $name, string $header): AbstractAdminListConfigurator;
 
     public function buildIterator(): void;
 
@@ -18,5 +18,5 @@ interface ExportListConfiguratorInterface
 
     public function buildExportFields(): void;
 
-    public function getStringValue($item, $columnName): string;
+    public function getStringValue(array|object $item, string $columnName): string;
 }

@@ -14,13 +14,13 @@ interface FilterTypeInterface
      * @param array   &$data    The data
      * @param string  $uniqueId The unique identifier
      */
-    public function bindRequest(Request $request, array &$data, $uniqueId): void;
+    public function bindRequest(Request $request, array &$data, string $uniqueId): void;
 
     /**
      * @param array  $data     Data
      * @param string $uniqueId The identifier
      */
-    public function apply(array $data, $uniqueId): void;
+    public function apply(array $data, string $uniqueId): void;
 
     public function getTemplate(): string;
 }

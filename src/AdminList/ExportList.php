@@ -30,7 +30,7 @@ class ExportList implements ExportableInterface
         return $this->configurator->getIterator();
     }
 
-    public function getStringValue($item, $columnName): string
+    public function getStringValue(array|object $item, string $columnName): string
     {
         return $this->configurator->getStringValue($item, $columnName);
     }

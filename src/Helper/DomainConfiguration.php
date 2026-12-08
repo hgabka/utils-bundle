@@ -52,26 +52,17 @@ class DomainConfiguration implements DomainConfigurationInterface
         return $this->defaultLocale;
     }
 
-    /**
-     * @param null|string $host
-     */
-    public function isMultiLanguage($host = null): ?bool
+    public function isMultiLanguage(?string $host = null): ?bool
     {
         return $this->multiLanguage;
     }
 
-    /**
-     * @param null|string $host
-     */
-    public function getFrontendLocales($host = null): ?array
+    public function getFrontendLocales(?string $host = null): ?array
     {
         return $this->requiredLocales;
     }
 
-    /**
-     * @param null|string $host
-     */
-    public function getBackendLocales($host = null): ?array
+    public function getBackendLocales(?string $host = null): ?array
     {
         return $this->requiredLocales;
     }
@@ -81,10 +72,7 @@ class DomainConfiguration implements DomainConfigurationInterface
         return false;
     }
 
-    /**
-     * @param null|string $host
-     */
-    public function getRootNode($host = null): null
+    public function getRootNode(?string $host = null): null
     {
         return null;
     }
@@ -104,18 +92,12 @@ class DomainConfiguration implements DomainConfigurationInterface
         return [];
     }
 
-    /**
-     * @param null|string $host
-     */
-    public function getFullHost($host = null): null
+    public function getFullHost(?string $host = null): null
     {
         return null;
     }
 
-    /**
-     * @param int $id
-     */
-    public function getFullHostById($id): null
+    public function getFullHostById(int $id): null
     {
         return null;
     }
@@ -125,10 +107,7 @@ class DomainConfiguration implements DomainConfigurationInterface
         return null;
     }
 
-    /**
-     * @param null|string $host
-     */
-    public function getHostBaseUrl($host = null): null
+    public function getHostBaseUrl(?string $host = null): null
     {
         return null;
     }

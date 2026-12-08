@@ -10,9 +10,5 @@ interface ExportableInterface
 
     public function getIterator(): Iterator;
 
-    /**
-     * @param array|object $item
-     * @param string       $columnName
-     */
-    public function getStringValue($item, $columnName): string;
+    public function getStringValue(array|object $item, string $columnName): string;
 }

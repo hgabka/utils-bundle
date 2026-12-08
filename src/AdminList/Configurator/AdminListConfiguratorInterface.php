@@ -68,27 +68,20 @@ interface AdminListConfiguratorInterface
     public function getExportUrl(): array;
 
     /**
-     * @param object $entity
-     *
      * @throws InvalidArgumentException
      *
      * @return string FQCN of form type
      */
-    public function getAdminType($entity);
+    public function getAdminType(object $entity);
 
-    /**
-     * @param array|object $item
-     */
-    public function canEdit($item): bool;
+    public function canEdit(array|object $item): bool;
 
     public function canView($item): bool;
 
     /**
      * Configure if it's possible to delete the given $item.
-     *
-     * @param array|object $item
      */
-    public function canDelete($item): bool;
+    public function canDelete(array|object $item): bool;
 
     /**
      * Configure if it's possible to add new items.
@@ -137,13 +130,13 @@ interface AdminListConfiguratorInterface
      * @param array|object $item       The item
      * @param string       $columnName The column name
      */
-    public function getValue($item, $columnName);
+    public function getValue(array|object $item, string $columnName);
 
     /**
      * @param array|object $item       The item
      * @param string       $columnName The column name
      */
-    public function getStringValue($item, $columnName): string;
+    public function getStringValue(array|object $item, string $columnName): string;
 
     public function getListTemplate(): string;
 
@@ -155,10 +148,8 @@ interface AdminListConfiguratorInterface
 
     /**
      * You can override this method to do some custom things you need to do when adding an entity.
-     *
-     * @param object $entity
      */
-    public function decorateNewEntity($entity);
+    public function decorateNewEntity(object $entity);
 
     /**
      * Return total number of items.

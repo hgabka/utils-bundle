@@ -12,10 +12,8 @@ class UrlSafeCipher extends Cipher
 {
     /**
      * Encrypt the given value so that it's unreadable and that it can be used in an url.
-     *
-     * @param string $value
      */
-    public function encrypt($value): string
+    public function encrypt(string $value): string
     {
         return bin2hex(parent::encrypt($value));
     }
@@ -23,11 +21,10 @@ class UrlSafeCipher extends Cipher
     /**
      * Decrypt the given value so that it's readable again.
      *
-     * @param string $value
      *
      * @return string
      */
-    public function decrypt($value): string|false
+    public function decrypt(string $value): string|false
     {
         return parent::decrypt($this->hex2bin($value));
     }

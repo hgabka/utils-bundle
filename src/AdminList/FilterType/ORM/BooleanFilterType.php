@@ -14,7 +14,7 @@ class BooleanFilterType extends AbstractORMFilterType
      * @param array   &$data    The data
      * @param string  $uniqueId The unique identifier
      */
-    public function bindRequest(Request $request, array &$data, $uniqueId): void
+    public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {
         $data['value'] = $request->query->get('filter_value_' . $uniqueId);
     }
@@ -23,7 +23,7 @@ class BooleanFilterType extends AbstractORMFilterType
      * @param array  $data     The data
      * @param string $uniqueId The unique identifier
      */
-    public function apply(array $data, $uniqueId): void
+    public function apply(array $data, string $uniqueId): void
     {
         if (isset($data['value'])) {
             $colName = false === stripos($this->columnName, '.') ? $this->getAlias() . $this->columnName : $this->columnName;

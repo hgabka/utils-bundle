@@ -249,13 +249,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
-     * @param object $entity
-     *
      * @throws InvalidArgumentException
      *
      * @return AbstractType
      */
-    public function getAdminType($entity)
+    public function getAdminType(object $entity)
     {
         if (null !== $this->type) {
             return $this->type;
@@ -290,20 +288,15 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this->typeOptions;
     }
 
-    /**
-     * @param array|object $item
-     */
-    public function canEdit($item): bool
+    public function canEdit(array|object $item): bool
     {
         return true;
     }
 
     /**
      * Configure if it's possible to delete the given $item.
-     *
-     * @param array|object $item
      */
-    public function canDelete($item): bool
+    public function canDelete(array|object $item): bool
     {
         return true;
     }
@@ -349,7 +342,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param string     $template The template
      * @param FieldAlias $alias    The alias
      */
-    public function addExportField($name, $header, $template = null, ?FieldAlias $alias = null): self
+    public function addExportField(string $name, string $header, ?string $template = null, ?FieldAlias $alias = null): self
     {
         $this->exportFields[] = new Field($name, $header, false, $template, $alias);
 
@@ -498,7 +491,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param array|object $item       The item
      * @param string       $columnName The column name
      */
-    public function getValue($item, $columnName)
+    public function getValue(array|object $item, string $columnName)
     {
         if (is_array($item)) {
             if (isset($item[$columnName])) {
@@ -523,7 +516,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param array|object $item       The item
      * @param string       $columnName The column name
      */
-    public function getStringValue($item, $columnName): string
+    public function getStringValue(array|object $item, string $columnName): string
     {
         $result = $this->getValue($item, $columnName);
         if (is_bool($result)) {
@@ -601,10 +594,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * You can override this method to do some custom things you need to do when adding an entity.
-     *
-     * @param object $entity
      */
-    public function decorateNewEntity($entity)
+    public function decorateNewEntity(object $entity)
     {
         return $entity;
     }
