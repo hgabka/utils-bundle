@@ -419,13 +419,12 @@ class HgabkaUtils
     }
 
     /**
-     * Returns an array value for a path.
+     * Returns an array value for a path (a name like "a[b][c]" addresses nested arrays).
      *
-     * @param array  $values  The values to search
-     * @param string $name    The token name
-     * @param array  $default Default if not found
+     * @param array<array-key, mixed> $values  The values to search
+     * @param mixed                   $default Returned when the path is not found
      */
-    public function getArrayValueForPath(array $values, string $name, $default = null): mixed
+    public function getArrayValueForPath(array $values, string $name, mixed $default = null): mixed
     {
         if (false === $offset = strpos($name, '[')) {
             return $values[$name] ?? $default;
