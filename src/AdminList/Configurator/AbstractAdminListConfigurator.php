@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
-use DateTime;
+use DateTimeInterface;
 use Doctrine\ORM\PersistentCollection;
 use Hgabka\UtilsBundle\AdminList\BulkAction\BulkActionInterface;
 use Hgabka\UtilsBundle\AdminList\Field;
@@ -15,12 +15,14 @@ use Hgabka\UtilsBundle\AdminList\ListAction\ListActionInterface;
 use InvalidArgumentException;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\HttpFoundation\Request;
+use Stringable;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
 use function in_array;
 use function is_array;
 use function is_bool;
 use function is_object;
+use function is_scalar;
 use function is_string;
 
 /**
@@ -507,7 +509,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         if (is_bool($result)) {
             return $result ? '<i style="font-size:17px;color:green" class="fa fa-check"></i>' : '<i style="font-size:17px;color:red" class="fa fa-ban"></i>';
         }
-        if ($result instanceof DateTime) {
+        if ($result instanceof DateTimeInterface) {
             return $result->format('Y-m-d H:i:s');
         }
         if ($result instanceof PersistentCollection) {
@@ -526,7 +528,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
             return implode(', ', $result);
         }
 
-        return $result;
+        // a nullable column, a number, a text or an object that can be turned into a text
+        return null === $result || !(is_scalar($result) || $result instanceof Stringable) ? '' : (string) $result;
     }
 
     public function getAddTemplate(): string

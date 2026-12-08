@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Form\Type;
 
-use DateTime;
+use DateTimeInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
@@ -49,7 +49,7 @@ class StaticControlType extends AbstractType
         } else {
             $val = !empty($options['html']) ? str_replace('%value%', $value, $options['html']) : $value;
         }
-        if ($val instanceof DateTime) {
+        if ($val instanceof DateTimeInterface) {
             $isDate = true;
         } else {
             $val = sprintf($options['format'], $val);

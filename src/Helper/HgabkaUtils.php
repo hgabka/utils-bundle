@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\Helper;
 use DateInterval;
 use DatePeriod;
 use DateTime;
+use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\ORM\EntityManager;
 use Exception;
@@ -894,7 +895,7 @@ readonly class HgabkaUtils
      *
      * @param bool $returnArray Tömbben adja vissza a dátumokat?
      */
-    public function getDatePeriod(DateTime|int|string $from, DateTime|int|string $to, ?string $interval = null, bool $returnArray = false, ?int $intervalOptions = null): DatePeriod|array
+    public function getDatePeriod(DateTimeInterface|int|string $from, DateTimeInterface|int|string $to, ?string $interval = null, bool $returnArray = false, ?int $intervalOptions = null): DatePeriod|array
     {
         $period = new DatePeriod(
             $this->createDateTime($from),
@@ -914,7 +915,7 @@ readonly class HgabkaUtils
         return $period;
     }
 
-    public function getDateDiff(DateTime|int|string $from, DateTime|int|string $to, ?string $format = null): int|string
+    public function getDateDiff(DateTimeInterface|int|string $from, DateTimeInterface|int|string $to, ?string $format = null): int|string
     {
         $from = $this->createDateTime($from);
         $to = $this->createDateTime($to);
@@ -1033,8 +1034,13 @@ readonly class HgabkaUtils
      *
      * @throws Exception
      */
-    public function createDateTime(DateTime|int|string|null $date, bool $throwOnError = false): ?DateTime
+    public function createDateTime(DateTimeInterface|int|string|null $date, bool $throwOnError = false): ?DateTime
     {
+        if ($date instanceof DateTimeInterface && !($date instanceof DateTime)) {
+            // an immutable date (the entities hand out DateTimeImmutable) becomes a DateTime
+            return DateTime::createFromInterface($date);
+        }
+
         if (null !== $date && !($date instanceof DateTime)) {
             try {
                 if (ctype_digit((string) $date)) {

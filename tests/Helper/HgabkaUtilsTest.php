@@ -300,6 +300,7 @@ class HgabkaUtilsTest extends TestCase
 
         $this->assertSame($date, $utils->createDateTime($date));
         $this->assertNull($utils->createDateTime(null));
+        $this->assertEquals(new \DateTime('2024-05-06 07:08:09'), $utils->createDateTime(new \DateTimeImmutable('2024-05-06 07:08:09')));
         $this->assertSame('2024-05-06', $utils->createDateTime('2024-05-06')->format('Y-m-d'));
         $this->assertSame(86400, $utils->createDateTime('86400')->getTimestamp());
         $this->assertNull($utils->createDateTime('definitely not a date'));
