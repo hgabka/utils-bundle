@@ -561,44 +561,41 @@ class HgabkaUtils
      * Different from array_merge
      *  If string keys have arrays for values, these arrays will merge recursively.
      */
-    public function arrayDeepMerge()
+    public function arrayDeepMerge(mixed ...$args): mixed
     {
-        switch (func_num_args()) {
-            case 0:
-                return false;
-            case 1:
-                return func_get_arg(0);
-            case 2:
-                $args = func_get_args();
-                $args[2] = [];
-                if (is_array($args[0]) && is_array($args[1])) {
-                    foreach (array_unique(array_merge(array_keys($args[0]), array_keys($args[1]))) as $key) {
-                        $isKey0 = array_key_exists($key, $args[0]);
-                        $isKey1 = array_key_exists($key, $args[1]);
-                        if ($isKey0 && $isKey1 && is_array($args[0][$key]) && is_array($args[1][$key])) {
-                            $args[2][$key] = $this->arrayDeepMerge($args[0][$key], $args[1][$key]);
-                        } elseif ($isKey0 && $isKey1) {
-                            $args[2][$key] = $args[1][$key];
-                        } elseif (!$isKey1) {
-                            $args[2][$key] = $args[0][$key];
-                        } elseif (!$isKey0) {
-                            $args[2][$key] = $args[1][$key];
-                        }
-                    }
+        return match (count($args)) {
+            0 => false,
+            1 => $args[0],
+            2 => $this->mergeTwoDeep($args[0], $args[1]),
+            default => $this->arrayDeepMerge($this->mergeTwoDeep($args[0], $args[1]), ...array_slice($args, 2)),
+        };
+    }
 
-                    return $args[2];
-                }
-
-                return $args[1];
-            default:
-                $args = func_get_args();
-                $args[1] = $this->arrayDeepMerge($args[0], $args[1]);
-                array_shift($args);
-
-                return call_user_func_array([$this, 'arrayDeepMerge'], $args);
-
-                break;
+    /**
+     * Merges two values: two arrays are merged key by key (the arrays under the same key recursively), in any
+     * other case the second value wins.
+     */
+    private function mergeTwoDeep(mixed $first, mixed $second): mixed
+    {
+        if (!is_array($first) || !is_array($second)) {
+            return $second;
         }
+
+        $merged = [];
+        foreach (array_unique(array_merge(array_keys($first), array_keys($second))) as $key) {
+            $inFirst = array_key_exists($key, $first);
+            $inSecond = array_key_exists($key, $second);
+
+            if ($inFirst && $inSecond) {
+                $merged[$key] = is_array($first[$key]) && is_array($second[$key])
+                    ? $this->arrayDeepMerge($first[$key], $second[$key])
+                    : $second[$key];
+            } else {
+                $merged[$key] = $inFirst ? $first[$key] : $second[$key];
+            }
+        }
+
+        return $merged;
     }
 
     /**
