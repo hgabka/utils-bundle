@@ -416,7 +416,7 @@ class HgabkaUtils
     /**
      * Get path to php cli.
      *
-     * @throws sfException If no php cli found
+     * @throws Exception If no php cli found
      */
     public function getPhpCli(): string
     {
