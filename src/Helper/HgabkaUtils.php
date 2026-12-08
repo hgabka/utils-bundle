@@ -322,12 +322,12 @@ class HgabkaUtils
     /**
      * Adds a path to the PHP include_path setting.
      *
-     * @param mixed  $path     Single string path or an array of paths
-     * @param string $position Either 'front' or 'back'
+     * @param array<string>|string $path     Single string path or an array of paths
+     * @param string               $position Either 'front' or 'back'
      *
-     * @return false|string The old include path
+     * @return false|null|string The old include path (false on failure), null when an array of paths was given
      */
-    public function addIncludePath($path, string $position = 'front'): string|false|null
+    public function addIncludePath(array|string $path, string $position = 'front'): string|false|null
     {
         if (is_array($path)) {
             foreach ('front' === $position ? array_reverse($path) : $path as $p) {
