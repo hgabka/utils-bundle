@@ -650,10 +650,6 @@ class HgabkaUtils
 
     /**
      * Determine if a filesystem path is absolute.
-     *
-     * @param path $path a filesystem path
-     *
-     * @return bool true, if the path is absolute, otherwise false
      */
     public function isPathAbsolute(string $path): bool
     {
