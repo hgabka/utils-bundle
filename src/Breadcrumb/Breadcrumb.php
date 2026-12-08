@@ -43,6 +43,8 @@ class Breadcrumb
     }
 
     /**
+     * @param mixed $routeParams
+     *
      * @return Breadcrumb
      */
     public function setRouteParams($routeParams): static

@@ -27,7 +27,7 @@ class Paste implements FilterInterface
      *
      * @param mixed $imagine
      */
-    public function __construct(?\Imagine\Image\ImagineInterface $imagine, ?int $width, ?int $height, string $position = 'center', string $color = '#fff', int $transparency = 0)
+    public function __construct(?ImagineInterface $imagine, ?int $width, ?int $height, string $position = 'center', string $color = '#fff', int $transparency = 0)
     {
         $this->imagine = $imagine;
         $this->width = $width ?? 0;
