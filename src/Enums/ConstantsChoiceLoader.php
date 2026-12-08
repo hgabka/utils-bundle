@@ -43,7 +43,7 @@ abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
         return '';
     }
 
-    public static function getI18nPrefix()
+    public static function getI18nPrefix(): string
     {
         return '';
     }
