@@ -68,11 +68,6 @@
     ],
     "require": {
         "php": "^8.4",
-        "ext-ctype": "*",
-        "ext-curl": "*",
-        "ext-iconv": "*",
-        "ext-intl": "*",
-        "ext-mbstring": "*",
         "doctrine/orm": "^3.7",
         "behat/transliterator": "^1.5",
         "symfony/acl-bundle": "^2.0",
