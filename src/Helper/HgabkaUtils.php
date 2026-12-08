@@ -1249,9 +1249,9 @@ class HgabkaUtils
     }
 
     /**
-     * @return mixed[]
+     * @return array<string, string> the timezone identifiers as keys and values (for choice lists)
      */
-    public function getTimezoneChoices($what = DateTimeZone::ALL): array
+    public function getTimezoneChoices(int $what = DateTimeZone::ALL): array
     {
         $timezones = [];
         $zones = DateTimeZone::listIdentifiers($what);
@@ -1263,9 +1263,9 @@ class HgabkaUtils
     }
 
     /**
-     * @return mixed[]
+     * @return list<string> the timezone identifiers
      */
-    public function getTimezones($what = DateTimeZone::ALL): array
+    public function getTimezones(int $what = DateTimeZone::ALL): array
     {
         $timezones = [];
         $zones = DateTimeZone::listIdentifiers($what);
