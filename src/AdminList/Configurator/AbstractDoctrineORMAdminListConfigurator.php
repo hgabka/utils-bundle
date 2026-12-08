@@ -30,7 +30,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
     private ?PermissionDefinition $permissionDef = null;
 
     /**
-     * @param EntityManager $em        The entity manager
+     * @param EntityManager $em The entity manager
      */
     public function __construct(EntityManager $em, protected ?AclHelper $aclHelper = null)
     {

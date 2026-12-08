@@ -2,8 +2,6 @@
 
 namespace Hgabka\UtilsBundle\Model;
 
-use Traversable;
-
 /**
  * Interface to be implemented by user managers. This adds an additional level
  */

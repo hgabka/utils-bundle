@@ -15,7 +15,7 @@ class SimpleBulkAction implements BulkActionInterface
     private ?string $template = null;
 
     /**
-     * @param array  $url      The url path and parameters
+     * @param array $url The url path and parameters
      */
     public function __construct(
         private array $url,

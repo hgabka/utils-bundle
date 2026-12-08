@@ -48,6 +48,7 @@ class ObjectAutocompleteViewTransformer implements DataTransformerInterface
     /**
      * Transforms choice keys into entities.
      *
+     * @param mixed $value
      *
      * @return ArrayCollection a collection of entities
      */

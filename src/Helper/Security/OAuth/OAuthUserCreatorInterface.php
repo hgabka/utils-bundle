@@ -15,6 +15,8 @@ interface OAuthUserCreatorInterface
      *
      * Returns Null if email is not in configured domains
      *
+     * @param mixed $email
+     * @param mixed $googleId
      *
      * @return mixed AbstractUser Implementation
      */

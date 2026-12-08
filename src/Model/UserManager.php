@@ -3,7 +3,6 @@
 namespace Hgabka\UtilsBundle\Model;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\Persistence\ObjectRepository;
 use Hgabka\UtilsBundle\Util\PasswordUpdater;
 
 /**

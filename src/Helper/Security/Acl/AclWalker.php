@@ -13,7 +13,6 @@ class AclWalker extends SqlWalker
     /**
      * Walks down a FromClause AST node, thereby generating the appropriate SQL.
      *
-     *
      * @return string the SQL
      */
     public function walkFromClause(AST\FromClause $fromClause): string

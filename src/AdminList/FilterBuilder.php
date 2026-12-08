@@ -25,7 +25,7 @@ class FilterBuilder
     private $currentParameters = [];
 
     /**
-     * @param FilterTypeInterface $type       The filter type
+     * @param FilterTypeInterface $type The filter type
      */
     public function add(string $columnName, ?FilterTypeInterface $type = null, ?string $filterName = null, array $options = []): static
     {

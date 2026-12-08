@@ -25,7 +25,7 @@ class TabsTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param array   $options  The extra options
+     * @param array $options The extra options
      */
     public function renderWidget(Environment $env, TabPane $tabPane, array $options = [], string $template = '@HgabkaUtils/TabsTwigExtension/widget.html.twig'): string
     {

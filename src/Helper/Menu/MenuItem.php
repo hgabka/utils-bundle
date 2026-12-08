@@ -128,7 +128,7 @@ class MenuItem
     /**
      * Set route and parameters for menu item.
      *
-     * @param array  $params The route parameters
+     * @param array $params The route parameters
      */
     public function setRoute(string $route, array $params = []): self
     {

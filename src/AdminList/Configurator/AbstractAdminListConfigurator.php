@@ -323,9 +323,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
-     * @param string     $name     The field name
-     * @param string     $header   The header title
-     * @param string     $sort     Sortable column or not
+     * @param string $name   The field name
+     * @param string $header The header title
+     * @param string $sort   Sortable column or not
      */
     public function addField(string $name, string $header, string $sort, ?string $template = null, ?FieldAlias $alias = null): self
     {
@@ -335,8 +335,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
-     * @param string     $name     The field name
-     * @param string     $header   The header title
+     * @param string $name   The field name
+     * @param string $header The header title
      */
     public function addExportField(string $name, string $header, ?string $template = null, ?FieldAlias $alias = null): self
     {
@@ -346,7 +346,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
-     * @param FilterTypeInterface $type       The filter type
+     * @param FilterTypeInterface $type The filter type
      */
     public function addFilter(
         string $columnName,

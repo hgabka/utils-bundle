@@ -20,11 +20,8 @@ use Traversable;
 
 use function array_key_exists;
 use function call_user_func;
-use function call_user_func_array;
 use function chr;
 use function count;
-use function func_get_args;
-use function func_num_args;
 use function function_exists;
 use function in_array;
 use function is_array;
@@ -297,7 +294,6 @@ class HgabkaUtils
     /**
      * Returns model class name for given database table.
      *
-     *
      * @return string classified table name
      */
     public function classify(string $table_name): string
@@ -554,33 +550,6 @@ class HgabkaUtils
     }
 
     /**
-     * Merges two values: two arrays are merged key by key (the arrays under the same key recursively), in any
-     * other case the second value wins.
-     */
-    private function mergeTwoDeep(mixed $first, mixed $second): mixed
-    {
-        if (!is_array($first) || !is_array($second)) {
-            return $second;
-        }
-
-        $merged = [];
-        foreach (array_unique(array_merge(array_keys($first), array_keys($second))) as $key) {
-            $inFirst = array_key_exists($key, $first);
-            $inSecond = array_key_exists($key, $second);
-
-            if ($inFirst && $inSecond) {
-                $merged[$key] = is_array($first[$key]) && is_array($second[$key])
-                    ? $this->arrayDeepMerge($first[$key], $second[$key])
-                    : $second[$key];
-            } else {
-                $merged[$key] = $inFirst ? $first[$key] : $second[$key];
-            }
-        }
-
-        return $merged;
-    }
-
-    /**
      * Strip slashes recursively from array.
      *
      * @param array $value the value to strip
@@ -709,7 +678,6 @@ class HgabkaUtils
 
     /**
      * Extract the class or interface name from filename.
-     *
      *
      * @return null|string a class or interface name, if one can be extracted, otherwise null
      */
@@ -1503,5 +1471,32 @@ class HgabkaUtils
         }
 
         return $pathinfo['dirname'] . '/' . $pathinfo['filename'] . (empty($newExtension) ? '' : ('.' . $newExtension));
+    }
+
+    /**
+     * Merges two values: two arrays are merged key by key (the arrays under the same key recursively), in any
+     * other case the second value wins.
+     */
+    private function mergeTwoDeep(mixed $first, mixed $second): mixed
+    {
+        if (!is_array($first) || !is_array($second)) {
+            return $second;
+        }
+
+        $merged = [];
+        foreach (array_unique(array_merge(array_keys($first), array_keys($second))) as $key) {
+            $inFirst = array_key_exists($key, $first);
+            $inSecond = array_key_exists($key, $second);
+
+            if ($inFirst && $inSecond) {
+                $merged[$key] = is_array($first[$key]) && is_array($second[$key])
+                    ? $this->arrayDeepMerge($first[$key], $second[$key])
+                    : $second[$key];
+            } else {
+                $merged[$key] = $inFirst ? $first[$key] : $second[$key];
+            }
+        }
+
+        return $merged;
     }
 }

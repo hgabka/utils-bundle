@@ -2882,6 +2882,7 @@ class BigInteger
      * @see _slidingWindow()
      *
      * @param Math_BigInteger
+     * @param mixed $n
      *
      * @return Math_BigInteger
      */
@@ -3317,6 +3318,8 @@ class BigInteger
      * Generates a random BigInteger.
      *
      * Byte length is equal to $length. Uses crypt_random if it's loaded and mt_rand if it's not.
+     *
+     * @param mixed $size
      */
     protected function _random_number_helper($size): self
     {
@@ -3434,6 +3437,7 @@ class BigInteger
      * Removes leading zeros and truncates (if necessary) to maintain the appropriate precision
      *
      * @param Math_BigInteger
+     * @param mixed $result
      *
      * @return Math_BigInteger
      *

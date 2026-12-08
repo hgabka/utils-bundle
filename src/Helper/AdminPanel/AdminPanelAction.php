@@ -11,7 +11,7 @@ class AdminPanelAction implements AdminPanelActionInterface
     private string $template = '@HgabkaUtils/AdminPanel/_admin_panel_action.html.twig';
 
     /**
-     * @param array  $url      The url path and parameters
+     * @param array $url The url path and parameters
      */
     public function __construct(
         private array $url,

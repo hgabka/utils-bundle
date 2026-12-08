@@ -179,7 +179,7 @@ class PermissionAdmin
     /**
      * Create a new ACL changeset.
      *
-     * @param AbstractEntity $entity  The entity
+     * @param AbstractEntity $entity The entity
      */
     public function createAclChangeSet($entity, array $changes, UserInterface $user): AclChangeset
     {
@@ -258,7 +258,7 @@ class PermissionAdmin
     /**
      * Get current object ACE index for specified role.
      *
-     * @param AclInterface $acl  The AclInterface
+     * @param AclInterface $acl The AclInterface
      */
     private function getObjectAceIndex(AclInterface $acl, string $role): int|bool
     {
@@ -279,7 +279,7 @@ class PermissionAdmin
     /**
      * Get object ACE mask at specified index.
      *
-     * @param AclInterface $acl   The acl interface
+     * @param AclInterface $acl The acl interface
      */
     private function getMaskAtIndex(AclInterface $acl, int $index): int|bool
     {

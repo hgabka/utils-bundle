@@ -38,6 +38,8 @@ class MenuBuilder
 
     /**
      * Add menu adaptor.
+     *
+     * @param mixed $priority
      */
     public function addAdaptMenu(MenuAdaptorInterface $adaptor, $priority = 0): void
     {

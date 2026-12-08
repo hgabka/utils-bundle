@@ -19,7 +19,7 @@ class Field
     private ?string $template = null;
 
     /**
-     * @param bool       $sort     Sort or not
+     * @param bool $sort Sort or not
      */
     public function __construct(
         string $name,

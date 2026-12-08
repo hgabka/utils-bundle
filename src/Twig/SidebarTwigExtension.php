@@ -21,6 +21,8 @@ class SidebarTwigExtension extends AbstractExtension
 
     /**
      * Return the admin menu MenuBuilder.
+     *
+     * @param mixed $node
      */
     public function hideSidebarInNodeEditAdmin($node): bool
     {

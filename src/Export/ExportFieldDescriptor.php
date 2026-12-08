@@ -57,6 +57,8 @@ class ExportFieldDescriptor
     }
 
     /**
+     * @param mixed $key
+     *
      * @return null|mixed
      */
     public function get($key)

@@ -24,8 +24,8 @@ class DateByLocaleExtension extends AbstractExtension
     /**
      * A date formatting filter for Twig, renders the date using the specified parameters.
      *
-     * @param mixed  $date     Unix timestamp to format
-     * @param string $pattern  The pattern to use
+     * @param mixed  $date    Unix timestamp to format
+     * @param string $pattern The pattern to use
      */
     public static function localeDateFilter($date, string $locale = 'hu', string $dateType = 'medium', string $timeType = 'none', ?string $pattern = null): string|false
     {

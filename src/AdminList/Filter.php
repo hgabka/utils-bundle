@@ -17,7 +17,7 @@ class Filter
     protected array $data = [];
 
     /**
-     * @param array  $filterDefinition The filter configuration
+     * @param array $filterDefinition The filter configuration
      */
     public function __construct(
         string $columnName,

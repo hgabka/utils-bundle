@@ -4,7 +4,6 @@ namespace Hgabka\UtilsBundle\Helper\FormWidgets;
 
 use Doctrine\ORM\EntityManager;
 use Hgabka\UtilsBundle\Helper\FormHelper;
-use Hgabka\UtilsBundle\Helper\FormWidgets\Tabs\TabInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormView;
@@ -31,7 +30,7 @@ class FormWidget implements FormWidgetInterface
     private ?FormHelper $formHelper = null;
 
     /**
-     * @param array $data  The data attached to the types
+     * @param array $data The data attached to the types
      */
     public function __construct(array $types = [], array $data = [], array $options = [])
     {

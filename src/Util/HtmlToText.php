@@ -295,6 +295,8 @@ class HtmlToText
 
     /**
      * @deprecated
+     *
+     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {
@@ -368,8 +370,8 @@ class HtmlToText
      * appeared. Also makes an effort at identifying and handling absolute
      * and relative links.
      *
-     * @param string $link         URL of the link
-     * @param string $display      Part of the text to associate number with
+     * @param string $link    URL of the link
+     * @param string $display Part of the text to associate number with
      */
     protected function buildlinkList(string $link, string $display, ?string $linkOverride = null): string
     {
@@ -606,7 +608,6 @@ class HtmlToText
 
     /**
      * Helper function for DEL conversion.
-     *
      *
      * @return null|string Converted text
      */
