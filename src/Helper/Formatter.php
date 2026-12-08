@@ -52,18 +52,10 @@ class Formatter
     {
         $utso = (int) substr((string) $szam, -1);
 
-        switch ($utso) {
-            case 0:
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 9:
-            case 7:
-                return 'ben';
-            default:
-                return 'ban';
-        }
+        return match ($utso) {
+            0, 1, 2, 4, 5, 7, 9 => 'ben',
+            default => 'ban',
+        };
     }
 
     public function convertToMetaText(?string $text): string
