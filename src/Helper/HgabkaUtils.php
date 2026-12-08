@@ -13,8 +13,10 @@ use InvalidArgumentException;
 use Locale;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\HttpFoundation\HeaderUtils;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Traversable;
 
@@ -94,14 +96,22 @@ class HgabkaUtils
 
     public function getAdminLocale(): string
     {
-        return $this->container->get('session')->get('hgabka_utils.admin_locale', $this->container->getParameter('hgabka_utils.default_admin_locale'));
+        return $this->getSession()->get('hgabka_utils.admin_locale', $this->container->getParameter('hgabka_utils.default_admin_locale'));
     }
 
     public function setAdminLocale(?string $adminLocale): void
     {
         if (in_array($adminLocale, $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
-            $this->container->get('session')->set('hgabka_utils.admin_locale', $adminLocale);
+            $this->getSession()->set('hgabka_utils.admin_locale', $adminLocale);
         }
+    }
+
+    /**
+     * There is no "session" service any more (Symfony 6+): the session belongs to the request.
+     */
+    private function getSession(): SessionInterface
+    {
+        return $this->container->get('request_stack')->getSession();
     }
 
     public function getLocaleChoices(): array
@@ -121,7 +131,7 @@ class HgabkaUtils
         return $this->container->getParameter('defaultlocale');
     }
 
-    public function getMasterRequest(): ?\Symfony\Component\HttpFoundation\Request
+    public function getMasterRequest(): ?Request
     {
         $requestStack = $this->container->get('request_stack');
 
@@ -1410,8 +1420,8 @@ class HgabkaUtils
         )/x';
             $string = preg_replace($regex, '', $string);
 
+            // keep the valid XML characters, the others are stripped
             $result = '';
-            $current = null;
             $length = strlen($string);
             for ($i = 0; $i < $length; ++$i) {
                 $current = ord($string[$i]);
@@ -1422,9 +1432,6 @@ class HgabkaUtils
                     || (($current >= 0xE000) && ($current <= 0xFFFD))
                     || (($current >= 0x10000) && ($current <= 0x10FFFF))) {
                     $result .= chr($current);
-                } else {
-                    $ret = null;    // use this to strip invalid character(s)
-                    // $ret .= " ";    // use this to replace them with spaces
                 }
             }
             $string = $result;

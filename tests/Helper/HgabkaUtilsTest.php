@@ -8,6 +8,8 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\RequestContext;
 use Symfony\Component\Routing\RouterInterface;
@@ -359,6 +361,32 @@ class HgabkaUtilsTest extends TestCase
         $this->assertNull($utils->createDateTime('not a date'));
         $this->assertSame(10, $utils->getDateDiff('2024-01-01', '2024-01-11'));
         $this->assertSame(['2024-01-01', '2024-01-02'], $utils->getDatePeriod('2024-01-01', '2024-01-03', null, true));
+    }
+
+    public function testTheAdminLocaleLivesInTheSessionOfTheRequest(): void
+    {
+        $utils = $this->utils(['hgabka_utils.default_admin_locale' => 'hu', 'hgabka_utils.admin_locales' => ['hu', 'en']]);
+        $request = new Request();
+        $request->setSession(new Session(new MockArraySessionStorage()));
+        $this->requests->push($request);
+
+        $this->assertSame('hu', $utils->getAdminLocale());
+
+        $utils->setAdminLocale('en');
+        $this->assertSame('en', $utils->getAdminLocale());
+
+        $utils->setAdminLocale('de');   // not an allowed admin locale: ignored
+        $this->assertSame('en', $utils->getAdminLocale());
+    }
+
+    public function testSanitizeXmlKeepsTheValidCharactersOnly(): void
+    {
+        $utils = $this->utils();
+
+        $this->assertSame('a&amp;b', $utils->sanitizeXML('a&b'));
+        $this->assertSame('ab', $utils->sanitizeXML("ab"));
+        $this->assertSame('', $utils->sanitizeXML(''));
+        $this->assertNull($utils->sanitizeXML(null));
     }
 
     public function testReplaceExtension(): void
