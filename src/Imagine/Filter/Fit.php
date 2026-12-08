@@ -31,7 +31,7 @@ class Fit implements FilterInterface
         $this->mode = $mode;
     }
 
-    public function apply(ImageInterface $image)
+    public function apply(ImageInterface $image): ImageInterface
     {
         $origWidth = $image->getSize()->getWidth();
         $origHeight = $image->getSize()->getHeight();

@@ -84,7 +84,7 @@ class Field
         return $item;
     }
 
-    public function getColumnName($column)
+    public function getColumnName($column): array|string
     {
         $abbr = $this->alias->getAbbr() . '.';
 

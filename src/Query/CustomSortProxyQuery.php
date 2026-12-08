@@ -73,7 +73,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
     /**
      * @return Paginator<object>
      */
-    public function execute()
+    public function execute(): Paginator
     {
         return SmartPaginatorFactory::create($this, $this->hints);
     }

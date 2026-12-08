@@ -20,7 +20,6 @@ class Fill implements FilterInterface
      *
      * @param null|int $width
      * @param null|int $height
-     * @param mixed    $position
      */
     public function __construct($width, $height, $position)
     {
@@ -32,7 +31,7 @@ class Fill implements FilterInterface
     /**
      * {@inheritdoc}
      */
-    public function apply(ImageInterface $image)
+    public function apply(ImageInterface $image): ImageInterface
     {
         $width = $this->width;
         $height = $this->height;

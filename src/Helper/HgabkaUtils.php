@@ -157,8 +157,6 @@ class HgabkaUtils
     }
 
     /**
-     * @param mixed $entity
-     *
      * @return mixed[]
      */
     public function entityToArray($entity, int $maxLevel = 2, int $currentLevel = 0): array
@@ -486,7 +484,6 @@ class HgabkaUtils
      * Licensed under the BSD open source license
      *
      * @param string
-     * @param mixed $string
      *
      * @return bool true if $string is valid UTF-8 and false otherwise
      */
@@ -764,7 +761,7 @@ class HgabkaUtils
     }
 
     // Conversion: Roman Numeral to Integer
-    public function Roman2Int($roman)
+    public function Roman2Int($roman): bool|int|float
     {
         // checking for zero values
         if (in_array($roman, $this->roman_zero, true)) {
@@ -964,7 +961,6 @@ class HgabkaUtils
      *  Egy tömb permutációja.
      *
      * @param array $return
-     * @param mixed $items
      */
     public function permuteUnique($items, array $perms = [], &$return = []): ?array
     {
@@ -997,12 +993,8 @@ class HgabkaUtils
      *
      * @param bool       $returnArray     Tömbben adja vissza a dátumokat?
      * @param null|mixed $intervalOptions
-     * @param mixed      $from
-     * @param mixed      $to
-     *
-     * @return array|DatePeriod
      */
-    public function getDatePeriod($from, $to, ?string $interval = null, bool $returnArray = false, $intervalOptions = null)
+    public function getDatePeriod($from, $to, ?string $interval = null, bool $returnArray = false, $intervalOptions = null): DatePeriod|array
     {
         $period = new DatePeriod(
             $this->createDateTime($from),
@@ -1022,7 +1014,7 @@ class HgabkaUtils
         return $period;
     }
 
-    public function getDateDiff($from, $to, $format = null)
+    public function getDateDiff($from, $to, $format = null): int|string
     {
         $from = $this->createDateTime($from);
         $to = $this->createDateTime($to);
@@ -1041,10 +1033,8 @@ class HgabkaUtils
      *
      * @param array|string $currentClass
      * @param array|string $newClasses
-     *
-     * @return array|string
      */
-    public function mergeClasses($currentClass, $newClasses, bool $returnAsString = false)
+    public function mergeClasses($currentClass, $newClasses, bool $returnAsString = false): string|array
     {
         if (!is_array($currentClass)) {
             $currentClass = array_filter(array_map('trim', explode(' ', $currentClass)));
@@ -1217,7 +1207,7 @@ class HgabkaUtils
         return $newtext;
     }
 
-    public function convertToMetaText($text)
+    public function convertToMetaText($text): bool|string
     {
         return empty($text) ? false : trim(preg_replace('/\s\s+/', ' ', str_replace("\n", ' ', strip_tags(html_entity_decode(str_replace(['<br />', '<br>'], ' ', $text), null, 'utf-8')))));
     }
@@ -1258,7 +1248,7 @@ class HgabkaUtils
         return $text;
     }
 
-    public function curlPost($url, $params)
+    public function curlPost($url, $params): bool|string
     {
         $ch = curl_init();
 
@@ -1274,7 +1264,7 @@ class HgabkaUtils
         return $result;
     }
 
-    public function curlGet($url, $params)
+    public function curlGet($url, $params): bool|string
     {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url . (empty($params) ? '' : ('?' . http_build_query($params))));
@@ -1288,8 +1278,6 @@ class HgabkaUtils
     }
 
     /**
-     * @param mixed $what
-     *
      * @return mixed[]
      */
     public function getTimezoneChoices($what = DateTimeZone::ALL): array
@@ -1304,8 +1292,6 @@ class HgabkaUtils
     }
 
     /**
-     * @param mixed $what
-     *
      * @return mixed[]
      */
     public function getTimezones($what = DateTimeZone::ALL): array

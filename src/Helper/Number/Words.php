@@ -174,7 +174,7 @@ class Words
      *
      * @return PEAR_Error
      */
-    public function raiseError(string $msg)
+    public function raiseError(string $msg): void
     {
         throw new Exception($msg);
     }

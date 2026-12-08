@@ -31,7 +31,7 @@ class RomanHelper
     }
 
     // Conversion: Roman Numeral to Integer
-    public function parse($roman)
+    public function parse($roman): bool|int|float
     {
         // checking for zero values
         if (in_array($roman, $this->romanZero, true)) {

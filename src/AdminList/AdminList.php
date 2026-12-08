@@ -96,7 +96,7 @@ class AdminList
         return $this->configurator->canAdd();
     }
 
-    public function canView($item)
+    public function canView($item): bool
     {
         return $this->configurator->canView($item);
     }

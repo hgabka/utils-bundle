@@ -30,7 +30,6 @@ class Paste implements FilterInterface
      * @param string   $position
      * @param string   $color
      * @param int      $transparency
-     * @param mixed    $imagine
      */
     public function __construct($imagine, $width, $height, $position = 'center', $color = '#fff', $transparency = 0)
     {
@@ -42,7 +41,7 @@ class Paste implements FilterInterface
         $this->position = $position;
     }
 
-    public function apply(ImageInterface $image)
+    public function apply(ImageInterface $image): ImageInterface
     {
         $imageWidth = $image->getSize()->getWidth();
         $imageHeight = $image->getSize()->getHeight();

@@ -40,14 +40,14 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAg
         return new ArrayIterator(array_flip($this->getStructuredValues()));
     }
 
-    protected function getAllConstants()
+    protected function getAllConstants(): array
     {
         $refl = new ReflectionClass(static::class);
 
         return $refl->getConstants();
     }
 
-    protected function prefixElements($array, $prefix = null)
+    protected function prefixElements($array, $prefix = null): array
     {
         $prefix = $prefix ?: static::getI18nPrefix();
 

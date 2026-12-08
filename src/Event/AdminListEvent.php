@@ -42,10 +42,7 @@ class AdminListEvent extends Event
         return $this->request;
     }
 
-    /**
-     * @return null|FormInterface
-     */
-    public function getForm()
+    public function getForm(): ?\Symfony\Component\Form\FormInterface
     {
         return $this->form;
     }

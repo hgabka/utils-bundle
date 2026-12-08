@@ -38,7 +38,7 @@ class UserManipulator
      *
      * @return Hgabka\UtilsBundle\Model\UserInterface
      */
-    public function create(string $username, string $password, string $email, bool $active, bool $superadmin)
+    public function create(string $username, string $password, string $email, bool $active, bool $superadmin): object
     {
         $user = $this->userManager->createUser();
         $user->setUsername($username);
@@ -142,7 +142,7 @@ class UserManipulator
      *
      * @return UserInterface
      */
-    private function findUserByUsernameOrThrowException(string $username)
+    private function findUserByUsernameOrThrowException(string $username): object
     {
         $user = $this->userManager->findUserByUsername($username);
 

@@ -23,8 +23,6 @@ class AdminPanel
 
     /**
      * Add admin panel adaptor.
-     *
-     * @param mixed $priority
      */
     public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, $priority = 0): void
     {
@@ -35,7 +33,7 @@ class AdminPanel
     /**
      * Return current admin panel actions.
      */
-    public function getAdminPanelActions()
+    public function getAdminPanelActions(): array
     {
         if (!$this->actions) {
             $this->actions = [];

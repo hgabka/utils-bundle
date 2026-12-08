@@ -24,10 +24,6 @@ class DriveDownloader
 
     /**
      * DriveDownloader constructor.
-     *
-     * @param mixed $apiKey
-     * @param mixed $clientId
-     * @param mixed $clientSecret
      */
     public function __construct(
         protected HgabkaUtils $utils,
@@ -101,7 +97,7 @@ class DriveDownloader
         ];
     }
 
-    public function createDownloadResponse($fileId, $token, $disposition = ResponseHeaderBag::DISPOSITION_ATTACHMENT, $forcedFileName = null)
+    public function createDownloadResponse($fileId, $token, $disposition = ResponseHeaderBag::DISPOSITION_ATTACHMENT, $forcedFileName = null): Response
     {
         [
             'content' => $content,

@@ -2888,7 +2888,6 @@ class BigInteger
      * @see _slidingWindow()
      *
      * @param Math_BigInteger
-     * @param mixed $n
      *
      * @return Math_BigInteger
      */
@@ -3325,7 +3324,6 @@ class BigInteger
      *
      * Byte length is equal to $length. Uses crypt_random if it's loaded and mt_rand if it's not.
      *
-     * @param mixed $size
      *
      * @return Math_BigInteger
      */
@@ -3445,7 +3443,6 @@ class BigInteger
      * Removes leading zeros and truncates (if necessary) to maintain the appropriate precision
      *
      * @param Math_BigInteger
-     * @param mixed $result
      *
      * @return Math_BigInteger
      *
@@ -3498,7 +3495,7 @@ class BigInteger
      *
      * @return Math_BigInteger
      */
-    protected function _trim(array $value)
+    protected function _trim(array $value): array
     {
         for ($i = count($value) - 1; $i >= 0; --$i) {
             if ($value[$i]) {

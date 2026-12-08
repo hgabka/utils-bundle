@@ -17,7 +17,7 @@ class FitFilterLoader implements LoaderInterface
     {
     }
 
-    public function load(ImageInterface $image, array $options = [])
+    public function load(ImageInterface $image, array $options = []): ImageInterface
     {
         [$width, $height] = $options['size'];
         [$insideWidth, $insideHeight] = $options['inside_size'] ?? [null, null];

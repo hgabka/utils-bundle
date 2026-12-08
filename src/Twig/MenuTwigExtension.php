@@ -29,7 +29,7 @@ class MenuTwigExtension extends AbstractExtension
         return $this->menuBuilder;
     }
 
-    public function getAdminPanelActions()
+    public function getAdminPanelActions(): array
     {
         return $this->adminPanel->getAdminPanelActions();
     }
