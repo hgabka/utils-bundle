@@ -188,7 +188,17 @@ class HgabkaUtils
         return $result;
     }
 
-    public function entityFromArray($entity, array $array)
+    /**
+     * Sets the entity's properties from the array through their setters (the keys without a setter are ignored).
+     *
+     * @template T of object
+     *
+     * @param T                    $entity
+     * @param array<string, mixed> $array
+     *
+     * @return T the same entity
+     */
+    public function entityFromArray(object $entity, array $array): object
     {
         foreach ($array as $key => $value) {
             $method = 'set' . ucfirst($key);
