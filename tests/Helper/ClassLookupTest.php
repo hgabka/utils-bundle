@@ -22,7 +22,9 @@ class ClassLookupTest extends TestCase
 
     public function testNonObjectsAreRejected(): void
     {
-        $this->assertFalse(ClassLookup::getClass('string'));
+        $this->expectException(\TypeError::class);
+
+        ClassLookup::getClass('string');
     }
 
     public function testClassNameWithoutNamespace(): void

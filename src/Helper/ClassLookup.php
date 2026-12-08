@@ -4,7 +4,6 @@ namespace Hgabka\UtilsBundle\Helper;
 
 use Doctrine\Persistence\Proxy;
 
-use function is_object;
 use function is_string;
 
 /**
@@ -13,18 +12,10 @@ use function is_string;
 class ClassLookup
 {
     /**
-     * Get full class name of object (ie. class name including full namespace).
-     *
-     * @param mixed $object
-     *
-     * @return false|string the name of the class and if the given $object isn't a vaid Object false will be returned
+     * Get full class name of object (ie. class name including full namespace), the real class for ORM proxies.
      */
-    public static function getClass($object): string|false
+    public static function getClass(object $object): string
     {
-        if (!is_object($object)) {
-            return false;
-        }
-
         return ($object instanceof Proxy) ? get_parent_class($object) : $object::class;
     }
 
