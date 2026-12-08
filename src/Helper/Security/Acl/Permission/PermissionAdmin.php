@@ -27,8 +27,8 @@ use function is_string;
  */
 class PermissionAdmin
 {
-    public const ADD = 'ADD';
-    public const DELETE = 'DEL';
+    public const string ADD = 'ADD';
+    public const string DELETE = 'DEL';
 
     /**
      * @var AbstractEntity

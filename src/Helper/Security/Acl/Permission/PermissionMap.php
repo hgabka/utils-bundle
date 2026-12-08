@@ -10,11 +10,11 @@ use Symfony\Component\Security\Acl\Permission\MaskBuilderRetrievalInterface;
  */
 class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInterface
 {
-    public const PERMISSION_VIEW = 'VIEW';
-    public const PERMISSION_EDIT = 'EDIT';
-    public const PERMISSION_DELETE = 'DELETE';
-    public const PERMISSION_PUBLISH = 'PUBLISH';
-    public const PERMISSION_UNPUBLISH = 'UNPUBLISH';
+    public const string PERMISSION_VIEW = 'VIEW';
+    public const string PERMISSION_EDIT = 'EDIT';
+    public const string PERMISSION_DELETE = 'DELETE';
+    public const string PERMISSION_PUBLISH = 'PUBLISH';
+    public const string PERMISSION_UNPUBLISH = 'UNPUBLISH';
 
     private array $map = [
         self::PERMISSION_VIEW => [
@@ -59,8 +59,6 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
 
     /**
      * Whether this map contains the given permission.
-     *
-     * @param string $permission
      */
     public function contains($permission): bool
     {

@@ -9,7 +9,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class IfElse extends FunctionNode
 {
-    public const FUNCTION_NAME = 'IF';
+    public const string FUNCTION_NAME = 'IF';
 
     private array $expr = [];
 

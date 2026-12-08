@@ -9,7 +9,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Regexp extends FunctionNode
 {
-    public const FUNCTION_NAME = 'REGEXP';
+    public const string FUNCTION_NAME = 'REGEXP';
 
     public $value;
 

@@ -6,7 +6,7 @@ use Doctrine\ORM\Internal\Hydration\AbstractHydrator;
 
 class ColumnHydrator extends AbstractHydrator
 {
-    public const HYDRATOR_NAME = 'column';
+    public const string HYDRATOR_NAME = 'column';
 
     /**
      * Hydrators all data at once.

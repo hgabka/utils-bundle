@@ -10,7 +10,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Substr extends FunctionNode
 {
-    public const FUNCTION_NAME = 'SUBSTR';
+    public const string FUNCTION_NAME = 'SUBSTR';
 
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
     protected ?Node $str = null;

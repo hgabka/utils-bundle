@@ -10,7 +10,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class IfNull extends FunctionNode
 {
-    public const FUNCTION_NAME = 'IFNULL';
+    public const string FUNCTION_NAME = 'IFNULL';
 
     private ?ArithmeticExpression $expr1 = null;
 

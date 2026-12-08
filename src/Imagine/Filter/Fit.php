@@ -8,8 +8,8 @@ use Imagine\Image\ImageInterface;
 
 class Fit implements FilterInterface
 {
-    public const MODE_OUTBOUND = 'outbound';
-    public const MODE_INSET = 'inset';
+    public const string MODE_OUTBOUND = 'outbound';
+    public const string MODE_INSET = 'inset';
 
     private ?int $width = null;
 

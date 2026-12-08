@@ -6,8 +6,8 @@ use Doctrine\ORM\Internal\Hydration\AbstractHydrator;
 
 class CountHydrator extends AbstractHydrator
 {
-    public const HYDRATOR_NAME = 'count';
-    public const FIELD = 'count';
+    public const string HYDRATOR_NAME = 'count';
+    public const string FIELD = 'count';
 
     /**
      * {@inheritdoc}

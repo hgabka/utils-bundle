@@ -9,7 +9,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class CharLength extends FunctionNode
 {
-    public const FUNCTION_NAME = 'CHAR_LENGTH';
+    public const string FUNCTION_NAME = 'CHAR_LENGTH';
 
     public ?string $string = null;
 

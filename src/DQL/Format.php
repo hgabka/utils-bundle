@@ -10,7 +10,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Format extends FunctionNode
 {
-    public const FUNCTION_NAME = 'FORMAT';
+    public const string FUNCTION_NAME = 'FORMAT';
 
     private Node|string|null $arithmeticExpression = null;
 

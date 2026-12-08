@@ -4,16 +4,16 @@ namespace Hgabka\UtilsBundle\Barcode;
 
 class BarcodeValidator
 {
-    public const TYPE_GTIN = 'GTIN';
-    public const TYPE_EAN_8 = 'EAN-8';
-    public const TYPE_EAN = 'EAN';
-    public const TYPE_UPC = 'UPC';
-    public const TYPE_UPC_COUPON_CODE = 'UPC Coupon Code';
-    public const TYPE_EAN_RESTRICTED = 'EAN Restricted';
+    public const string TYPE_GTIN = 'GTIN';
+    public const string TYPE_EAN_8 = 'EAN-8';
+    public const string TYPE_EAN = 'EAN';
+    public const string TYPE_UPC = 'UPC';
+    public const string TYPE_UPC_COUPON_CODE = 'UPC Coupon Code';
+    public const string TYPE_EAN_RESTRICTED = 'EAN Restricted';
 
     private $barcode;
 
-    private $type;
+    private ?string $type = null;
 
     private ?string $gtin14 = null;
 

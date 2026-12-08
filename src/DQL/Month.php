@@ -10,7 +10,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Month extends FunctionNode
 {
-    public const FUNCTION_NAME = 'MONTH';
+    public const string FUNCTION_NAME = 'MONTH';
 
     protected Node|string|null $date = null;
 

@@ -14,7 +14,7 @@ use Doctrine\ORM\Query\TokenType;
  */
 class Repeat extends FunctionNode
 {
-    public const FUNCTION_NAME = 'REPEAT';
+    public const string FUNCTION_NAME = 'REPEAT';
 
     public ?string $repeatString = null;
 

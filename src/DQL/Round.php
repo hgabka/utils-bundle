@@ -10,7 +10,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Round extends FunctionNode
 {
-    public const FUNCTION_NAME = 'ROUND';
+    public const string FUNCTION_NAME = 'ROUND';
 
     private Node|string|null $arithmeticExpression = null;
 

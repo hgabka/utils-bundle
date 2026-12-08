@@ -11,7 +11,7 @@ use function is_array;
 
 class XlsxWriter implements TypedWriterInterface
 {
-    public const LABEL_COLUMN = 1;
+    public const int LABEL_COLUMN = 1;
 
     protected ?int $position = null;
 
@@ -96,8 +96,6 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      *  Set labels.
-     *
-     * @param mixed $data
      */
     protected function init($data): void
     {

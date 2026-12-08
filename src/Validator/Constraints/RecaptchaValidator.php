@@ -14,7 +14,7 @@ class RecaptchaValidator extends ConstraintValidator
     /**
      * The reCAPTCHA server URL's.
      */
-    public const RECAPTCHA_VERIFY_SERVER = 'https://www.google.com';
+    public const string RECAPTCHA_VERIFY_SERVER = 'https://www.google.com';
 
     public function __construct(
         protected readonly RequestStack $requestStack,

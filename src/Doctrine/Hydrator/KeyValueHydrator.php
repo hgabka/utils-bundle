@@ -8,7 +8,7 @@ use function count;
 
 class KeyValueHydrator extends AbstractHydrator
 {
-    public const HYDRATOR_NAME = 'key_value';
+    public const string HYDRATOR_NAME = 'key_value';
 
     /**
      * Hydrators all data at once.

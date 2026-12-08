@@ -24,22 +24,22 @@ use const STR_PAD_LEFT;
  */
 class MaskBuilder extends AbstractMaskBuilder
 {
-    public const MASK_VIEW = 1;          // 1 << 0
-    public const MASK_EDIT = 4;          // 1 << 2
-    public const MASK_DELETE = 8;          // 1 << 3
-    public const MASK_PUBLISH = 16;         // 1 << 4
-    public const MASK_UNPUBLISH = 32;         // 1 << 5
-    public const MASK_IDDQD = 1073741823; // 1 << 0 | 1 << 1 | ... | 1 << 30
+    public const int MASK_VIEW = 1;          // 1 << 0
+    public const int MASK_EDIT = 4;          // 1 << 2
+    public const int MASK_DELETE = 8;          // 1 << 3
+    public const int MASK_PUBLISH = 16;         // 1 << 4
+    public const int MASK_UNPUBLISH = 32;         // 1 << 5
+    public const int MASK_IDDQD = 1073741823; // 1 << 0 | 1 << 1 | ... | 1 << 30
 
-    public const CODE_VIEW = 'V';
-    public const CODE_EDIT = 'E';
-    public const CODE_DELETE = 'D';
-    public const CODE_PUBLISH = 'P';
-    public const CODE_UNPUBLISH = 'U';
+    public const string CODE_VIEW = 'V';
+    public const string CODE_EDIT = 'E';
+    public const string CODE_DELETE = 'D';
+    public const string CODE_PUBLISH = 'P';
+    public const string CODE_UNPUBLISH = 'U';
 
-    public const ALL_OFF = '................................';
-    public const OFF = '.';
-    public const ON = '*';
+    public const string ALL_OFF = '................................';
+    public const string OFF = '.';
+    public const string ON = '*';
 
     /**
      * Returns a human-readable representation of the permission.
@@ -114,7 +114,6 @@ class MaskBuilder extends AbstractMaskBuilder
     /**
      * Returns the mask for the passed code.
      *
-     * @param mixed $code
      *
      * @throws InvalidArgumentException
      */

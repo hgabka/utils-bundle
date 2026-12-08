@@ -14,7 +14,7 @@ use Doctrine\ORM\Query\TokenType;
  */
 class First extends FunctionNode
 {
-    public const FUNCTION_NAME = 'FIRST';
+    public const string FUNCTION_NAME = 'FIRST';
 
     private ?Subselect $subselect = null;
 

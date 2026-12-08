@@ -23,7 +23,7 @@ class AdaptSimpleFormEvent extends Event
         protected Request $request,
         string $formType,
         $data,
-        $options = [],
+        array $options = [],
     ) {
         $this->formType = $formType;
         $this->data = $data;

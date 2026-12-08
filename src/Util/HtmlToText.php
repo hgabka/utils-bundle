@@ -13,7 +13,7 @@ use const PREG_SPLIT_NO_EMPTY;
 
 class HtmlToText
 {
-    public const ENCODING = 'UTF-8';
+    public const string ENCODING = 'UTF-8';
 
     protected ?int $htmlFuncFlags = null;
 
@@ -297,8 +297,6 @@ class HtmlToText
 
     /**
      * @deprecated
-     *
-     * @param mixed $baseurl
      */
     public function set_base_url($baseurl)
     {

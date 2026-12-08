@@ -29,12 +29,12 @@ use function is_string;
  */
 abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInterface, ExportListConfiguratorInterface
 {
-    public const SUFFIX_ADD = 'add';
-    public const SUFFIX_EDIT = 'edit';
-    public const SUFFIX_EXPORT = 'export';
-    public const SUFFIX_PAGESIZE = 'set_pagesize';
-    public const SUFFIX_DELETE = 'delete';
-    public const SUFFIX_VIEW = 'view';
+    public const string SUFFIX_ADD = 'add';
+    public const string SUFFIX_EDIT = 'edit';
+    public const string SUFFIX_EXPORT = 'export';
+    public const string SUFFIX_PAGESIZE = 'set_pagesize';
+    public const string SUFFIX_DELETE = 'delete';
+    public const string SUFFIX_VIEW = 'view';
 
     /**
      * @var int

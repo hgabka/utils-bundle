@@ -15,7 +15,7 @@ class Cipher implements CipherInterface
      * The old mcrypt (Rijndael-256) based implementation does not exist any more on PHP 7.2+,
      * values encrypted with it cannot be decrypted by this class.
      */
-    private const METHOD = 'aes-256-cbc';
+    private const string METHOD = 'aes-256-cbc';
 
     private ?string $secret = null;
 

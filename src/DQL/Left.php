@@ -9,7 +9,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Left extends FunctionNode
 {
-    public const FUNCTION_NAME = 'LEFT';
+    public const string FUNCTION_NAME = 'LEFT';
 
     public ?string $string = null;
 

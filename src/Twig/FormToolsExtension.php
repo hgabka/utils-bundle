@@ -41,7 +41,7 @@ class FormToolsExtension extends AbstractExtension
      * @param FormView|FormView[] $formViews The form views
      * @param array               &$errors   The errors
      */
-    public function getErrorMessages($formViews, array &$errors = []): array
+    public function getErrorMessages(FormView|array $formViews, array &$errors = []): array
     {
         return $this->formHelper->getRecursiveErrorMessages($formViews, $errors);
     }

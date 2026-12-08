@@ -10,7 +10,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Cast extends FunctionNode
 {
-    public const FUNCTION_NAME = 'CAST';
+    public const string FUNCTION_NAME = 'CAST';
 
     /** @var \Doctrine\ORM\Query\AST\PathExpression */
     protected Node|string|null $first = null;

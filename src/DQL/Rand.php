@@ -14,7 +14,7 @@ use Doctrine\ORM\Query\TokenType;
  */
 class Rand extends FunctionNode
 {
-    public const FUNCTION_NAME = 'RAND';
+    public const string FUNCTION_NAME = 'RAND';
 
     public function parse(Parser $parser): void
     {

@@ -9,10 +9,10 @@ namespace Hgabka\UtilsBundle\FlashMessages;
  */
 class FlashTypes
 {
-    public const SUCCESS = 'success';
-    public const ERROR = 'error';
-    public const WARNING = 'warning';
+    public const string SUCCESS = 'success';
+    public const string ERROR = 'error';
+    public const string WARNING = 'warning';
 
-    public const INFO = 'info';
-    public const DANGER = 'danger';
+    public const string INFO = 'info';
+    public const string DANGER = 'danger';
 }

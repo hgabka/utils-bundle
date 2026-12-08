@@ -9,7 +9,7 @@ use Doctrine\ORM\Query\TokenType;
 
 class Instr extends FunctionNode
 {
-    public const FUNCTION_NAME = 'INSTR';
+    public const string FUNCTION_NAME = 'INSTR';
 
     public $str;
 

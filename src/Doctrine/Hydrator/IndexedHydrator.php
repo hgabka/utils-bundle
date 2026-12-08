@@ -6,7 +6,7 @@ use Doctrine\ORM\Internal\Hydration\AbstractHydrator;
 
 class IndexedHydrator extends AbstractHydrator
 {
-    public const HYDRATOR_NAME = 'indexed';
+    public const string HYDRATOR_NAME = 'indexed';
 
     /**
      * Hydrators all data at once.

@@ -4,9 +4,9 @@ namespace Hgabka\UtilsBundle\Model;
 
 interface UserInterface
 {
-    public const ROLE_DEFAULT = 'ROLE_USER';
+    public const string ROLE_DEFAULT = 'ROLE_USER';
 
-    public const ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
+    public const string ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
 
     /**
      * Get id.

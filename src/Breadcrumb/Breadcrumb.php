@@ -4,8 +4,8 @@ namespace Hgabka\UtilsBundle\Breadcrumb;
 
 class Breadcrumb
 {
-    public const LABEL_PREFIX = 'breadcrumb.';
-    public const LABEL_SUFFIX = '';
+    public const string LABEL_PREFIX = 'breadcrumb.';
+    public const string LABEL_SUFFIX = '';
 
     protected $route;
 
@@ -43,8 +43,6 @@ class Breadcrumb
     }
 
     /**
-     * @param mixed $routeParams
-     *
      * @return Breadcrumb
      */
     public function setRouteParams($routeParams): static
