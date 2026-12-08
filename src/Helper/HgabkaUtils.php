@@ -655,7 +655,7 @@ class HgabkaUtils
      *
      * @return bool true, if the path is absolute, otherwise false
      */
-    public function isPathAbsolute($path): bool
+    public function isPathAbsolute(string $path): bool
     {
         if ('/' === $path[0] || '\\' === $path[0]
             || (
