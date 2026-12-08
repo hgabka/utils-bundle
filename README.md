@@ -307,3 +307,8 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - Minimum PHP 8.4.
 - Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
 - BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). A `conflict` szakasz a bundle-ök régebbi verzióit kizárja (az öröklött property-k típusa egyeznie kell).
+
+## 8.6.0: natív típusok a visszatérési értékeken, paramétereken, property-ken
+
+- Újabb natív visszatérési típusok (a kódból, PHPStan-nal levezetve), paramétertípusok (a nem felülírt metódusokon) és property-típusok.
+- BC: ha egy osztály felülír egy ilyen metódust vagy property-t, a deklarációnak kompatibilisnek kell lennie (a property-típusok invariánsak). A `conflict` szakasz a bundle-ök régebbi verzióit kizárja (a típusos öröklési lánc miatt).
