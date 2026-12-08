@@ -757,15 +757,9 @@ class HgabkaUtils
     public function mbUcfirst(string $str, string $encoding = 'UTF-8', bool $lower_str_end = false): string
     {
         $first_letter = mb_strtoupper(mb_substr($str, 0, 1, $encoding), $encoding);
-        $str_end = '';
-        if ($lower_str_end) {
-            $str_end = mb_strtolower(mb_substr($str, 1, mb_strlen($str, $encoding), $encoding), $encoding);
-        } else {
-            $str_end = mb_substr($str, 1, mb_strlen($str, $encoding), $encoding);
-        }
-        $str = $first_letter . $str_end;
+        $str_end = mb_substr($str, 1, mb_strlen($str, $encoding), $encoding);
 
-        return $str;
+        return $first_letter . ($lower_str_end ? mb_strtolower($str_end, $encoding) : $str_end);
     }
 
     /**
