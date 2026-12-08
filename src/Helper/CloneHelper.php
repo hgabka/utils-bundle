@@ -8,9 +8,9 @@ use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 use Hgabka\UtilsBundle\Event\Events;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
-class CloneHelper
+readonly class CloneHelper
 {
-    public function __construct(private readonly EntityManager $em, private readonly EventDispatcherInterface $eventDispatcher)
+    public function __construct(private EntityManager $em, private EventDispatcherInterface $eventDispatcher)
     {
     }
 
