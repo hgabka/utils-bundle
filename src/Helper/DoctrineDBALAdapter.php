@@ -13,16 +13,10 @@ use Pagerfanta\Exception\LogicException;
  *
  * @api
  */
-class DoctrineDBALAdapter implements AdapterInterface
+readonly class DoctrineDBALAdapter implements AdapterInterface
 {
-    private ?string $countField = null;
-
-    private ?bool $useDistinct = null;
-
     /**
-     * Constructor.
-     *
-     * @param QueryBuilder $queryBuilder a DBAL query builder
+     * @param QueryBuilder $queryBuilder a DBAL query builder (SELECT)
      * @param string       $countField   Primary key for the table in query. Used in count expression. Must include table alias
      * @param bool         $useDistinct  when set to true it'll count the countfield with a distinct in front of it
      *
@@ -30,26 +24,20 @@ class DoctrineDBALAdapter implements AdapterInterface
      */
     public function __construct(
         private QueryBuilder $queryBuilder,
-        string $countField,
-        bool $useDistinct = true,
+        private string $countField,
+        private bool $useDistinct = true,
     ) {
         if (!str_contains($countField, '.')) {
             throw new LogicException('The $countField must contain a table alias in the string.');
         }
 
-        if (QueryBuilder::SELECT !== $queryBuilder->getType()) {
+        if (!str_starts_with(ltrim($queryBuilder->getSQL()), 'SELECT')) {
             throw new LogicException('Only SELECT queries can be paginated.');
         }
-
-        $this->countField = $countField;
-
-        $this->useDistinct = $useDistinct;
     }
 
     /**
      * Returns the query builder.
-     *
-     * @return QueryBuilder the query builder
      *
      * @api
      */
@@ -63,30 +51,25 @@ class DoctrineDBALAdapter implements AdapterInterface
      */
     public function getNbResults(): int
     {
-        $query = clone $this->queryBuilder;
-        $distinctString = '';
-        if ($this->useDistinct) {
-            $distinctString = 'DISTINCT ';
-        }
-        $statement = $query->select('COUNT(' . $distinctString . $this->countField . ') AS total_results')
+        $distinctString = $this->useDistinct ? 'DISTINCT ' : '';
+
+        return (int) (clone $this->queryBuilder)
+            ->select('COUNT(' . $distinctString . $this->countField . ') AS total_results')
             ->orderBy($this->countField)
             ->setMaxResults(1)
-            ->execute();
-
-        return (int) $statement->fetchColumn(0);
+            ->executeQuery()
+            ->fetchOne();
     }
 
     /**
      * {@inheritdoc}
      */
-    public function getSlice($offset, $length): iterable
+    public function getSlice(int $offset, int $length): iterable
     {
-        $query = clone $this->queryBuilder;
-
-        $result = $query->setMaxResults($length)
+        return (clone $this->queryBuilder)
+            ->setMaxResults($length)
             ->setFirstResult($offset)
-            ->execute();
-
-        return $result->fetchAll();
+            ->executeQuery()
+            ->fetchAllAssociative();
     }
 }

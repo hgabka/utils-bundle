@@ -4,7 +4,6 @@ namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder;
-use Doctrine\DBAL\Statement;
 use Hgabka\UtilsBundle\AdminList\FilterType\DBAL\AbstractDBALFilterType;
 use Hgabka\UtilsBundle\Helper\DoctrineDBALAdapter;
 use Iterator;
@@ -102,10 +101,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      */
     public function getIterator(): Iterator
     {
-        /** @var Statement $statement */
-        $statement = $this->getQueryBuilder()->execute();
-
-        return $statement;
+        yield from $this->getQueryBuilder()->executeQuery()->iterateAssociative();
     }
 
     public function getQueryBuilder(): ?QueryBuilder
