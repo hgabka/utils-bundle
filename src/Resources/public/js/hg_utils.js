@@ -1562,15 +1562,42 @@ hgutils.pagepartEditor = function (window) {
         delete: []
     };
 
-    var init, addPagePart, editPagePart, deletePagePart, movePagePartUp, movePagePartDown, subscribeToEvent, unSubscribeToEvent, executeEvent, reInit, reOrder;
+    var init, addPagePart, editPagePart, deletePagePart, movePagePartUp, movePagePartDown, subscribeToEvent, unSubscribeToEvent, executeEvent, reInit, reOrder,
+        addPagePartExtended, requestNewPagePart, initPagePartSearch, target;
+
+    // The admin may load more than one jQuery/Bootstrap pair (Sonata's global one + the bundled one): the modal
+    // must be driven through the jQuery whose Bootstrap matches the loaded CSS, i.e. the global one
+    var modalJq = function (selector) {
+        // globalThis, not window: webpack's ProvidePlugin rewrites "window.jQuery" to its own bundled jQuery
+        var globalJq = globalThis['jQuery'];
+        var jq = globalJq && globalJq.fn && globalJq.fn.modal ? globalJq : $;
+
+        return jq(selector);
+    };
 
     init = function () {
         var $body = $('body');
 
-        // Add
+        // Add (select)
         $body.on('change', '.js-add-pp-select', function () {
             addPagePart($(this));
         });
+
+        // Add (modal chooser): remember which "add" button opened the modal
+        // The modal is opened explicitly (not with data-toggle): the admin loads more than one Bootstrap,
+        // and every copy would open its own modal + backdrop for a data-api click
+        $body.on('click', '.js-pp-modal-button', function (e) {
+            e.preventDefault();
+            target = $(e.target).closest('.js-pp-modal-button');
+            modalJq(target.data('target')).modal('show');
+        });
+
+        $body.on('click', '.js-add-pp-button', function (e) {
+            e.preventDefault();
+            addPagePartExtended($(this));
+        });
+
+        initPagePartSearch($body);
 
         // Edit
         $body.on('click', '.js-edit-pp-btn', function () {
@@ -1610,14 +1637,66 @@ hgutils.pagepartEditor = function (window) {
             return false;
         }
 
-        var $targetContainer = $select.closest('.js-pp-container'),
-            requestUrl = $select.data('url');
+        requestNewPagePart($select, $select.data('url'), $select.val());
+
+        // Reset select
+        $select.val('');
+    };
+
+    // Add, chosen from the modal
+    addPagePartExtended = function ($card) {
+        if (!target || !target.length) {
+            return false;
+        }
+
+        modalJq('#' + $card.data('pagepartmodalname')).modal('hide');
+
+        requestNewPagePart(target, target.data('url'), $card.data('pagepartclass'));
+    };
+
+    // Search field of the modal chooser (case and accent insensitive substring match)
+    initPagePartSearch = function ($body) {
+        var normalize = function (text) {
+            return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        };
+        var filter = function ($chooser, query) {
+            var q = normalize(query);
+            $chooser.find('.js-pp-search-item').each(function () {
+                var $item = $(this);
+                var haystack = normalize($item.data('pp-name') + ' ' + $item.find('.js-add-pp-button').data('pagepartclass'));
+                $item.toggleClass('pp-search-item--hidden', q.length > 0 && haystack.indexOf(q) === -1);
+            });
+        };
+
+        $body.on('input keyup', '.js-pp-search', function () {
+            filter($(this).closest('.js-pp-chooser'), $(this).val());
+        });
+
+        $body.on('click', '.js-pp-search__reset', function () {
+            var $chooser = $(this).closest('.js-pp-chooser');
+            $chooser.find('.js-pp-search').val('').trigger('focus');
+            filter($chooser, '');
+        });
+
+        // Bootstrap's events are triggered on the jQuery that owns the modal plugin
+        modalJq(document).on('shown.bs.modal', '.js-pp-chooser', function () {
+            $(this).find('.js-pp-search').trigger('focus');
+        });
+
+        modalJq(document).on('hidden.bs.modal', '.js-pp-chooser', function () {
+            $(this).find('.js-pp-search').val('');
+            filter($(this), '');
+        });
+    };
+
+    // Request a new pagepart and insert it after $anchor (or at the top of the container for the "first" anchor)
+    requestNewPagePart = function ($select, requestUrl, ppType) {
+        var $targetContainer = $select.closest('.js-pp-container');
 
         // Get necessary data
         var pageClassName = $targetContainer.data('pageclassname'),
             pageId = $targetContainer.data('pageid'),
-            context = $targetContainer.data('context'),
-            ppType = $select.val();
+            context = $targetContainer.data('context');
 
         // Set Loading
         hgutils.appLoading.addLoading();
@@ -1664,9 +1743,6 @@ hgutils.pagepartEditor = function (window) {
                        executeEvent('add')
                    }
                });
-
-        // Reset select
-        $select.val('');
     };
 
 
@@ -2583,12 +2659,13 @@ hgutils.nestedForm = (function(window, undefined) {
         // Init Ajax Modals
         hgutils.ajaxModal.resetAjaxModals();
         if (typeof Admin !== 'undefined') {
-            Admin.setup_select2($newItem);
-            Admin.setup_icheck($newItem);
-            Admin.setup_checkbox_range_selection($newItem);
-            Admin.setup_form_tabs_for_errors($newItem);
-            Admin.setup_inline_form_errors($newItem);
-            Admin.setup_collection_counter($newItem);
+            // Only the services that exist in the installed Sonata version (shared_setup would also need x-editable)
+            ['setup_select2', 'setup_icheck', 'setup_checkbox_range_selection', 'setup_form_tabs_for_errors',
+                'setup_inline_form_errors', 'setup_collection_counter'].forEach(function (fn) {
+                if (typeof Admin[fn] === 'function') {
+                    Admin[fn]($newItem);
+                }
+            });
         }
         // Update sortkeys
         if(sortable) {

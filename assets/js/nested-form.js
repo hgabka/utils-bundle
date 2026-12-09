@@ -175,12 +175,13 @@ nestedform.nestedForm = (function(window, undefined) {
         tooltip.tooltip.init();
         
         if (typeof Admin !== 'undefined') {
-            Admin.setup_select2($newItem);
-            Admin.setup_icheck($newItem);
-            Admin.setup_checkbox_range_selection($newItem);
-            Admin.setup_form_tabs_for_errors($newItem);
-            Admin.setup_inline_form_errors($newItem);
-            Admin.setup_collection_counter($newItem);
+            // Only the services that exist in the installed Sonata version (shared_setup would also need x-editable)
+            ['setup_select2', 'setup_icheck', 'setup_checkbox_range_selection', 'setup_form_tabs_for_errors',
+                'setup_inline_form_errors', 'setup_collection_counter'].forEach(function (fn) {
+                if (typeof Admin[fn] === 'function') {
+                    Admin[fn]($newItem);
+                }
+            });
         }
 
         // Update sortkeys
