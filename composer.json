@@ -88,13 +88,13 @@
         "symfony/yaml": "^7.0|^8.0"
     },
     "conflict": {
-        "hgabka/email-bundle": "<8.8.0",
-        "hgabka/media-bundle": "<8.9.0",
-        "hgabka/node-bundle": "<8.8.0",
-        "hgabka/pagepart-bundle": "<8.8.0",
-        "hgabka/seo-bundle": "<8.4.0",
-        "hgabka/settings-bundle": "<8.5.0",
-        "hgabka/simple-content-bundle": "<8.2.0"
+        "hgabka/email-bundle": "<8.9.4",
+        "hgabka/media-bundle": "<8.9.4",
+        "hgabka/node-bundle": "<8.9.4",
+        "hgabka/pagepart-bundle": "<8.9.4",
+        "hgabka/seo-bundle": "<8.9.4",
+        "hgabka/settings-bundle": "<8.9.4",
+        "hgabka/simple-content-bundle": "<8.9.4"
     },
     "suggest": {
         "phpoffice/phpspreadsheet": "Required for the XLSX export (XlsxWriter, ExcelTrait): ^2.4 or ^5.0"

@@ -208,7 +208,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         ];
     }
 
-    public function getViewUrlFor(array $item): array
+    public function getViewUrlFor(array|object $item): array
     {
         if (is_object($item)) {
             $id = $item->getid();
@@ -327,9 +327,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @param string $name   The field name
      * @param string $header The header title
-     * @param string $sort   Sortable column or not
+     * @param bool   $sort   Sortable column or not
      */
-    public function addField(string $name, string $header, string $sort, ?string $template = null, ?FieldAlias $alias = null): self
+    public function addField(string $name, string $header, bool $sort, ?string $template = null, ?FieldAlias $alias = null): self
     {
         $this->fields[] = new Field($name, $header, $sort, $template, $alias);
 
@@ -682,7 +682,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      */
     public function getPage(): int
     {
-        return $this->page;
+        return (int) $this->page;
     }
 
     /**
@@ -690,7 +690,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      */
     public function getOrderBy(): string
     {
-        return $this->orderBy;
+        return (string) $this->orderBy;
     }
 
     /**
@@ -698,7 +698,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      */
     public function getOrderDirection(): string
     {
-        return $this->orderDirection;
+        return (string) $this->orderDirection;
     }
 
     public function getPathByConvention(?string $suffix = null): string

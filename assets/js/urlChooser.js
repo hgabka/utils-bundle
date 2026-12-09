@@ -2,7 +2,7 @@ var urlChooser = {};
 
 urlChooser.urlChooser = (function (window, undefined) {
 
-    var init, urlChooser, saveUrlChooserModal, saveMediaChooserModal, getUrlParam, adaptUrlChooser;
+    var init, urlChooser, saveUrlChooserModal, saveMediaChooserModal, getUrlParam, adaptUrlChooser, adaptUrl;
 
     var itemUrl, itemId, itemTitle, itemThumbPath, itemSvg, replacedUrl, $body = $('body');
 
@@ -235,6 +235,14 @@ urlChooser.urlChooser = (function (window, undefined) {
     adaptUrlChooser = function () {
         $body.on('click', '.js-change-link-type', function (e) {
                      e.preventDefault();
+
+                     // improved url chooser: the inputs of all the link types are in the page, only the visible one changes
+                     if ($(this).parents('.urlchooser-wrapper').data('link-type-id')) {
+                         adaptUrl(this);
+
+                         return;
+                     }
+
                      var $form = $(this).closest('form'),
                          $urlChooser = $(this).parents('.urlchooser-wrapper'),
                          $urlChooserName = $urlChooser.data('chooser-name');
@@ -272,6 +280,23 @@ urlChooser.urlChooser = (function (window, undefined) {
                             });
                  }
         );
+    };
+
+    // Improved url chooser: show the input of the chosen link type and remember the type in the hidden field.
+    adaptUrl = function (element) {
+        var urlChooser = element.closest('.urlchooser-wrapper'),
+            urlChooserText = urlChooser.querySelector('.urlchooser__link-type .text'),
+            newValue = element.closest('[data-value]').dataset.value,
+            oldActive = urlChooser.querySelector('[data-toggle-on]:not(.hidden)'),
+            newActive = urlChooser.querySelector('[data-toggle-on="' + newValue + '"]'),
+            typeInput = urlChooser.querySelector('input[type="hidden"][data-button-id="' + urlChooser.getAttribute('data-link-type-id') + '"]');
+
+        typeInput.value = newValue;
+        urlChooserText.innerHTML = element.closest('[data-value]').querySelector('a').innerHTML;
+        if (oldActive) {
+            oldActive.classList.add('hidden');
+        }
+        newActive.classList.remove('hidden');
     };
 
     return {

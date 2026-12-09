@@ -2064,3 +2064,138 @@ html {
         }
     }
 }
+
+/* ==========================================================================
+   Pagepart chooser modal (ported from KunstmaanBundlesCMS 7)
+   ========================================================================== */
+.pp-search-item--hidden {
+    display: none;
+}
+
+.pp-chooser__header__content .modal-title {
+    margin-bottom: 0;
+}
+
+.pp-search__field-wrapper {
+    position: relative;
+}
+
+.pp-search__field-wrapper .pp-search__field {
+    width: 100%;
+    max-width: none;
+    height: 34px;
+    margin-top: 10px;
+    padding-right: 34px !important;
+    padding-left: 34px !important;
+}
+
+.pp-search__field-wrapper .pp-search__field-icon,
+.pp-search__field-wrapper .pp-search__reset {
+    position: absolute;
+    bottom: 0;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    color: #aab0ba;
+    font-size: 15px;
+    line-height: 34px;
+    text-align: center;
+}
+
+.pp-search__field-wrapper .pp-search__field-icon {
+    left: 0;
+    pointer-events: none;
+}
+
+.pp-search__field-wrapper .pp-search__reset {
+    right: 0;
+    cursor: pointer;
+    transition: color 300ms ease-in-out;
+}
+
+.pp-search__field-wrapper .pp-search__reset:hover {
+    color: #666;
+}
+
+.pp_modal__preview {
+    display: block;
+    margin: 1rem 0;
+    min-width: 100%;
+    cursor: pointer;
+}
+
+.pp_modal__preview:hover,
+.pp_modal__preview:focus {
+    text-decoration: none;
+}
+
+.pp_modal__preview__card {
+    position: relative;
+    margin: 0;
+    background: #f8f8f8;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px 0 rgba(0, 0, 0, .3);
+    transition: transform 300ms ease-in-out, box-shadow 300ms ease-in-out;
+}
+
+.pp_modal__preview__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 25px 0 rgba(0, 0, 0, .3);
+}
+
+.pp_modal__preview__card__image {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+}
+
+.pp_modal__preview__card__name {
+    padding: 10px 15px;
+    color: #2b303b;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border-top: 1px solid #e6e9ee;
+}
+
+@media (min-width: 768px) {
+    .pp-chooser__header__content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .pp-chooser__header__content .modal-title {
+        flex: 0 0 auto;
+    }
+
+    .pp-chooser__header__content .pp-search__field-wrapper {
+        margin-right: 20px;
+    }
+
+    .pp-search__field-wrapper .pp-search__field {
+        width: 220px;
+        margin-top: 0;
+    }
+
+    .pp-search__field-wrapper .pp-search__field-icon,
+    .pp-search__field-wrapper .pp-search__reset {
+        top: 0;
+        bottom: auto;
+    }
+}
+
+@media (min-width: 992px) {
+    .pp-search__field-wrapper .pp-search__field {
+        transition: width 300ms ease-in-out;
+    }
+
+    .pp-search__field-wrapper .pp-search__field:focus {
+        width: 350px;
+    }
+}

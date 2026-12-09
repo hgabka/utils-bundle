@@ -141,7 +141,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      */
     public function getCountField(): string
     {
-        return $this->countField;
+        return $this->countField ?? 'b.id';
     }
 
     /**
@@ -159,6 +159,6 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      */
     public function getUseDistinctCount(): bool
     {
-        return $this->useDistinctCount;
+        return $this->useDistinctCount ?? true;
     }
 }

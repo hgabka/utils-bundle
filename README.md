@@ -343,3 +343,8 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - BC: a `Helper\Math\BigInteger` törölve (PHP 8-on használhatatlan volt, egyetlen használója a `Words::toCurrency()` elérhetetlen ága volt).
 - BC: `readonly class` lett több szolgáltatásosztály (pl. `CloneHelper`, `AclHelper`, `AclNativeHelper`, `DoctrineDBALAdapter`, `HgabkaUtils`, `Formatter` ...): nem származtathatók le nem readonly osztállyal.
 - Javítások: `Words_*::toCurrencyWords(string $int_curr)`, PHP 8 hibák a nyelvi osztályokban, `AclNativeHelper` (`getUserIdentifier`), `AclHelper::applyToProxyQuery`, DBAL 4 kompatibilis `DoctrineDBALAdapter` és DBAL admin lista konfigurátor, `CloneHelper`, `MenuBuilder`, `Slugifier`.
+
+## 8.9.4
+
+- Admin assetek: a pagepart-választó modál (kereső, kártyák), a javított URL választó (típusváltás kérés nélkül) és az ikonválasztó működik a Sonata adminnal: a modált a Sonata (Bootstrap 3) jQuery-jén keresztül nyitja és zárja (az admin a saját, Bootstrap 4-es jQuery-jét is tartalmazza), a Sonata `Admin.setup_*` hívásai csak a telepített Sonatában létező függvényekre futnak.
+- A kiadásban egységes a verzió: a `conflict` blokk szerint az `email`, `media`, `node`, `pagepart`, `seo`, `settings` és `simple-content` bundle-ök legalább 8.9.4-esek lehetnek.

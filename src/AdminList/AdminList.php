@@ -141,7 +141,7 @@ class AdminList
         return $this->configurator->canExport();
     }
 
-    public function getExportUrl(): string
+    public function getExportUrl(): array
     {
         return $this->configurator->getExportUrl();
     }
