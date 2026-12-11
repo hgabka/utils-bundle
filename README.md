@@ -348,3 +348,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 
 - Admin assetek: a pagepart-választó modál (kereső, kártyák), a javított URL választó (típusváltás kérés nélkül) és az ikonválasztó működik a Sonata adminnal: a modált a Sonata (Bootstrap 3) jQuery-jén keresztül nyitja és zárja (az admin a saját, Bootstrap 4-es jQuery-jét is tartalmazza), a Sonata `Admin.setup_*` hívásai csak a telepített Sonatában létező függvényekre futnak.
 - A kiadásban egységes a verzió: a `conflict` blokk szerint az `email`, `media`, `node`, `pagepart`, `seo`, `settings` és `simple-content` bundle-ök legalább 8.9.4-esek lehetnek.
+
+## 8.10.0
+
+- Kódkarbantartás: PHPStan 5-7. szint hibamentes. Javítások: `AdminListFactory` import, hiányzó `CsvWriterTerminate`, ORM hydratorok, `ApplyAclCommand` (futó changeset), vonalkód-típusok, `Words_*` (1000-es számok es/it/tr/pt_BR..., 100 és 0 pt_BR-ben, milliós egyes szám cs/et, duplikált pénznemkulcsok ru/tr). BC: `UserInterface`/`UserManagerInterface` bővült, `Configuration` alap `backend_user_class` az `AbstractUser`.
