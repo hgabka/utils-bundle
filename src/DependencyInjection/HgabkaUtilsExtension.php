@@ -6,6 +6,7 @@ use Hgabka\UtilsBundle\Doctrine\Hydrator\ColumnHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\CountHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\IndexedHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\KeyValueHydrator;
+use Hgabka\UtilsBundle\Doctrine\Type\AbstractEnumType;
 use Hgabka\UtilsBundle\Doctrine\Type\EnumTypeInterface;
 use Hgabka\UtilsBundle\Doctrine\Type\LongblobType;
 use Hgabka\UtilsBundle\DQL\Cast;
@@ -51,7 +52,9 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
 
-        $requiredLocales = explode('|', $container->getParameter('requiredlocales'));
+        /** @var string $requiredLocalesParameter */
+        $requiredLocalesParameter = $container->getParameter('requiredlocales');
+        $requiredLocales = explode('|', $requiredLocalesParameter);
         $container->setParameter('hgabka_utils.available_locales', $requiredLocales);
         $container->setParameter('hgabka_utils.admin_locales', $requiredLocales);
         $container->setParameter('hgabka_utils.default_admin_locale', $container->getParameter('defaultlocale'));
@@ -113,7 +116,7 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $countHydrator = [CountHydrator::HYDRATOR_NAME, CountHydrator::class];
         $indexedHydrator = [IndexedHydrator::HYDRATOR_NAME, IndexedHydrator::class];
 
-        foreach ($container->getParameter('doctrine.entity_managers') as $name => $serviceName) {
+        foreach ((array) $container->getParameter('doctrine.entity_managers') as $name => $serviceName) {
             $definition = $container->getDefinition('doctrine.orm.' . $name . '_configuration');
             $definition->addMethodCall('addCustomHydrationMode', $keyValueHydrator);
             $definition->addMethodCall('addCustomHydrationMode', $columnHydrator);
@@ -138,7 +141,7 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
             $definition->addMethodCall('addCustomStringFunction', [Day::FUNCTION_NAME, Day::class]);
         }
 
-        $filterSets = $container->getParameter('liip_imagine.filter_sets');
+        $filterSets = (array) $container->getParameter('liip_imagine.filter_sets');
         $filterSets['hgabka_utils_slider_fill'] = [
             'quality' => 95,
             'format' => 'jpg',
@@ -151,9 +154,8 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
 
         $container->setParameter('liip_imagine.filter_sets', $filterSets);
 
-        $definition = $container->getDefinition(MenuBuilder::class);
-
-        if ($definition) {
+        if ($container->hasDefinition(MenuBuilder::class)) {
+            $definition = $container->getDefinition(MenuBuilder::class);
             foreach ($container->findTaggedServiceIds('hgabka_utils.menu.adaptor') as $id => $attributes) {
                 $priority = $attributes[0]['priority'] ?? 0;
 
@@ -163,13 +165,14 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
 
         $typesDefinition = [];
         if ($container->hasParameter('doctrine.dbal.connection_factory.types')) {
-            $typesDefinition = $container->getParameter('doctrine.dbal.connection_factory.types');
+            $typesDefinition = (array) $container->getParameter('doctrine.dbal.connection_factory.types');
         }
         $taggedEnums = $container->findTaggedServiceIds('hg_utils.doctrine_enum_type');
 
-        foreach ($taggedEnums as $enumType => $definition) {
-            /** @var AbstractEnumType $enumType */
-            $typesDefinition[$enumType::NAME] = ['class' => $enumType];
+        foreach (array_keys($taggedEnums) as $enumType) {
+            if (is_a($enumType, AbstractEnumType::class, true)) {
+                $typesDefinition[constant($enumType . '::NAME')] = ['class' => $enumType];
+            }
         }
         $container->setParameter('doctrine.dbal.connection_factory.types', $typesDefinition);
     }
@@ -201,6 +204,9 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $container->prependExtensionConfig('doctrine', ['dbal' => $dbal]);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     protected function configureTwigBundle(ContainerBuilder $container, array $config): void
     {
         if ($container->hasExtension('twig')) {

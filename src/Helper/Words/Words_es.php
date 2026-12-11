@@ -45,6 +45,8 @@ class Words_es extends Words
 
     /**
      * The sufixes for exponents (singular and plural).
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => ['', ''],
@@ -63,6 +65,8 @@ class Words_es extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         0 => 'cero', 'uno', 'dos', 'tres', 'cuatro',
@@ -78,11 +82,11 @@ class Words_es extends Words
      * Converts a number to its word representation
      * in Spanish (Castellano).
      *
-     * @param int $num   An integer between -infinity and infinity inclusive :)
-     *                   that should be converted to a words representation
-     * @param int $power the power of ten for the rest of the number to the right.
-     *                   For example toWords(12,3) should give "doce mil".
-     *                   Optional, defaults to 0
+     * @param float|int|string $num   An integer between -infinity and infinity inclusive :)
+     *                                that should be converted to a words representation
+     * @param int              $power the power of ten for the rest of the number to the right.
+     *                                For example toWords(12,3) should give "doce mil".
+     *                                Optional, defaults to 0
      *
      * @return string The corresponding word representation
      *
@@ -90,8 +94,10 @@ class Words_es extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num, int $power = 0): ?string
+    public function _toWords(float|int|string $num, int $power = 0): ?string
     {
+        $num = (string) $num;
+
         // The return string;
         $ret = '';
 
@@ -102,7 +108,7 @@ class Words_es extends Words
         }
 
         // strip excessive zero signs
-        $num = preg_replace('/^0+/', '', $num);
+        $num = (string) preg_replace('/^0+/', '', $num);
 
         if (strlen($num) > 6) {
             $current_power = 6;
@@ -111,28 +117,24 @@ class Words_es extends Words
                 // convert the number above the first 6 digits
                 // with it's corresponding $power.
                 $snum = substr($num, 0, -6);
-                $snum = preg_replace('/^0+/', '', $snum);
+                $snum = (string) preg_replace('/^0+/', '', $snum);
                 if ('' !== $snum) {
                     $ret .= $this->_toWords($snum, $power + 6);
                 }
             }
             $num = substr($num, -6);
-            if (0 === $num) {
-                return $ret;
-            }
-        } elseif (0 === $num || '' === $num) {
+        } elseif ('' === $num) {
             return ' ' . $this->_digits[0];
-            $current_power = strlen($num);
         } else {
             $current_power = strlen($num);
         }
 
         // See if we need "thousands"
-        $thousands = floor($num / 1000);
-        if (1 === $thousands) {
+        $thousands = floor((float) $num / 1000);
+        if (1.0 === $thousands) {
             $ret .= $this->_sep . 'mil';
         } elseif ($thousands > 1) {
-            $ret .= $this->_toWords($thousands, 3);
+            $ret .= $this->_toWords((int) $thousands, 3);
         }
 
         // values for digits, tens and hundreds
@@ -286,9 +288,7 @@ class Words_es extends Words
             } else {
                 $suffix = $lev[1];
             }
-            if (0 !== $num) {
-                $ret .= $this->_sep . $suffix;
-            }
+            $ret .= $this->_sep . $suffix;
         }
 
         return $ret;

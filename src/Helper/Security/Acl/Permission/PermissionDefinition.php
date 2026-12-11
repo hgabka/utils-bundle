@@ -4,25 +4,25 @@ namespace Hgabka\UtilsBundle\Helper\Security\Acl\Permission;
 
 use InvalidArgumentException;
 
-use function is_array;
-
 /**
  * The PermissionDefinition object allows you to define the settings to be used by the ACL helper.
  */
 class PermissionDefinition
 {
+    /** @var null|class-string */
     private ?string $entity = null;
 
     private ?string $alias = null;
 
+    /** @var array<mixed> */
     private array $permissions = [];
 
     /**
      * Construct the PermissionDefinition.
      *
-     * @param array       $permissions Set of permissions (strings)
-     * @param null|string $entity      Class name of entity for which to check permissions
-     * @param null|string $alias       DQL alias of entity table
+     * @param array<mixed>      $permissions Set of permissions (strings)
+     * @param null|class-string $entity      Class name of entity for which to check permissions
+     * @param null|string       $alias       DQL alias of entity table
      *
      * @throws InvalidArgumentException
      */
@@ -51,6 +51,8 @@ class PermissionDefinition
 
     /**
      * Set entity.
+     *
+     * @param null|class-string $entity
      */
     public function setEntity(?string $entity): void
     {
@@ -59,6 +61,8 @@ class PermissionDefinition
 
     /**
      * Get entity.
+     *
+     * @return null|class-string
      */
     public function getEntity(): ?string
     {
@@ -68,11 +72,13 @@ class PermissionDefinition
     /**
      * Set permissions.
      *
+     * @param array<mixed> $permissions
+     *
      * @throws InvalidArgumentException
      */
     public function setPermissions(array $permissions): void
     {
-        if (!is_array($permissions) || empty($permissions)) {
+        if (empty($permissions)) {
             throw new InvalidArgumentException('You have to provide at least one permission!');
         }
         $this->permissions = $permissions;
@@ -80,6 +86,8 @@ class PermissionDefinition
 
     /**
      * Get permissions.
+     *
+     * @return array<mixed>
      */
     public function getPermissions(): array
     {

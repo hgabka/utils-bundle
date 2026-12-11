@@ -13,6 +13,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class DatepickerType extends AbstractType
 {
+    /** @var mixed */
     protected $jsOpts = [
         'format' => 'YYYY-MM-DD',
         'locale' => 'hu',
@@ -46,7 +47,7 @@ class DatepickerType extends AbstractType
     public function finishView(FormView $view, FormInterface $form, array $options): void
     {
         foreach (array_keys($this->jsOpts) as $optName) {
-            $view->vars[$optName] = $options[$optName];
+            $view->vars[$optName] = $options[(string) $optName];
         }
 
         if (!isset($view->vars['attr']['data-options'])) {

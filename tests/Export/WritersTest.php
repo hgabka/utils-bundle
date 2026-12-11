@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Tests\Export;
 
+use RuntimeException;
 use Hgabka\UtilsBundle\Export\Writer\CsvWriter;
 use Hgabka\UtilsBundle\Export\Writer\XlsxWriter;
 use Hgabka\UtilsBundle\Export\Writer\XmlWriter;
@@ -35,6 +36,18 @@ class WritersTest extends TestCase
         $this->assertSame("name,note\nAnn,\"says \"\"hi\"\"\"\nBéla,\"a,b\"\n", file_get_contents($this->file));
     }
 
+    public function testCsvWriterCanTerminateTheLinesDifferently(): void
+    {
+        $writer = new CsvWriter($this->file, ',', '"', '\\', true, false, "\r\n");
+
+        $writer->open();
+        $writer->write(['name' => 'Ann', 'note' => 'x']);
+        $writer->write(['name' => 'Béla', 'note' => 'y']);
+        $writer->close();
+
+        $this->assertSame("name,note\r\nAnn,x\r\nBéla,y\r\n", file_get_contents($this->file));
+    }
+
     public function testCsvWriterOptions(): void
     {
         $writer = new CsvWriter($this->file, ';', "'", '\\', false, true);
@@ -50,7 +63,7 @@ class WritersTest extends TestCase
     {
         file_put_contents($this->file, 'existing');
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         new CsvWriter($this->file);
     }
 

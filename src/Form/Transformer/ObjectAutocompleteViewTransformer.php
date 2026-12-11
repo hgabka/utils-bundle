@@ -8,8 +8,14 @@ use Doctrine\ORM\EntityRepository;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
+/**
+ * @implements DataTransformerInterface<mixed, mixed>
+ */
 readonly class ObjectAutocompleteViewTransformer implements DataTransformerInterface
 {
+    /**
+     * @param EntityRepository<object> $repository
+     */
     public function __construct(protected EntityRepository $repository, protected ?string $callback)
     {
     }
@@ -17,11 +23,11 @@ readonly class ObjectAutocompleteViewTransformer implements DataTransformerInter
     /**
      * Transforms a collection into an array.
      *
-     * @param Collection $collection A collection of entities
+     * @param null|Collection<int, object> $collection A collection of entities
      *
      * @throws TransformationFailedException
      *
-     * @return array{items: array, labels: array} the ids and the labels of the entities
+     * @return array{items: list<array<string, mixed>>, labels: array<mixed>} the ids and the labels of the entities
      */
     public function transform($collection): array
     {
@@ -30,15 +36,11 @@ readonly class ObjectAutocompleteViewTransformer implements DataTransformerInter
             'labels' => [],
         ];
 
-        if (null === $collection) {
-            return $result;
-        }
-
-        foreach ($collection as $entity) {
+        foreach ($collection ?? [] as $entity) {
             $result['items'][] = [
                 'label' => null === $this->callback
-                    ? (string) $entity : $entity->{$this->callback}(),
-                'id' => $entity->getId(),
+                    ? (method_exists($entity, '__toString') ? (string) $entity : '') : $entity->{$this->callback}(),
+                'id' => method_exists($entity, 'getId') ? $entity->getId() : null,
             ];
         }
 
@@ -50,7 +52,7 @@ readonly class ObjectAutocompleteViewTransformer implements DataTransformerInter
      *
      * @param mixed $value
      *
-     * @return ArrayCollection a collection of entities
+     * @return ArrayCollection<int, mixed> a collection of entities
      */
     public function reverseTransform($value): ArrayCollection
     {

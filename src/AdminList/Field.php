@@ -68,6 +68,11 @@ class Field
         return true;
     }
 
+    /**
+     * @param mixed $item
+     *
+     * @return mixed
+     */
     public function getAliasObj($item)
     {
         $relation = $this->alias->getRelation();
@@ -80,6 +85,11 @@ class Field
         return $item;
     }
 
+    /**
+     * @param mixed $column
+     *
+     * @return array<mixed>
+     */
     public function getColumnName($column): array|string
     {
         $abbr = $this->alias->getAbbr() . '.';

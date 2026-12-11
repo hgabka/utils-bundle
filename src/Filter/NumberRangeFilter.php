@@ -43,13 +43,13 @@ class NumberRangeFilter extends Filter
             if ($hasStart) {
                 $startQuantity = $this->getNewParameterName($query);
                 $this->applyWhere($query, sprintf('%s.%s %s :%s', $alias, $field, '>=', $startQuantity));
-                $query->setParameter($startQuantity, $value['start']);
+                $query->getQueryBuilder()->setParameter($startQuantity, $value['start']);
             }
 
             if ($hasEnd) {
                 $endQuantity = $this->getNewParameterName($query);
                 $this->applyWhere($query, sprintf('%s.%s %s :%s', $alias, $field, '<=', $endQuantity));
-                $query->setParameter($endQuantity, $value['end']);
+                $query->getQueryBuilder()->setParameter($endQuantity, $value['end']);
             }
         }
     }
@@ -67,6 +67,8 @@ class NumberRangeFilter extends Filter
 
     /**
      * {@inheritdoc}
+     *
+     * @return array<mixed>
      */
     public function getFormOptions(): array
     {

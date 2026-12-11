@@ -8,27 +8,30 @@ use DateTime;
 use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\ORM\EntityManager;
+use Doctrine\Persistence\ManagerRegistry;
 use Exception;
 use Hgabka\UtilsBundle\Helper\Number\RomanHelper;
 use Hgabka\UtilsBundle\Util\HtmlToText;
 use InvalidArgumentException;
 use Locale;
-use Psr\Container\ContainerInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
+use Symfony\Component\Routing\RouterInterface;
 use Traversable;
 
 use function array_key_exists;
-use function call_user_func;
+use function assert;
 use function chr;
 use function count;
 use function function_exists;
 use function in_array;
 use function is_array;
+use function is_callable;
 use function is_object;
 use function is_string;
 use function ord;
@@ -40,6 +43,7 @@ use const CURLOPT_RETURNTRANSFER;
 use const CURLOPT_URL;
 use const DIRECTORY_SEPARATOR;
 use const ENT_COMPAT;
+use const ENT_NOQUOTES;
 use const ENT_XML1;
 use const PATH_SEPARATOR;
 use const T_COMMENT;
@@ -62,9 +66,7 @@ readonly class HgabkaUtils
             return $baseLocale;
         }
 
-        $requestStack = $this->container->get('request_stack');
-
-        $request = $requestStack->getCurrentRequest();
+        $request = $this->getRequestStack()->getCurrentRequest();
 
         $locale = $request ? $request->getLocale() : null;
 
@@ -72,34 +74,32 @@ readonly class HgabkaUtils
             return $locale;
         }
 
-        return $baseLocale ?? $this->container->getParameter('defaultlocale');
+        return $baseLocale ?? $this->stringParameter('defaultlocale');
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getAvailableLocales(): array
     {
-        return explode('|', $this->container->getParameter('requiredlocales'));
+        return explode('|', $this->stringParameter('requiredlocales'));
     }
 
     public function getAdminLocale(): string
     {
-        return $this->getSession()->get('hgabka_utils.admin_locale', $this->container->getParameter('hgabka_utils.default_admin_locale'));
+        return $this->getSession()->get('hgabka_utils.admin_locale', $this->stringParameter('hgabka_utils.default_admin_locale'));
     }
 
     public function setAdminLocale(?string $adminLocale): void
     {
-        if (in_array($adminLocale, $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
+        if (in_array($adminLocale, (array) $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
             $this->getSession()->set('hgabka_utils.admin_locale', $adminLocale);
         }
     }
 
     /**
-     * There is no "session" service any more (Symfony 6+): the session belongs to the request.
+     * @return array<mixed>
      */
-    private function getSession(): SessionInterface
-    {
-        return $this->container->get('request_stack')->getSession();
-    }
-
     public function getLocaleChoices(): array
     {
         $locales = $this->getAvailableLocales();
@@ -114,31 +114,35 @@ readonly class HgabkaUtils
 
     public function getDefaultLocale(): string
     {
-        return $this->container->getParameter('defaultlocale');
+        return $this->stringParameter('defaultlocale');
     }
 
     public function getMasterRequest(): ?Request
     {
-        $requestStack = $this->container->get('request_stack');
-
-        return $requestStack->getMainRequest();
+        return $this->getRequestStack()->getMainRequest();
     }
 
     public function getRequestStack(): RequestStack
     {
-        return $this->container->get('request_stack');
+        $requestStack = $this->container->get('request_stack');
+        assert($requestStack instanceof RequestStack);
+
+        return $requestStack;
     }
 
     public function getProjectDir(): string
     {
-        return $this->container->getParameter('kernel.project_dir');
+        return $this->stringParameter('kernel.project_dir');
     }
 
     public function getWebDir(): string
     {
-        return $this->container->getParameter('kernel.project_dir') . '/web';
+        return $this->stringParameter('kernel.project_dir') . '/web';
     }
 
+    /**
+     * @param array<mixed> $replace
+     */
     public function slugify(?string $text, string $default = '', array $replace = ["'"], string $delimiter = '-'): string
     {
         $slugifier = new Slugifier();
@@ -154,6 +158,7 @@ readonly class HgabkaUtils
         if ($currentLevel > $maxLevel || empty($entity)) {
             return [];
         }
+        /** @var ManagerRegistry $doctrine */
         $doctrine = $this->container->get('doctrine');
 
         /** @var EntityManager $em */
@@ -215,8 +220,12 @@ readonly class HgabkaUtils
                 $pattern = $matches[1];
                 $search = preg_replace_callback($pattern, static function (array $matches) use ($replacement) {
                     preg_match("/('::'\.)?([a-z]*)\('\\\\([0-9]{1})'\)/", $replacement, $match);
+                    $function = $match[2] ?? '';
+                    if (!is_callable($function)) {
+                        throw new InvalidArgumentException(sprintf('The replacement function "%s" does not exist', $function));
+                    }
 
-                    return ('' === $match[1] ? '' : '::') . call_user_func($match[2], $matches[$match[3]]);
+                    return ('' === ($match[1] ?? '') ? '' : '::') . $function($matches[(int) ($match[3] ?? 0)]);
                 }, $search);
             } else {
                 $search = preg_replace($pattern, $replacement, $search);
@@ -397,8 +406,8 @@ readonly class HgabkaUtils
      */
     public function getPhpCli(): string
     {
-        $path = getenv('PATH') ?: getenv('Path');
-        $suffixes = DIRECTORY_SEPARATOR === '\\' ? (getenv('PATHEXT') ? explode(PATH_SEPARATOR, getenv('PATHEXT')) : ['.exe', '.bat', '.cmd', '.com']) : [''];
+        $path = getenv('PATH') ?: getenv('Path') ?: '';
+        $suffixes = DIRECTORY_SEPARATOR === '\\' ? (getenv('PATHEXT') ? explode(PATH_SEPARATOR, (string) getenv('PATHEXT')) : ['.exe', '.bat', '.cmd', '.com']) : [''];
 
         $candidates = [];
         foreach (['php5', 'php'] as $phpCli) {
@@ -431,7 +440,7 @@ readonly class HgabkaUtils
 
         $array = $values[substr($name, 0, $offset)];
 
-        while (false !== $pos = strpos($name, '[', $offset)) {
+        while (false !== $pos = strpos($name, '[', (int) $offset)) {
             $end = strpos($name, ']', $pos);
             if ($end === $pos + 1) {
                 // reached a []
@@ -499,7 +508,7 @@ readonly class HgabkaUtils
     /**
      * Checks if array values are empty.
      *
-     * @param array $array the array to check
+     * @param array<mixed> $array the array to check
      *
      * @return bool true if empty, otherwise false
      */
@@ -548,9 +557,9 @@ readonly class HgabkaUtils
     /**
      * Strip slashes recursively from array.
      *
-     * @param array $value the value to strip
+     * @param array<mixed> $value the value to strip
      *
-     * @return array|string clean value with slashes stripped
+     * @return array<mixed>|string clean value with slashes stripped
      */
     public function stripslashesDeep(array|string $value): array|string
     {
@@ -646,6 +655,9 @@ readonly class HgabkaUtils
 
         // open a file point to the cache dir
         $fp = opendir($directory);
+        if (false === $fp) {
+            return;
+        }
 
         // ignore names
         $ignore = ['.', '..', 'CVS', '.svn'];
@@ -769,7 +781,7 @@ readonly class HgabkaUtils
 
         $tsz = '';
         $ej = ($nsz < 0 ? '- ' : '');
-        $sz = trim('' . floor(abs($nsz)));
+        $sz = trim('' . floor(abs((float) $nsz)));
         $hj = 0;
         if ('0' === $sz) {
             $tsz = 'nulla';
@@ -780,13 +792,19 @@ readonly class HgabkaUtils
                 $wsz = substr('00' . substr($sz, -3), -3);
                 $tizesek[0] = ('0' === $wsz[2] ? 'tíz' : 'tizen');
                 $tizesek[1] = ('0' === $wsz[2] ? 'húsz' : 'huszon');
-                if ($c = $wsz[0]) {
+                /** @var int<0, 9> $c */
+                $c = (int) $wsz[0];
+                if ($c > 0) {
                     $t = $szamok[$c - 1] . 'száz';
                 }
-                if ($c = $wsz[1]) {
+                /** @var int<0, 9> $c */
+                $c = (int) $wsz[1];
+                if ($c > 0) {
                     $t .= $tizesek[$c - 1];
                 }
-                if ($c = $wsz[2]) {
+                /** @var int<0, 9> $c */
+                $c = (int) $wsz[2];
+                if ($c > 0) {
                     $t .= $szamok[$c - 1];
                 }
                 //        $tsz=($t?$t.$hatv[$hj-1]:'').($tsz==''?'':'-').$tsz;
@@ -798,6 +816,9 @@ readonly class HgabkaUtils
         return ucfirst($ej . $tsz);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getKozteruletJellegek(): array
     {
         return [
@@ -845,6 +866,11 @@ readonly class HgabkaUtils
         ];
     }
 
+    /**
+     * @param array<mixed> $text
+     *
+     * @return array<mixed>
+     */
     public function removeAccents(array|string $text): array|string
     {
         return str_replace(
@@ -854,6 +880,11 @@ readonly class HgabkaUtils
         );
     }
 
+    /**
+     * @param array<mixed> $string
+     *
+     * @return array<mixed>
+     */
     public function xmlEscape(array|string $string): array|string
     {
         return str_replace(['&', '<', '>', '\'', '"'], ['&amp;', '&lt;', '&gt;', '&apos;', '&quot;'], $string);
@@ -862,7 +893,11 @@ readonly class HgabkaUtils
     /**
      *  Egy tömb permutációja.
      *
-     * @param array $return
+     * @param array<mixed> $return
+     * @param array<mixed> $items
+     * @param array<mixed> $perms
+     *
+     * @return array<mixed>
      */
     public function permuteUnique(array $items, array $perms = [], array &$return = []): ?array
     {
@@ -894,6 +929,8 @@ readonly class HgabkaUtils
      * Ha a végdátum 00:00:00 időpontot tartalmaz akkor nem lesz benne az eredményben, egyébként igen.
      *
      * @param bool $returnArray Tömbben adja vissza a dátumokat?
+     *
+     * @return array<mixed>|DatePeriod<DateTimeInterface, null|DateTimeInterface, null|int>
      */
     public function getDatePeriod(DateTimeInterface|int|string $from, DateTimeInterface|int|string $to, ?string $interval = null, bool $returnArray = false, ?int $intervalOptions = null): DatePeriod|array
     {
@@ -931,6 +968,11 @@ readonly class HgabkaUtils
 
     /**
      * Css osztályok összefésülése, főleg generátorhoz.
+     *
+     * @param array<mixed> $currentClass
+     * @param array<mixed> $newClasses
+     *
+     * @return array<mixed>
      */
     public function mergeClasses(array|string $currentClass, array|string|null $newClasses, bool $returnAsString = false): string|array
     {
@@ -948,7 +990,6 @@ readonly class HgabkaUtils
             }
         }
 
-        $currentClass = !is_array($currentClass) ? (array) $currentClass : $currentClass;
         $currentClass = array_unique($currentClass);
 
         return $returnAsString ? implode(' ', $currentClass) : $currentClass;
@@ -957,6 +998,10 @@ readonly class HgabkaUtils
     /**
      * Bootstrap osztályok cserélése. Ha pl btn-primary van egy gombon és btn-default-ra akarjuk
      * cserélni, akkor ez leveszi a primaryt előbb.
+     *
+     * @param array<mixed> $classes
+     *
+     * @return array<mixed>
      */
     public function replaceClass(array &$classes, string $newClass): array
     {
@@ -1011,7 +1056,7 @@ readonly class HgabkaUtils
                     $submatches = [];
                     if (preg_match($pattern, $cls, $submatches)) {
                         if (isset($matches['size'])) {
-                            $unset = $matches['size'] === $submatches['size'];
+                            $unset = $matches['size'] === ($submatches['size'] ?? null);
                         } else {
                             $unset = true;
                         }
@@ -1049,7 +1094,7 @@ readonly class HgabkaUtils
 
                     $date = $dt;
                 } else {
-                    $date = new DateTime($date);
+                    $date = new DateTime((string) $date);
                 }
             } catch (Exception $e) {
                 if ($throwOnError) {
@@ -1065,6 +1110,10 @@ readonly class HgabkaUtils
 
     /**
      * Egy tömb minden eleme elé rak egy szöveget.
+     *
+     * @param array<mixed> $choices
+     *
+     * @return array<mixed>
      */
     public function prefixArrayElements(array $choices, string $prefix): array
     {
@@ -1110,7 +1159,7 @@ readonly class HgabkaUtils
 
     public function convertToMetaText(?string $text): bool|string
     {
-        return empty($text) ? false : trim(preg_replace('/\s\s+/', ' ', str_replace("\n", ' ', strip_tags(html_entity_decode(str_replace(['<br />', '<br>'], ' ', $text), null, 'utf-8')))));
+        return empty($text) ? false : trim((string) preg_replace('/\s\s+/', ' ', str_replace("\n", ' ', strip_tags(html_entity_decode(str_replace(['<br />', '<br>'], ' ', $text), ENT_NOQUOTES, 'utf-8')))));
     }
 
     /**
@@ -1149,18 +1198,26 @@ readonly class HgabkaUtils
         return $text;
     }
 
+    /**
+     * @param non-empty-string     $url
+     * @param array<string, mixed> $params
+     */
     public function curlPost(string $url, array $params): bool|string
     {
         $ch = curl_init();
 
         curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_POST, count($params));
+        curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($params));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
         return curl_exec($ch);
     }
 
+    /**
+     * @param non-empty-string     $url
+     * @param array<string, mixed> $params
+     */
     public function curlGet(string $url, array $params): bool|string
     {
         $ch = curl_init();
@@ -1235,10 +1292,8 @@ readonly class HgabkaUtils
 
     public function getSchemeAndHttpHost(): string
     {
-        $router = $this->container->get('router');
-        $requestStack = $this->container->get('request_stack');
-
-        $request = $requestStack->getCurrentRequest();
+        $router = $this->getRouter();
+        $request = $this->getRequestStack()->getCurrentRequest();
         $context = $router->getContext();
 
         return $request ? $request->getSchemeAndHttpHost() : $context->getScheme() . '://' . $context->getHost();
@@ -1246,10 +1301,8 @@ readonly class HgabkaUtils
 
     public function getScheme(): string
     {
-        $router = $this->container->get('router');
-        $requestStack = $this->container->get('request_stack');
-
-        $request = $requestStack->getCurrentRequest();
+        $router = $this->getRouter();
+        $request = $this->getRequestStack()->getCurrentRequest();
         $context = $router->getContext();
 
         return $request ? $request->getScheme() : $context->getScheme();
@@ -1257,10 +1310,8 @@ readonly class HgabkaUtils
 
     public function getHost(): string
     {
-        $router = $this->container->get('router');
-        $requestStack = $this->container->get('request_stack');
-
-        $request = $requestStack->getCurrentRequest();
+        $router = $this->getRouter();
+        $request = $this->getRequestStack()->getCurrentRequest();
         $context = $router->getContext();
 
         return $request ? $request->getHost() : $context->getHost();
@@ -1268,10 +1319,8 @@ readonly class HgabkaUtils
 
     public function getPort(): int|string|null
     {
-        $router = $this->container->get('router');
-        $requestStack = $this->container->get('request_stack');
-
-        $request = $requestStack->getCurrentRequest();
+        $router = $this->getRouter();
+        $request = $this->getRequestStack()->getCurrentRequest();
         $context = $router->getContext();
         $scheme = $context->getScheme();
 
@@ -1285,10 +1334,8 @@ readonly class HgabkaUtils
      */
     public function getHttpHost(): string
     {
-        $router = $this->container->get('router');
-        $requestStack = $this->container->get('request_stack');
-
-        $request = $requestStack->getCurrentRequest();
+        $router = $this->getRouter();
+        $request = $this->getRequestStack()->getCurrentRequest();
         $context = $router->getContext();
         if ($request) {
             return $request->getHttpHost();
@@ -1364,8 +1411,8 @@ readonly class HgabkaUtils
             $regex = '/(
             [\xC0-\xC1] # Invalid UTF-8 Bytes
             | [\xF5-\xFF] # Invalid UTF-8 Bytes
-            | \xE0[\x80-\x9F] # Overlong encoding of prior code point
-            | \xF0[\x80-\x8F] # Overlong encoding of prior code point
+            | xE0[\x80-\x9F] # Overlong encoding of prior code point
+            | xF0[\x80-\x8F] # Overlong encoding of prior code point
             | [\xC2-\xDF](?![\x80-\xBF]) # Invalid UTF-8 Sequence Start
             | [\xE0-\xEF](?![\x80-\xBF]{2}) # Invalid UTF-8 Sequence Start
             | [\xF0-\xF4](?![\x80-\xBF]{3}) # Invalid UTF-8 Sequence Start
@@ -1382,12 +1429,8 @@ readonly class HgabkaUtils
             $length = strlen($string);
             for ($i = 0; $i < $length; ++$i) {
                 $current = ord($string[$i]);
-                if ((0x9 === $current)
-                    || (0xA === $current)
-                    || (0xD === $current)
-                    || (($current >= 0x20) && ($current <= 0xD7FF))
-                    || (($current >= 0xE000) && ($current <= 0xFFFD))
-                    || (($current >= 0x10000) && ($current <= 0x10FFFF))) {
+                // the bytes of the valid (utf-8) characters; the control characters are stripped
+                if (0x9 === $current || 0xA === $current || 0xD === $current || $current >= 0x20) {
                     $result .= chr($current);
                 }
             }
@@ -1411,6 +1454,9 @@ readonly class HgabkaUtils
         return $response;
     }
 
+    /**
+     * @param array<string, mixed> $options
+     */
     public function convertHtml(string $html, array $options = []): ?string
     {
         $defaultOptions = ['width' => 0];
@@ -1428,7 +1474,31 @@ readonly class HgabkaUtils
             $newExtension = substr($newExtension, 1);
         }
 
-        return $pathinfo['dirname'] . '/' . $pathinfo['filename'] . (empty($newExtension) ? '' : ('.' . $newExtension));
+        return ($pathinfo['dirname'] ?? '.') . '/' . $pathinfo['filename'] . (empty($newExtension) ? '' : ('.' . $newExtension));
+    }
+
+    /**
+     * There is no "session" service any more (Symfony 6+): the session belongs to the request.
+     */
+    private function getSession(): SessionInterface
+    {
+        return $this->getRequestStack()->getSession();
+    }
+
+    private function stringParameter(string $name): string
+    {
+        /** @var string $value */
+        $value = $this->container->getParameter($name);
+
+        return $value;
+    }
+
+    private function getRouter(): RouterInterface
+    {
+        $router = $this->container->get('router');
+        assert($router instanceof RouterInterface);
+
+        return $router;
     }
 
     /**

@@ -44,7 +44,7 @@ class DoctrineDBALAdapterTest extends TestCase
         $result = $this->createStub(Result::class);
         $result->method('fetchOne')->willReturn('42');
 
-        $this->assertSame(42, (new DoctrineDBALAdapter($this->queryBuilder($result), 'p.id'))->getNbResults());
+        $this->assertSame(42, new DoctrineDBALAdapter($this->queryBuilder($result), 'p.id')->getNbResults());
     }
 
     public function testTheSliceIsTheAssociativeRows(): void
@@ -53,6 +53,6 @@ class DoctrineDBALAdapterTest extends TestCase
         $result = $this->createStub(Result::class);
         $result->method('fetchAllAssociative')->willReturn($rows);
 
-        $this->assertSame($rows, (new DoctrineDBALAdapter($this->queryBuilder($result), 'p.id'))->getSlice(0, 2));
+        $this->assertSame($rows, new DoctrineDBALAdapter($this->queryBuilder($result), 'p.id')->getSlice(0, 2));
     }
 }

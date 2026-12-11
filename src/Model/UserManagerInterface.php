@@ -12,7 +12,7 @@ interface UserManagerInterface
      *
      * @return UserInterface
      */
-    public function createUser(): object;
+    public function createUser(): UserInterface;
 
     /**
      * Deletes a user.
@@ -22,23 +22,25 @@ interface UserManagerInterface
     /**
      * Finds one user by the given criteria.
      *
+     * @param array<string, mixed> $criteria
+     *
      * @return null|UserInterface
      */
-    public function findUserBy(array $criteria): ?object;
+    public function findUserBy(array $criteria): ?UserInterface;
 
     /**
      * Find a user by its username.
      *
      * @return null|UserInterface
      */
-    public function findUserByUsername(string $username): ?object;
+    public function findUserByUsername(string $username): ?UserInterface;
 
     /**
      * Finds a user by its email.
      *
      * @return null|UserInterface
      */
-    public function findUserByEmail(string $email): ?object;
+    public function findUserByEmail(string $email): ?UserInterface;
 
     /**
      * Finds a user by its username or email.
@@ -50,7 +52,7 @@ interface UserManagerInterface
      *
      * @return null|UserInterface
      */
-    public function findUserByConfirmationToken(string $token): ?object;
+    public function findUserByConfirmationToken(string $token): ?UserInterface;
 
     /**
      * Returns a collection with all user instances.

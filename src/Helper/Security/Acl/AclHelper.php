@@ -11,7 +11,7 @@ use Doctrine\ORM\QueryBuilder;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\MaskBuilder;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionDefinition;
 use InvalidArgumentException;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
+use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
 use Symfony\Component\Security\Acl\Domain\ObjectIdentityRetrievalStrategy;
 use Symfony\Component\Security\Acl\Domain\RoleSecurityIdentity;
 use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
@@ -48,6 +48,9 @@ readonly class AclHelper
      *
      * @throws Exception
      */
+    /**
+     * @return Query<mixed, mixed>
+     */
     public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): Query
     {
         $query = $this->cloneQuery($this->prepareQueryBuilder($queryBuilder)->getQuery());
@@ -60,6 +63,11 @@ readonly class AclHelper
      * Apply the ACL constraints to the specified proxy query, using the permission definition.
      *
      * @throws Exception
+     */
+    /**
+     * @param ProxyQueryInterface<object> $query
+     *
+     * @return ProxyQueryInterface<object>
      */
     public function applyToProxyQuery(ProxyQueryInterface $query, PermissionDefinition $permissionDef): ProxyQueryInterface
     {
@@ -74,6 +82,8 @@ readonly class AclHelper
      *
      * @throws InvalidArgumentException
      * @throws Exception
+     *
+     * @return array<mixed>
      */
     public function getAllowedEntityIds(PermissionDefinition $permissionDef): array
     {
@@ -114,6 +124,11 @@ readonly class AclHelper
     /**
      * Clone specified query with parameters.
      */
+    /**
+     * @param Query<mixed, mixed> $query
+     *
+     * @return Query<mixed, mixed>
+     */
     protected function cloneQuery(Query $query): Query
     {
         $aclAppliedQuery = clone $query;
@@ -146,12 +161,16 @@ readonly class AclHelper
     /**
      * Sets the ACL hints on a Doctrine query or on a Sonata proxy query (both have setHint()).
      *
-     * @param Query|ProxyQueryInterface $query
+     * @param ProxyQueryInterface<object>|Query<mixed, mixed> $query
      *
      * @throws Exception
      */
     private function applyHints(object $query, QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): void
     {
+        if (!$query instanceof Query && !method_exists($query, 'setHint')) {
+            throw new InvalidArgumentException('The query has to support the query hints');
+        }
+
         $mask = $this->getMask($permissionDef);
         $query->setHint('acl.mask', $mask);
         $query->setHint(Query::HINT_CUSTOM_OUTPUT_WALKER, AclWalker::class);

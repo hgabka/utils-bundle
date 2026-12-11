@@ -11,7 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 class DateTimeFilterType extends AbstractORMFilterType
 {
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {
@@ -20,12 +21,12 @@ class DateTimeFilterType extends AbstractORMFilterType
     }
 
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function apply(array $data, string $uniqueId): void
     {
         if (isset($data['value']) && isset($data['comparator'])) {
-            /** @var DateTime $datetime */
             $dateTime = DateTime::createFromFormat('Y-m-d H:i', $data['value']);
 
             if (false === $dateTime) {

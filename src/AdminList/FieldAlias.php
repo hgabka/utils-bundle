@@ -5,18 +5,14 @@ namespace Hgabka\UtilsBundle\AdminList;
 /**
  * FieldAlias.
  */
-class FieldAlias
+readonly class FieldAlias
 {
     /**
-     * FieldAlias constructor.
-     *
-     * @param $abbr     string
-     * @param $relation string
+     * @param string $abbr     the abbreviation of the entity alias in the query
+     * @param string $relation the relation (the property of the root entity) the alias belongs to
      */
-    public function __construct($abbr, $relation)
+    public function __construct(private string $abbr, private string $relation)
     {
-        $this->abbr = $abbr;
-        $this->relation = $relation;
     }
 
     public function getAbbr(): string

@@ -13,6 +13,6 @@ class ColumnHydrator extends AbstractHydrator
      */
     protected function hydrateAllData(): mixed
     {
-        return $this->_stmt->fetchFirstColumn();
+        return $this->statement()->fetchFirstColumn();
     }
 }

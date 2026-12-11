@@ -60,9 +60,12 @@ class AclChangeset
 
     /**
      * The doctrine metadata is set dynamically in Hgabka\UtilsBundle\EventListener\MappingListener.
+     *
+     * @var mixed
      */
     protected $user;
 
+    /** @var null|array<mixed> */
     #[ORM\Column(name: 'changeset', type: Types::JSON)]
     protected ?array $changeset = null;
 
@@ -99,6 +102,9 @@ class AclChangeset
         return $this;
     }
 
+    /**
+     * @param array<mixed> $changeset
+     */
     public function setChangeset(?array $changeset): self
     {
         $this->changeset = $changeset;
@@ -106,6 +112,9 @@ class AclChangeset
         return $this;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getChangeset(): ?array
     {
         return $this->changeset;
@@ -180,6 +189,9 @@ class AclChangeset
         return $this->pid;
     }
 
+    /**
+     * @param mixed $user
+     */
     public function setUser($user): self
     {
         $this->user = $user;
@@ -187,6 +199,9 @@ class AclChangeset
         return $this;
     }
 
+    /**
+     * @return mixed
+     */
     public function getUser()
     {
         return $this->user;

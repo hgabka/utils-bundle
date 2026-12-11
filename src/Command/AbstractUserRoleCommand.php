@@ -75,6 +75,9 @@ abstract class AbstractUserRoleCommand extends Command
         }
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getEntitiesForAutocomplete(): array
     {
         $entities = [];
@@ -110,6 +113,9 @@ abstract class AbstractUserRoleCommand extends Command
         ;
     }
 
+    /**
+     * @return array<mixed>
+     */
     protected function getMetadata(): array
     {
         $cmf = $this->manager->getMetadataFactory();
@@ -143,7 +149,7 @@ abstract class AbstractUserRoleCommand extends Command
         }
 
         $repository = $this->manager->getRepository($entityClassDetails->getFullName());
-        $user = $repository?->findOneBy([$property => $identifier]);
+        $user = $repository->findOneBy([$property => $identifier]);
 
         if (!$user instanceof UserInterface) {
             throw new RuntimeCommandException('User cannot be found');

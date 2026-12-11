@@ -25,7 +25,9 @@ class ObjectAutocompleteType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $repo = $this->registry->getManager()->getRepository($options['class']);
+        /** @var class-string $class */
+        $class = $options['class'];
+        $repo = $this->registry->getManager()->getRepository($class);
         $builder
             ->addEventSubscriber(new MergeDoctrineCollectionListener())
             ->addViewTransformer(

@@ -11,6 +11,9 @@ use const LC_ALL;
  */
 class Slugifier implements SlugifierInterface
 {
+    /**
+     * @param array<mixed> $replace
+     */
     public function slugify(?string $text, string $default = '', array $replace = ["'"], string $delimiter = '-'): string
     {
         if (!empty($replace)) {

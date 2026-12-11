@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Traits;
 
 use function is_array;
 
+// @phpstan-ignore trait.unused
 trait ArrayAdminTrait
 {
     public function getTemplate($name)

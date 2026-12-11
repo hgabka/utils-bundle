@@ -6,14 +6,11 @@ use Doctrine\ORM\EntityManagerInterface;
 
 class OAuthUserFinder implements OAuthUserFinderInterface
 {
-    private ?string $userClass = null;
-
     /**
-     * OAuthUserCreator constructor.
+     * @param class-string $userClass
      */
-    public function __construct(private EntityManagerInterface $em, ?string $userClass)
+    public function __construct(private readonly EntityManagerInterface $em, private readonly string $userClass)
     {
-        $this->userClass = $userClass;
     }
 
     /**
@@ -21,19 +18,18 @@ class OAuthUserFinder implements OAuthUserFinderInterface
      */
     public function findUserByGoogleSignInData($email, $googleId)
     {
+        $repository = $this->em->getRepository($this->userClass);
+
         // Check if already logged in before via Google auth
-        $user = $this->em->getRepository($this->userClass)
-            ->findOneBy(['googleId' => $googleId]);
+        $user = $repository->findOneBy(['googleId' => $googleId]);
 
-        if (!$user instanceof $this->userClass) {
+        if (null === $user) {
             // Check if Email was already present in database but not logged in via Google auth
-            $user = $this->em->getRepository($this->userClass)
-                ->findOneBy(['email' => $email]);
+            $user = $repository->findOneBy(['email' => $email]);
 
-            if (!$user instanceof $this->userClass) {
+            if (null === $user) {
                 // Last chance try looking for email address in username field
-                $user = $this->em->getRepository($this->userClass)
-                    ->findOneBy(['username' => $email]);
+                $user = $repository->findOneBy(['username' => $email]);
             }
         }
 

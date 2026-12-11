@@ -9,6 +9,8 @@ use Symfony\Component\Form\ChoiceList\ArrayChoiceList;
 
 /**
  * Use the constants as choices.
+ *
+ * @implements IteratorAggregate<mixed, mixed>
  */
 abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAggregate
 {
@@ -22,6 +24,9 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAg
         });
     }
 
+    /**
+     * @return mixed
+     */
     public static function getI18nPrefix()
     {
         return null;
@@ -35,11 +40,17 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAg
         return static::getI18nPrefix() . $choice;
     }
 
+    /**
+     * @return ArrayIterator<string, int|string>
+     */
     public function getIterator(): ArrayIterator
     {
         return new ArrayIterator(array_flip($this->getStructuredValues()));
     }
 
+    /**
+     * @return array<mixed>
+     */
     protected function getAllConstants(): array
     {
         $refl = new ReflectionClass(static::class);
@@ -47,6 +58,12 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAg
         return $refl->getConstants();
     }
 
+    /**
+     * @param array<mixed> $array
+     * @param mixed        $prefix
+     *
+     * @return array<mixed>
+     */
     protected function prefixElements(array $array, $prefix = null): array
     {
         $prefix = $prefix ?: static::getI18nPrefix();

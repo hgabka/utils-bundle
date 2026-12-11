@@ -16,6 +16,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
     public const string PERMISSION_PUBLISH = 'PUBLISH';
     public const string PERMISSION_UNPUBLISH = 'UNPUBLISH';
 
+    /** @var array<mixed> */
     private array $map = [
         self::PERMISSION_VIEW => [
             MaskBuilder::MASK_VIEW,
@@ -46,7 +47,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      * @param string      $permission The permission
      * @param null|object $object     The object
      *
-     * @return null|array may return null if permission/object combination is not supported
+     * @return null|array<mixed> may return null if permission/object combination is not supported
      */
     public function getMasks($permission, $object): ?array
     {
@@ -69,6 +70,8 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
 
     /**
      * Returns the array of permissions.
+     *
+     * @return array<mixed>
      */
     public function getPossiblePermissions(): array
     {

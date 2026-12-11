@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Tests\Traits;
 
+use DateTimeImmutable;
+use RuntimeException;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
@@ -18,8 +20,8 @@ class EntityTraitsTest extends TestCase
         $entity = new class() {
             use TimestampableEntity;
         };
-        $created = new \DateTimeImmutable('2024-01-01');
-        $updated = new \DateTimeImmutable('2024-02-02');
+        $created = new DateTimeImmutable('2024-01-01');
+        $updated = new DateTimeImmutable('2024-02-02');
 
         $this->assertSame($entity, $entity->setCreatedAt($created)->setUpdatedAt($updated));
         $this->assertSame([$created, $updated], [$entity->getCreatedAt(), $entity->getUpdatedAt()]);
@@ -89,7 +91,7 @@ class EntityTraitsTest extends TestCase
 
     public function testTranslateWithoutAnyLocaleFails(): void
     {
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         $this->translatable()->translate();
     }
 }

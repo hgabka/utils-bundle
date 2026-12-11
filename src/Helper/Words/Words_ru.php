@@ -50,6 +50,8 @@ class Words_ru extends Words
      * http://home.earthlink.net/~mrob/pub/math/largenum.html
      * http://mathforum.org/dr.math/faq/faq.large.numbers.html
      * http://www.mazes.com/AmericanNumberingSystem.html.
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => '',
@@ -157,6 +159,8 @@ class Words_ru extends Words
 
     /**
      * The array containing the teens' :) names.
+     *
+     * @var array<mixed>
      */
     public ?array $_teens = [
         11 => 'одиннадцать',
@@ -172,6 +176,8 @@ class Words_ru extends Words
 
     /**
      * The array containing the tens' names.
+     *
+     * @var array<mixed>
      */
     public ?array $_tens = [
         2 => 'двадцать',
@@ -186,6 +192,8 @@ class Words_ru extends Words
 
     /**
      * The array containing the hundreds' names.
+     *
+     * @var array<mixed>
      */
     public ?array $_hundreds = [
         1 => 'сто',
@@ -202,6 +210,8 @@ class Words_ru extends Words
     /**
      * The array containing the digits
      * for neutral, male and female.
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         ['ноль', 'одно', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'],
@@ -221,6 +231,8 @@ class Words_ru extends Words
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.rusimpex.ru/Content/Reference/Refinfo/valuta.htm Foreign currencies names
      * @see http://www.cofe.ru/Finance/money.asp Currencies names
+     *
+     * @var array<mixed>
      */
     public ?array $_currency_names = [
         'ALL' => [
@@ -271,11 +283,11 @@ class Words_ru extends Words
             [1, 'евро', 'евро', 'евро'],
             [1, 'евроцент', 'евроцента', 'евроцентов'],
         ],
-        'CYP' => [
+        'GBP' => [
             [1, 'фунт стерлингов', 'фунта стерлингов', 'фунтов стерлингов'],
             [1, 'пенс', 'пенса', 'пенсов'],
         ],
-        'CAD' => [
+        'HKD' => [
             [1, 'гонконгский доллар', 'гонконгских доллара', 'гонконгских долларов'],
             [1, 'цент', 'цента', 'центов'],
         ],
@@ -378,9 +390,9 @@ class Words_ru extends Words
      * Converts a number to its word representation
      * in Russian language.
      *
-     * @param int   $num     An integer between -infinity and infinity inclusive :)
-     *                       that need to be converted to words
-     * @param mixed $options
+     * @param int                  $num     An integer between -infinity and infinity inclusive :)
+     *                                      that need to be converted to words
+     * @param array<string, mixed> $options
      *
      * @return string The corresponding word representation
      *
@@ -388,7 +400,7 @@ class Words_ru extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num, $options = []): string
+    public function _toWords(int|string $num, array $options = []): string
     {
         $dummy = null;
         $gender = 1;
@@ -403,23 +415,23 @@ class Words_ru extends Words
      * Converts a number to its word representation
      * in Russian language and determines the case of string.
      *
-     * @param int $num    An integer between -infinity and infinity inclusive :)
-     *                    that need to be converted to words
-     * @param int &$case  A variable passed by reference which is set to case
-     *                    of the word associated with the number
-     * @param int $gender gender of string, 0=neutral, 1=male, 2=female.
-     *                    Optional, defaults to 1
+     * @param int|string $num    An integer between -infinity and infinity inclusive :)
+     *                           that need to be converted to words
+     * @param null|int   &$case  A variable passed by reference which is set to case
+     *                           of the word associated with the number
+     * @param int        $gender gender of string, 0=neutral, 1=male, 2=female.
+     *                           Optional, defaults to 1
      *
      * @return string The corresponding word representation
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function _toWordsWithCase(int $num, &$case, int $gender = 1): string
+    public function _toWordsWithCase(int|string $num, ?int &$case, int $gender = 1): string
     {
         $ret = '';
         $case = 3;
 
-        $num = trim($num);
+        $num = trim((string) $num);
 
         $sign = '';
         if ('-' === substr($num, 0, 1)) {
@@ -431,7 +443,7 @@ class Words_ru extends Words
             $num = '0' . $num;
         }
 
-        if (0 === $num || '' === $num) {
+        if ('' === $num) {
             $ret .= $this->_digits[$gender][0];
         } else {
             $power = 0;
@@ -445,7 +457,7 @@ class Words_ru extends Words
                     $groupgender = 1;
                 }
 
-                $group = $this->_groupToWords(substr($num, -$power - 3, 3), $groupgender, $_case);
+                $group = $this->_groupToWords((int) substr($num, -$power - 3, 3), $groupgender, $_case);
                 if (!$power) {
                     $case = $_case;
                 }
@@ -482,11 +494,11 @@ class Words_ru extends Words
      * Converts a group of 3 digits to its word representation
      * in Russian language.
      *
-     * @param int $num    An integer between -infinity and infinity inclusive :)
-     *                    that need to be converted to words
-     * @param int $gender gender of string, 0=neutral, 1=male, 2=female
-     * @param int &$case  A variable passed by reference which is set to case
-     *                    of the word associated with the number
+     * @param int      $num    An integer between -infinity and infinity inclusive :)
+     *                         that need to be converted to words
+     * @param int      $gender gender of string, 0=neutral, 1=male, 2=female
+     * @param null|int &$case  A variable passed by reference which is set to case
+     *                         of the word associated with the number
      *
      * @return string The corresponding word representation
      *
@@ -509,7 +521,7 @@ class Words_ru extends Words
                 $case = 3;
             }
         } else {
-            $num = str_pad($num, 3, '0', STR_PAD_LEFT);
+            $num = str_pad((string) $num, 3, '0', STR_PAD_LEFT);
 
             $hundreds = (int) $num[0];
             if ($hundreds) {
@@ -556,19 +568,19 @@ class Words_ru extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in Russian language.
      *
-     * @param string $int_curr         An international currency symbol
-     *                              as defined by the ISO 4217 standard (three characters)
-     * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
-     * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
-     *                              Optional. Defaults to false.
-     * @param int $convert_fraction Convert fraction to words (left as numeric if set to false).
-     *                              Optional. Defaults to true.
+     * @param string          $int_curr         An international currency symbol
+     *                                          as defined by the ISO 4217 standard (three characters)
+     * @param int             $decimal          A money total amount without fraction part (e.g. amount of dollars)
+     * @param bool|int|string $fraction         Fractional part of the money amount (e.g. amount of cents)
+     *                                          Optional. Defaults to false.
+     * @param bool            $convert_fraction Convert fraction to words (left as numeric if set to false).
+     *                                          Optional. Defaults to true.
      *
      * @return string The corresponding word representation for the currency
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, bool|int|string $fraction = false, bool $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {
@@ -582,7 +594,7 @@ class Words_ru extends Words
 
         if (false !== $fraction) {
             if ($convert_fraction) {
-                $ret .= $this->_sep . trim($this->_toWordsWithCase($fraction, $case, $curr_names[1][0]));
+                $ret .= $this->_sep . trim($this->_toWordsWithCase((string) $fraction, $case, $curr_names[1][0]));
             } else {
                 $ret .= $this->_sep . $fraction;
             }

@@ -22,10 +22,12 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
 
     protected bool $descending = false;
 
+    /** @var array<mixed> */
     protected array $datagridValues = [
         '_per_page' => PHP_INT_MAX,
     ];
 
+    /** @var array<mixed> */
     protected array $perPageOptions = [PHP_INT_MAX];
 
     protected ?int $maxPerPage = PHP_INT_MAX;

@@ -19,10 +19,13 @@ class FormWidget implements FormWidgetInterface
      */
     protected $identifier;
 
+    /** @var array<mixed> */
     protected ?array $types = null;
 
+    /** @var array<mixed> */
     protected ?array $data = null;
 
+    /** @var array<mixed> */
     protected ?array $options = null;
 
     protected ?string $template = null;
@@ -30,7 +33,9 @@ class FormWidget implements FormWidgetInterface
     private ?FormHelper $formHelper = null;
 
     /**
-     * @param array $data The data attached to the types
+     * @param array<mixed>         $data    The data attached to the types
+     * @param array<string, mixed> $options
+     * @param array<mixed>         $types
      */
     public function __construct(array $types = [], array $data = [], array $options = [])
     {
@@ -67,6 +72,9 @@ class FormWidget implements FormWidgetInterface
         }
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getFormErrors(FormView $formView): array
     {
         $formViews = [];
@@ -102,9 +110,10 @@ class FormWidget implements FormWidgetInterface
     }
 
     /**
-     * @param mixed $data the data of the type (a form model, an entity ...)
+     * @param mixed                $data    the data of the type (a form model, an entity ...)
+     * @param array<string, mixed> $options
      */
-    public function addType(string $name, ?string $type, $data = null, array $options = []): self
+    public function addType(string $name, AbstractType|string|null $type, $data = null, array $options = []): self
     {
         // Get fully qualified class name of form if not provided as string
         if ($type instanceof AbstractType) {
@@ -125,16 +134,25 @@ class FormWidget implements FormWidgetInterface
         return $this->types;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getData(): array
     {
         return $this->data;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getExtraParams(Request $request): array
     {
         return [];
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getOptions(): array
     {
         return $this->options;

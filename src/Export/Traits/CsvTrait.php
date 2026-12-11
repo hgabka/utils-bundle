@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Export\Traits;
 
 use Hgabka\UtilsBundle\Export\ExportField;
 
+// @phpstan-ignore trait.unused
 trait CsvTrait
 {
     protected array $rows = [];

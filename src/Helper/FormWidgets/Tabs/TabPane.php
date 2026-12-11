@@ -3,9 +3,9 @@
 namespace Hgabka\UtilsBundle\Helper\FormWidgets\Tabs;
 
 use Doctrine\ORM\EntityManager;
+use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Hgabka\UtilsBundle\Helper\Slugifier;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
-use Symfony\Component\Form\Form;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
@@ -46,9 +46,9 @@ class TabPane
 
         $this->slugifier = new Slugifier();
         if ($request->request->get('currenttab')) {
-            $this->activeTab = $request->request->get('currenttab');
-        } elseif (\Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'currenttab')) {
-            $this->activeTab = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'currenttab');
+            $this->activeTab = (string) $request->request->get('currenttab');
+        } elseif (RequestHelper::get($request, 'currenttab')) {
+            $this->activeTab = (string) RequestHelper::get($request, 'currenttab');
         }
     }
 
@@ -87,11 +87,11 @@ class TabPane
     public function addTab(TabInterface $tab, ?int $position = null): static
     {
         $identifier = $tab->getIdentifier();
-        if (!$identifier || empty($identifier)) {
+        if (empty($identifier)) {
             $tab->setIdentifier($this->generateIdentifier($tab));
         }
 
-        if (null !== $position && is_numeric($position) && $position < count($this->tabs)) {
+        if (null !== $position && $position < count($this->tabs)) {
             array_splice($this->tabs, $position, 0, [$tab]);
         } else {
             $this->tabs[] = $tab;
@@ -126,7 +126,7 @@ class TabPane
 
     public function removeTabByPosition(int $position): static
     {
-        if (is_numeric($position) && $position < count($this->tabs)) {
+        if ($position < count($this->tabs)) {
             array_splice($this->tabs, $position, 1);
         }
 
@@ -154,7 +154,7 @@ class TabPane
 
     public function getTabByPosition(int $position): ?TabInterface
     {
-        if (is_numeric($position) && $position < count($this->tabs)) {
+        if ($position < count($this->tabs)) {
             return $this->tabs[$position];
         }
 
@@ -166,9 +166,6 @@ class TabPane
         return !empty($this->activeTab) ? $this->activeTab : $this->tabs[0]->getIdentifier();
     }
 
-    /**
-     * @return Form
-     */
     public function getForm(): ?FormInterface
     {
         return $this->form;
@@ -188,6 +185,9 @@ class TabPane
         return $this->form->isValid();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getExtraParams(Request $request): array
     {
         $extraParams = [];

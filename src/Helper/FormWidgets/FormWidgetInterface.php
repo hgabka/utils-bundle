@@ -24,6 +24,9 @@ interface FormWidgetInterface
      */
     public function persist(EntityManager $em): void;
 
+    /**
+     * @return array<mixed>
+     */
     public function getFormErrors(FormView $formView): array;
 
     public function getIdentifier(): ?string;
@@ -32,5 +35,8 @@ interface FormWidgetInterface
 
     public function getTemplate(): ?string;
 
+    /**
+     * @return array<mixed>
+     */
     public function getExtraParams(Request $request): array;
 }

@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\Helper\Menu;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * The MenuBuilder will build the top menu and the side menu of the admin interface.
@@ -22,6 +23,7 @@ class MenuBuilder
     /**
      * @var TopMenuItem[]
      */
+    /** @var null|array<MenuItem> */
     private ?array $topMenuItems = null;
 
     private ?MenuItem $currentCache = null;
@@ -128,7 +130,8 @@ class MenuBuilder
      */
     private function collectChildren(?MenuItem $parent): array
     {
-        $request = $this->container->get('request_stack')->getCurrentRequest();
+        $requestStack = $this->container->get('request_stack');
+        $request = $requestStack instanceof RequestStack ? $requestStack->getCurrentRequest() : null;
         $children = [];
         foreach ($this->getAdaptors() as $menuAdaptor) {
             $menuAdaptor->adaptChildren($this, $children, $parent, $request);

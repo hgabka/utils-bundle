@@ -20,6 +20,9 @@ readonly class ExportList implements ExportableInterface
         $this->configurator->bindRequest($request);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getExportColumns(): array
     {
         return $this->configurator->getExportFields();
@@ -30,6 +33,9 @@ readonly class ExportList implements ExportableInterface
         return $this->configurator->getIterator();
     }
 
+    /**
+     * @param array<mixed> $item
+     */
     public function getStringValue(array|object $item, string $columnName): string
     {
         return $this->configurator->getStringValue($item, $columnName);

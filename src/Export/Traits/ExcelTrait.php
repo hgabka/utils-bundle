@@ -17,6 +17,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use function is_array;
 use function is_string;
 
+// @phpstan-ignore trait.unused
 trait ExcelTrait
 {
     protected ?string $workSheetName;

@@ -18,14 +18,17 @@ use function is_array;
 use function is_callable;
 use function is_string;
 
+/**
+ * @implements DoctrineProxyQueryInterface<object>
+ */
 class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 {
-    private object $queryBuilder;
+    private QueryBuilder $queryBuilder;
 
     private ?string $sortBy = null;
 
     /**
-     * @var null|string
+     * @var null|array<string, mixed>|callable|string
      */
     private $customSortBy;
 
@@ -54,12 +57,17 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
 
     /**
      * @param mixed[] $args
+     *
+     * @return mixed
      */
     public function __call(string $name, array $args)
     {
         return $this->queryBuilder->$name(...$args);
     }
 
+    /**
+     * @return mixed
+     */
     public function __get(string $name)
     {
         return $this->queryBuilder->$name;
@@ -92,6 +100,9 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
         return $this;
     }
 
+    /**
+     * @return Query<mixed, mixed>
+     */
     public function getDoctrineQuery(): Query
     {
         // always clone the original queryBuilder
@@ -100,6 +111,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
         $rootAlias = current($queryBuilder->getRootAliases());
 
         if ($this->sortBy || $this->customSortBy) {
+            /** @var array<string, mixed>|callable|string $sortBy */
             $sortBy = $this->sortBy ?: $this->customSortBy;
 
             $priority = is_array($sortBy) && isset($sortBy['priority']) ? $sortBy['priority'] : 'high';
@@ -135,10 +147,12 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
          * the field used for sorting is not unique.
          */
 
+        /** @var class-string $rootEntity */
+        $rootEntity = current($queryBuilder->getRootEntities());
         $identifierFields = $queryBuilder
             ->getEntityManager()
             ->getMetadataFactory()
-            ->getMetadataFor(current($queryBuilder->getRootEntities()))
+            ->getMetadataFor($rootEntity)
             ->getIdentifierFieldNames();
 
         $existingOrders = [];
@@ -248,7 +262,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
             $alias = $newAlias;
         }
 
-        return $alias;
+        return $alias; // @phpstan-ignore return.type
     }
 
     /**
@@ -259,8 +273,10 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
      *
      * @see Query::setHint
      * @see Query::HINT_CUSTOM_OUTPUT_WALKER
+     *
+     * @return ProxyQueryInterface<object>
      */
-    public function setHint(string $name, $value): ProxyQueryInterface
+    public function setHint(string $name, mixed $value): ProxyQueryInterface
     {
         $this->hints[$name] = $value;
 

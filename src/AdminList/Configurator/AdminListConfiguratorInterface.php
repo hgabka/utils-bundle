@@ -9,6 +9,7 @@ use Hgabka\UtilsBundle\AdminList\ItemAction\ItemActionInterface;
 use Hgabka\UtilsBundle\AdminList\ListAction\ListActionInterface;
 use InvalidArgumentException;
 use Pagerfanta\Pagerfanta;
+use Symfony\Component\Form\AbstractType;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -39,26 +40,52 @@ interface AdminListConfiguratorInterface
     /**
      * Return the url to edit the given $item.
      *
-     * @param array|object $item
+     * @param array<string, mixed>|object $item
+     *
+     * @return array<mixed>
      */
     public function getEditUrlFor($item): array;
 
     /**
      * Configure the types of items you can add.
+     *
+     * @param array<string, mixed> $params
+     *
+     * @return array<mixed>
      */
     public function getAddUrlFor(array $params = []): array;
 
     /**
      * Get the delete url for the given $item.
      *
-     * @param array|object $item
+     * @param array<string, mixed>|object $item
+     *
+     * @return array<mixed>
      */
     public function getDeleteUrlFor($item): array;
 
     /**
      * Return the url to list all the items.
+     *
+     * @return array<string, mixed>
      */
     public function getIndexUrl(): array;
+
+    /**
+     * Return the url to setting pagesize.
+     *
+     * @return array<string, mixed>
+     */
+    public function getPagesizeUrl(): array;
+
+    /**
+     * Return the url to view the given $item.
+     *
+     * @param array<string, mixed>|object $item
+     *
+     * @return array<string, mixed>
+     */
+    public function getViewUrlFor(array|object $item): array;
 
     /**
      * Get the url to export the listed items.
@@ -70,16 +97,24 @@ interface AdminListConfiguratorInterface
     /**
      * @throws InvalidArgumentException
      *
-     * @return string FQCN of form type
+     * @return class-string<AbstractType> FQCN of form type
      */
-    public function getAdminType(object $entity);
+    public function getAdminType(object $entity): string;
 
+    /**
+     * @param array<mixed> $item
+     */
     public function canEdit(array|object $item): bool;
 
+    /**
+     * @param mixed $item
+     */
     public function canView($item): bool;
 
     /**
      * Configure if it's possible to delete the given $item.
+     *
+     * @param array<mixed> $item
      */
     public function canDelete(array|object $item): bool;
 
@@ -93,6 +128,9 @@ interface AdminListConfiguratorInterface
      */
     public function canExport(): bool;
 
+    /**
+     * @return array<mixed>
+     */
     public function getSortFields(): array;
 
     /**
@@ -126,8 +164,16 @@ interface AdminListConfiguratorInterface
      */
     public function getBulkActions(): array;
 
+    /**
+     * @param array<mixed> $item
+     *
+     * @return mixed
+     */
     public function getValue(array|object $item, string $columnName);
 
+    /**
+     * @param array<mixed> $item
+     */
     public function getStringValue(array|object $item, string $columnName): string;
 
     public function getListTemplate(): string;
@@ -140,6 +186,8 @@ interface AdminListConfiguratorInterface
 
     /**
      * You can override this method to do some custom things you need to do when adding an entity.
+     *
+     * @return mixed
      */
     public function decorateNewEntity(object $entity);
 
@@ -150,6 +198,8 @@ interface AdminListConfiguratorInterface
 
     /**
      * Return items on current page.
+     *
+     * @return iterable<mixed>
      */
     public function getItems(): iterable;
 
@@ -160,6 +210,9 @@ interface AdminListConfiguratorInterface
 
     /**
      * Get current pagerfanta.
+     */
+    /**
+     * @return null|Pagerfanta<mixed>
      */
     public function getPagerfanta(): ?Pagerfanta;
 
@@ -177,6 +230,8 @@ interface AdminListConfiguratorInterface
 
     /**
      * Return extra parameters for use in list actions.
+     *
+     * @return array<mixed>
      */
     public function getExtraParameters(): array;
 
@@ -213,17 +268,21 @@ interface AdminListConfiguratorInterface
     /**
      * Returns tab fields.
      *
-     * @return null|array|string
+     * @return null|array<mixed>|string
      */
     public function getDefaultSort();
 
     /**
      * Returns default sort.
+     *
+     * @return array<mixed>
      */
     public function getTabFields(): ?array;
 
     /**
      * Returns pagesize options.
+     *
+     * @return array<mixed>
      */
     public function getPagesizeOptions(): ?array;
 
@@ -234,6 +293,8 @@ interface AdminListConfiguratorInterface
 
     /**
      * Returns default filters.
+     *
+     * @return array<mixed>
      */
     public function getFilterDefaults(): array;
 }

@@ -47,6 +47,8 @@ class Words_pl extends Words
      * Names based on:
      * mathematical tables, my memory, and also:
      * http://ux1.math.us.edu.pl/~szyjewski/FAQ/liczby/iony.htm.
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         // potęga dziesi±tki => liczba pojedyncza, podwójna, mnoga
@@ -97,6 +99,8 @@ class Words_pl extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         0 => 'zero', 'jeden', 'dwa', 'trzy', 'cztery',
@@ -115,6 +119,8 @@ class Words_pl extends Words
      * @see http://www.xe.com/iso4217.htm Currency codes
      * @see http://www.republika.pl/geographia/peuropy.htm Europe review
      * @see http://pieniadz.hoga.pl/waluty_objasnienia.asp Currency service
+     *
+     * @var array<mixed>
      */
     public ?array $_currency_names = [
         'ALL' => [['lek', 'leki', 'leków'], ['quindarka', 'quindarki', 'quindarek']],
@@ -164,12 +170,12 @@ class Words_pl extends Words
      * Converts a number to its word representation
      * in Polish language.
      *
-     * @param int $num       An integer between -infinity and infinity inclusive :)
-     *                       that need to be converted to words
-     * @param int $power     the power of ten for the rest of the number to the right.
-     *                       Optional, defaults to 0
-     * @param int $powsuffix The power name to be added to the end of the return string.
-     *                       Used internally. Optional, defaults to ''.
+     * @param int|string $num       An integer between -infinity and infinity inclusive :)
+     *                              that need to be converted to words
+     * @param int        $power     the power of ten for the rest of the number to the right.
+     *                              Optional, defaults to 0
+     * @param string     $powsuffix The power name to be added to the end of the return string.
+     *                              Used internally. Optional, defaults to ''.
      *
      * @return null|string The corresponding word representation
      *
@@ -177,8 +183,10 @@ class Words_pl extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num, int $power = 0, $powsuffix = ''): ?string
+    public function _toWords(int|string $num, int $power = 0, string $powsuffix = ''): ?string
     {
+        $num = (string) $num;
+
         $ret = '';
 
         // add a minus sign
@@ -189,7 +197,7 @@ class Words_pl extends Words
 
         // strip excessive zero signs and spaces
         $num = trim($num);
-        $num = preg_replace('/^0+/', '', $num);
+        $num = (string) preg_replace('/^0+/', '', $num);
 
         if (strlen($num) > 3) {
             $maxp = strlen($num) - 1;
@@ -199,7 +207,7 @@ class Words_pl extends Words
                 if (isset($this->_exponent[$p])) {
                     // send substr from $curp to $p
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
-                    $snum = preg_replace('/^0+/', '', $snum);
+                    $snum = (string) preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
                         $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
@@ -214,10 +222,7 @@ class Words_pl extends Words
                 }
             }
             $num = substr($num, $maxp - $curp, $curp - $p + 1);
-            if (0 === $num) {
-                return $ret;
-            }
-        } elseif (0 === $num || '' === $num) {
+        } elseif ('' === $num) {
             return $this->_sep . $this->_digits[0];
         }
 
@@ -238,8 +243,6 @@ class Words_pl extends Words
                 break;
             case 0:
                 return null;
-
-                break;
         }
 
         switch ($h) {
@@ -361,6 +364,7 @@ class Words_pl extends Words
                 return null;
             }
 
+            $suf = '';
             switch ($d) {
                 case 1:
                     $suf = $lev[0];
@@ -397,13 +401,13 @@ class Words_pl extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in Polish language.
      *
-     * @param string $int_curr         An international currency symbol
-     *                              as defined by the ISO 4217 standard (three characters)
-     * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
-     * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
-     *                              Optional. Defaults to false.
-     * @param int $convert_fraction Convert fraction to words (left as numeric if set to false).
-     *                              Optional. Defaults to true.
+     * @param string          $int_curr         An international currency symbol
+     *                                          as defined by the ISO 4217 standard (three characters)
+     * @param int             $decimal          A money total amount without fraction part (e.g. amount of dollars)
+     * @param bool|int|string $fraction         Fractional part of the money amount (e.g. amount of cents)
+     *                                          Optional. Defaults to false.
+     * @param bool            $convert_fraction Convert fraction to words (left as numeric if set to false).
+     *                                          Optional. Defaults to true.
      *
      * @return string The corresponding word representation for the currency
      *
@@ -411,7 +415,7 @@ class Words_pl extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, bool|int|string $fraction = false, bool $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {
@@ -426,11 +430,11 @@ class Words_pl extends Words
 
         if (false !== $fraction) {
             if ($convert_fraction) {
-                $ret .= $this->_sep . trim($this->_toWords($fraction));
+                $ret .= $this->_sep . trim($this->_toWords((string) $fraction));
             } else {
                 $ret .= $this->_sep . $fraction;
             }
-            $lev = $this->_get_numlevel($fraction);
+            $lev = $this->_get_numlevel((string) $fraction);
             $ret .= $this->_sep . $curr_names[1][$lev];
         }
 
@@ -444,8 +448,8 @@ class Words_pl extends Words
      * Returns grammatical "level" of the number - this is necessary
      * for choosing the right suffix for exponents and currency names.
      *
-     * @param int $num An integer between -infinity and infinity inclusive
-     *                 that need to be converted to words
+     * @param int|string $num An integer between -infinity and infinity inclusive
+     *                        that need to be converted to words
      *
      * @return int the grammatical "level" of the number
      *
@@ -453,12 +457,13 @@ class Words_pl extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function _get_numlevel(int $num): int
+    public function _get_numlevel(int|string $num): int
     {
+        $num = (string) $num;
         if (strlen($num) > 3) {
             $num = substr($num, -3);
         }
-        $num = (int) $num;
+        $num = (string) (int) $num;
 
         $h = $t = $d = $lev = 0;
 
@@ -477,8 +482,6 @@ class Words_pl extends Words
                 break;
             case 0:
                 return $lev;
-
-                break;
         }
 
         if (1 === $t) {

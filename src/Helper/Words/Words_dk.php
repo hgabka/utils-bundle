@@ -45,6 +45,8 @@ class Words_dk extends Words
     /**
      * The sufixes for exponents (singular and plural).
      * From: http://da.wikipedia.org/wiki/Navne_p%E5_store_tal.
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => [''],
@@ -68,6 +70,8 @@ class Words_dk extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         0 => 'nul', 'en', 'to', 'tre', 'fire',
@@ -84,6 +88,8 @@ class Words_dk extends Words
      * informations from central bank websites and on encyclopedias).
      *
      * @see http://da.wikipedia.org/wiki/Valuta
+     *
+     * @var array<mixed>
      */
     public ?array $_currency_names = [
         'AUD' => [['australsk dollar', 'australske dollars'], ['cent']],
@@ -114,12 +120,12 @@ class Words_dk extends Words
      * Converts a number to its word representation
      * in Danish language.
      *
-     * @param int $num       An integer between -infinity and infinity inclusive :)
-     *                       that need to be converted to words
-     * @param int $power     the power of ten for the rest of the number to the right.
-     *                       Optional, defaults to 0
-     * @param int $powsuffix The power name to be added to the end of the return string.
-     *                       Used internally. Optional, defaults to ''.
+     * @param int|string $num       An integer between -infinity and infinity inclusive :)
+     *                              that need to be converted to words
+     * @param int        $power     the power of ten for the rest of the number to the right.
+     *                              Optional, defaults to 0
+     * @param string     $powsuffix The power name to be added to the end of the return string.
+     *                              Used internally. Optional, defaults to ''.
      *
      * @return null|string The corresponding word representation
      *
@@ -127,8 +133,10 @@ class Words_dk extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num, int $power = 0, $powsuffix = ''): ?string
+    public function _toWords(int|string $num, int $power = 0, string $powsuffix = ''): ?string
     {
+        $num = (string) $num;
+
         $ret = '';
 
         // add a minus sign
@@ -139,7 +147,7 @@ class Words_dk extends Words
 
         // strip excessive zero signs and spaces
         $num = trim($num);
-        $num = preg_replace('/^0+/', '', $num);
+        $num = (string) preg_replace('/^0+/', '', $num);
 
         if (strlen($num) > 3) {
             $maxp = strlen($num) - 1;
@@ -149,7 +157,7 @@ class Words_dk extends Words
                 if (isset($this->_exponent[$p])) {
                     // send substr from $curp to $p
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
-                    $snum = preg_replace('/^0+/', '', $snum);
+                    $snum = (string) preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
                         $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
@@ -164,10 +172,7 @@ class Words_dk extends Words
                 }
             }
             $num = substr($num, $maxp - $curp, $curp - $p + 1);
-            if (0 === $num) {
-                return $ret;
-            }
-        } elseif (0 === $num || '' === $num) {
+        } elseif ('' === $num) {
             return $this->_sep . $this->_digits[0];
         }
 
@@ -188,8 +193,6 @@ class Words_dk extends Words
                 break;
             case 0:
                 return null;
-
-                break;
         }
 
         if ($h) {
@@ -322,13 +325,13 @@ class Words_dk extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in danish language.
      *
-     * @param string $int_curr         An international currency symbol
-     *                              as defined by the ISO 4217 standard (three characters)
-     * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
-     * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
-     *                              Optional. Defaults to false.
-     * @param int $convert_fraction Convert fraction to words (left as numeric if set to false).
-     *                              Optional. Defaults to true.
+     * @param string          $int_curr         An international currency symbol
+     *                                          as defined by the ISO 4217 standard (three characters)
+     * @param int             $decimal          A money total amount without fraction part (e.g. amount of dollars)
+     * @param bool|int|string $fraction         Fractional part of the money amount (e.g. amount of cents)
+     *                                          Optional. Defaults to false.
+     * @param bool            $convert_fraction Convert fraction to words (left as numeric if set to false).
+     *                                          Optional. Defaults to true.
      *
      * @return string The corresponding word representation for the currency
      *
@@ -336,7 +339,7 @@ class Words_dk extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, bool|int|string $fraction = false, bool $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {
@@ -345,7 +348,7 @@ class Words_dk extends Words
         $curr_names = $this->_currency_names[$int_curr];
         $ret = '';
 
-        if (('' !== $decimal) && (0 !== $decimal)) {
+        if (0 !== $decimal) {
             $ret = trim($this->_toWords($decimal));
             $lev = (1 === $decimal) ? 0 : 1;
             if ($lev > 0) {
@@ -365,7 +368,7 @@ class Words_dk extends Words
 
         if ((false !== $fraction) && (0 !== $fraction)) {
             if ($convert_fraction) {
-                $ret .= $this->_sep . trim($this->_toWords($fraction));
+                $ret .= $this->_sep . trim($this->_toWords((string) $fraction));
             } else {
                 $ret .= $this->_sep . $fraction;
             }

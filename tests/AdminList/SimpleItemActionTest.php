@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Tests\AdminList;
 
+use stdClass;
 use Hgabka\UtilsBundle\AdminList\ItemAction\SimpleItemAction;
 use PHPUnit\Framework\TestCase;
 
@@ -24,6 +25,6 @@ class SimpleItemActionTest extends TestCase
     {
         $action = new SimpleItemAction(static fn (object $item): ?array => null, 'eye', 'Preview');
 
-        $this->assertNull($action->getUrlFor(new \stdClass()));
+        $this->assertNull($action->getUrlFor(new stdClass()));
     }
 }

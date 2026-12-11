@@ -13,11 +13,11 @@ class KeyValueHydrator extends AbstractHydrator
     /**
      * Hydrators all data at once.
      *
-     * @return array
+     * @return array<int|string, mixed>
      */
     protected function hydrateAllData(): mixed
     {
-        return $this->_stmt->fetchAllKeyValue();
+        return $this->statement()->fetchAllKeyValue();
     }
 
     /**

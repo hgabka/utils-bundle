@@ -2,12 +2,12 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\NodeBundle\Entity\Node;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionMap;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ChoiceQuestion;
@@ -15,9 +15,7 @@ use Symfony\Component\Security\Acl\Domain\Acl;
 use Symfony\Component\Security\Acl\Domain\Entry;
 use Symfony\Component\Security\Acl\Domain\ObjectIdentityRetrievalStrategy;
 use Symfony\Component\Security\Acl\Domain\RoleSecurityIdentity;
-use Symfony\Component\Security\Acl\Model\AclProviderInterface;
 use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
-use Symfony\Component\Security\Acl\Model\ObjectIdentityRetrievalStrategyInterface;
 
 use function count;
 
@@ -26,14 +24,17 @@ class UpdateAclCommand extends Command
 {
     protected ?ObjectIdentityRetrievalStrategy $oiaStrategy = null;
 
-    private ?AclProviderInterface $aclProvider = null;
+    private ?MutableAclProviderInterface $aclProvider = null;
 
+    /**
+     * @param array<mixed> $roles
+     */
     public function __construct(protected readonly EntityManagerInterface $entityManager, protected readonly PermissionMap $permissionMap, protected readonly array $roles)
     {
         parent::__construct();
     }
 
-    public function setAclProvider(AclProviderInterface $provider): void
+    public function setAclProvider(MutableAclProviderInterface $provider): void
     {
         $this->aclProvider = $provider;
     }
@@ -63,6 +64,7 @@ class UpdateAclCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $helper = $this->getHelper('question');
+        assert($helper instanceof QuestionHelper);
 
         // Select Role
         $roles = $this->roles;

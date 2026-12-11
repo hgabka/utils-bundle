@@ -14,6 +14,9 @@ interface NestedTreeEntityInterface
 
     public function getRight(): ?int;
 
+    /**
+     * @return null|array<mixed>|Collection<int, mixed>
+     */
     public function getChildren(): Collection|array|null;
 
     public function canHaveChildren(): bool;

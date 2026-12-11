@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\DependencyInjection;
 
-use Hgabka\Entity\AbstractUser;
+use Hgabka\UtilsBundle\Model\AbstractUser;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 

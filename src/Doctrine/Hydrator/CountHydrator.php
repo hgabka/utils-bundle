@@ -14,6 +14,6 @@ class CountHydrator extends AbstractHydrator
      */
     protected function hydrateAllData(): mixed
     {
-        return (int) $this->_stmt->fetchOne();
+        return (int) $this->statement()->fetchOne();
     }
 }

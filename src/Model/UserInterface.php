@@ -71,4 +71,30 @@ interface UserInterface
     public function eraseCredentials(): void;
 
     public function getPlainPassword(): ?string;
+
+    public function setPlainPassword(?string $plainPassword): static;
+
+    public function setPassword(?string $password): static;
+
+    public function setUsername(?string $username): static;
+
+    public function setEmail(?string $email): static;
+
+    public function setEnabled(bool $enabled): static;
+
+    public function isSuperAdmin(): bool;
+
+    public function setSuperAdmin(bool $boolean): static;
+
+    public function hasRole(string $role): bool;
+
+    /**
+     * @param mixed $role
+     */
+    public function addRole($role): static;
+
+    /**
+     * @param mixed $role
+     */
+    public function removeRole($role): static;
 }

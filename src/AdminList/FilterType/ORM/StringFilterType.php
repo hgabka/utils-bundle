@@ -10,7 +10,8 @@ use Symfony\Component\HttpFoundation\Request;
 class StringFilterType extends AbstractORMFilterType
 {
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {
@@ -19,7 +20,8 @@ class StringFilterType extends AbstractORMFilterType
     }
 
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function apply(array $data, string $uniqueId): void
     {

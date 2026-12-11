@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Form\Type;
 
-use DateTimeInterface;
+use Stringable;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
@@ -10,7 +10,6 @@ use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Twig\Environment;
 
-use function is_object;
 use function is_string;
 
 class StaticControlType extends AbstractType
@@ -39,8 +38,7 @@ class StaticControlType extends AbstractType
 
     public function finishView(FormView $view, FormInterface $form, array $options): void
     {
-        $isDate = false;
-        $value = is_string($view->vars['value']) || is_object($view->vars['value']) ? (string) $view->vars['value'] : '';
+        $value = is_string($view->vars['value']) || $view->vars['value'] instanceof Stringable ? (string) $view->vars['value'] : '';
         if (!empty($options['template'])) {
             $val = $this->templating->render($options['template'], array_merge([
                 'value' => $value,
@@ -49,13 +47,10 @@ class StaticControlType extends AbstractType
         } else {
             $val = !empty($options['html']) ? str_replace('%value%', $value, $options['html']) : $value;
         }
-        if ($val instanceof DateTimeInterface) {
-            $isDate = true;
-        } else {
-            $val = sprintf($options['format'], $val);
-        }
+        // the value is always converted to string above, so it can not be a date here
+        $val = sprintf($options['format'], $val);
 
-        $view->vars['is_date'] = $isDate;
+        $view->vars['is_date'] = false;
         $view->vars['date_format'] = $options['date_format'];
         $view->vars['value'] = $val;
     }

@@ -6,7 +6,6 @@ use InvalidArgumentException;
 
 use const ENT_HTML5;
 use const ENT_QUOTES;
-use const PHP_VERSION_ID;
 use const PREG_OFFSET_CAPTURE;
 use const PREG_SPLIT_DELIM_CAPTURE;
 use const PREG_SPLIT_NO_EMPTY;
@@ -32,6 +31,8 @@ class HtmlToText
      * used in conjunction with $replace.
      *
      * @see $replace
+     *
+     * @var array<mixed>
      */
     protected array $search = [
         "/\r/",                                           // Non-legal carriage return
@@ -62,6 +63,8 @@ class HtmlToText
      * List of pattern replacements corresponding to patterns searched.
      *
      * @see $search
+     *
+     * @var array<mixed>
      */
     protected array $replace = [
         '',                              // Non-legal carriage return
@@ -93,6 +96,8 @@ class HtmlToText
      * used in conjunction with $entReplace.
      *
      * @see $entReplace
+     *
+     * @var array<mixed>
      */
     protected array $entSearch = [
         '/&#153;/i',                                     // TM symbol in win-1252
@@ -106,6 +111,8 @@ class HtmlToText
      * List of pattern replacements corresponding to patterns searched.
      *
      * @see $entSearch
+     *
+     * @var array<mixed>
      */
     protected array $entReplace = [
         '™',         // TM symbol
@@ -118,6 +125,8 @@ class HtmlToText
     /**
      * List of preg* regular expression patterns to search for
      * and replace using callback function.
+     *
+     * @var array<mixed>
      */
     protected array $callbackSearch = [
         '/<(h)[123456]( [^>]*)?>(.*?)<\/h[123456]>/i',           // h1 - h6
@@ -135,6 +144,8 @@ class HtmlToText
      * used in conjunction with $preReplace.
      *
      * @see $preReplace
+     *
+     * @var array<mixed>
      */
     protected array $preSearch = [
         "/\n/",
@@ -148,6 +159,8 @@ class HtmlToText
      * List of pattern replacements corresponding to patterns searched for PRE body.
      *
      * @see $preSearch
+     *
+     * @var array<mixed>
      */
     protected array $preReplace = [
         '<br>',
@@ -178,11 +191,15 @@ class HtmlToText
      * Contains URL addresses from links to be rendered in plain text.
      *
      * @see buildlinkList()
+     *
+     * @var array<mixed>
      */
     protected array $linkList = [];
 
     /**
      * Various configuration options (able to be set in the constructor)
+     *
+     * @var array<mixed>
      */
     protected array $options = [
         'do_links' => 'inline', // 'none'
@@ -197,21 +214,14 @@ class HtmlToText
     ];
 
     /**
-     * @param string $html    Source HTML
-     * @param array  $options Set configuration options
+     * @param string               $html    Source HTML
+     * @param array<string, mixed> $options Set configuration options
      */
     public function __construct(string $html = '', array $options = [])
     {
-        // for backwards compatibility
-        if (!is_array($options)) {
-            return $this->legacyConstruct(...func_get_args());
-        }
-
         $this->html = $html;
         $this->options = array_merge($this->options, $options);
-        $this->htmlFuncFlags = (PHP_VERSION_ID < 50400)
-            ? ENT_QUOTES
-            : ENT_QUOTES | ENT_HTML5;
+        $this->htmlFuncFlags = ENT_QUOTES | ENT_HTML5;
     }
 
     /**
@@ -280,9 +290,9 @@ class HtmlToText
     /**
      * @deprecated
      */
-    public function p()
+    public function p(): void
     {
-        return $this->print_text();
+        $this->print_text();
     }
 
     /**
@@ -298,9 +308,9 @@ class HtmlToText
      *
      * @param mixed $baseurl
      */
-    public function set_base_url($baseurl)
+    public function set_base_url($baseurl): void
     {
-        return $this->setBaseUrl($baseurl);
+        $this->setBaseUrl($baseurl);
     }
 
     protected function convert(): void
@@ -333,26 +343,26 @@ class HtmlToText
         $this->converted = true;
     }
 
-    protected function converter(&$text): void
+    protected function converter(string &$text): void
     {
         $this->convertBlockquotes($text);
         $this->convertPre($text);
-        $text = preg_replace($this->search, $this->replace, $text);
-        $text = preg_replace_callback($this->callbackSearch, $this->pregCallback(...), $text);
+        $text = (string) preg_replace($this->search, $this->replace, $text);
+        $text = (string) preg_replace_callback($this->callbackSearch, $this->pregCallback(...), $text);
         $text = strip_tags($text);
-        $text = preg_replace($this->entSearch, $this->entReplace, $text);
+        $text = (string) preg_replace($this->entSearch, $this->entReplace, $text);
         $text = html_entity_decode($text, $this->htmlFuncFlags, self::ENCODING);
 
         // Remove unknown/unhandled entities (this cannot be done in search-and-replace block)
-        $text = preg_replace('/&([a-zA-Z0-9]{2,6}|#[0-9]{2,4});/', '', $text);
+        $text = (string) preg_replace('/&([a-zA-Z0-9]{2,6}|#[0-9]{2,4});/', '', $text);
 
         // Convert "|+|amp|+|" into "&", need to be done after handling of unknown entities
         // This properly handles situation of "&amp;quot;" in input string
         $text = str_replace('|+|amp|+|', '&', $text);
 
         // Normalise empty lines
-        $text = preg_replace("/\n\s+\n/", "\n\n", $text);
-        $text = preg_replace("/[\n]{3,}/", "\n\n", $text);
+        $text = (string) preg_replace("/\n\s+\n/", "\n\n", $text);
+        $text = (string) preg_replace("/[\n]{3,}/", "\n\n", $text);
 
         // remove leading empty lines (can be produced by eg. P tag on the beginning)
         $text = ltrim($text, "\n");
@@ -401,7 +411,7 @@ class HtmlToText
                 $this->linkList[] = $url;
             }
 
-            return $display . ' [' . ($index + 1) . ']';
+            return $display . ' [' . ((int) $index + 1) . ']';
         } elseif ('nextline' === $linkMethod) {
             if ($url === $display) {
                 return $display;
@@ -423,15 +433,15 @@ class HtmlToText
      *
      * @param string &$text HTML content
      */
-    protected function convertPre(&$text): void
+    protected function convertPre(string &$text): void
     {
         // get the content of PRE element
         while (preg_match('/<pre[^>]*>(.*)<\/pre>/ismU', $text, $matches)) {
             // Replace br tags with newlines to prevent the search-and-replace callback from killing whitespace
-            $this->preContent = preg_replace('/(<br\b[^>]*>)/i', "\n", $matches[1]);
+            $this->preContent = (string) preg_replace('/(<br\b[^>]*>)/i', "\n", $matches[1]);
 
             // Run our defined tags search-and-replace with callback
-            $this->preContent = preg_replace_callback(
+            $this->preContent = (string) preg_replace_callback(
                 $this->callbackSearch,
                 $this->pregCallback(...),
                 $this->preContent
@@ -444,7 +454,7 @@ class HtmlToText
             );
 
             // replace the content (use callback because content can contain $0 variable)
-            $text = preg_replace_callback(
+            $text = (string) preg_replace_callback(
                 '/<pre[^>]*>.*<\/pre>/ismU',
                 $this->pregPreCallback(...),
                 $text,
@@ -518,9 +528,9 @@ class HtmlToText
     /**
      * Callback function for preg_replace_callback use.
      *
-     * @param array $matches PREG matches
+     * @param array<string> $matches PREG matches
      */
-    protected function pregCallback(array $matches): ?string
+    protected function pregCallback(array $matches): string
     {
         return match (mb_strtolower($matches[1])) {
             // newlines become spaces, the whitespace around the text is trimmed, the paragraph gets trailing newlines
@@ -536,22 +546,9 @@ class HtmlToText
     }
 
     /**
-     * Callback for the link tags: the link method can be overridden from the tag, the spaces are removed from the URL (#1487805).
-     */
-    private function linkCallback(array $matches): string
-    {
-        $linkOverride = null;
-        if (preg_match('/_html2text_link_(\w+)/', $matches[4], $linkOverrideMatch)) {
-            $linkOverride = $linkOverrideMatch[1];
-        }
-
-        return $this->buildlinkList(str_replace(' ', '', $matches[3]), $matches[5], $linkOverride);
-    }
-
-    /**
      * Callback function for preg_replace_callback use in PRE content handler.
      *
-     * @param array $matches PREG matches
+     * @param array<string> $matches PREG matches
      */
     protected function pregPreCallback(/** @noinspection PhpUnusedParameterInspection */ array $matches): string
     {
@@ -568,7 +565,7 @@ class HtmlToText
     protected function toupper(?string $str): string
     {
         // string can contain HTML tags
-        $chunks = preg_split('/(<[^>]*>)/', $str, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $chunks = preg_split('/(<[^>]*>)/', (string) $str, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE) ?: [];
 
         // convert toupper only the text between HTML tags
         foreach ($chunks as $i => $chunk) {
@@ -613,9 +610,18 @@ class HtmlToText
         return $rtn;
     }
 
-    private function legacyConstruct(string $html = '', bool $fromFile = false, array $options = []): void
+    /**
+     * Callback for the link tags: the link method can be overridden from the tag, the spaces are removed from the URL (#1487805).
+     *
+     * @param array<string> $matches
+     */
+    private function linkCallback(array $matches): string
     {
-        $this->set_html($html, $fromFile);
-        $this->options = array_merge($this->options, $options);
+        $linkOverride = null;
+        if (preg_match('/_html2text_link_(\w+)/', $matches[4], $linkOverrideMatch)) {
+            $linkOverride = $linkOverrideMatch[1];
+        }
+
+        return $this->buildlinkList(str_replace(' ', '', $matches[3]), $matches[5], $linkOverride);
     }
 }

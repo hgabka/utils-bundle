@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Tests\DQL;
 
+use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\ORMSetup;
@@ -45,7 +46,7 @@ class DqlFunctionsTest extends TestCase
         }
 
         $connection = $this->createStub(Connection::class);
-        $connection->method('getConfiguration')->willReturn(new \Doctrine\DBAL\Configuration());
+        $connection->method('getConfiguration')->willReturn(new Configuration());
 
         return new EntityManager($connection, $config);
     }

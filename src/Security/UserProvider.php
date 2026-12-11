@@ -10,8 +10,14 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 use function is_subclass_of;
 
+/**
+ * @implements UserProviderInterface<UserInterface>
+ */
 final readonly class UserProvider implements UserProviderInterface
 {
+    /**
+     * @param class-string $userClass
+     */
     public function __construct(private EntityManagerInterface $entityManager, private string $userClass)
     {
     }
@@ -48,13 +54,13 @@ final readonly class UserProvider implements UserProviderInterface
         return $this->userClass === $class || is_subclass_of($class, $this->userClass);
     }
 
+    /**
+     * @param array<string, mixed> $options
+     */
     private function findOneUserBy(array $options): ?UserInterface
     {
-        return
-            $this
-                ->entityManager
-                ->getRepository($this->userClass)
-                ->findOneBy($options)
-        ;
+        $user = $this->entityManager->getRepository($this->userClass)->findOneBy($options);
+
+        return $user instanceof UserInterface ? $user : null;
     }
 }

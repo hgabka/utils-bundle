@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Tests\Fixtures;
 
+use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -17,5 +18,5 @@ class Product
     public ?int $price = null;
 
     #[ORM\Column(type: 'datetime', nullable: true)]
-    public ?\DateTime $createdAt = null;
+    public ?DateTime $createdAt = null;
 }

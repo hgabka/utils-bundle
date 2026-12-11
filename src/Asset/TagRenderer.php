@@ -2,9 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Asset;
 
-use Exception;
 use Symfony\Component\Asset\Packages;
 use Symfony\Component\DependencyInjection\ServiceLocator;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\WebpackEncoreBundle\Asset\EntrypointLookupCollection;
 use Symfony\WebpackEncoreBundle\Asset\EntrypointLookupInterface;
 use Symfony\WebpackEncoreBundle\Asset\IntegrityDataProviderInterface;
@@ -14,17 +14,22 @@ use TypeError;
 
 use const E_USER_DEPRECATED;
 
+// @phpstan-ignore class.extendsFinalByPhpDoc
 class TagRenderer extends BaseTagRenderer
 {
     private ?EntrypointLookupCollection $entrypointLookupCollection = null;
 
-    private array $renderedFiles = [];
-
-    public function __construct(
+    /**
+     * @param array<string, mixed> $defaultAttributes
+     * @param array<string, mixed> $defaultLinkAttributes
+     * @param array<string, mixed> $defaultScriptAttributes
+     * @param mixed                $entrypointLookupCollection
+     */
+    public function __construct(// @phpstan-ignore constructor.unusedParameter
         $entrypointLookupCollection,
         private Packages $packages,
         private array $defaultAttributes = [],
-        private array $defaultScriptAttributes = [],
+        array $defaultScriptAttributes = [],
         private array $defaultLinkAttributes = [],
         private ?EventDispatcherInterface $eventDispatcher = null,
     ) {
@@ -45,6 +50,9 @@ class TagRenderer extends BaseTagRenderer
         $this->reset();
     }
 
+    /**
+     * @param array<string, mixed> $extraAttributes
+     */
     public function renderWebpackLinkTags(string $entryName, ?string $packageName = null, ?string $entrypointName = null, array $extraAttributes = []): string
     {
         $entrypointName = $entrypointName ?: '_default';
@@ -85,8 +93,6 @@ class TagRenderer extends BaseTagRenderer
                 '<link %s>',
                 $this->convertArrayToAttributes($oldAttributes),
             );
-
-            $this->renderedFiles['styles'][] = $attributes['href'];
         }
 
         return implode('', $scriptTags);
@@ -99,16 +105,15 @@ class TagRenderer extends BaseTagRenderer
 
     private function getAssetPath(string $assetPath, ?string $packageName = null): string
     {
-        if (null === $this->packages) {
-            throw new Exception('To render the script or link tags, run "composer require symfony/asset".');
-        }
-
         return $this->packages->getUrl(
             $assetPath,
             $packageName,
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributesMap
+     */
     private function convertArrayToAttributes(array $attributesMap): string
     {
         return implode(' ', array_map(

@@ -3,7 +3,9 @@
 namespace Hgabka\UtilsBundle\Model;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
 use Hgabka\UtilsBundle\Util\PasswordUpdater;
+use LogicException;
 
 /**
  * Abstract User Manager implementation which can be used as base class for your
@@ -13,8 +15,12 @@ use Hgabka\UtilsBundle\Util\PasswordUpdater;
  */
 class UserManager implements UserManagerInterface
 {
+    /** @var null|class-string */
     private ?string $userClass = null;
 
+    /**
+     * @param class-string $userClass
+     */
     public function __construct(
         private PasswordUpdater $passwordUpdater,
         private EntityManagerInterface $entityManager,
@@ -26,10 +32,13 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function createUser(): object
+    public function createUser(): UserInterface
     {
         $class = $this->getClass();
         $user = new $class();
+        if (!$user instanceof UserInterface) {
+            throw new LogicException(sprintf('The user class "%s" has to implement "%s"', $class, UserInterface::class));
+        }
 
         return $user;
     }
@@ -37,7 +46,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByEmail(string $email): ?object
+    public function findUserByEmail(string $email): ?UserInterface
     {
         return $this->findUserBy(['email' => $email]);
     }
@@ -45,7 +54,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByUsername(string $username): ?object
+    public function findUserByUsername(string $username): ?UserInterface
     {
         return $this->findUserBy(['username' => $username]);
     }
@@ -68,7 +77,7 @@ class UserManager implements UserManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByConfirmationToken(string $token): ?object
+    public function findUserByConfirmationToken(string $token): ?UserInterface
     {
         return $this->findUserBy(['confirmationToken' => $token]);
     }
@@ -105,10 +114,14 @@ class UserManager implements UserManagerInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @param array<string, mixed> $criteria
      */
-    public function findUserBy(array $criteria): ?object
+    public function findUserBy(array $criteria): ?UserInterface
     {
-        return $this->getRepository()->findOneBy($criteria);
+        $user = $this->getRepository()->findOneBy($criteria);
+
+        return $user instanceof UserInterface ? $user : null;
     }
 
     /**
@@ -116,7 +129,7 @@ class UserManager implements UserManagerInterface
      */
     public function findUsers(): array
     {
-        return $this->getRepository()->findAll();
+        return array_values(array_filter($this->getRepository()->findAll(), static fn (object $user): bool => $user instanceof UserInterface));
     }
 
     /**
@@ -145,8 +158,14 @@ class UserManager implements UserManagerInterface
         return $this->passwordUpdater;
     }
 
-    protected function getRepository(): \Doctrine\ORM\EntityRepository
+    /**
+     * @return EntityRepository<object>
+     */
+    protected function getRepository(): EntityRepository
     {
-        return $this->entityManager->getRepository($this->getClass());
+        /** @var class-string $class */
+        $class = $this->getClass();
+
+        return $this->entityManager->getRepository($class);
     }
 }

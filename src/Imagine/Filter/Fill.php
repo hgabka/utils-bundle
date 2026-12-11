@@ -13,6 +13,7 @@ class Fill implements FilterInterface
 
     private ?int $height = null;
 
+    /** @var mixed */
     private $position;
 
     /**

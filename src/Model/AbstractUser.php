@@ -58,6 +58,8 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
 
     /**
      * @ORM\Column(name="roles", type="json")
+     *
+     * @var array<mixed>
      */
     #[ORM\Column(name: 'roles', type: 'json')]
     protected ?array $roles = null;
@@ -124,6 +126,9 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
         return array_values(array_unique($roles));
     }
 
+    /**
+     * @param array<mixed> $roles
+     */
     public function setRoles(?array $roles): static
     {
         $this->roles = $roles;
@@ -177,6 +182,8 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
 
     /**
      * {@inheritdoc}
+     *
+     * @param mixed $role
      */
     public function addRole($role): static
     {
@@ -276,6 +283,8 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
 
     /**
      * {@inheritdoc}
+     *
+     * @param mixed $role
      */
     public function removeRole($role): static
     {
@@ -303,6 +312,9 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
 
     public function getUserIdentifier(): string
     {
-        return (string) $this->username;
+        /** @var non-empty-string $identifier */
+        $identifier = (string) $this->username;
+
+        return $identifier;
     }
 }

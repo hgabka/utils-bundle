@@ -11,7 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 class DateFilterType extends AbstractORMFilterType
 {
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {
@@ -20,7 +21,8 @@ class DateFilterType extends AbstractORMFilterType
     }
 
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function apply(array $data, string $uniqueId): void
     {

@@ -3,8 +3,12 @@
 namespace Hgabka\UtilsBundle\Controller;
 
 use Doctrine\Persistence\ManagerRegistry;
-use Hgabka\MediaBundle\Entity\Folder;
+use Hgabka\UtilsBundle\Admin\NestedTreeAdmin;
+use Hgabka\UtilsBundle\Entity\AbstractNestedTreeEntity;
 use Hgabka\UtilsBundle\Entity\NestedTreeEntityInterface;
+use Hgabka\UtilsBundle\Helper\RequestHelper;
+use Hgabka\UtilsBundle\Repository\NestedTreeRepository;
+use LogicException;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Sonata\AdminBundle\Exception\ModelManagerException;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -12,8 +16,9 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-use function assert;
-
+/**
+ * @extends CRUDController<NestedTreeEntityInterface>
+ */
 class NestedTreeCRUDController extends CRUDController
 {
     public function __construct(protected ManagerRegistry $doctrine)
@@ -29,20 +34,21 @@ class NestedTreeCRUDController extends CRUDController
             return $preResponse;
         }
 
-        $class = $this->admin->getClass();
         $em = $this->doctrine;
-        $repo = $em->getRepository($class);
+        $repo = $this->getTreeRepository();
 
-        $folderId = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->admin->getIdParameter());
+        $folderId = RequestHelper::get($request, $this->admin->getIdParameter());
 
         // @var Folder $folder
         $folder = empty($folderId) ? $repo->findOneBy(['parent' => null]) : $repo->find($folderId);
 
         $sub = $this->admin->getNewInstance();
-        $sub->setParent($folder);
+        if (!$sub instanceof AbstractNestedTreeEntity) {
+            throw new LogicException('The entity of a nested tree admin has to extend the abstract nested tree entity');
+        }
+        $sub->setParent($folder instanceof AbstractNestedTreeEntity ? $folder : null);
         $this->admin->setSubject($sub);
-        $subFormBuilder = $this->admin->getFormBuilder();
-        $subForm = $this->admin->getSubFormBuilder()->getForm();
+        $subForm = $this->getNestedTreeAdmin()->getSubFormBuilder()->getForm();
         $subForm->setData($sub);
 
         $this->admin->setSubject($folder);
@@ -94,33 +100,33 @@ class NestedTreeCRUDController extends CRUDController
     {
         $this->admin->checkAccess('reorder');
         $folders = [];
-        $nodeIds = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'nodes');
-        $changeParents = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, 'parent');
+        $nodeIds = RequestHelper::get($request, 'nodes');
+        $changeParents = RequestHelper::get($request, 'parent');
 
         $em = $this->doctrine->getManager();
-        $class = $this->admin->getClass();
-        $repository = $em->getRepository($class);
+        $repository = $this->getTreeRepository();
 
         foreach ($nodeIds as $id) {
-            // @var Folder $folder
             $folder = $repository->find($id);
-            $folders[] = $folder;
+            if ($folder instanceof AbstractNestedTreeEntity) {
+                $folders[] = $folder;
+            }
         }
 
         if (!empty($changeParents)) {
-            foreach ($folders as $id => $folder) {
+            foreach ($folders as $folder) {
                 $newParentId = isset($changeParents[$folder->getId()]) ? $changeParents[$folder->getId()] : null;
                 if ($newParentId) {
                     $parent = $repository->find($newParentId);
                     if ($parent) {
-                        $folder->setParent($parent);
+                        $folder->setParent($parent instanceof AbstractNestedTreeEntity ? $parent : null);
                     }
                 }
             }
             $em->flush();
         }
 
-        foreach ($folders as $id => $folder) {
+        foreach ($folders as $folder) {
             $repository->moveDown($folder, true);
         }
 
@@ -136,14 +142,12 @@ class NestedTreeCRUDController extends CRUDController
     public function subCreateAction(Request $request): Response
     {
         $this->admin->checkAccess('create');
-        /** @var EntityManager $em */
         $em = $this->doctrine->getManager();
-        $class = $this->admin->getClass();
-        $repo = $em->getRepository($class);
+        $repo = $this->getTreeRepository();
 
         $folder = $this->admin->getNewInstance();
         $this->admin->setSubject($folder);
-        $form = $this->admin->getSubFormBuilder()->getForm();
+        $form = $this->getNestedTreeAdmin()->getSubFormBuilder()->getForm();
         $form->setData($folder);
         $form->handleRequest($request);
 
@@ -159,8 +163,6 @@ class NestedTreeCRUDController extends CRUDController
                     'sonata_flash_success',
                     $this->trans('kuma_admin_list.messages.add_success', [], 'messages'),
                 );
-                $redirect = $this->admin->generateUrl('list')
-                ;
 
                 return new RedirectResponse(
                     $this->admin->generateUrl(
@@ -175,7 +177,6 @@ class NestedTreeCRUDController extends CRUDController
                 'sonata_flash_error',
                 $this->trans('kuma_admin_list.messages.add_error', [], 'messages'),
             );
-            $redirect = $this->admin->generateUrl('list');
 
             return new RedirectResponse(
                 $this->admin->generateUrl(
@@ -193,8 +194,7 @@ class NestedTreeCRUDController extends CRUDController
                 'admin' => $this->admin,
                 'subform' => $form->createView(),
                 'object' => $folder,
-                'parent' => $parent,
-                'objectId' => $folder ? $folder->getId() : null,
+                'objectId' => $folder->getId(),
             ],
         );
     }
@@ -203,16 +203,9 @@ class NestedTreeCRUDController extends CRUDController
     {
         $this->assertObjectExists($request, true);
 
-        $id = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->admin->getIdParameter());
-        assert(null !== $id);
+        $id = RequestHelper::get($request, $this->admin->getIdParameter());
         $object = $this->admin->getObject($id);
-        assert(null !== $object);
-        /** @var NestedTreeEntityInterface $object */
-        $object = $this->admin->getObject($id);
-        /** @var EntityManager $em */
-        $em = $this->doctrine->getManager();
-
-        if (!$object) {
+        if (!$object instanceof NestedTreeEntityInterface) {
             throw $this->createNotFoundException(sprintf('unable to find the object with id: %s', $id));
         }
 
@@ -276,5 +269,30 @@ class NestedTreeCRUDController extends CRUDController
                     ],
             ),
         );
+    }
+
+    /**
+     * @return NestedTreeAdmin<object>
+     */
+    private function getNestedTreeAdmin(): NestedTreeAdmin
+    {
+        if (!$this->admin instanceof NestedTreeAdmin) {
+            throw new LogicException('The nested tree controller belongs to a nested tree admin');
+        }
+
+        return $this->admin;
+    }
+
+    /**
+     * @return NestedTreeRepository<NestedTreeEntityInterface>
+     */
+    private function getTreeRepository(): NestedTreeRepository
+    {
+        $repository = $this->doctrine->getRepository($this->admin->getClass());
+        if (!$repository instanceof NestedTreeRepository) {
+            throw new LogicException('The entity of a nested tree admin needs the nested tree repository');
+        }
+
+        return $repository;
     }
 }

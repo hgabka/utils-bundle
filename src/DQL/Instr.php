@@ -3,17 +3,20 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
+use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
 class Instr extends FunctionNode
 {
+    use DispatchesNodes;
+
     public const string FUNCTION_NAME = 'INSTR';
 
-    public $str;
+    public Node|string|null $str = null;
 
-    public $substr;
+    public Node|string|null $substr = null;
 
     public function parse(Parser $parser): void
     {
@@ -28,8 +31,8 @@ class Instr extends FunctionNode
     public function getSql(SqlWalker $sqlWalker): string
     {
         return 'INSTR(' .
-            $this->str->dispatch($sqlWalker) . ', ' .
-            $this->substr->dispatch($sqlWalker) .
+            $this->dispatchNode($this->str, $sqlWalker) . ', ' .
+            $this->dispatchNode($this->substr, $sqlWalker) .
             ')';
     }
 }

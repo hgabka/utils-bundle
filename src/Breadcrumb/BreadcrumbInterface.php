@@ -9,7 +9,7 @@ interface BreadcrumbInterface
     /**
      * Az aktuális elemhez tartozó breadcrumb.
      *
-     * @return BreadCrumb|BreadCrumb[]|string
+     * @return Breadcrumb|Breadcrumb[]|string
      */
     public function getBreadcrumb(UserInterface $user);
 }

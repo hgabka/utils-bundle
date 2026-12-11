@@ -2,11 +2,13 @@
 
 namespace Hgabka\UtilsBundle\Repository;
 
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityNotFoundException;
 use Doctrine\ORM\QueryBuilder;
 use Exception;
 use Gedmo\Tree\Entity\Repository\NestedTreeRepository as BaseTreeRepository;
 use Hgabka\UtilsBundle\Entity\NestedTreeEntityInterface;
+use Stringable;
 
 use function array_key_exists;
 use function count;
@@ -18,11 +20,14 @@ use function count;
  */
 class NestedTreeRepository extends BaseTreeRepository
 {
+    /**
+     * @return mixed
+     */
     public function getRoot()
     {
         $rootNodes = $this->getRootNodes();
-        if (count($rootNodes)) {
-            return $rootNodes[0];
+        foreach ($rootNodes as $rootNode) {
+            return $rootNode;
         }
 
         return null;
@@ -86,6 +91,9 @@ class NestedTreeRepository extends BaseTreeRepository
         return $qb;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getParentIds(NestedTreeEntityInterface $object): array
     {
         /** @var QueryBuilder $qb */
@@ -106,6 +114,9 @@ class NestedTreeRepository extends BaseTreeRepository
         return isset($ids[0]) ? $this->getObject($ids[0]) : null;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getHierarchy(?NestedTreeEntityInterface $root = null, bool $includeNode = false): array|string
     {
         return $this->childrenHierarchy($root, false, [], $includeNode);
@@ -125,6 +136,9 @@ class NestedTreeRepository extends BaseTreeRepository
         return $qb;
     }
 
+    /**
+     * @return mixed
+     */
     public function getAllObjects(?int $limit = null)
     {
         return $this->getAllObjectsQueryBuilder($limit)->getQuery()->getResult();
@@ -140,6 +154,9 @@ class NestedTreeRepository extends BaseTreeRepository
         return $category;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getChoices(): array
     {
         $ret = [];
@@ -155,15 +172,17 @@ class NestedTreeRepository extends BaseTreeRepository
 
         foreach ($objects as $cat) {
             /** @var NestedTreeEntityInterface $cat */
-            if (!$cat->getParent()) {
+            $parent = $cat->getParent();
+            if (null === $parent) {
                 continue;
             }
 
-            if (!array_key_exists((string) $cat->getParent(), $ret)) {
-                $ret[(string) $cat->getParent()] = [];
+            $parentKey = $parent instanceof Stringable ? (string) $parent : (string) $parent->getId();
+            if (!array_key_exists($parentKey, $ret)) {
+                $ret[$parentKey] = [];
             }
 
-            $ret[(string) $cat->getParent()][$cat->getId()] = $cat;
+            $ret[$parentKey][$cat->getId()] = $cat;
         }
 
         return $ret;
@@ -172,8 +191,8 @@ class NestedTreeRepository extends BaseTreeRepository
     private function persistInOrderedTree(NestedTreeEntityInterface $object, NestedTreeEntityInterface $parent): void
     {
         // Find where to insert the new item
-        $children = $parent->getChildren(true);
-        if ($children->isEmpty()) {
+        $children = $parent->getChildren(true); // @phpstan-ignore arguments.count
+        if ($children instanceof Collection ? $children->isEmpty() : [] === $children) {
             // No children yet - insert as first child
             $this->persistAsFirstChildOf($object, $parent);
         } else {
@@ -185,8 +204,8 @@ class NestedTreeRepository extends BaseTreeRepository
     {
         $em = $this->getEntityManager();
 
-        /** @var Category $child */
-        foreach ($object->getChildren() as $child) {
+        /** @var NestedTreeEntityInterface $child */
+        foreach ($object->getChildren() ?? [] as $child) {
             $this->deleteChildren($child);
             $em->remove($child);
         }

@@ -6,6 +6,7 @@ use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\Entity\TranslatableTrait as BaseTranslatableTrait;
 use RuntimeException;
 
+// @phpstan-ignore trait.unused
 trait TranslatableTrait
 {
     use BaseTranslatableTrait;

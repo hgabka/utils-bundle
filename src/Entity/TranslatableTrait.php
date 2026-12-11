@@ -10,6 +10,7 @@ use RuntimeException;
 /**
  * @template T of TranslationInterface
  */
+// @phpstan-ignore trait.unused
 trait TranslatableTrait
 {
     use BaseTranslatableTrait;

@@ -2,8 +2,6 @@
 
 namespace Hgabka\UtilsBundle\AdminList\ItemAction;
 
-use function is_callable;
-
 /**
  * The simple item action is a default implementation of the item action interface, this can be used
  * in very simple use cases.
@@ -25,7 +23,7 @@ class SimpleItemAction implements ItemActionInterface
      * @param callable $routerGenerator the generator of the route of an item (it gets the item and returns
      *                                  ['path' => route name, 'params' => route parameters])
      */
-    public function __construct($routerGenerator, string $icon, string $label, ?string $template = null)
+    public function __construct(callable $routerGenerator, string $icon, string $label, ?string $template = null)
     {
         $this->routerGenerator = $routerGenerator;
         $this->icon = $icon;
@@ -33,21 +31,25 @@ class SimpleItemAction implements ItemActionInterface
         $this->template = $template;
     }
 
+    /**
+     * @param mixed $item
+     */
     public function getUrlFor($item): ?array
     {
-        $routeGenerator = $this->routerGenerator;
-        if (is_callable($routeGenerator)) {
-            return $routeGenerator($item);
-        }
-
-        return null;
+        return ($this->routerGenerator)($item);
     }
 
+    /**
+     * @param mixed $item
+     */
     public function getIconFor($item): ?string
     {
         return $this->icon;
     }
 
+    /**
+     * @param mixed $item
+     */
     public function getLabelFor($item): ?string
     {
         return $this->label;

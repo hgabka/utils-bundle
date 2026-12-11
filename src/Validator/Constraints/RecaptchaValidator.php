@@ -62,7 +62,7 @@ class RecaptchaValidator extends ConstraintValidator
             'response' => $response,
         ]);
 
-        $result = json_decode($result, true);
+        $result = json_decode((string) $result, true);
 
         if (isset($result['success']) && true === $result['success']) {
             if ('invisible' !== $mode) {

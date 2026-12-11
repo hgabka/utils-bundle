@@ -15,7 +15,7 @@ class AdminListItemsTest extends TestCase
         $configurator = $this->createStub(AdminListConfiguratorInterface::class);
         $configurator->method('getItems')->willReturn($items);
 
-        $this->assertSame($items, (new AdminList($configurator))->getItems());
+        $this->assertSame($items, new AdminList($configurator)->getItems());
     }
 
     public function testTheItemsMayBeAnArray(): void
@@ -23,6 +23,6 @@ class AdminListItemsTest extends TestCase
         $configurator = $this->createStub(AdminListConfiguratorInterface::class);
         $configurator->method('getItems')->willReturn(['a']);
 
-        $this->assertSame(['a'], (new AdminList($configurator))->getItems());
+        $this->assertSame(['a'], new AdminList($configurator)->getItems());
     }
 }

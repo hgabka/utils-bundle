@@ -2,6 +2,10 @@
 
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
+use DateTime;
+use DateTimeImmutable;
+use DateTimeZone;
+use Exception;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -296,11 +300,11 @@ class HgabkaUtilsTest extends TestCase
     public function testCreateDateTime(): void
     {
         $utils = $this->utils();
-        $date = new \DateTime('2024-05-06');
+        $date = new DateTime('2024-05-06');
 
         $this->assertSame($date, $utils->createDateTime($date));
         $this->assertNull($utils->createDateTime(null));
-        $this->assertEquals(new \DateTime('2024-05-06 07:08:09'), $utils->createDateTime(new \DateTimeImmutable('2024-05-06 07:08:09')));
+        $this->assertEquals(new DateTime('2024-05-06 07:08:09'), $utils->createDateTime(new DateTimeImmutable('2024-05-06 07:08:09')));
         $this->assertSame('2024-05-06', $utils->createDateTime('2024-05-06')->format('Y-m-d'));
         $this->assertSame(86400, $utils->createDateTime('86400')->getTimestamp());
         $this->assertNull($utils->createDateTime('definitely not a date'));
@@ -308,7 +312,7 @@ class HgabkaUtilsTest extends TestCase
 
     public function testCreateDateTimeCanThrow(): void
     {
-        $this->expectException(\Exception::class);
+        $this->expectException(Exception::class);
         $this->utils()->createDateTime('definitely not a date', true);
     }
 
@@ -352,12 +356,12 @@ class HgabkaUtilsTest extends TestCase
     public function testDateHelpersAcceptTimestampsAndStrings(): void
     {
         $utils = $this->utils();
-        $date = new \DateTime('2024-01-02');
+        $date = new DateTime('2024-01-02');
 
         $this->assertNull($utils->createDateTime(null));
         $this->assertSame($date, $utils->createDateTime($date));
-        $this->assertSame('1970-01-02', $utils->createDateTime(86400)?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'));
-        $this->assertSame('1970-01-02', $utils->createDateTime('86400')?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'));
+        $this->assertSame('1970-01-02', $utils->createDateTime(86400)?->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d'));
+        $this->assertSame('1970-01-02', $utils->createDateTime('86400')?->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d'));
         $this->assertSame('2024-03-04', $utils->createDateTime('2024-03-04')?->format('Y-m-d'));
         $this->assertNull($utils->createDateTime('not a date'));
         $this->assertSame(10, $utils->getDateDiff('2024-01-01', '2024-01-11'));

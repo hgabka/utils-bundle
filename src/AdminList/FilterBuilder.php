@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\AdminList;
 
 use Hgabka\UtilsBundle\AdminList\FilterType\FilterTypeInterface;
+use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Symfony\Component\HttpFoundation\Request;
 
 use function count;
@@ -12,6 +13,7 @@ use function count;
  */
 class FilterBuilder
 {
+    /** @var array<mixed> */
     private array $filterDefinitions = [];
 
     /**
@@ -20,12 +22,13 @@ class FilterBuilder
     private array $currentFilters = [];
 
     /**
-     * @var array
+     * @var array<mixed>
      */
     private $currentParameters = [];
 
     /**
-     * @param FilterTypeInterface $type The filter type
+     * @param FilterTypeInterface  $type    The filter type
+     * @param array<string, mixed> $options
      */
     public function add(string $columnName, ?FilterTypeInterface $type = null, ?string $filterName = null, array $options = []): static
     {
@@ -64,14 +67,20 @@ class FilterBuilder
         return isset($this->filterDefinitions[$columnName]);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getFilterDefinitions(): array
     {
         return $this->filterDefinitions;
     }
 
+    /**
+     * @param array<mixed> $defaults
+     */
     public function bindRequest(Request $request, array $defaults = []): void
     {
-        $filterBuilderName = 'filter_' . \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, '_route');
+        $filterBuilderName = 'filter_' . RequestHelper::get($request, '_route');
         $this->currentParameters = $request->query->all();
         unset($this->currentParameters['pagesize'], $this->currentParameters['folderId']);
 
@@ -91,19 +100,20 @@ class FilterBuilder
         }
 
         $filterColumnNames = $request->query->all('filter_columnname');
-        if (isset($filterColumnNames)) {
-            $uniqueIds = $request->query->all('filter_uniquefilterid');
-            $index = 0;
-            foreach ($filterColumnNames as $filterColumnName) {
-                $uniqueId = $uniqueIds[$index];
-                $filter = new Filter($filterColumnName, $this->get($filterColumnName), $uniqueId);
-                $this->currentFilters[] = $filter;
-                $filter->bindRequest($request);
-                ++$index;
-            }
+        $uniqueIds = $request->query->all('filter_uniquefilterid');
+        $index = 0;
+        foreach ($filterColumnNames as $filterColumnName) {
+            $uniqueId = $uniqueIds[$index];
+            $filter = new Filter($filterColumnName, $this->get($filterColumnName), $uniqueId);
+            $this->currentFilters[] = $filter;
+            $filter->bindRequest($request);
+            ++$index;
         }
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getCurrentParameters(): array
     {
         return $this->currentParameters;

@@ -4,11 +4,9 @@ namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder;
-use Hgabka\UtilsBundle\AdminList\FilterType\DBAL\AbstractDBALFilterType;
 use Hgabka\UtilsBundle\Helper\DoctrineDBALAdapter;
 use Iterator;
 use Pagerfanta\Pagerfanta;
-use Traversable;
 
 /**
  * An abstract admin list configurator that can be used with dbal query builder.
@@ -17,6 +15,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 {
     protected ?QueryBuilder $queryBuilder = null;
 
+    /** @var null|Pagerfanta<mixed> */
     private ?Pagerfanta $pagerfanta = null;
 
     private ?string $countField = 'b.id';
@@ -30,7 +29,9 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     /**
      * Return the url to edit the given $item.
      *
-     * @param array $item
+     * @param array<mixed> $item
+     *
+     * @return array<mixed>
      */
     public function getEditUrlFor($item): array
     {
@@ -46,7 +47,9 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     /**
      * Get the delete url for the given $item.
      *
-     * @param object $item
+     * @param array<string, mixed> $item
+     *
+     * @return array<mixed>
      */
     public function getDeleteUrlFor($item): array
     {
@@ -59,6 +62,9 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         ];
     }
 
+    /**
+     * @return null|Pagerfanta<mixed>
+     */
     public function getPagerfanta(): ?Pagerfanta
     {
         if (null === $this->pagerfanta) {
@@ -75,6 +81,9 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         return $this->pagerfanta;
     }
 
+    /**
+     * @param array<string, mixed> $params
+     */
     public function adaptQueryBuilder(
         QueryBuilder $queryBuilder,
         // @noinspection PhpUnusedParameterInspection
@@ -88,6 +97,9 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         return $this->getPagerfanta()->getNbResults();
     }
 
+    /**
+     * @return iterable<mixed>
+     */
     public function getItems(): iterable
     {
         return $this->getPagerfanta()->getCurrentPageResults();
@@ -110,9 +122,11 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
             // Apply filters
             $filters = $this->getFilterBuilder()->getCurrentFilters();
             foreach ($filters as $filter) {
-                // @var AbstractDBALFilterType $type
+                // the filter types of a dbal list work with the query builder
                 $type = $filter->getType();
-                $type->setQueryBuilder($this->queryBuilder);
+                if (method_exists($type, 'setQueryBuilder')) {
+                    $type->setQueryBuilder($this->queryBuilder);
+                }
                 $filter->apply();
             }
 

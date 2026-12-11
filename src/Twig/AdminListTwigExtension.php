@@ -3,7 +3,6 @@
 namespace Hgabka\UtilsBundle\Twig;
 
 use Hgabka\UtilsBundle\AdminList\AdminList;
-use Hgabka\UtilsBundle\Service\ExportService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
@@ -21,7 +20,7 @@ class AdminListTwigExtension extends AbstractExtension
     /**
      * Returns a list of functions to add to the existing list.
      *
-     * @return array An array of functions
+     * @return array<mixed> An array of functions
      */
     public function getFunctions(): array
     {
@@ -44,10 +43,10 @@ class AdminListTwigExtension extends AbstractExtension
      *
      *     {{ form_widget(view, {'separator': '+++++'}) }}
      *
-     * @param AdminList $view      The view to render
-     * @param string    $basepath  The base path
-     * @param array     $urlparams Additional url params
-     * @param array     $addparams Add params
+     * @param AdminList            $view      The view to render
+     * @param string               $basepath  The base path
+     * @param array<string, mixed> $urlparams Additional url params
+     * @param array<string, mixed> $addparams Add params
      *
      * @return string The html markup
      */
@@ -66,8 +65,11 @@ class AdminListTwigExtension extends AbstractExtension
         ]);
     }
 
-    public function getSupportedExtensions()
+    /**
+     * @return list<string> the formats of the export writers
+     */
+    public function getSupportedExtensions(): array
     {
-        return ExportService::getSupportedExtensions();
+        return ['csv', 'xlsx', 'xml'];
     }
 }

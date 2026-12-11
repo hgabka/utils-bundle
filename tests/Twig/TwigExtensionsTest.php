@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Tests\Twig;
 
+use DateTime;
+use DateTimeZone;
 use Hgabka\UtilsBundle\Helper\Formatter;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use Hgabka\UtilsBundle\Helper\Slugifier;
@@ -51,7 +53,7 @@ class TwigExtensionsTest extends TestCase
 
     public function testLocaleDateFilter(): void
     {
-        $date = new \DateTime('2024-03-05 13:14:00', new \DateTimeZone('Europe/Brussels'));
+        $date = new DateTime('2024-03-05 13:14:00', new DateTimeZone('Europe/Brussels'));
 
         $this->assertSame('2024. március 5.', DateByLocaleExtension::localeDateFilter($date, 'hu', 'long'));
         $this->assertSame('March 5, 2024', DateByLocaleExtension::localeDateFilter($date, 'en', 'long'));
@@ -62,11 +64,11 @@ class TwigExtensionsTest extends TestCase
     {
         $twig = $this->twig("{{ date|localeDate('en', 'long') }}");
 
-        $this->assertSame('March 5, 2024', $twig->render('t', ['date' => new \DateTime('2024-03-05 10:00:00', new \DateTimeZone('Europe/Brussels'))]));
+        $this->assertSame('March 5, 2024', $twig->render('t', ['date' => new DateTime('2024-03-05 10:00:00', new DateTimeZone('Europe/Brussels'))]));
     }
 
     public function testDateExtensionRegistersTheFilter(): void
     {
-        $this->assertSame(['localeDate'], array_map(static fn ($f) => $f->getName(), (new DateByLocaleExtension())->getFilters()));
+        $this->assertSame(['localeDate'], array_map(static fn ($f) => $f->getName(), new DateByLocaleExtension()->getFilters()));
     }
 }

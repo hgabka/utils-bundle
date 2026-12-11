@@ -9,8 +9,8 @@ class WordsTest extends TestCase
 {
     public function testWholeAmountHasNoFraction(): void
     {
-        $this->assertSame((new Words())->toCurrency(12.0, 'en_US', 'USD'), (new Words())->toCurrency(12.0, 'en_US', 'USD'));
-        $this->assertStringContainsString('twelve', (new Words())->toCurrency(12.0, 'en_US', 'USD'));
+        $this->assertSame(new Words()->toCurrency(12.0, 'en_US', 'USD'), new Words()->toCurrency(12.0, 'en_US', 'USD'));
+        $this->assertStringContainsString('twelve', new Words()->toCurrency(12.0, 'en_US', 'USD'));
     }
 
     public function testFractionIsRoundedToTwoDecimals(): void

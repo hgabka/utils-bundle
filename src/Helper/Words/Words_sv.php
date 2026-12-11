@@ -47,6 +47,8 @@ class Words_sv extends Words
 
     /**
      * The sufixes for exponents (singular and plural).
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => [''],
@@ -79,6 +81,8 @@ class Words_sv extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         0 => 'noll', 'ett', 'tvĺ', 'tre', 'fyra',
@@ -102,12 +106,12 @@ class Words_sv extends Words
      * Converts a number to its word representation
      * in Swedish language.
      *
-     * @param int $num       An integer between -infinity and infinity inclusive :)
-     *                       that need to be converted to words
-     * @param int $power     the power of ten for the rest of the number to the right.
-     *                       Optional, defaults to 0
-     * @param int $powsuffix The power name to be added to the end of the return string.
-     *                       Used internally. Optional, defaults to ''.
+     * @param int|string $num       An integer between -infinity and infinity inclusive :)
+     *                              that need to be converted to words
+     * @param int        $power     the power of ten for the rest of the number to the right.
+     *                              Optional, defaults to 0
+     * @param string     $powsuffix The power name to be added to the end of the return string.
+     *                              Used internally. Optional, defaults to ''.
      *
      * @return null|string The corresponding word representation
      *
@@ -116,8 +120,10 @@ class Words_sv extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num, int $power = 0, $powsuffix = ''): ?string
+    public function _toWords(int|string $num, int $power = 0, string $powsuffix = ''): ?string
     {
+        $num = (string) $num;
+
         $ret = '';
 
         // add a minus sign
@@ -128,7 +134,7 @@ class Words_sv extends Words
 
         // strip excessive zero signs and spaces
         $num = trim($num);
-        $num = preg_replace('/^0+/', '', $num);
+        $num = (string) preg_replace('/^0+/', '', $num);
 
         if (strlen($num) > 3) {
             $maxp = strlen($num) - 1;
@@ -139,7 +145,7 @@ class Words_sv extends Words
                 if (isset($this->_exponent[$p])) {
                     // send substr from $curp to $p
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
-                    $snum = preg_replace('/^0+/', '', $snum);
+                    $snum = (string) preg_replace('/^0+/', '', $snum);
 
                     if ('' !== $snum) {
                         $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
@@ -157,10 +163,7 @@ class Words_sv extends Words
             }
 
             $num = substr($num, $maxp - $curp, $curp - $p + 1);
-            if (0 === $num) {
-                return $ret;
-            }
-        } elseif (0 === $num || '' === $num) {
+        } elseif ('' === $num) {
             return $this->_sep . $this->_digits[0];
         }
 
@@ -181,8 +184,6 @@ class Words_sv extends Words
                 break;
             case 0:
                 return null;
-
-                break;
         }
 
         if ($h) {

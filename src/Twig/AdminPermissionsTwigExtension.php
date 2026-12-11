@@ -16,7 +16,7 @@ class AdminPermissionsTwigExtension extends AbstractExtension
     /**
      * Returns a list of functions to add to the existing list.
      *
-     * @return array An array of functions
+     * @return array<mixed> An array of functions
      */
     public function getFunctions(): array
     {
@@ -28,7 +28,7 @@ class AdminPermissionsTwigExtension extends AbstractExtension
     /**
      * Renders the permission admin widget.
      *
-     * @param array $parameters Extra parameters
+     * @param array<string, mixed> $parameters Extra parameters
      */
     public function renderWidget(Environment $env, PermissionAdmin $permissionAdmin, FormView $form, array $parameters = []): string
     {

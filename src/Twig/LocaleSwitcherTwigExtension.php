@@ -32,7 +32,8 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
     /**
      * Render locale switcher widget.
      *
-     * @param array $parameters The route parameters
+     * @param array<string, mixed> $parameters The route parameters
+     * @param array<mixed>         $locales
      */
     public function renderWidget(Environment $env, array $locales, string $route, array $parameters = []): string
     {
@@ -51,11 +52,17 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
         );
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getLocales(): array
     {
         return $this->hgabkaUtils->getAvailableLocales();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getBackendLocales(): array
     {
         return $this->hgabkaUtils->getAvailableLocales();

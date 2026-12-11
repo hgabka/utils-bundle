@@ -13,6 +13,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
  * @author Gediminas Morkevicius <gediminas.morkevicius@gmail.com>
  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
  */
+// @phpstan-ignore trait.unused
 trait TimestampableEntity
 {
     /**

@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Hgabka\UtilsBundle\Model\AbstractUser;
 use Symfony\Bundle\MakerBundle\Exception\RuntimeCommandException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -14,6 +15,9 @@ class DemoteGeneralUserCommand extends AbstractUserRoleCommand
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $user = $this->getUserFromArguments($input);
+        if (!$user instanceof AbstractUser) {
+            throw new RuntimeCommandException('The roles of this kind of user cannot be changed');
+        }
         $role = $input->getArgument('role');
 
         $roles = $user->getRoles();

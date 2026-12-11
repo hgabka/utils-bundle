@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\Validator\Constraints;
 
 use Attribute;
+use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
 
 #[Attribute]

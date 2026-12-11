@@ -3,7 +3,9 @@
 namespace Hgabka\UtilsBundle\AdminList;
 
 use Hgabka\UtilsBundle\AdminList\Configurator\AdminListConfiguratorInterface;
+use Hgabka\UtilsBundle\AdminList\Configurator\ExportListConfiguratorInterface;
 use Iterator;
+use LogicException;
 use Pagerfanta\Pagerfanta;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -62,7 +64,7 @@ class AdminList
     }
 
     /**
-     * @return iterable the items of the current page (the pager hands out a Traversable)
+     * @return iterable<mixed> the items of the current page (the pager hands out a Traversable)
      */
     public function getItems(): iterable
     {
@@ -74,6 +76,10 @@ class AdminList
      */
     public function getIterator(): Iterator
     {
+        if (!$this->configurator instanceof ExportListConfiguratorInterface) {
+            throw new LogicException('The configurator of the list cannot iterate over all the items');
+        }
+
         return $this->configurator->getIterator();
     }
 
@@ -86,6 +92,9 @@ class AdminList
         return in_array($columnName, $this->configurator->getSortFields(), true);
     }
 
+    /**
+     * @param mixed $item
+     */
     public function canEdit($item): bool
     {
         return $this->configurator->canEdit($item);
@@ -96,41 +105,73 @@ class AdminList
         return $this->configurator->canAdd();
     }
 
+    /**
+     * @param mixed $item
+     */
     public function canView($item): bool
     {
         return $this->configurator->canView($item);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getIndexUrl(): array
     {
         return $this->configurator->getIndexUrl();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getPagesizeUrl(): array
     {
         return $this->configurator->getPagesizeUrl();
     }
 
+    /**
+     * @param mixed $item
+     *
+     * @return array<mixed>
+     */
     public function getEditUrlFor($item): array
     {
         return $this->configurator->getEditUrlFor($item);
     }
 
+    /**
+     * @param mixed $item
+     *
+     * @return mixed
+     */
     public function getViewUrlFor($item)
     {
         return $this->configurator->getViewUrlFor($item);
     }
 
+    /**
+     * @param mixed $item
+     *
+     * @return array<mixed>
+     */
     public function getDeleteUrlFor($item): array
     {
         return $this->configurator->getDeleteUrlFor($item);
     }
 
+    /**
+     * @param array<string, mixed> $params
+     *
+     * @return array<mixed>
+     */
     public function getAddUrlFor(array $params): array
     {
         return $this->configurator->getAddUrlFor($params);
     }
 
+    /**
+     * @param mixed $item
+     */
     public function canDelete($item): bool
     {
         return $this->configurator->canDelete($item);
@@ -141,16 +182,27 @@ class AdminList
         return $this->configurator->canExport();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getExportUrl(): array
     {
         return $this->configurator->getExportUrl();
     }
 
+    /**
+     * @param array<mixed> $object
+     *
+     * @return mixed
+     */
     public function getValue(array|object $object, string $attribute)
     {
         return $this->configurator->getValue($object, $attribute);
     }
 
+    /**
+     * @param array<mixed> $object
+     */
     public function getStringValue(array|object $object, string $attribute): string
     {
         return $this->configurator->getStringValue($object, $attribute);
@@ -166,6 +218,9 @@ class AdminList
         return $this->configurator->getOrderDirection();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getItemActions(): array
     {
         return $this->configurator->getItemActions();
@@ -181,11 +236,17 @@ class AdminList
         return $this->configurator->hasListActions();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getListActions(): array
     {
         return $this->configurator->getListActions();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getBulkActions(): array
     {
         return $this->configurator->getBulkActions();
@@ -196,6 +257,9 @@ class AdminList
         return $this->configurator->hasBulkActions();
     }
 
+    /**
+     * @return Pagerfanta<mixed>
+     */
     public function getPagerfanta(): Pagerfanta
     {
         return $this->configurator->getPagerfanta();
@@ -203,6 +267,8 @@ class AdminList
 
     /**
      * Returns pagesize options.
+     *
+     * @return array<mixed>
      */
     public function getPagesizeOptions(): ?array
     {

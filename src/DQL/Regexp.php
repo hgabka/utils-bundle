@@ -3,17 +3,20 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
+use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
 class Regexp extends FunctionNode
 {
+    use DispatchesNodes;
+
     public const string FUNCTION_NAME = 'REGEXP';
 
-    public $value;
+    public Node|string|null $value = null;
 
-    public $regexp;
+    public Node|string|null $regexp = null;
 
     public function parse(Parser $parser): void
     {
@@ -27,6 +30,6 @@ class Regexp extends FunctionNode
 
     public function getSql(SqlWalker $sqlWalker): string
     {
-        return '(' . $this->value->dispatch($sqlWalker) . ' REGEXP ' . $this->regexp->dispatch($sqlWalker) . ')';
+        return '(' . $this->dispatchNode($this->value, $sqlWalker) . ' REGEXP ' . $this->dispatchNode($this->regexp, $sqlWalker) . ')';
     }
 }

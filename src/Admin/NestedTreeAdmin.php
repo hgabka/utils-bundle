@@ -13,10 +13,16 @@ use Symfony\Component\Form\FormBuilderInterface;
  */
 abstract class NestedTreeAdmin extends AbstractAdmin
 {
+    /** @var array<mixed> */
     protected array $accessMapping = [
         'reorder' => 'REORDER',
     ];
 
+    /**
+     * @param mixed $node
+     *
+     * @return mixed
+     */
     public function toStringInTree($node)
     {
         if (isset($node['name'])) {

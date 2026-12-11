@@ -49,6 +49,8 @@ class Words_cs extends Words
      * the rest was translated from lang.en_GB.php
      * names verified by "Ustav pro jazyk cesky" only up to Septilion
      * (they could verify only the lingual matter - not the mathematical one).
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => [''],
@@ -85,6 +87,8 @@ class Words_cs extends Words
 
     /**
      * The array containing the forms of Czech word for "hundred".
+     *
+     * @var array<mixed>
      */
     public ?array $_hundreds = [
         0 => 'sto', 'stě', 'sta', 'set',
@@ -92,6 +96,8 @@ class Words_cs extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         0 => 'nula', 'jedna', 'dva', 'tři', 'čtyři',
@@ -110,12 +116,12 @@ class Words_cs extends Words
      * Converts a number to its word representation
      * in Czech language.
      *
-     * @param int $num       An integer between -infinity and infinity inclusive :)
-     *                       that need to be converted to words
-     * @param int $power     the power of ten for the rest of the number to the right.
-     *                       Optional, defaults to 0
-     * @param int $powsuffix The power name to be added to the end of the return string.
-     *                       Used internally. Optional, defaults to ''.
+     * @param int|string $num       An integer between -infinity and infinity inclusive :)
+     *                              that need to be converted to words
+     * @param int        $power     the power of ten for the rest of the number to the right.
+     *                              Optional, defaults to 0
+     * @param string     $powsuffix The power name to be added to the end of the return string.
+     *                              Used internally. Optional, defaults to ''.
      *
      * @return null|string The corresponding word representation
      *
@@ -123,8 +129,10 @@ class Words_cs extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num, int $power = 0, $powsuffix = ''): ?string
+    public function _toWords(int|string $num, int $power = 0, string $powsuffix = ''): ?string
     {
+        $num = (string) $num;
+
         $ret = '';
 
         // add a minus sign
@@ -135,7 +143,7 @@ class Words_cs extends Words
 
         // strip excessive zero signs and spaces
         $num = trim($num);
-        $num = preg_replace('/^0+/', '', $num);
+        $num = (string) preg_replace('/^0+/', '', $num);
 
         if (strlen($num) > 3) {
             $maxp = strlen($num) - 1;
@@ -145,7 +153,7 @@ class Words_cs extends Words
                 if (isset($this->_exponent[$p])) {
                     // send substr from $curp to $p
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
-                    $snum = preg_replace('/^0+/', '', $snum);
+                    $snum = (string) preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
                         $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
@@ -160,10 +168,7 @@ class Words_cs extends Words
                 }
             }
             $num = substr($num, $maxp - $curp, $curp - $p + 1);
-            if (0 === $num) {
-                return $ret;
-            }
-        } elseif (0 === $num || '' === $num) {
+        } elseif ('' === $num) {
             return $this->_sep . $this->_digits[0];
         }
 
@@ -184,8 +189,6 @@ class Words_cs extends Words
                 break;
             case 0:
                 return null;
-
-                break;
         }
 
         if ($h) {
@@ -284,7 +287,7 @@ class Words_cs extends Words
             }
 
             // inflection of exponental words
-            if (1 === $num) {
+            if (1 === (int) $num) {
                 $idx = 0;
             } elseif ((($num > 1) && ($num < 5)) || (((int) ("$t$d") > 1) && ((int) ("$t$d") < 5))) {
                 $idx = 1;

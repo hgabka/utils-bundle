@@ -14,7 +14,6 @@ use Iterator;
 use Pagerfanta\Doctrine\ORM\QueryAdapter;
 use Pagerfanta\Pagerfanta;
 use SortDirection;
-use Traversable;
 
 /**
  * An abstract admin list configurator that can be used with the orm query builder.
@@ -23,8 +22,10 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
 {
     protected ?EntityManager $em = null;
 
+    /** @var null|Query<mixed, mixed> */
     private ?Query $query = null;
 
+    /** @var null|Pagerfanta<mixed> */
     private ?Pagerfanta $pagerfanta = null;
 
     private ?PermissionDefinition $permissionDef = null;
@@ -41,10 +42,12 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      * Return the url to edit the given $item.
      *
      * @param object $item
+     *
+     * @return array<mixed>
      */
     public function getEditUrlFor($item): array
     {
-        $params = ['id' => $item->getId()];
+        $params = ['id' => $this->getItemId($item)];
         $params = array_merge($params, $this->getExtraParameters());
 
         return [
@@ -57,10 +60,12 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      * Get the delete url for the given $item.
      *
      * @param object $item
+     *
+     * @return array<mixed>
      */
     public function getDeleteUrlFor($item): array
     {
-        $params = ['id' => $item->getId()];
+        $params = ['id' => $this->getItemId($item)];
         $params = array_merge($params, $this->getExtraParameters());
 
         return [
@@ -69,6 +74,9 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         ];
     }
 
+    /**
+     * @return null|Pagerfanta<mixed>
+     */
     public function getPagerfanta(): ?Pagerfanta
     {
         if (null === $this->pagerfanta) {
@@ -92,6 +100,9 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         return $this->getPagerfanta()->getNbResults();
     }
 
+    /**
+     * @return iterable<mixed>
+     */
     public function getItems(): iterable
     {
         return $this->getPagerfanta()->getCurrentPageResults();
@@ -102,9 +113,12 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      */
     public function getIterator(): Iterator
     {
-        return $this->getQuery()->iterate();
+        yield from $this->getQuery()?->toIterable() ?? [];
     }
 
+    /**
+     * @return null|Query<mixed, mixed>
+     */
     public function getQuery(): ?Query
     {
         if (null === $this->query) {
@@ -115,9 +129,10 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
             $filters = $this->getFilterBuilder()->getCurrentFilters();
             // @var Filter $filter
             foreach ($filters as $filter) {
-                // @var AbstractORMFilterType $type
                 $type = $filter->getType();
-                $type->setQueryBuilder($queryBuilder);
+                if ($type instanceof AbstractORMFilterType) {
+                    $type->setQueryBuilder($queryBuilder);
+                }
                 $filter->apply();
             }
 
@@ -171,6 +186,9 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         return $this->em;
     }
 
+    /**
+     * @return mixed
+     */
     protected function getOrderByColumn()
     {
         $orderBy = $this->orderBy;
@@ -190,8 +208,10 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
 
     protected function getQueryBuilder(): QueryBuilder
     {
+        /** @var class-string $repositoryName */
+        $repositoryName = $this->getRepositoryName();
         $queryBuilder = $this->em
-            ->getRepository($this->getRepositoryName())
+            ->getRepository($repositoryName)
             ->createQueryBuilder('b');
 
         return $queryBuilder;

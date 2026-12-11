@@ -64,6 +64,9 @@ class Tab implements TabInterface
         $this->widget->persist($em);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getFormErrors(FormView $formView): array
     {
         return $this->widget->getFormErrors($formView);
@@ -91,6 +94,9 @@ class Tab implements TabInterface
         return $this->identifier;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getExtraParams(Request $request): array
     {
         return $this->widget->getExtraParams($request);

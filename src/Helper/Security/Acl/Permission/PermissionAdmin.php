@@ -7,14 +7,15 @@ use Hgabka\UtilsBundle\Entity\AclChangeset;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Entity\Role;
 use Hgabka\UtilsBundle\Helper\Shell\Shell;
+use Hgabka\UtilsBundle\Model\AbstractUser;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Security\Acl\Domain\RoleSecurityIdentity;
 use Symfony\Component\Security\Acl\Exception\AclNotFoundException;
 use Symfony\Component\Security\Acl\Model\AclInterface;
-use Symfony\Component\Security\Acl\Model\AclProviderInterface;
 use Symfony\Component\Security\Acl\Model\AuditableEntryInterface;
 use Symfony\Component\Security\Acl\Model\MutableAclInterface;
+use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
 use Symfony\Component\Security\Acl\Model\ObjectIdentityRetrievalStrategyInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -34,6 +35,7 @@ class PermissionAdmin
 
     protected ?PermissionMapInterface $permissionMap = null;
 
+    /** @var null|array<string, MaskBuilder> */
     protected ?array $permissions = null;
 
     /**
@@ -45,7 +47,7 @@ class PermissionAdmin
     public function __construct(
         protected EntityManager $em,
         protected TokenStorageInterface $tokenStorage,
-        protected AclProviderInterface $aclProvider,
+        protected MutableAclProviderInterface $aclProvider,
         protected ObjectIdentityRetrievalStrategyInterface $oidRetrievalStrategy,
         protected EventDispatcherInterface $eventDispatcher,
         protected Shell $shellHelper,
@@ -95,9 +97,9 @@ class PermissionAdmin
     /**
      * Get permission for specified role.
      *
-     * @param RoleInterface|string $role
+     * @param Role|string $role
      */
-    public function getPermission($role): ?MaskBuilder
+    public function getPermission(Role|string $role): ?MaskBuilder
     {
         if ($role instanceof Role) {
             $role = $role->getRole();
@@ -130,7 +132,7 @@ class PermissionAdmin
         $rolesQb = $this->em->getRepository(Role::class)->createQueryBuilder('r');
 
         if (($token = $this->tokenStorage->getToken()) && ($user = $token->getUser())) {
-            if ($user && !$user->isSuperAdmin()) {
+            if (!$user instanceof AbstractUser || !$user->isSuperAdmin()) {
                 $rolesQb->andWhere('r.role <> :super')->setParameter('super', 'ROLE_SUPER_ADMIN');
             }
         }
@@ -140,6 +142,9 @@ class PermissionAdmin
 
     /**
      * Get possible permissions.
+     */
+    /**
+     * @return array<string, string>
      */
     public function getPossiblePermissions(): array
     {
@@ -153,7 +158,7 @@ class PermissionAdmin
     {
         $changes = $request->request->all('permission-hidden-fields');
 
-        if (empty($changes)) {
+        if (empty($changes) || null === $this->resource) {
             return true;
         }
 
@@ -164,8 +169,10 @@ class PermissionAdmin
         $applyRecursive = $request->request->get('applyRecursive');
         if ($applyRecursive) {
             // Serialize changes & store them in DB
-            $user = $this->tokenStorage->getToken()->getUser();
-            $this->createAclChangeSet($this->resource, $changes, $user);
+            $user = $this->tokenStorage->getToken()?->getUser();
+            if (null !== $user) {
+                $this->createAclChangeSet($this->resource, $changes, $user);
+            }
 
             $cmd = 'php ' . $this->kernel->getProjectDir() . '/bin/console hgabka:acl:apply';
             $cmd .= ' --env=' . $this->kernel->getEnvironment();
@@ -179,9 +186,10 @@ class PermissionAdmin
     /**
      * Create a new ACL changeset.
      *
-     * @param AbstractEntity $entity The entity
+     * @param EntityInterface                                $entity  The entity
+     * @param array<string, array<string, list<int|string>>> $changes
      */
-    public function createAclChangeSet($entity, array $changes, UserInterface $user): AclChangeset
+    public function createAclChangeSet(EntityInterface $entity, array $changes, UserInterface $user): AclChangeset
     {
         $aclChangeset = new AclChangeset();
         $aclChangeset->setRef($entity);
@@ -196,6 +204,9 @@ class PermissionAdmin
 
     /**
      * Apply the specified ACL changeset.
+     */
+    /**
+     * @param null|array<string, array<string, list<int|string>>> $changeset
      */
     public function applyAclChangeset(EntityInterface $entity, ?array $changeset, bool $recursive = true): void
     {
@@ -223,7 +234,7 @@ class PermissionAdmin
         }
 
         // Process permissions in changeset
-        foreach ($changeset as $role => $roleChanges) {
+        foreach ($changeset ?? [] as $role => $roleChanges) {
             $index = $this->getObjectAceIndex($acl, $role);
             $mask = 0;
             if (false !== $index) {
@@ -255,7 +266,7 @@ class PermissionAdmin
      *
      * @param AclInterface $acl The AclInterface
      */
-    private function getObjectAceIndex(AclInterface $acl, string $role): int|bool
+    private function getObjectAceIndex(AclInterface $acl, string $role): int|false
     {
         $objectAces = $acl->getObjectAces();
         // @var $ace AuditableEntryInterface
@@ -276,7 +287,7 @@ class PermissionAdmin
      *
      * @param AclInterface $acl The acl interface
      */
-    private function getMaskAtIndex(AclInterface $acl, int $index): int|bool
+    private function getMaskAtIndex(AclInterface $acl, int $index): int
     {
         $objectAces = $acl->getObjectAces();
         // @var $ace AuditableEntryInterface
@@ -286,6 +297,6 @@ class PermissionAdmin
             return $ace->getMask();
         }
 
-        return false;
+        return 0;
     }
 }

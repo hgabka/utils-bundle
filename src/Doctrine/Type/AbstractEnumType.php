@@ -11,7 +11,7 @@ abstract class AbstractEnumType extends Type implements EnumTypeInterface
 {
     public function getName(): string
     {
-        return static::NAME;
+        return constant(static::class . '::NAME');
     }
 
     public function getSQLDeclaration(array $fieldDeclaration, AbstractPlatform $platform): string
@@ -22,7 +22,7 @@ abstract class AbstractEnumType extends Type implements EnumTypeInterface
     public function convertToDatabaseValue($value, AbstractPlatform $platform): ?string
     {
         if ($value instanceof BackedEnum) {
-            return $value->value;
+            return (string) $value->value;
         }
 
         return null;

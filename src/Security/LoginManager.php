@@ -3,12 +3,12 @@
 namespace Hgabka\UtilsBundle\Security;
 
 use Symfony\Bundle\SecurityBundle\Security\FirewallConfig;
+use Symfony\Bundle\SecurityBundle\Security\FirewallMap;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
-use Symfony\Component\Security\Http\FirewallMapInterface;
 use Symfony\Component\Security\Http\SecurityEvents;
 use Symfony\Component\Security\Http\Session\SessionAuthenticationStrategyInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
@@ -20,7 +20,7 @@ readonly class LoginManager
         private RequestStack $requestStack,
         private EventDispatcherInterface $eventDispatcher,
         private SessionAuthenticationStrategyInterface $sessionStrategy,
-        private FirewallMapInterface $firewallMap,
+        private FirewallMap $firewallMap,
     ) {
     }
 

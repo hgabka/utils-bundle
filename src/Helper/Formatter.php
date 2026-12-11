@@ -12,11 +12,17 @@ readonly class Formatter
     {
     }
 
+    /**
+     * @param mixed $price
+     */
     public function formatPrice($price, int $decimals = 0, string $decimalSeparator = ',', string $thousandsSeparator = ' ', ?string $withCurrency = null): string
     {
         return $this->formatNumber($price, $decimals, $decimalSeparator, $thousandsSeparator) . ($withCurrency ? ' ' . $withCurrency : '');
     }
 
+    /**
+     * @param mixed $number
+     */
     public function formatNumber($number, int $decimals = 0, string $decimalSeparator = ',', string $thousandsSeparator = ' '): string
     {
         return number_format($number, $decimals, $decimalSeparator, $thousandsSeparator);
@@ -60,7 +66,7 @@ readonly class Formatter
 
     public function convertToMetaText(?string $text): string
     {
-        return $this->utils->convertToMetaText($text);
+        return (string) $this->utils->convertToMetaText($text);
     }
 
     public function shortenText(string $text, int $max = 100, bool $addEllipsis = false): string
@@ -107,6 +113,6 @@ readonly class Formatter
             $format
         );
 
-        return $formatter->format($date->getTimestamp());
+        return (string) $formatter->format($date->getTimestamp());
     }
 }
