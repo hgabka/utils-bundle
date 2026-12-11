@@ -17,6 +17,7 @@ class MenuItem
 
     private ?string $route = null;
 
+    /** @var array<mixed> */
     private array $routeParams = [];
 
     private ?bool $active = false;
@@ -30,6 +31,7 @@ class MenuItem
      */
     private ?array $children = null;
 
+    /** @var array<mixed> */
     private array $attributes = [];
 
     private ?bool $appearInNavigation = true;
@@ -128,7 +130,7 @@ class MenuItem
     /**
      * Set route and parameters for menu item.
      *
-     * @param array $params The route parameters
+     * @param array<string, mixed> $params The route parameters
      */
     public function setRoute(string $route, array $params = []): self
     {
@@ -140,6 +142,8 @@ class MenuItem
 
     /**
      * Get route parameters for menu item.
+     *
+     * @return array<mixed>
      */
     public function getRouteParams(): array
     {
@@ -148,6 +152,8 @@ class MenuItem
 
     /**
      * Set route parameters.
+     *
+     * @param array<string, mixed> $routeParams
      */
     public function setRouteParams(array $routeParams = []): self
     {
@@ -172,6 +178,8 @@ class MenuItem
 
     /**
      * Warning: the adaptChildren method on the menuadaptors will not be called anymore for this menuitem.
+     *
+     * @param array<mixed> $children
      */
     public function setChildren(array $children = []): self
     {
@@ -218,6 +226,8 @@ class MenuItem
 
     /**
      * Add attributes.
+     *
+     * @param array<string, mixed> $attributes
      */
     public function addAttributes(array $attributes): self
     {
@@ -228,6 +238,8 @@ class MenuItem
 
     /**
      * Get attributes.
+     *
+     * @return array<mixed>
      */
     public function getAttributes(): array
     {

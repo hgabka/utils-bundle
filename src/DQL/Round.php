@@ -10,6 +10,8 @@ use Doctrine\ORM\Query\TokenType;
 
 class Round extends FunctionNode
 {
+    use DispatchesNodes;
+
     public const string FUNCTION_NAME = 'ROUND';
 
     private Node|string|null $arithmeticExpression = null;
@@ -35,6 +37,6 @@ class Round extends FunctionNode
 
     public function getSql(SqlWalker $sqlWalker): string
     {
-        return 'ROUND(' . $this->arithmeticExpression->dispatch($sqlWalker) . (null !== $this->decimals ? ', ' . $this->decimals->dispatch($sqlWalker) : '') . ')';
+        return 'ROUND(' . $this->dispatchNode($this->arithmeticExpression, $sqlWalker) . (null !== $this->decimals ? ', ' . $this->dispatchNode($this->decimals, $sqlWalker) : '') . ')';
     }
 }

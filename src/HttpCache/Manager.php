@@ -3,7 +3,6 @@
 namespace Hgabka\UtilsBundle\HttpCache;
 
 use FilesystemIterator;
-use FOS\HttpCacheBundle\CacheManager;
 use Symfony\Component\Filesystem\Filesystem;
 
 use function defined;
@@ -17,7 +16,7 @@ class Manager
     /**
      * For the future...
      */
-    protected ?CacheManager $fosHttpCacheManager = null;
+    protected ?object $fosHttpCacheManager = null;
 
     /**
      * Manager constructor.
@@ -25,7 +24,7 @@ class Manager
     public function __construct(
         string $cacheDir,
         protected Filesystem $filesystem,
-        ?CacheManager $fosHttpCacheManager = null,
+        ?object $fosHttpCacheManager = null,
     ) {
         $this->cacheDir = $cacheDir;
 

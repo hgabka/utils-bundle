@@ -15,7 +15,7 @@ class SimpleListAction implements ListActionInterface
     private ?string $template = null;
 
     /**
-     * @param array $url The url path and parameters
+     * @param array<mixed> $url The url path and parameters
      */
     public function __construct(
         private array $url,
@@ -28,6 +28,9 @@ class SimpleListAction implements ListActionInterface
         $this->template = $template;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getUrl(): array
     {
         return $this->url;

@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping\MappingException;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\MaskBuilder;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionDefinition;
+use InvalidArgumentException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
@@ -41,6 +42,9 @@ readonly class AclNativeHelper
     {
         $rootEntity = $permissionDef->getEntity();
         $linkAlias = $permissionDef->getAlias();
+        if (null === $rootEntity) {
+            throw new InvalidArgumentException('You have to provide an entity class name!');
+        }
         // Only tables with a single ID PK are currently supported
         $linkField = $this->em->getClassMetadata($rootEntity)->getSingleIdentifierColumnName();
 

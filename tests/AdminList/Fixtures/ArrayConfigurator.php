@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Tests\AdminList\Fixtures;
 
+use function count;
 use ArrayIterator;
 use Hgabka\UtilsBundle\AdminList\Configurator\AbstractAdminListConfigurator;
 use Iterator;
@@ -49,7 +50,7 @@ class ArrayConfigurator extends AbstractAdminListConfigurator
 
     public function getCount(): int
     {
-        return \count($this->items);
+        return count($this->items);
     }
 
     public function getItems(): iterable

@@ -30,6 +30,7 @@ abstract class EntityExporter
 {
     protected ?string $encoding = null;
 
+    /** @var null|array<int, array<string, string>|string> */
     protected ?array $headers = null;
 
     protected EntityManagerInterface $entityManager;
@@ -95,13 +96,16 @@ abstract class EntityExporter
         }
     }
 
+    /**
+     * @param array<string, mixed> $params
+     */
     protected function trans(string $id, array $params = [], string $domain = 'messages'): string
     {
         return $this->translator->trans($id, $params, $domain, 'hu');
     }
 
     /**
-     * @return null|array|string[]
+     * @return null|array<int, array<string, string>|string>
      */
     protected function getHeaders(): ?array
     {
@@ -115,6 +119,9 @@ abstract class EntityExporter
         return $this->headers;
     }
 
+    /**
+     * @param array<mixed> $fields
+     */
     protected function postWriteData(array $fields): void
     {
     }
@@ -122,11 +129,14 @@ abstract class EntityExporter
     /**
      * Set column label and make column auto size.
      */
-    protected function setHeader(string &$column, string $value): void
+    protected function setHeader(int|string &$column, string $value): void
     {
         $this->addCellValue($column, $value);
     }
 
+    /**
+     * @param mixed $column
+     */
     abstract protected function setCellValue($column, string $value, ?ExportField $field = null): void;
 
     abstract protected function saveContent(?string $filename): void;
@@ -144,7 +154,7 @@ abstract class EntityExporter
         $i = 0;
         foreach ($this->getHeaders() as $key) {
             if (is_array($key)) {
-                $this->setHeader($i, current($key));
+                $this->setHeader($i, (string) current($key));
             } else {
                 $field = $this->fieldDescriptor->get($key);
                 $this->setHeader($i, $field->getOptions()['label']);
@@ -189,6 +199,9 @@ abstract class EntityExporter
         return $this->getObjectFieldValue($entity, $field);
     }
 
+    /**
+     * @param mixed $column
+     */
     protected function writeColumn(&$column, ExportField $field, object $entity, int $row): void
     {
         $options = $field->getOptions();
@@ -216,6 +229,10 @@ abstract class EntityExporter
         }
     }
 
+    /**
+     * @param mixed $column
+     * @param mixed $value
+     */
     protected function addCellValue(&$column, $value, ?object $entity = null, ?callable $callback = null, ?ExportField $field = null, ?int $row = null): void
     {
         $value = is_callable($callback) ? $callback($value, $entity, $row) : $value;
@@ -228,12 +245,16 @@ abstract class EntityExporter
             : mb_convert_encoding($value, $this->encoding, 'UTF-8')
         ;
         if (is_string($value)) {
-            $value = str_replace('%%row%%', $row, $value);
+            $value = str_replace('%%row%%', (string) $row, $value);
         }
 
         $this->setCellValue($column++, $value, $field);
     }
 
+    /**
+     * @param mixed $column
+     * @param mixed $field
+     */
     protected function addCellValueDate(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         $dateValue = $this->getEntityFieldValue($entity, $field);
@@ -245,6 +266,10 @@ abstract class EntityExporter
         $this->addCellValue($column, $dateValue, $entity, $callback, $exportField, $row);
     }
 
+    /**
+     * @param mixed $column
+     * @param mixed $field
+     */
     protected function addCellValueAuto(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         if (str_contains($field, '.')) {
@@ -254,6 +279,10 @@ abstract class EntityExporter
         }
     }
 
+    /**
+     * @param mixed $column
+     * @param mixed $field
+     */
     protected function addCellValueBool(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         $this->addCellValueAuto($column, $field, $entity, null === $callback ? function ($value) {
@@ -261,6 +290,10 @@ abstract class EntityExporter
         } : $callback, $exportField, $row);
     }
 
+    /**
+     * @param mixed $column
+     * @param mixed $field
+     */
     protected function addCellValueRelation(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         $this->addCellValue($column, $this->getRelationValue($entity, $field), $entity, $callback, $exportField, $row);
@@ -278,7 +311,7 @@ abstract class EntityExporter
                     continue;
                 }
             } catch (StopExportException $e) {
-                $this->entityManager->clear($this->getClass());
+                $this->entityManager->clear();
 
                 break;
             }
@@ -295,12 +328,12 @@ abstract class EntityExporter
             try {
                 $this->postWriteRow($this->currentRow, $entity);
             } catch (StopExportException $e) {
-                $this->entityManager->clear($this->getClass());
+                $this->entityManager->clear();
 
                 break;
             }
 
-            $this->entityManager->clear($this->getClass());
+            $this->entityManager->clear();
             ++$this->currentRow;
             ++$row;
         }
@@ -331,6 +364,7 @@ abstract class EntityExporter
 
         $content = file_get_contents($tmpName);
         $response = new Response();
+        $content = (string) $content;
         $response->setContent($content);
 
         $disposition = $response->headers->makeDisposition(
@@ -341,7 +375,7 @@ abstract class EntityExporter
         $response->headers->set('Content-Disposition', $disposition);
         $response->headers->set('Cache-Control', 'private');
         $response->headers->set('Content-type', $this->getMimeType());
-        $response->headers->set('Content-length', strlen($content));
+        $response->headers->set('Content-length', (string) strlen($content));
 
         return $response;
     }

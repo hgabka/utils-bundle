@@ -10,9 +10,10 @@ use Doctrine\ORM\Query\TokenType;
 
 class Cast extends FunctionNode
 {
+    use DispatchesNodes;
+
     public const string FUNCTION_NAME = 'CAST';
 
-    /** @var \Doctrine\ORM\Query\AST\PathExpression */
     protected Node|string|null $first = null;
 
     protected ?string $second = null;
@@ -21,7 +22,7 @@ class Cast extends FunctionNode
     {
         return sprintf(
             'CAST(%s AS %s)',
-            $this->first->dispatch($sqlWalker),
+            $this->dispatchNode($this->first, $sqlWalker),
             $this->second
         );
     }

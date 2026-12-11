@@ -9,6 +9,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 
 class DateTimepickerType extends DatepickerType
 {
+    /** @var mixed */
     protected $jsOpts = [
         'format' => 'YYYY-MM-DD HH:mm:ss',
         'locale' => 'hu',

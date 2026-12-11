@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\Helper;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
@@ -15,6 +16,7 @@ class DomainConfiguration implements DomainConfigurationInterface
     /** @var bool */
     protected $multiLanguage;
 
+    /** @var array<mixed> */
     protected ?array $requiredLocales = null;
 
     /** @var string */
@@ -22,15 +24,13 @@ class DomainConfiguration implements DomainConfigurationInterface
 
     public function __construct(protected ContainerInterface $container)
     {
-        $this->multiLanguage = $this->container->getParameter(
+        $this->multiLanguage = (bool) $this->container->getParameter(
             'multilanguage',
         );
-        $this->defaultLocale = $this->container->getParameter(
-            'defaultlocale',
-        );
+        $this->defaultLocale = $this->stringParam('defaultlocale');
         $this->requiredLocales = explode(
             '|',
-            $this->container->getParameter('requiredlocales'),
+            $this->stringParam('requiredlocales'),
         );
     }
 
@@ -42,6 +42,9 @@ class DomainConfiguration implements DomainConfigurationInterface
         return $host;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getHosts(): array
     {
         return [$this->getHost()];
@@ -57,11 +60,17 @@ class DomainConfiguration implements DomainConfigurationInterface
         return $this->multiLanguage;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getFrontendLocales(?string $host = null): ?array
     {
         return $this->requiredLocales;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getBackendLocales(?string $host = null): ?array
     {
         return $this->requiredLocales;
@@ -77,16 +86,25 @@ class DomainConfiguration implements DomainConfigurationInterface
         return null;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getExtraData(): array
     {
         return [];
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getLocalesExtraData(): array
     {
         return [];
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getFullHostConfig(): array
     {
         return [];
@@ -112,11 +130,19 @@ class DomainConfiguration implements DomainConfigurationInterface
         return null;
     }
 
-    protected function getMasterRequest(): ?\Symfony\Component\HttpFoundation\Request
+    protected function getMasterRequest(): ?Request
     {
         /** @var RequestStack $requestStack */
         $requestStack = $this->container->get('request_stack');
 
         return $requestStack->getMainRequest();
+    }
+
+    private function stringParam(string $name): string
+    {
+        /** @var string $value */
+        $value = $this->container->getParameter($name);
+
+        return $value;
     }
 }

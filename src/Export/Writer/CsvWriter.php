@@ -76,10 +76,16 @@ class CsvWriter implements TypedWriterInterface
      */
     public function open(): void
     {
-        $this->file = fopen($this->filename, 'w', false);
+        $file = fopen($this->filename, 'w', false);
+        if (false === $file) {
+            throw new RuntimeException(sprintf('Cannot open the file "%s" for writing', $this->filename));
+        }
+        $this->file = $file;
         if ("\n" !== $this->terminate) {
-            stream_filter_register('filterTerminate', CsvWriterTerminate::class);
-            stream_filter_append($this->file, 'filterTerminate', STREAM_FILTER_WRITE, ['terminate' => $this->terminate]);
+            if (!in_array(CsvWriterTerminate::FILTER_NAME, stream_get_filters(), true)) {
+                stream_filter_register(CsvWriterTerminate::FILTER_NAME, CsvWriterTerminate::class);
+            }
+            stream_filter_append($this->file, CsvWriterTerminate::FILTER_NAME, STREAM_FILTER_WRITE, ['terminate' => $this->terminate]);
         }
         if (true === $this->withBom) {
             fprintf($this->file, chr(0xEF) . chr(0xBB) . chr(0xBF));
@@ -96,6 +102,8 @@ class CsvWriter implements TypedWriterInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @param array<mixed> $data
      */
     public function write(array $data): void
     {
@@ -114,6 +122,9 @@ class CsvWriter implements TypedWriterInterface
         ++$this->position;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     protected function addHeaders(array $data): void
     {
         $headers = [];

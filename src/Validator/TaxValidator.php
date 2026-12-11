@@ -20,7 +20,7 @@ class TaxValidator
         $sum = 0;
 
         for ($i = 0; $i < 9; ++$i) {
-            $sum += ($digits[$i] * ($i + 1));
+            $sum += ((int) $digits[$i] * ($i + 1));
         }
 
         if ($sum % 11 !== (int) $digits[9]) {
@@ -45,7 +45,7 @@ class TaxValidator
         $sum = 0;
 
         for ($i = 0; $i < 7; ++$i) {
-            $sum += ($firstPartDigits[$i] * $muls[$i]);
+            $sum += ((int) $firstPartDigits[$i] * $muls[$i]);
         }
         $lastDigit = $sum % 10;
 

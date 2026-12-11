@@ -51,9 +51,12 @@ class XmlWriter implements TypedWriterInterface
         $this->xml = new SimpleXmlElementExtended('<?xml version="1.0" encoding="utf-8" ?><' . $this->rootTag . ' />');
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function write(array $data): void
     {
-        /** @var SimpleXmlElementExtended $product */
+        /** @var SimpleXmlElementExtended $root */
         $root = $this->xml->addChild($this->rowTag);
         foreach ($data as $header => $value) {
             if (!is_array($value)) {
@@ -73,6 +76,10 @@ class XmlWriter implements TypedWriterInterface
         $this->xml->asXML($this->filename);
     }
 
+    /**
+     * @param mixed $data
+     * @param mixed $parent
+     */
     protected function addNodesFromArray($parent, $data): void
     {
         foreach ($data as $subKey => $subData) {

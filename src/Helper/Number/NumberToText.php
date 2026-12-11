@@ -4,6 +4,10 @@ namespace Hgabka\UtilsBundle\Helper\Number;
 
 class NumberToText
 {
+    /**
+     * @param mixed $lang
+     * @param mixed $num
+     */
     public function convert($num, $lang): string
     {
         $minus = '-' === $num[0];
@@ -14,25 +18,26 @@ class NumberToText
 
         $nw = new Words();
 
-        return $nw->toWords($num, $lang);
+        return $nw->toWords((int) $num, $lang);
     }
 
-    public function convertEuro($num, $lang): string
+    public function convertEuro(float|int|string $num, string $lang): string
     {
+        $num = (string) $num;
         $minus = '-' === $num[0];
 
         if ($minus) {
             $num = substr($num, 1);
         }
 
-        $num = number_format($num, 2, '.', '');
+        $num = number_format((float) $num, 2, '.', '');
         $nw = new Words();
         if (!str_contains($num, '.')) {
-            return $nw->toWords($num, $lang) . ' Euros';
+            return $nw->toWords((int) $num, $lang) . ' Euros';
         }
 
         $parts = explode('.', $num);
 
-        return $nw->toWords($parts[0], $lang) . ' euros ' . (!empty($parts[1]) && '00' !== $parts[1] ? $nw->toWords($parts[1], $lang) . ' cents' : '');
+        return $nw->toWords((int) $parts[0], $lang) . ' euros ' . (!empty($parts[1]) && '00' !== $parts[1] ? $nw->toWords((int) $parts[1], $lang) . ' cents' : '');
     }
 }

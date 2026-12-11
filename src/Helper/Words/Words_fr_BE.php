@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
 use function count;
+use function intdiv;
 use function is_string;
 use function strlen;
 
@@ -41,7 +42,7 @@ class Words_fr_BE extends Words
     /**
      * The words for some numbers.
      *
-     * @var string
+     * @var array<int, string>
      */
     public $_misc_numbers = [
         10 => 'dix',      // 10
@@ -64,7 +65,7 @@ class Words_fr_BE extends Words
     /**
      * The words for digits (except zero).
      *
-     * @var string
+     * @var array<int, string>
      */
     public $_digits = [1 => 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
 
@@ -105,6 +106,8 @@ class Words_fr_BE extends Words
 
     /**
      * The suffixes for exponents (singular).
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => '',
@@ -220,7 +223,7 @@ class Words_fr_BE extends Words
      * @param mixed $num An integer or its string representation
      *                   that need to be split
      *
-     * @return array groups of three-digit numbers
+     * @return array<mixed> groups of three-digit numbers
      *
      * @author Kouber Saparev <kouber@php.net>
      *
@@ -265,8 +268,8 @@ class Words_fr_BE extends Words
 
         // extract the value of each digit from the three-digit number
         $e = $num % 10;                  // ones
-        $d = ($num - $e) % 100 / 10;         // tens
-        $s = ($num - $d * 10 - $e) % 1000 / 100; // hundreds
+        $d = intdiv(($num - $e) % 100, 10);         // tens
+        $s = intdiv(($num - $d * 10 - $e) % 1000, 100); // hundreds
 
         // process the "hundreds" digit.
         if ($s) {
@@ -328,8 +331,8 @@ class Words_fr_BE extends Words
      * Converts a number to its word representation
      * in French language.
      *
-     * @param int $num An integer (or its string representation) between 9.99*-10^302
-     *                 and 9.99*10^302 (999 centillions) that need to be converted to words
+     * @param int|string $num An integer (or its string representation) between 9.99*-10^302
+     *                        and 9.99*10^302 (999 centillions) that need to be converted to words
      *
      * @return string The corresponding word representation
      *
@@ -337,8 +340,10 @@ class Words_fr_BE extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num = 0): string
+    public function _toWords(int|string $num = 0): string
     {
+        $num = (string) $num;
+
         $ret = '';
 
         // check if $num is a valid non-zero number

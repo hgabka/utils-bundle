@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Tests\Command;
 
+use ReflectionClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -20,7 +21,7 @@ class CommandsTest extends TestCase
     public function testEveryCommandClassLoadsAndIsNamed(string $class): void
     {
         $this->assertTrue(class_exists($class), $class);
-        $reflection = new \ReflectionClass($class);
+        $reflection = new ReflectionClass($class);
         $this->assertTrue($reflection->isSubclassOf(Command::class));
         if (!$reflection->isAbstract()) {
             $attributes = $reflection->getAttributes(AsCommand::class);

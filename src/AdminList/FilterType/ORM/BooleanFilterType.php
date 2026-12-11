@@ -12,7 +12,8 @@ use function in_array;
 class BooleanFilterType extends AbstractORMFilterType
 {
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {
@@ -20,7 +21,8 @@ class BooleanFilterType extends AbstractORMFilterType
     }
 
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function apply(array $data, string $uniqueId): void
     {

@@ -29,6 +29,8 @@ abstract class ConstantsChoiceLoader extends CallbackChoiceLoader
 
     /**
      * Sonata admin számára formázva a tömb.
+     *
+     * @return array<mixed>
      */
     public function loadSonataChoices(): array
     {

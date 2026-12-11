@@ -16,7 +16,7 @@ class ClassLookup
      */
     public static function getClass(object $object): string
     {
-        return ($object instanceof Proxy) ? get_parent_class($object) : $object::class;
+        return ($object instanceof Proxy) ? (string) get_parent_class($object) : $object::class;
     }
 
     /**

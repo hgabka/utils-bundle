@@ -11,6 +11,8 @@ interface DomainConfigurationInterface
 
     /**
      * Return all known hosts.
+     *
+     * @return array<mixed>
      */
     public function getHosts(): array;
 
@@ -26,11 +28,15 @@ interface DomainConfigurationInterface
 
     /**
      * Return the frontend locales for the current host or the host provided.
+     *
+     * @return array<mixed>
      */
     public function getFrontendLocales(?string $host = null): ?array;
 
     /**
      * Return the backend locales for the current host or the host provided.
+     *
+     * @return array<mixed>
      */
     public function getBackendLocales(?string $host = null): ?array;
 
@@ -38,7 +44,7 @@ interface DomainConfigurationInterface
      * Return the root node for the current host (should always be null when the
      * root node does not exist OR you don't use the MultiDomainBundle).
      *
-     * @return null|\Kunstmaan\NodeBundle\Entity\Node
+     * @return null|object the root node (an entity of the node bundle)
      */
     public function getRootNode(?string $host = null): mixed;
 
@@ -50,17 +56,23 @@ interface DomainConfigurationInterface
     /**
      * Return optional extra data for the current host from the multi domain
      * configuration. Returns an empty array if no data was defined...
+     *
+     * @return array<mixed>
      */
     public function getExtraData(): array;
 
     /**
      * Return optional extra locales data for the current host from the multi domain
      * configuration. Returns an empty array if no data was defined...
+     *
+     * @return array<mixed>
      */
     public function getLocalesExtraData(): array;
 
     /**
      * Return the full host config.
+     *
+     * @return array<mixed>
      */
     public function getFullHostConfig(): array;
 

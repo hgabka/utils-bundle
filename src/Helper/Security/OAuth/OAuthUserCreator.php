@@ -3,24 +3,21 @@
 namespace Hgabka\UtilsBundle\Helper\Security\OAuth;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Hgabka\UtilsBundle\Model\AbstractUser;
+use LogicException;
 
 class OAuthUserCreator implements OAuthUserCreatorInterface
 {
-    private ?array $hostedDomains = null;
-
-    private ?string $userClass = null;
-
     /**
-     * OAuthUserCreator constructor.
+     * @param null|list<array{domain_name: string, access_levels: list<string>}> $hostedDomains
+     * @param class-string                                                       $userClass
      */
     public function __construct(
-        private EntityManagerInterface $em,
-        ?array $hostedDomains,
-        ?string $userClass,
-        private OAuthUserFinderInterface $userFinder,
+        private readonly EntityManagerInterface $em,
+        private readonly ?array $hostedDomains,
+        private readonly string $userClass,
+        private readonly OAuthUserFinderInterface $userFinder,
     ) {
-        $this->hostedDomains = $hostedDomains;
-        $this->userClass = $userClass;
     }
 
     /**
@@ -33,20 +30,32 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
 
             if (!$user instanceof $this->userClass) {
                 // User not present in database, create new one
-                /** @var User $user */
                 $user = new $this->userClass();
+                if (!$user instanceof AbstractUser) {
+                    throw new LogicException(sprintf('The user class "%s" has to extend "%s"', $this->userClass, AbstractUser::class));
+                }
                 $user->setUsername($email);
                 $user->setEmail($email);
                 $user->setPlainPassword($googleId . $email . time());
                 $user->setEnabled(true);
-                $user->setAdminLocale('en');
-                $user->setPasswordChanged(true);
+                // the settings of the user classes that have them
+                foreach (['setAdminLocale' => 'en', 'setPasswordChanged' => true] as $setter => $value) {
+                    if (method_exists($user, $setter)) {
+                        $user->{$setter}($value);
+                    }
+                }
             }
 
-            foreach ($this->getAccessLevels($email) as $accessLevel) {
+            if (!$user instanceof AbstractUser) {
+                throw new LogicException(sprintf('The user class "%s" has to extend "%s"', $this->userClass, AbstractUser::class));
+            }
+
+            foreach ($this->getAccessLevels($email) ?? [] as $accessLevel) {
                 $user->addRole($accessLevel);
             }
-            $user->setGoogleId($googleId);
+            if (method_exists($user, 'setGoogleId')) {
+                $user->setGoogleId($googleId);
+            }
 
             // Persist
             $this->em->persist($user);
@@ -62,9 +71,9 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
      *
      * @return null|string[]
      */
-    private function getAccessLevels(string $email)
+    private function getAccessLevels(string $email): ?array
     {
-        foreach ($this->hostedDomains as $hostedDomain) {
+        foreach ($this->hostedDomains ?? [] as $hostedDomain) {
             if (preg_match('/' . $hostedDomain['domain_name'] . '$/', $email)) {
                 return $hostedDomain['access_levels'];
             }

@@ -7,6 +7,9 @@ namespace Hgabka\UtilsBundle\AdminList\ListAction;
  */
 interface ListActionInterface
 {
+    /**
+     * @return array<mixed>
+     */
     public function getUrl(): array;
 
     public function getLabel(): ?string;

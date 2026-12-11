@@ -2,19 +2,17 @@
 
 namespace Hgabka\UtilsBundle\Helper\AdminPanel;
 
-use function call_user_func_array;
-
 class AdminPanel
 {
     /**
-     * @var AdminPanelAdaptorInterface[]
+     * @var array<int, list<AdminPanelAdaptorInterface>> the adaptors by their priorities
      */
     private array $adaptors = [];
 
     /**
-     * @var AdminPanelAdaptorInterface[]
+     * @var null|list<AdminPanelAdaptorInterface>
      */
-    private $sorted = [];
+    private ?array $sorted = null;
 
     /**
      * @var AdminPanelActionInterface[]
@@ -27,11 +25,13 @@ class AdminPanel
     public function addAdminPanelAdaptor(AdminPanelAdaptorInterface $adaptor, int $priority = 0): void
     {
         $this->adaptors[$priority][] = $adaptor;
-        unset($this->sorted);
+        $this->sorted = null;
     }
 
     /**
      * Return current admin panel actions.
+     *
+     * @return AdminPanelActionInterface[]
      */
     public function getAdminPanelActions(): array
     {
@@ -49,15 +49,15 @@ class AdminPanel
     /**
      * Get adaptors sorted by priority.
      *
-     * @return \Hgabka\AdminBundle\Helper\AdminPanel\AdminPanelAdaptorInterface[]
+     * @return list<AdminPanelAdaptorInterface>
      */
-    private function getAdaptors()
+    private function getAdaptors(): array
     {
-        if (!isset($this->sorted)) {
+        if (null === $this->sorted) {
             $this->sortAdaptors();
         }
 
-        return $this->sorted;
+        return $this->sorted ?? [];
     }
 
     /**
@@ -65,11 +65,7 @@ class AdminPanel
      */
     private function sortAdaptors(): void
     {
-        $this->sorted = [];
-
-        if (isset($this->adaptors)) {
-            krsort($this->adaptors);
-            $this->sorted = call_user_func_array('array_merge', $this->adaptors);
-        }
+        krsort($this->adaptors);
+        $this->sorted = [] === $this->adaptors ? [] : array_merge(...$this->adaptors);
     }
 }

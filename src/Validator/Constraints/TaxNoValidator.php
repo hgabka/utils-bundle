@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\Validator\Constraints;
 use Hgabka\UtilsBundle\Validator\TaxValidator;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class TaxNoValidator extends ConstraintValidator
 {
@@ -17,6 +18,10 @@ class TaxNoValidator extends ConstraintValidator
 
     public function validate(mixed $value, Constraint $constraint): void
     {
+        if (!$constraint instanceof TaxNo) {
+            throw new UnexpectedTypeException($constraint, TaxNo::class);
+        }
+
         if (null === $value || '' === $value) {
             return;
         }

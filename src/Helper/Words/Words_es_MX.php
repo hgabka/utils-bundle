@@ -49,6 +49,8 @@ class Words_es_MX extends Words
 
     /**
      * The sufixes for exponents (singular and plural).
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => ['', ''],
@@ -67,6 +69,8 @@ class Words_es_MX extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         0 => 'cero', 'un', 'dos', 'tres', 'cuatro',
@@ -85,6 +89,8 @@ class Words_es_MX extends Words
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
+     *
+     * @var array<mixed>
      */
     public ?array $_currency_names = [
         'ALL' => [['lek'], ['qindarka']],
@@ -139,11 +145,11 @@ class Words_es_MX extends Words
      * Converts a number to its word representation
      * in Mexican Spanish.
      *
-     * @param float $num   An float between -infinity and infinity inclusive :)
-     *                     that should be converted to a words representation
-     * @param int   $power the power of ten for the rest of the number to the right.
-     *                     For example toWords(12,3) should give "doce mil".
-     *                     Optional, defaults to 0
+     * @param float|int|string $num   An float between -infinity and infinity inclusive :)
+     *                                that should be converted to a words representation
+     * @param int              $power the power of ten for the rest of the number to the right.
+     *                                For example toWords(12,3) should give "doce mil".
+     *                                Optional, defaults to 0
      *
      * @return string The corresponding word representation
      *
@@ -151,8 +157,10 @@ class Words_es_MX extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(float $num, int $power = 0): ?string
+    public function _toWords(float|int|string $num, int $power = 0): ?string
     {
+        $num = (string) $num;
+
         // The return string;
         $ret = '';
 
@@ -163,7 +171,7 @@ class Words_es_MX extends Words
         }
 
         // strip excessive zero signs
-        $num = preg_replace('/^0+/', '', $num);
+        $num = (string) preg_replace('/^0+/', '', $num);
 
         $num_tmp = explode('.', $num);
 
@@ -177,28 +185,24 @@ class Words_es_MX extends Words
                 // convert the number above the first 6 digits
                 // with it's corresponding $power.
                 $snum = substr($num, 0, -6);
-                $snum = preg_replace('/^0+/', '', $snum);
+                $snum = (string) preg_replace('/^0+/', '', $snum);
                 if ('' !== $snum) {
                     $ret .= $this->_toWords($snum, $power + 6);
                 }
             }
             $num = substr($num, -6);
-            if (0 === $num) {
-                return $ret;
-            }
-        } elseif (0 === $num || '' === $num) {
+        } elseif ('' === $num) {
             return ' ' . $this->_digits[0];
-            $current_power = strlen($num);
         } else {
             $current_power = strlen($num);
         }
 
         // See if we need "thousands"
-        $thousands = floor($num / 1000);
-        if (1 === $thousands) {
+        $thousands = floor((float) $num / 1000);
+        if (1.0 === $thousands) {
             $ret .= $this->_sep . 'mil';
         } elseif ($thousands > 1) {
-            $ret .= $this->_toWords($thousands, 3);
+            $ret .= $this->_toWords((int) $thousands, 3);
         }
 
         // values for digits, tens and hundreds
@@ -352,9 +356,7 @@ class Words_es_MX extends Words
             } else {
                 $suffix = $lev[1];
             }
-            if (0 !== $num) {
-                $ret .= $this->_sep . $suffix;
-            }
+            $ret .= $this->_sep . $suffix;
         }
 
         if ($dec) {
@@ -369,19 +371,19 @@ class Words_es_MX extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in Mexican Spanish language.
      *
-     * @param string $int_curr         An international currency symbol
-     *                              as defined by the ISO 4217 standard (three characters)
-     * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
-     * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
-     *                              Optional. Defaults to false.
-     * @param int $convert_fraction Convert fraction to words (left as numeric if set to false).
-     *                              Optional. Defaults to true.
+     * @param string          $int_curr         An international currency symbol
+     *                                          as defined by the ISO 4217 standard (three characters)
+     * @param int             $decimal          A money total amount without fraction part (e.g. amount of dollars)
+     * @param bool|int|string $fraction         Fractional part of the money amount (e.g. amount of cents)
+     *                                          Optional. Defaults to false.
+     * @param bool            $convert_fraction Convert fraction to words (left as numeric if set to false).
+     *                                          Optional. Defaults to true.
      *
      * @return string The corresponding word representation for the currency
      *
      * @author Pavel Oropeza
      */
-    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, bool|int|string $fraction = false, bool $convert_fraction = true): string
     {
         if (!isset($this->_currency_names[$int_curr])) {
             $int_curr = $this->def_currency;
@@ -404,7 +406,7 @@ class Words_es_MX extends Words
 
         if (false !== $fraction) {
             if ($convert_fraction) {
-                $ret .= $this->_sep . 'con' . $this->_sep . trim($this->_toWords($fraction));
+                $ret .= $this->_sep . 'con' . $this->_sep . trim($this->_toWords((string) $fraction));
             } else {
                 $ret .= $this->_sep . 'con' . $this->_sep . $fraction;
             }

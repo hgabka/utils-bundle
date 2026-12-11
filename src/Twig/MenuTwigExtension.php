@@ -29,6 +29,9 @@ class MenuTwigExtension extends AbstractExtension
         return $this->menuBuilder;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getAdminPanelActions(): array
     {
         return $this->adminPanel->getAdminPanelActions();

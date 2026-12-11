@@ -42,7 +42,7 @@ class UrlSafeCipher extends Cipher
             } else {
                 $code = hexdec(substr($hexString, $pos, 2));
                 $pos += 2;
-                $result .= chr($code);
+                $result .= chr((int) $code & 0xFF);
             }
         }
 

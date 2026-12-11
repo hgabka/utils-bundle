@@ -8,6 +8,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ExportFieldDescriptor
 {
+    /** @var array<mixed> */
     protected array $fields = [];
 
     protected bool $translateLabels = true;
@@ -26,6 +27,10 @@ class ExportFieldDescriptor
         return $this;
     }
 
+    /**
+     * @param mixed                $key
+     * @param array<string, mixed> $options
+     */
     public function add($key, ?string $type = null, array $options = []): self
     {
         if (!isset($options['label'])) {
@@ -51,6 +56,9 @@ class ExportFieldDescriptor
         return $this;
     }
 
+    /**
+     * @param mixed $key
+     */
     public function remove($key): void
     {
         unset($this->fields[$key]);
@@ -70,6 +78,11 @@ class ExportFieldDescriptor
         return $this->fields[$key] ?? null;
     }
 
+    /**
+     * @param mixed $key
+     * @param mixed $option
+     * @param mixed $value
+     */
     public function setFieldOption($key, $option, $value): void
     {
         $field = $this->get($key);
@@ -77,11 +90,18 @@ class ExportFieldDescriptor
         $field->setOption($option, $value);
     }
 
+    /**
+     * @param mixed $key
+     * @param mixed $label
+     */
     public function setLabel($key, $label): void
     {
         $this->setFieldOption($key, 'label', $label);
     }
 
+    /**
+     * @param mixed $keys
+     */
     public function reorder($keys): void
     {
         $newFields = [];
@@ -92,6 +112,9 @@ class ExportFieldDescriptor
         $this->fields = $newFields;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function all(): array
     {
         return $this->fields;

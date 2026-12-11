@@ -17,7 +17,7 @@ class ValidatorsTest extends TestCase
     #[DataProvider('taxNumbers')]
     public function testTaxNo(string $value, bool $valid): void
     {
-        $this->assertSame($valid, (new TaxValidator())->validateTaxNo($value));
+        $this->assertSame($valid, new TaxValidator()->validateTaxNo($value));
     }
 
     public static function taxNumbers(): array
@@ -34,7 +34,7 @@ class ValidatorsTest extends TestCase
     #[DataProvider('taxIds')]
     public function testTaxId(string $value, bool $valid): void
     {
-        $this->assertSame($valid, (new TaxValidator())->validateTaxId($value));
+        $this->assertSame($valid, new TaxValidator()->validateTaxId($value));
     }
 
     public static function taxIds(): array
@@ -51,7 +51,7 @@ class ValidatorsTest extends TestCase
     #[DataProvider('barcodes')]
     public function testBarcodeValidity(string $code, bool $valid): void
     {
-        $this->assertSame($valid, (new BarcodeValidator($code))->isValid());
+        $this->assertSame($valid, new BarcodeValidator($code)->isValid());
     }
 
     public static function barcodes(): array
@@ -66,6 +66,22 @@ class ValidatorsTest extends TestCase
             'letters' => ['40063813339A1', false],
             'too short' => ['12345', false],
             'empty' => ['', false],
+        ];
+    }
+
+    #[DataProvider('barcodeTypes')]
+    public function testBarcodeTypes(string $code, string $type): void
+    {
+        $this->assertSame($type, new BarcodeValidator($code)->getType());
+    }
+
+    public static function barcodeTypes(): array
+    {
+        return [
+            'EAN-13' => ['4006381333931', BarcodeValidator::TYPE_EAN],
+            'EAN-8' => ['96385074', BarcodeValidator::TYPE_EAN_8],
+            'UPC-A' => ['036000291452', BarcodeValidator::TYPE_UPC],
+            'UPC coupon' => ['512345678900', BarcodeValidator::TYPE_UPC_COUPON_CODE],
         ];
     }
 
@@ -98,7 +114,7 @@ class ValidatorsTest extends TestCase
         $factory = $this->createStub(PasswordHasherFactoryInterface::class);
         $factory->method('getPasswordHasher')->willReturn($hasher);
 
-        (new PasswordUpdater($factory))->hashPassword($user);
+        new PasswordUpdater($factory)->hashPassword($user);
     }
 
     #[DataProvider('emptyPasswords')]
@@ -109,7 +125,7 @@ class ValidatorsTest extends TestCase
         $user->expects($this->never())->method('setPassword');
         $user->expects($this->never())->method('eraseCredentials');
 
-        (new PasswordUpdater($this->createStub(PasswordHasherFactoryInterface::class)))->hashPassword($user);
+        new PasswordUpdater($this->createStub(PasswordHasherFactoryInterface::class))->hashPassword($user);
     }
 
     public static function emptyPasswords(): array

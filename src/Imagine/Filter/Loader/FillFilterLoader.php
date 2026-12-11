@@ -8,6 +8,9 @@ use Liip\ImagineBundle\Imagine\Filter\Loader\LoaderInterface;
 
 class FillFilterLoader implements LoaderInterface
 {
+    /**
+     * @param array<string, mixed> $options
+     */
     public function load(ImageInterface $image, array $options = []): ImageInterface
     {
         [$width, $height] = $options['size'];

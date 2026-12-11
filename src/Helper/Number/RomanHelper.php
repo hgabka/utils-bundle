@@ -8,6 +8,7 @@ use function strlen;
 class RomanHelper
 {
     // array of roman values
+    /** @var array<mixed> */
     protected array $romanValues = [
         'I' => 1,
         'V' => 5,
@@ -19,6 +20,7 @@ class RomanHelper
     ];
 
     // values that should evaluate as 0
+    /** @var array<mixed> */
     protected array $romanZero = ['N', 'nulla'];
 
     // Regex - checking for valid Roman numerals

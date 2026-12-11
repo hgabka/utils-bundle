@@ -2,7 +2,6 @@
 
 namespace Hgabka\UtilsBundle\Helper;
 
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormView;
 use Traversable;
 
@@ -35,7 +34,10 @@ class FormHelper
     /**
      * Get the error messages.
      *
-     * @param FormView|FormView[] $formViews The form views
+     * @param array<mixed>|FormView $formViews The form views
+     * @param array<mixed>          $errors
+     *
+     * @return array<mixed>
      */
     public function getRecursiveErrorMessages(FormView|array $formViews, array &$errors = []): array
     {
@@ -50,18 +52,7 @@ class FormHelper
                 $viewErrors = iterator_to_array($viewErrors);
             }
 
-            /**
-             * @var FormView
-             * @var FormError $error
-             */
             foreach ($viewErrors as $error) {
-                $template = $error->getMessageTemplate();
-                $parameters = $error->getMessageParameters();
-
-                foreach ($parameters as $var => $value) {
-                    $template = str_replace($var, $value, $template);
-                }
-
                 $errors[] = $error;
             }
             if ($formViews->count()) {

@@ -4,7 +4,6 @@ namespace Hgabka\UtilsBundle\Form\Type;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\PersistentCollection;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\KeyValueHydrator;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
@@ -86,7 +85,6 @@ class DynamicCollectionType extends AbstractType
                 $form = $event->getForm();
                 $data = $event->getData();
 
-                /** @var PersistentCollection $formData */
                 $formData = $form->getData();
 
                 if (null === $data) {
@@ -104,6 +102,7 @@ class DynamicCollectionType extends AbstractType
                 }
 
                 if (!empty($data['elements'])) {
+                    /** @var class-string $class */
                     $class = $form->getConfig()->getOption('class');
                     $repo = $this->entityManager->getRepository($class);
                     $property = $form->getConfig()->getOption('property');
@@ -123,7 +122,7 @@ class DynamicCollectionType extends AbstractType
                             $propertyAccessor->setValue($entity, $property, trim($elementData['name']));
 
                             $this->entityManager->persist($entity);
-                            $this->entityManager->flush($entity);
+                            $this->entityManager->flush();
                         }
 
                         if (empty($formData)) {
@@ -175,10 +174,12 @@ class DynamicCollectionType extends AbstractType
             $view->vars['prototype_name'] = $options['prototype_name'] ?? '__name__';
         }
 
+        /** @var class-string $class */
+        $class = $options['class'];
         $entities =
             $this
                 ->entityManager
-                ->getRepository($options['class'])
+                ->getRepository($class)
                 ->createQueryBuilder('e')
                 ->select('e.id')
                 ->addSelect('e.' . $options['property'])

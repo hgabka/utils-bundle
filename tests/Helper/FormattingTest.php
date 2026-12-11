@@ -2,6 +2,10 @@
 
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
+use DateTimeImmutable;
+use DateTimeZone;
+use Exception;
+use InvalidArgumentException;
 use Hgabka\UtilsBundle\Helper\Cipher\Cipher;
 use Hgabka\UtilsBundle\Helper\Cipher\UrlSafeCipher;
 use Hgabka\UtilsBundle\Helper\Formatter;
@@ -95,18 +99,18 @@ class FormattingTest extends TestCase
 
     public function testUnknownWordsLocaleFails(): void
     {
-        $this->expectException(\Exception::class);
-        (new Words())->toWords(1, 'xx');
+        $this->expectException(Exception::class);
+        new Words()->toWords(1, 'xx');
     }
 
     public function testNumberToTextStripsTheMinusSign(): void
     {
-        $this->assertSame('forty-two', (new NumberToText())->convert('-42', 'en_US'));
+        $this->assertSame('forty-two', new NumberToText()->convert('-42', 'en_US'));
     }
 
     public function testDateFormatting(): void
     {
-        $date = new \DateTimeImmutable('2024-03-05 13:14:00', new \DateTimeZone('Europe/Budapest'));
+        $date = new DateTimeImmutable('2024-03-05 13:14:00', new DateTimeZone('Europe/Budapest'));
 
         $this->assertSame('2024. 03. 05.', $this->formatter()->formatDate($date, 'full', 'none', 'yyyy. MM. dd.'));
         $this->assertSame('13:14', $this->formatter()->formatDate($date, 'none', 'short', 'HH:mm'));
@@ -151,13 +155,13 @@ class FormattingTest extends TestCase
         $this->assertNotSame('Árvíztűrő tükörfúrógép', $encrypted);
         $this->assertSame('Árvíztűrő tükörfúrógép', $cipher->decrypt($encrypted));
         $this->assertSame($encrypted, $cipher->encrypt('Árvíztűrő tükörfúrógép'), 'encryption is deterministic');
-        $this->assertNotSame($encrypted, (new Cipher('other'))->encrypt('Árvíztűrő tükörfúrógép'));
+        $this->assertNotSame($encrypted, new Cipher('other')->encrypt('Árvíztűrő tükörfúrógép'));
         $this->assertFalse($cipher->decrypt('%%% not base64 %%%'));
     }
 
     public function testCipherRequiresASecret(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         new Cipher('');
     }
 

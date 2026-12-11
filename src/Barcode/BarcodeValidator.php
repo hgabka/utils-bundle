@@ -11,7 +11,7 @@ class BarcodeValidator
     public const string TYPE_UPC_COUPON_CODE = 'UPC Coupon Code';
     public const string TYPE_EAN_RESTRICTED = 'EAN Restricted';
 
-    private $barcode;
+    private string $barcode;
 
     private ?string $type = null;
 
@@ -19,73 +19,57 @@ class BarcodeValidator
 
     private ?bool $valid = null;
 
-    public function __construct($barcode)
+    public function __construct(int|string $barcode)
     {
-        $this->barcode = $barcode;
-
         // Trims parsed string to remove unwanted whitespace or characters
-        $this->barcode = trim($this->barcode);
+        $this->barcode = trim((string) $barcode);
         if (preg_match('/[^0-9]/', $this->barcode)) {
             $this->valid = false;
 
             return;
         }
 
-        if (!is_string($this->barcode)) {
-            $this->barcode = (string) $this->barcode;
-        }
         $this->gtin14 = $this->barcode;
 
         $length = strlen($this->gtin14);
         $this->valid = false;
 
         if (($length > 11 && $length <= 14) || 8 === $length) {
-            $zeros = 18 - $length;
-            $length = null;
-            $fill = '';
-            for ($i = 0; $i < $zeros; ++$i) {
-                $fill .= '0';
-            }
-
-            $this->gtin14 = $fill . $this->gtin14;
-            $fill = null;
+            $this->gtin14 = str_repeat('0', 18 - $length) . $this->gtin14;
 
             $this->valid = true;
 
             if (!$this->checkDigitValid()) {
                 $this->valid = false;
-            } elseif (substr($this->gtin14, 5, 1) > 2) {
+            } elseif ((int) substr($this->gtin14, 5, 1) > 2) {
                 // EAN / JAN / EAN-13 code
                 $this->type = static::TYPE_EAN;
-            } elseif (0 === substr($this->gtin14, 6, 1) && 0 === substr($this->gtin14, 0, 10)) {
+            } elseif (0 === (int) substr($this->gtin14, 6, 1) && 0 === (int) substr($this->gtin14, 0, 10)) {
                 // EAN-8 / GTIN-8 code
                 $this->type = static::TYPE_EAN_8;
-            } elseif (substr($this->gtin14, 5, 1) <= 0) {
+            } elseif ((int) substr($this->gtin14, 5, 1) <= 0) {
                 // UPC / UCC-12 GTIN-12 code
-                if (5 === substr($this->gtin14, 6, 1)) {
+                if (5 === (int) substr($this->gtin14, 6, 1)) {
                     $this->type = static::TYPE_UPC_COUPON_CODE;
+                } elseif (13 === strlen($this->barcode)) {
+                    $this->type = static::TYPE_EAN;
                 } else {
-                    if (13 === strlen($this->barcode)) {
-                        $this->type = static::TYPE_EAN;
-                    } else {
-                        $this->type = static::TYPE_UPC;
-                    }
+                    $this->type = static::TYPE_UPC;
                 }
-            } elseif (0 === substr($this->gtin14, 0, 6)) {
+            } elseif (0 === (int) substr($this->gtin14, 0, 6)) {
                 // GTIN-14 code
                 $this->type = static::TYPE_GTIN;
+            } elseif (2 === (int) substr($this->gtin14, 5, 1)) {
+                // restricted EAN code
+                $this->type = static::TYPE_EAN_RESTRICTED;
             } else {
                 // EAN code
-                if (2 === substr($this->gtin14, 5, 1)) {
-                    $this->type = static::TYPE_EAN_RESTRICTED;
-                } else {
-                    $this->type = static::TYPE_EAN;
-                }
+                $this->type = static::TYPE_EAN;
             }
         }
     }
 
-    public function getBarcode(): ?string
+    public function getBarcode(): string
     {
         return $this->barcode;
     }
@@ -97,7 +81,7 @@ class BarcodeValidator
 
     public function getGTIN14(): string
     {
-        return (string) substr($this->gtin14, -14);
+        return substr((string) $this->gtin14, -14);
     }
 
     public function isValid(): ?bool
@@ -107,15 +91,12 @@ class BarcodeValidator
 
     private function checkDigitValid(): bool
     {
+        $gtin14 = (string) $this->gtin14;
         $calculation = 0;
-        for ($i = 0; $i < (strlen($this->gtin14) - 1); ++$i) {
-            $calculation += $i % 2 ? $this->gtin14[$i] * 1 : $this->gtin14[$i] * 3;
+        for ($i = 0; $i < (strlen($gtin14) - 1); ++$i) {
+            $calculation += $i % 2 ? (int) $gtin14[$i] : (int) $gtin14[$i] * 3;
         }
 
-        if (substr(10 - substr($calculation, -1), -1) !== substr($this->gtin14, -1)) {
-            return false;
-        }
-
-        return true;
+        return substr((string) (10 - (int) substr((string) $calculation, -1)), -1) === substr($gtin14, -1);
     }
 }

@@ -6,6 +6,7 @@ use Exception;
 use Hgabka\UtilsBundle\Util\UserManipulator;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -65,7 +66,9 @@ class DeactivateUserCommand extends Command
 
                 return $username;
             });
-            $answer = $this->getHelper('question')->ask($input, $output, $question);
+            $helper = $this->getHelper('question');
+            assert($helper instanceof QuestionHelper);
+            $answer = $helper->ask($input, $output, $question);
 
             $input->setArgument('username', $answer);
         }

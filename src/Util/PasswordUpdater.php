@@ -24,7 +24,7 @@ readonly class PasswordUpdater implements PasswordUpdaterInterface
             return;
         }
 
-        $hasher = $this->hasherFactory->getPasswordHasher($user);
+        $hasher = $this->hasherFactory->getPasswordHasher($user::class);
         $hashedPassword = $hasher->hash($plainPassword);
         $user->setPassword($hashedPassword);
         $user->eraseCredentials();

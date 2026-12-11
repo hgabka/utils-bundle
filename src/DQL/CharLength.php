@@ -3,15 +3,18 @@
 namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
+use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\Parser;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
 class CharLength extends FunctionNode
 {
+    use DispatchesNodes;
+
     public const string FUNCTION_NAME = 'CHAR_LENGTH';
 
-    public ?string $string = null;
+    public Node|string|null $string = null;
 
     public function parse(Parser $parser): void
     {
@@ -25,7 +28,7 @@ class CharLength extends FunctionNode
     {
         return
             'CHAR_LENGTH(' .
-            $this->string->dispatch($sqlWalker) .
+            $this->dispatchNode($this->string, $sqlWalker) .
             ')'
         ;
     }

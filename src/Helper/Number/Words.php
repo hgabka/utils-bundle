@@ -7,6 +7,10 @@ use Exception;
 use function in_array;
 use function strlen;
 
+/**
+ * @method string _toWords(int $num, array<string, mixed> $options = [])                       implemented by the language drivers
+ * @method string toCurrencyWords(string $intCurr, int $decimal, null|string $fraction = null) implemented by the language drivers
+ */
 class Words
 {
     /**
@@ -17,11 +21,11 @@ class Words
     /**
      * Converts a number to its word representation.
      *
-     * @param int    $num     An integer between -infinity and infinity inclusive :)
-     *                        that should be converted to a words representation
-     * @param string $locale  Language name abbreviation. Optional. Defaults to
-     *                        current loaded driver or en_US if any.
-     * @param array  $options Specific driver options
+     * @param int                  $num     An integer between -infinity and infinity inclusive :)
+     *                                      that should be converted to a words representation
+     * @param string               $locale  Language name abbreviation. Optional. Defaults to
+     *                                      current loaded driver or en_US if any.
+     * @param array<string, mixed> $options Specific driver options
      *
      * @throws Exception when the language class does not exist or cannot spell out numbers
      *
@@ -46,6 +50,7 @@ class Words
         }
 
         // a language driver spells out the number itself, the parent class asks the driver of the language
+        /** @var Words $driver */
         $driver = static::class === $classname ? $this : new $classname();
 
         return trim(empty($options) ? $driver->_toWords($num) : $driver->_toWords($num, $options));
@@ -80,6 +85,7 @@ class Words
             $this->raiseError("Unable to find toCurrencyWords method in '$classname' class");
         }
 
+        /** @var Words $obj */
         $obj = new $classname();
 
         // the amount has at most two decimals from here on (rounded half away from zero)

@@ -13,6 +13,9 @@ use Pagerfanta\Exception\LogicException;
  *
  * @api
  */
+/**
+ * @implements AdapterInterface<mixed>
+ */
 readonly class DoctrineDBALAdapter implements AdapterInterface
 {
     /**
@@ -53,12 +56,12 @@ readonly class DoctrineDBALAdapter implements AdapterInterface
     {
         $distinctString = $this->useDistinct ? 'DISTINCT ' : '';
 
-        return (int) (clone $this->queryBuilder)
+        return max(0, (int) (clone $this->queryBuilder)
             ->select('COUNT(' . $distinctString . $this->countField . ') AS total_results')
             ->orderBy($this->countField)
             ->setMaxResults(1)
             ->executeQuery()
-            ->fetchOne();
+            ->fetchOne());
     }
 
     /**

@@ -11,33 +11,39 @@ use Symfony\Component\Security\Core\User\UserInterface;
  */
 class UserProcessor
 {
+    private ?UserInterface $user = null;
+
+    /** @var array<string, mixed> */
+    private array $record = [];
+
     /**
      * Use container else we have a continous loop in our dependency.
      */
-    private ?ContainerInterface $container = null;
-
-    private ?UserInterface $user = null;
-
-    private array $record = [];
-
-    public function __construct(ContainerInterface $container)
+    public function __construct(private readonly ContainerInterface $container)
     {
-        $this->container = $container;
     }
 
+    /**
+     * @param array<string, mixed> $record
+     *
+     * @return array<string, mixed>
+     */
     public function processRecord(array $record): array
     {
         if (null === $this->user) {
-            // @var TokenStorageInterface $securityTokenStorage
             $securityTokenStorage = $this->container->get('security.token_storage');
-            if ((null !== $securityTokenStorage) && (null !== $securityTokenStorage->getToken()) && ($securityTokenStorage->getToken()->getUser() instanceof \Symfony\Component\Security\Core\User\AdvancedUserInterface)) {
-                $this->user = $securityTokenStorage->getToken()->getUser();
-                $this->record['extra']['user']['username'] = $this->user->getUsername();
-                $this->record['extra']['user']['roles'] = $this->user->getRoles();
-                $this->record['extra']['user']['is_account_non_expired'] = $this->user->isAccountNonExpired();
-                $this->record['extra']['user']['is_account_non_locked'] = $this->user->isAccountNonLocked();
-                $this->record['extra']['user']['is_credentials_non_expired'] = $this->user->isCredentialsNonExpired();
-                $this->record['extra']['user']['is_enabled'] = $this->user->isEnabled();
+            $user = $securityTokenStorage instanceof TokenStorageInterface ? $securityTokenStorage->getToken()?->getUser() : null;
+
+            if (null !== $user) {
+                $this->user = $user;
+                $this->record['extra']['user']['username'] = $user->getUserIdentifier();
+                $this->record['extra']['user']['roles'] = $user->getRoles();
+                // the flags of the accounts are known only by the user classes that have them
+                foreach (['is_account_non_expired' => 'isAccountNonExpired', 'is_account_non_locked' => 'isAccountNonLocked', 'is_credentials_non_expired' => 'isCredentialsNonExpired', 'is_enabled' => 'isEnabled'] as $key => $method) {
+                    if (method_exists($user, $method)) {
+                        $this->record['extra']['user'][$key] = $user->{$method}();
+                    }
+                }
             }
         }
 

@@ -55,6 +55,9 @@ class ListWidget extends FormWidget
         }
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getFormErrors(FormView $formView): array
     {
         $errors = parent::getFormErrors($formView);
@@ -71,6 +74,9 @@ class ListWidget extends FormWidget
         return '@HgabkaUtils/FormWidgets/ListWidget/widget.html.twig';
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getExtraParams(Request $request): array
     {
         $params = [];

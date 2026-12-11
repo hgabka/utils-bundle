@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Tests\Helper\Security;
 
+use Doctrine\DBAL\Query\QueryBuilder;
+use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManager;
 use Hgabka\UtilsBundle\Helper\Security\Acl\AclNativeHelper;
@@ -68,7 +70,7 @@ class AclHelperTest extends TestCase
 
     public function testTheNativeHelperJoinsThePermittedIds(): void
     {
-        $metadata = $this->createStub(\Doctrine\ORM\Mapping\ClassMetadata::class);
+        $metadata = $this->createStub(ClassMetadata::class);
         $metadata->method('getSingleIdentifierColumnName')->willReturn('id');
         $connection = $this->createStub(Connection::class);
         $connection->method('getDatabase')->willReturn('portfolio');
@@ -76,7 +78,7 @@ class AclHelperTest extends TestCase
         $em->method('getConnection')->willReturn($connection);
         $em->method('getClassMetadata')->willReturn($metadata);
 
-        $queryBuilder = $this->createMock(\Doctrine\DBAL\Query\QueryBuilder::class);
+        $queryBuilder = $this->createMock(QueryBuilder::class);
         $queryBuilder->expects($this->once())->method('join')->with(
             'n',
             $this->stringContains('acl_object_identities'),

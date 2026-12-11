@@ -7,6 +7,9 @@ namespace Hgabka\UtilsBundle\AdminList\BulkAction;
  */
 interface BulkActionInterface
 {
+    /**
+     * @return array<mixed>
+     */
     public function getUrl(): array;
 
     public function getLabel(): ?string;

@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\Helper\Words;
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
 use function count;
+use function intdiv;
 use function is_string;
 use function strlen;
 
@@ -40,7 +41,7 @@ class Words_bg extends Words
     /**
      * Some miscellaneous words and language constructs.
      *
-     * @var string
+     * @var array<string, string>
      */
     public $_misc_strings = [
         'deset' => 'десет',           // "ten"
@@ -57,7 +58,7 @@ class Words_bg extends Words
      * The words for 3 to 9 (masculine) and for 2 to 9 (feminine) are the same as neuter, so they're filled
      * in the _initDigits() method, which is invoked from the constructor.
      *
-     * @var string
+     * @var array<int, array<int, string>>
      */
     public $_digits = [
         0 => [1 => 'едно', 'две', 'три', 'четири', 'пет', 'шест', 'седем', 'осем', 'девет'], // neuter
@@ -68,14 +69,14 @@ class Words_bg extends Words
     /**
      * A flag, that determines if the _digits array is filled for masculine and feminine genders.
      *
-     * @var string
+     * @var bool
      */
     public $_digits_initialized = false;
 
     /**
      * A flag, that determines if the "and" word is placed already before the last non-empty group of digits.
      *
-     * @var string
+     * @var bool
      */
     public $_last_and = false;
 
@@ -111,6 +112,8 @@ class Words_bg extends Words
 
     /**
      * The suffixes for exponents (singular).
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => '',
@@ -254,7 +257,7 @@ class Words_bg extends Words
      * @param mixed $num An integer or its string representation
      *                   that need to be split
      *
-     * @return array groups of three-digit numbers
+     * @return array<mixed> groups of three-digit numbers
      *
      * @author Kouber Saparev <kouber@php.net>
      *
@@ -310,8 +313,8 @@ class Words_bg extends Words
 
         // extract the value of each digit from the three-digit number
         $e = $num % 10;                  // ones
-        $d = ($num - $e) % 100 / 10;         // tens
-        $s = ($num - $d * 10 - $e) % 1000 / 100; // hundreds
+        $d = intdiv(($num - $e) % 100, 10);         // tens
+        $s = intdiv(($num - $d * 10 - $e) % 1000, 100); // hundreds
 
         // process the "hundreds" digit.
         if ($s) {
@@ -382,8 +385,8 @@ class Words_bg extends Words
      * Converts a number to its word representation
      * in Bulgarian language.
      *
-     * @param int $num An integer between 9.99*-10^302 and 9.99*10^302 (999 centillions)
-     *                 that need to be converted to words
+     * @param int|string $num An integer between 9.99*-10^302 and 9.99*10^302 (999 centillions)
+     *                        that need to be converted to words
      *
      * @return string The corresponding word representation
      *
@@ -391,8 +394,10 @@ class Words_bg extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num = 0): string
+    public function _toWords(int|string $num = 0): string
     {
+        $num = (string) $num;
+
         $ret = [];
 
         $ret_minus = '';

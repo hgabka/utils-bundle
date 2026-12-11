@@ -15,7 +15,7 @@ class TabsTwigExtension extends AbstractExtension
     /**
      * Returns a list of functions to add to the existing list.
      *
-     * @return array An array of functions
+     * @return array<mixed> An array of functions
      */
     public function getFunctions(): array
     {
@@ -25,7 +25,7 @@ class TabsTwigExtension extends AbstractExtension
     }
 
     /**
-     * @param array $options The extra options
+     * @param array<string, mixed> $options The extra options
      */
     public function renderWidget(Environment $env, TabPane $tabPane, array $options = [], string $template = '@HgabkaUtils/TabsTwigExtension/widget.html.twig'): string
     {

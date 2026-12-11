@@ -57,6 +57,8 @@ class Words_pt_BR extends Words
      * The array containing numbers 11-19.
      * In Brazilian Portuguese numbers in that range are contracted
      * in a single word.
+     *
+     * @var array<mixed>
      */
     public ?array $_contractions = [
         '',
@@ -71,6 +73,7 @@ class Words_pt_BR extends Words
         'dezenove',
     ];
 
+    /** @var array<mixed> */
     public ?array $_words = [
         /*
          * The array containing the digits (indexed by the digits themselves).
@@ -129,6 +132,8 @@ class Words_pt_BR extends Words
 
     /**
      * The sufixes for exponents (singular).
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         '',         // 0: not displayed
@@ -156,6 +161,8 @@ class Words_pt_BR extends Words
      * The currency names (based on Wikipedia) and plurals.
      *
      * @see http://pt.wikipedia.org/wiki/ISO_4217
+     *
+     * @var array<mixed>
      */
     public ?array $_currency_names = [
         'BRL' => [['real', 'reais'], ['centavo', 'centavos']],
@@ -212,7 +219,7 @@ class Words_pt_BR extends Words
         $num = number_format($num, 0, '.', '.');
 
         // Testing Zero
-        if (0 === $num) {
+        if ('0' === $num) {
             return 'zero';
         }
 
@@ -230,7 +237,7 @@ class Words_pt_BR extends Words
             }
 
             // Testing Zero
-            if (0 === $chunk) {
+            if (0 === (int) $chunk) {
                 continue;
             }
 
@@ -270,7 +277,7 @@ class Words_pt_BR extends Words
      *
      * @param string $chunk String representation of a 3-digit-max number
      *
-     * @return array Words of parsed number
+     * @return array<mixed> Words of parsed number
      *
      * @author Igor Feghali <ifeghali@php.net>
      *
@@ -284,13 +291,13 @@ class Words_pt_BR extends Words
         }
 
         // 100 is a special case
-        if (100 === $chunk) {
+        if (100 === (int) $chunk) {
             return ['cem'];
         }
 
         // Testing contractions (11~19)
         if (($chunk < 20) && ($chunk > 10)) {
-            return [$this->_contractions[$chunk % 10]];
+            return [$this->_contractions[(int) $chunk % 10]];
         }
 
         $i = strlen($chunk) - 1;
@@ -304,8 +311,8 @@ class Words_pt_BR extends Words
      * In Brazilian Portuguese the last chunk must be separated from the others
      * when it is a hundred (100, 200, 300 etc.) or less than 100.
      *
-     * @param array $chunks array of integers that contains all the chunks of
-     *                      the target number, in reverse order
+     * @param array<mixed> $chunks array of integers that contains all the chunks of
+     *                             the target number, in reverse order
      *
      * @return bool Returns true when last chunk must be separated
      *
@@ -332,13 +339,13 @@ class Words_pt_BR extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in Portuguese Brazilian.
      *
-     * @param string $int_curr         An international currency symbol
-     *                              as defined by the ISO 4217 standard (three characters)
-     * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
-     * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
-     *                              Optional. Defaults to false.
-     * @param int $convert_fraction Convert fraction to words (left as numeric if set to false).
-     *                              Optional. Defaults to true.
+     * @param string          $int_curr         An international currency symbol
+     *                                          as defined by the ISO 4217 standard (three characters)
+     * @param int             $decimal          A money total amount without fraction part (e.g. amount of dollars)
+     * @param bool|int|string $fraction         Fractional part of the money amount (e.g. amount of cents)
+     *                                          Optional. Defaults to false.
+     * @param bool            $convert_fraction Convert fraction to words (left as numeric if set to false).
+     *                                          Optional. Defaults to true.
      *
      * @return string The corresponding word representation for the currency
      *
@@ -346,7 +353,7 @@ class Words_pt_BR extends Words
      *
      * @since  Numbers_Words 0.11.0
      */
-    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, bool|int|string $fraction = false, bool $convert_fraction = true): string
     {
         $neg = 0;
         $ret = [];
@@ -357,7 +364,7 @@ class Words_pt_BR extends Words
          * We can lose the '-' sign if we do the
          * check after number_format() call (i.e. -0.01)
          */
-        if ('-' === substr($decimal, 0, 1)) {
+        if ('-' === substr((string) $decimal, 0, 1)) {
             $decimal = -$decimal;
             $neg = 1;
         }
@@ -384,7 +391,7 @@ class Words_pt_BR extends Words
 
         if ($num > 0) {
             // Word representation of decimal
-            $ret[] = $this->_toWords($num);
+            $ret[] = $this->_toWords((int) $num);
 
             // Special case.
             if ('000000' === substr($num, -6)) {
@@ -424,7 +431,7 @@ class Words_pt_BR extends Words
 
             // Word representation of fraction
             if ($convert_fraction) {
-                $ret[] = $this->_toWords($num);
+                $ret[] = $this->_toWords((int) $num);
             } else {
                 $ret[] = $num;
             }

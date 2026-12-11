@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\AdminList\FilterType\ORM;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -10,7 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 class EnumerationFilterType extends AbstractORMFilterType
 {
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {
@@ -19,7 +21,8 @@ class EnumerationFilterType extends AbstractORMFilterType
     }
 
     /**
-     * @param string $uniqueId The unique identifier
+     * @param string       $uniqueId The unique identifier
+     * @param array<mixed> $data
      */
     public function apply(array $data, string $uniqueId): void
     {
@@ -29,12 +32,12 @@ class EnumerationFilterType extends AbstractORMFilterType
             switch ($data['comparator']) {
                 case 'in':
                     $this->queryBuilder->andWhere($this->queryBuilder->expr()->in($colName, ':var_' . $uniqueId));
-                    $this->queryBuilder->setParameter('var_' . $uniqueId, $data['value'], \Doctrine\DBAL\Connection::PARAM_STR_ARRAY);
+                    $this->queryBuilder->setParameter('var_' . $uniqueId, $data['value'], ArrayParameterType::STRING);
 
                     break;
                 case 'notin':
                     $this->queryBuilder->andWhere($this->queryBuilder->expr()->notIn($colName, ':var_' . $uniqueId));
-                    $this->queryBuilder->setParameter('var_' . $uniqueId, $data['value'], \Doctrine\DBAL\Connection::PARAM_STR_ARRAY);
+                    $this->queryBuilder->setParameter('var_' . $uniqueId, $data['value'], ArrayParameterType::STRING);
 
                     break;
             }

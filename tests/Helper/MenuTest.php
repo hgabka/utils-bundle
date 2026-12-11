@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
+use function in_array;
 use Hgabka\UtilsBundle\Helper\Menu\MenuAdaptorInterface;
 use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
 use Hgabka\UtilsBundle\Helper\Menu\MenuItem;
@@ -38,7 +39,7 @@ class MenuTest extends TestCase
     private function simpleAdaptor(array $granted = []): SimpleMenuAdaptor
     {
         $checker = $this->createStub(AuthorizationCheckerInterface::class);
-        $checker->method('isGranted')->willReturnCallback(static fn (string $role): bool => \in_array($role, $granted, true));
+        $checker->method('isGranted')->willReturnCallback(static fn (string $role): bool => in_array($role, $granted, true));
 
         return new SimpleMenuAdaptor($checker, [
             ['route' => 'dashboard', 'params' => [], 'label' => 'Dashboard', 'role' => null, 'parent' => null],
@@ -64,7 +65,7 @@ class MenuTest extends TestCase
     {
         $builder = $this->builder();
         $parent = new MenuItem($builder);
-        $hidden = (new MenuItem($builder))->setAppearInNavigation(false);
+        $hidden = new MenuItem($builder)->setAppearInNavigation(false);
         $shown = new MenuItem($builder);
         $top = new TopMenuItem($builder);
         $parent->setChildren([$hidden, $shown, $top]);
@@ -104,10 +105,10 @@ class MenuTest extends TestCase
             public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
             {
                 if (null === $parent) {
-                    $children[] = (new TopMenuItem($menu))->setLabel('Users')->setRoute('users')->setActive(true);
-                    $children[] = (new TopMenuItem($menu))->setLabel('Other')->setRoute('other');
+                    $children[] = new TopMenuItem($menu)->setLabel('Users')->setRoute('users')->setActive(true);
+                    $children[] = new TopMenuItem($menu)->setLabel('Other')->setRoute('other');
                 } elseif ('users' === $parent->getRoute()) {
-                    $children[] = (new MenuItem($menu))->setLabel('New user')->setRoute('user_new')->setParent($parent)->setActive(true);
+                    $children[] = new MenuItem($menu)->setLabel('New user')->setRoute('user_new')->setParent($parent)->setActive(true);
                 }
             }
         };

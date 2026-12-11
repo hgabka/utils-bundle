@@ -9,8 +9,14 @@ use Symfony\Component\Form\Exception\TransformationFailedException;
 use function is_array;
 use function is_string;
 
+/**
+ * @implements DataTransformerInterface<mixed, mixed>
+ */
 readonly class ObjectAutocompleteItemViewTransformer implements DataTransformerInterface
 {
+    /**
+     * @param EntityRepository<object> $repository
+     */
     public function __construct(protected EntityRepository $repository, protected ?string $callback)
     {
     }
@@ -32,7 +38,7 @@ readonly class ObjectAutocompleteItemViewTransformer implements DataTransformerI
                 if (!$obj) {
                     return null;
                 }
-                $label = null === $this->callback ? (string) $obj : $obj->{$this->callback}();
+                $label = null === $this->callback ? (method_exists($obj, '__toString') ? (string) $obj : '') : $obj->{$this->callback}();
 
                 return ['id' => $value, 'label' => $label];
             }

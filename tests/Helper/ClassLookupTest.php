@@ -2,6 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
+use ArrayObject;
+use TypeError;
+use stdClass;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
 use Hgabka\UtilsBundle\Tests\Fixtures\ProxyStub;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
@@ -12,17 +15,17 @@ class ClassLookupTest extends TestCase
 {
     public function testClassOfAPlainObject(): void
     {
-        $this->assertSame(\stdClass::class, ClassLookup::getClass(new \stdClass()));
+        $this->assertSame(stdClass::class, ClassLookup::getClass(new stdClass()));
     }
 
     public function testProxyClassesResolveToTheirParent(): void
     {
-        $this->assertSame(\ArrayObject::class, ClassLookup::getClass(new ProxyStub()));
+        $this->assertSame(ArrayObject::class, ClassLookup::getClass(new ProxyStub()));
     }
 
     public function testNonObjectsAreRejected(): void
     {
-        $this->expectException(\TypeError::class);
+        $this->expectException(TypeError::class);
 
         ClassLookup::getClass('string');
     }
@@ -30,7 +33,7 @@ class ClassLookupTest extends TestCase
     public function testClassNameWithoutNamespace(): void
     {
         $this->assertSame('ClassLookupTest', ClassLookup::getClassName(self::class));
-        $this->assertSame('stdClass', ClassLookup::getClassName(new \stdClass()));
+        $this->assertSame('stdClass', ClassLookup::getClassName(new stdClass()));
     }
 
     public function testRequestHelperReadsQueryRequestAndAttributes(): void

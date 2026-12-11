@@ -14,10 +14,11 @@ class Filter
 
     protected ?string $uniqueId = null;
 
+    /** @var array<mixed> */
     protected array $data = [];
 
     /**
-     * @param array $filterDefinition The filter configuration
+     * @param array<mixed> $filterDefinition The filter configuration
      */
     public function __construct(
         string $columnName,
@@ -41,6 +42,9 @@ class Filter
         return $this->columnName;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getData(): array
     {
         return $this->data;
@@ -51,6 +55,9 @@ class Filter
         return $this->filterDefinition['type'];
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getOptions(): array
     {
         return $this->filterDefinition['options'];

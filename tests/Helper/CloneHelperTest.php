@@ -38,7 +38,7 @@ class CloneHelperTest extends TestCase
             },
         );
 
-        $cloned = (new CloneHelper($em, $dispatcher))->deepCloneAndSave($entity);
+        $cloned = new CloneHelper($em, $dispatcher)->deepCloneAndSave($entity);
 
         $this->assertNotSame($entity, $cloned);
         $this->assertSame('origin', $cloned->name);

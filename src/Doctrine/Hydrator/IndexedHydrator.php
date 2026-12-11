@@ -11,10 +11,10 @@ class IndexedHydrator extends AbstractHydrator
     /**
      * Hydrators all data at once.
      *
-     * @return array
+     * @return array<int|string, mixed>
      */
     protected function hydrateAllData(): mixed
     {
-        return $this->_stmt->fetchAllAssociativeIndexed();
+        return $this->statement()->fetchAllAssociativeIndexed();
     }
 }

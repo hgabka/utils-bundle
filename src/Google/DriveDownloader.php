@@ -36,6 +36,13 @@ class DriveDownloader
         $this->clientSecret = $clientSecret;
     }
 
+    /**
+     * @param mixed $fileId
+     * @param mixed $forcedFileName
+     * @param mixed $token
+     *
+     * @return array<mixed>
+     */
     public function createDownloadContent($fileId, $token, $forcedFileName = null): array
     {
         $client = new Client();
@@ -97,6 +104,12 @@ class DriveDownloader
         ];
     }
 
+    /**
+     * @param mixed $disposition
+     * @param mixed $fileId
+     * @param mixed $forcedFileName
+     * @param mixed $token
+     */
     public function createDownloadResponse($fileId, $token, $disposition = ResponseHeaderBag::DISPOSITION_ATTACHMENT, $forcedFileName = null): Response
     {
         [
@@ -121,6 +134,12 @@ class DriveDownloader
         return $response;
     }
 
+    /**
+     * @param array<mixed> $exportLinks
+     * @param mixed        $fileId
+     *
+     * @return array<mixed>
+     */
     protected function guessDataFromExportLinks(Google_Service_Drive $service, $fileId, array $exportLinks): ?array
     {
         foreach (

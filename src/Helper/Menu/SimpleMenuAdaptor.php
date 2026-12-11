@@ -7,6 +7,9 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 readonly class SimpleMenuAdaptor implements MenuAdaptorInterface
 {
+    /**
+     * @param array<mixed> $menuItems
+     */
     public function __construct(private AuthorizationCheckerInterface $authorizationChecker, private array $menuItems)
     {
     }
@@ -46,6 +49,9 @@ readonly class SimpleMenuAdaptor implements MenuAdaptorInterface
         }
     }
 
+    /**
+     * @param array<mixed> $item
+     */
     private function parentMatches(?MenuItem $parent, array $item): bool
     {
         if (null === $parent) {

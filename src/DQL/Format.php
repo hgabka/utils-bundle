@@ -10,6 +10,8 @@ use Doctrine\ORM\Query\TokenType;
 
 class Format extends FunctionNode
 {
+    use DispatchesNodes;
+
     public const string FUNCTION_NAME = 'FORMAT';
 
     private Node|string|null $arithmeticExpression = null;
@@ -35,6 +37,6 @@ class Format extends FunctionNode
 
     public function getSql(SqlWalker $sqlWalker): string
     {
-        return 'FORMAT(' . $this->arithmeticExpression->dispatch($sqlWalker) . (null !== $this->decimals ? ', ' . $this->decimals->dispatch($sqlWalker) : '') . ')';
+        return 'FORMAT(' . $this->dispatchNode($this->arithmeticExpression, $sqlWalker) . (null !== $this->decimals ? ', ' . $this->dispatchNode($this->decimals, $sqlWalker) : '') . ')';
     }
 }

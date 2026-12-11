@@ -66,6 +66,6 @@ class Fit implements FilterInterface
             }
         }
 
-        return $image->resize(new Box($newWidth, $newHeight));
+        return $image->resize(new Box((int) $newWidth, (int) $newHeight));
     }
 }

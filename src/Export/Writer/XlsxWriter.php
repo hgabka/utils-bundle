@@ -17,6 +17,7 @@ class XlsxWriter implements TypedWriterInterface
 
     private ?Spreadsheet $phpExcelObject = null;
 
+    /** @var array<mixed> */
     private array $headerColumns = [];
 
     private ?string $filename = null;
@@ -47,6 +48,8 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @param array<mixed> $data
      */
     public function write(array $data): void
     {
@@ -96,6 +99,8 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      *  Set labels.
+     *
+     * @param array<mixed> $data
      */
     protected function init(array $data): void
     {

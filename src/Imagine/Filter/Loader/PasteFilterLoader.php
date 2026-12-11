@@ -16,6 +16,9 @@ readonly class PasteFilterLoader implements LoaderInterface
     {
     }
 
+    /**
+     * @param array<string, mixed> $options
+     */
     public function load(ImageInterface $image, array $options = []): ImageInterface
     {
         [$width, $height] = $options['size'];

@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Tests\DependencyInjection;
 
+use Hgabka\UtilsBundle\Model\AbstractUser;
+use Symfony\Component\DependencyInjection\Reference;
 use Hgabka\UtilsBundle\DependencyInjection\Configuration;
 use Hgabka\UtilsBundle\DependencyInjection\HgabkaUtilsExtension;
 use Hgabka\UtilsBundle\Doctrine\Type\EnumTypeInterface;
@@ -31,11 +33,11 @@ class ConfigurationAndExtensionTest extends TestCase
 
     public function testDefaults(): void
     {
-        $config = (new Processor())->processConfiguration(new Configuration(), []);
+        $config = new Processor()->processConfiguration(new Configuration(), []);
 
         $this->assertSame('PUBLIC_ACCESS', $config['public_access_role']);
         $this->assertSame('admin', $config['admin_firewall_name']);
-        $this->assertSame(\Hgabka\Entity\AbstractUser::class, $config['backend_user_class']);
+        $this->assertSame(AbstractUser::class, $config['backend_user_class']);
         $this->assertArrayNotHasKey('recaptcha', $config);
     }
 
@@ -43,7 +45,7 @@ class ConfigurationAndExtensionTest extends TestCase
     {
         $container = $this->container();
 
-        (new HgabkaUtilsExtension())->load([[]], $container);
+        new HgabkaUtilsExtension()->load([[]], $container);
 
         $this->assertSame(['hu', 'en'], $container->getParameter('hgabka_utils.available_locales'));
         $this->assertSame(['hu', 'en'], $container->getParameter('hgabka_utils.admin_locales'));
@@ -54,7 +56,7 @@ class ConfigurationAndExtensionTest extends TestCase
     {
         $container = $this->container();
 
-        (new HgabkaUtilsExtension())->load([[
+        new HgabkaUtilsExtension()->load([[
             'backend_user_class' => 'App\Entity\Admin',
             'public_access_role' => 'IS_AUTHENTICATED_ANONYMOUSLY',
             'admin_firewall_name' => 'backend',
@@ -74,7 +76,7 @@ class ConfigurationAndExtensionTest extends TestCase
     {
         $container = $this->container();
 
-        (new HgabkaUtilsExtension())->load([['recaptcha' => ['site_key' => 'SITE', 'secret' => 'SECRET']]], $container);
+        new HgabkaUtilsExtension()->load([['recaptcha' => ['site_key' => 'SITE', 'secret' => 'SECRET']]], $container);
 
         $this->assertSame('SITE', $container->getDefinition('hgabka_utils.form.recaptcha_type')->getArgument(0));
         $this->assertSame('SITE', $container->getDefinition('hgabka_utils.form.invisible_recaptcha_type')->getArgument(0));
@@ -85,7 +87,7 @@ class ConfigurationAndExtensionTest extends TestCase
     {
         $container = $this->container();
 
-        (new HgabkaUtilsExtension())->load([[]], $container);
+        new HgabkaUtilsExtension()->load([[]], $container);
 
         $this->assertArrayHasKey('hg_utils.doctrine_enum_type', $container->getAutoconfiguredInstanceof()[EnumTypeInterface::class]->getTags());
     }
@@ -98,13 +100,13 @@ class ConfigurationAndExtensionTest extends TestCase
         $container->setDefinition('doctrine.orm.second_configuration', new Definition('stdClass'));
         $container->setParameter('liip_imagine.filter_sets', ['existing' => []]);
         $container->setDefinition(MenuBuilder::class, new Definition(MenuBuilder::class));
-        $container->setDefinition('menu.adaptor', (new Definition('stdClass'))->addTag('hgabka_utils.menu.adaptor', ['priority' => 5]));
+        $container->setDefinition('menu.adaptor', new Definition('stdClass')->addTag('hgabka_utils.menu.adaptor', ['priority' => 5]));
 
-        (new HgabkaUtilsExtension())->process($container);
+        new HgabkaUtilsExtension()->process($container);
 
         $this->assertArrayHasKey('hgabka_utils_slider_fill', $container->getParameter('liip_imagine.filter_sets'));
         $this->assertArrayHasKey('existing', $container->getParameter('liip_imagine.filter_sets'));
-        $this->assertEquals([['addAdaptMenu', [new \Symfony\Component\DependencyInjection\Reference('menu.adaptor'), 5]]], $container->getDefinition(MenuBuilder::class)->getMethodCalls());
+        $this->assertEquals([['addAdaptMenu', [new Reference('menu.adaptor'), 5]]], $container->getDefinition(MenuBuilder::class)->getMethodCalls());
 
         foreach (['default', 'second'] as $name) {
             $calls = $container->getDefinition('doctrine.orm.' . $name . '_configuration')->getMethodCalls();
@@ -145,7 +147,7 @@ class ConfigurationAndExtensionTest extends TestCase
         $container->registerExtension($extension);
         $container->loadFromExtension('doctrine', $appConfig);
 
-        (new HgabkaUtilsExtension())->prepend($container);
+        new HgabkaUtilsExtension()->prepend($container);
 
         return $container->getExtensionConfig('doctrine')[0]['dbal'];
     }

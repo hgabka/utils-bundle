@@ -10,24 +10,23 @@ use Doctrine\ORM\Query\TokenType;
 
 class Substr extends FunctionNode
 {
+    use DispatchesNodes;
+
     public const string FUNCTION_NAME = 'SUBSTR';
 
-    /** @var \Doctrine\ORM\Query\AST\PathExpression */
-    protected ?Node $str = null;
+    protected Node|string|null $str = null;
 
-    /** @var \Doctrine\ORM\Query\AST\PathExpression */
     protected Node|string|null $from = null;
 
-    /** @var \Doctrine\ORM\Query\AST\PathExpression */
     protected Node|string|null $for = null;
 
     public function getSql(SqlWalker $sqlWalker): string
     {
         return sprintf(
             'SUBSTR(%s FROM %s FOR %s)',
-            $this->str->dispatch($sqlWalker),
-            $this->from->dispatch($sqlWalker),
-            $this->for->dispatch($sqlWalker)
+            $this->dispatchNode($this->str, $sqlWalker),
+            $this->dispatchNode($this->from, $sqlWalker),
+            $this->dispatchNode($this->for, $sqlWalker)
         );
     }
 

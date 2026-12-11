@@ -8,6 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use SortDirection;
 
+// @phpstan-ignore trait.unused
 trait NestedTreeFieldsTrait
 {
     #[Gedmo\TreeLeft]

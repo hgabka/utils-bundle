@@ -3,7 +3,7 @@
 namespace Hgabka\UtilsBundle\AdminList;
 
 use Hgabka\UtilsBundle\AdminList\Configurator\AdminListConfiguratorInterface;
-use KHgabka\UtilsBundle\AdminList\Configurator\ExportListConfiguratorInterface;
+use Hgabka\UtilsBundle\AdminList\Configurator\ExportListConfiguratorInterface;
 
 /**
  * AdminListFactory.

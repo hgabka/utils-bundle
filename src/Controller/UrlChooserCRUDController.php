@@ -2,11 +2,15 @@
 
 namespace Hgabka\UtilsBundle\Controller;
 
+use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * @extends CRUDController<object>
+ */
 class UrlChooserCRUDController extends CRUDController
 {
     /**
@@ -41,7 +45,7 @@ class UrlChooserCRUDController extends CRUDController
 
         $template = $this->admin->getTemplateRegistry()->getTemplate($templateKey);
 
-        return $this->renderWithExtraParams($template, [
+        return $this->render($template, [
             'action' => 'create',
             'form' => $formView,
             'object' => $newObject,
@@ -62,7 +66,7 @@ class UrlChooserCRUDController extends CRUDController
         // the key used to lookup the template
         $templateKey = 'edit';
 
-        $id = \Hgabka\UtilsBundle\Helper\RequestHelper::get($request, $this->admin->getIdParameter());
+        $id = RequestHelper::get($request, $this->admin->getIdParameter());
         $existingObject = $this->admin->getObject($id);
 
         if (!$existingObject) {
@@ -89,7 +93,7 @@ class UrlChooserCRUDController extends CRUDController
 
         $template = $this->admin->getTemplateRegistry()->getTemplate($templateKey);
 
-        return $this->renderWithExtraParams($template, [
+        return $this->render($template, [
             'action' => 'edit',
             'form' => $formView,
             'object' => $existingObject,

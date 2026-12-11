@@ -6,6 +6,13 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+/**
+ * The concrete entities have the level, the parent setter and the title (the nested tree fields trait or their own mapping).
+ *
+ * @method null|int getLevel()
+ * @method string   getTitle(string $locale)
+ * @method static   setParent(?self $parent)
+ */
 abstract class AbstractNestedTreeEntity implements NestedTreeEntityInterface, EntityInterface
 {
     #[ORM\Id]
@@ -61,6 +68,9 @@ abstract class AbstractNestedTreeEntity implements NestedTreeEntityInterface, En
 
     abstract public function getRight(): ?int;
 
+    /**
+     * @return null|array<mixed>|Collection<int, mixed>
+     */
     abstract public function getChildren(): Collection|array|null;
 
     public function getOptionLabel(string $textIndent = '-'): string

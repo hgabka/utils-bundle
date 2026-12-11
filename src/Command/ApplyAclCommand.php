@@ -4,9 +4,9 @@ namespace Hgabka\UtilsBundle\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\UtilsBundle\Entity\AclChangeset;
+use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionAdmin;
 use Hgabka\UtilsBundle\Helper\Shell\Shell;
-use Hgabka\UtilsBundle\Repository\AclChangesetRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -54,17 +54,22 @@ class ApplyAclCommand extends Command
             if (null === $changeset) {
                 break;
             }
-            $changeset->setPid(getmypid());
+            $changeset->setPid(getmypid() ?: null);
             $changeset->setStatus(AclChangeset::STATUS_RUNNING);
             $this->entityManager->persist($changeset);
-            $this->entityManager->flush($changeset);
+            $this->entityManager->flush();
 
-            $entity = $this->entityManager->getRepository($changeset->getRefEntityName())->find($changeset->getRefId());
-            $this->permissionAdmin->applyAclChangeset($entity, $changeset->getChangeset());
-
-            $changeset->setStatus(AclChangeset::STATUS_FINISHED);
+            $refEntityName = $changeset->getRefEntityName();
+            $entity = null !== $refEntityName && class_exists($refEntityName) ? $this->entityManager->getRepository($refEntityName)->find($changeset->getRefId()) : null;
+            if ($entity instanceof EntityInterface) {
+                $this->permissionAdmin->applyAclChangeset($entity, $changeset->getChangeset());
+                $changeset->setStatus(AclChangeset::STATUS_FINISHED);
+            } else {
+                // the entity of the changeset does not exist any more
+                $changeset->setStatus(AclChangeset::STATUS_FAILED);
+            }
             $this->entityManager->persist($changeset);
-            $this->entityManager->flush($changeset);
+            $this->entityManager->flush();
 
             $hasPending = $aclRepo->hasPendingChangesets();
         } while ($hasPending);
@@ -83,7 +88,9 @@ class ApplyAclCommand extends Command
                 // PID not running, process probably failed...
                 $runningAclChangeset->setStatus(AclChangeset::STATUS_FAILED);
                 $this->entityManager->persist($runningAclChangeset);
-                $this->entityManager->flush($runningAclChangeset);
+                $this->entityManager->flush();
+            } else {
+                return true;
             }
         }
 

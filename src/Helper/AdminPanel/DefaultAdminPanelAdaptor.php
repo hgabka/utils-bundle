@@ -34,14 +34,14 @@ readonly class DefaultAdminPanelAdaptor implements AdminPanelAdaptorInterface
 
     protected function getChangePasswordAction(): AdminPanelAction
     {
-        $user = $this->tokenStorage->getToken()->getUser();
+        $user = $this->tokenStorage->getToken()?->getUser();
 
         return new AdminPanelAction(
             [
                 'path' => 'KunstmaanAdminBundle_user_change_password',
-                'params' => ['id' => $user->getId()],
+                'params' => ['id' => null !== $user && method_exists($user, 'getId') ? $user->getId() : null],
             ],
-            ucfirst($user->getUsername()),
+            ucfirst($user?->getUserIdentifier() ?? ''),
             'user',
         );
     }

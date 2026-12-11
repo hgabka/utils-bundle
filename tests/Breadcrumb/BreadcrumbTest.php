@@ -39,7 +39,7 @@ class BreadcrumbTest extends TestCase
 
     public function testBreadcrumbAccessors(): void
     {
-        $breadcrumb = (new Breadcrumb('a'))->setRoute('b')->setLabel('Label')->setRouteParams(['x' => 1])->setI18nParams(['%n%' => 2])->setForceLink(true);
+        $breadcrumb = new Breadcrumb('a')->setRoute('b')->setLabel('Label')->setRouteParams(['x' => 1])->setI18nParams(['%n%' => 2])->setForceLink(true);
 
         $this->assertSame(['b', 'Label', ['x' => 1], ['%n%' => 2], true], [$breadcrumb->getRoute(), $breadcrumb->getLabel(), $breadcrumb->getRouteParams(), $breadcrumb->getI18nParams(), $breadcrumb->isForceLink()]);
         $this->assertSame('breadcrumb.b', $breadcrumb->setLabel('')->getLabel());

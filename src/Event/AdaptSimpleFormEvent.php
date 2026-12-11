@@ -15,10 +15,16 @@ class AdaptSimpleFormEvent extends Event
 
     protected ?TabPane $tabPane = null;
 
+    /** @var mixed */
     protected $data;
 
+    /** @var array<mixed> */
     protected array $options = [];
 
+    /**
+     * @param mixed                $data
+     * @param array<string, mixed> $options
+     */
     public function __construct(
         protected Request $request,
         string $formType,
@@ -60,21 +66,33 @@ class AdaptSimpleFormEvent extends Event
         $this->formType = $type;
     }
 
+    /**
+     * @return mixed
+     */
     public function getData()
     {
         return $this->data;
     }
 
+    /**
+     * @param mixed $data
+     */
     public function setData($data): void
     {
         $this->data = $data;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getOptions(): array
     {
         return $this->options;
     }
 
+    /**
+     * @param array<string, mixed> $options
+     */
     public function setOptions(array $options): void
     {
         $this->options = $options;

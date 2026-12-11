@@ -2,13 +2,14 @@
 
 namespace Hgabka\UtilsBundle\Twig;
 
-use Hgabka\NodeBundle\Entity\HideSidebarInNodeEditInterface;
 use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
 class SidebarTwigExtension extends AbstractExtension
 {
+    public const string HIDE_SIDEBAR_INTERFACE = 'Hgabka\\NodeBundle\\Entity\\HideSidebarInNodeEditInterface';
+
     /**
      * Get Twig functions defined in this extension.
      */
@@ -26,6 +27,9 @@ class SidebarTwigExtension extends AbstractExtension
      */
     public function hideSidebarInNodeEditAdmin($node): bool
     {
-        return $node instanceof HideSidebarInNodeEditInterface;
+        // the interface belongs to the node bundle (it is optional)
+        $interface = self::HIDE_SIDEBAR_INTERFACE;
+
+        return interface_exists($interface) && $node instanceof $interface;
     }
 }

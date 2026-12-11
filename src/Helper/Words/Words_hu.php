@@ -8,8 +8,6 @@ use function count;
 use function is_array;
 use function strlen;
 
-use const EXTR_IF_EXISTS;
-
 /**
  * Class for translating numbers into Hungarian.
  *
@@ -48,6 +46,8 @@ class Words_hu extends Words
      * The suffixes for exponents (singular and plural)
      * Names based on:
      * http://mek.oszk.hu/adatbazis/lexikon/phplex/lexikon/d/kisokos/186.html.
+     *
+     * @var array<mixed>
      */
     public ?array $_exponent = [
         0 => [''],
@@ -77,6 +77,8 @@ class Words_hu extends Words
 
     /**
      * The array containing the digits (indexed by the digits themselves).
+     *
+     * @var array<mixed>
      */
     public ?array $_digits = [
         0 => 'nulla', 'egy', 'kettő', 'három', 'négy',
@@ -100,6 +102,8 @@ class Words_hu extends Words
      * @see http://30-03-67.dreamstation.com/currency_alfa.htm World Currency Information
      * @see http://www.jhall.demon.co.uk/currency/by_abbrev.html World currencies
      * @see http://www.shoestring.co.kr/world/p.visa/change.htm Currency names in English
+     *
+     * @var array<mixed>
      */
     public ?array $_currency_names = [
         'ALL' => [['lek'], ['qindarka']],
@@ -149,14 +153,14 @@ class Words_hu extends Words
      * Converts a number to its word representation
      * in the Hungarian language.
      *
-     * @param int   $num       An integer between -infinity and infinity inclusive :)
-     *                         that need to be converted to words
-     * @param int   $power     the power of ten for the rest of the number to the right.
-     *                         Optional, defaults to 0
-     * @param int   $powsuffix The power name to be added to the end of the return string.
-     *                         Used internally. Optional, defaults to ''.
-     * @param mixed $options
-     * @param mixed $gt2000
+     * @param int|string           $num       An integer between -infinity and infinity inclusive :)
+     *                                        that need to be converted to words
+     * @param int                  $power     the power of ten for the rest of the number to the right.
+     *                                        Optional, defaults to 0
+     * @param string               $powsuffix The power name to be added to the end of the return string.
+     *                                        Used internally. Optional, defaults to ''.
+     * @param array<string, mixed> $options
+     * @param bool                 $gt2000
      *
      * @return null|string The corresponding word representation
      *
@@ -164,12 +168,13 @@ class Words_hu extends Words
      *
      * @since  Numbers_Words 0.16.3
      */
-    public function _toWords(int $num, $options = [], int $power = 0, $powsuffix = '', $gt2000 = false): ?string
+    public function _toWords(int|string $num, array $options = [], int $power = 0, string $powsuffix = '', bool $gt2000 = false): ?string
     {
-        $chk_gt2000 = true;
+        $num = (string) $num;
 
         // Loads user options
-        extract($options, EXTR_IF_EXISTS);
+        $chk_gt2000 = (bool) ($options['chk_gt2000'] ?? true);
+        $gt2000 = (bool) ($options['gt2000'] ?? $gt2000);
 
         /**
          * Return string.
@@ -184,7 +189,7 @@ class Words_hu extends Words
 
         // strip excessive zero signs and spaces
         $num = trim($num);
-        $num = preg_replace('/^0+/', '', $num);
+        $num = (string) preg_replace('/^0+/', '', $num);
 
         if ($chk_gt2000) {
             $gt2000 = $num > 2000;
@@ -198,7 +203,7 @@ class Words_hu extends Words
                 if (isset($this->_exponent[$p])) {
                     // send substr from $curp to $p
                     $snum = substr($num, $maxp - $curp, $curp - $p + 1);
-                    $snum = preg_replace('/^0+/', '', $snum);
+                    $snum = (string) preg_replace('/^0+/', '', $snum);
                     if ('' !== $snum) {
                         $cursuffix = $this->_exponent[$power][count($this->_exponent[$power]) - 1];
                         if ('' !== $powsuffix) {
@@ -223,10 +228,7 @@ class Words_hu extends Words
                 }
             }
             $num = substr($num, $maxp - $curp, $curp - $p + 1);
-            if (0 === $num) {
-                return rtrim($ret, $this->_thousand_sep);
-            }
-        } elseif (0 === $num || '' === $num) {
+        } elseif ('' === $num) {
             return $this->_sep . $this->_digits[0];
         }
 
@@ -247,8 +249,6 @@ class Words_hu extends Words
                 break;
             case 0:
                 return null;
-
-                break;
         }
 
         if ($h) {
@@ -350,13 +350,13 @@ class Words_hu extends Words
      * Converts a currency value to its word representation
      * (with monetary units) in English language.
      *
-     * @param string $int_curr         An international currency symbol
-     *                              as defined by the ISO 4217 standard (three characters)
-     * @param int $decimal          A money total amount without fraction part (e.g. amount of dollars)
-     * @param int $fraction         Fractional part of the money amount (e.g. amount of cents)
-     *                              Optional. Defaults to false.
-     * @param int $convert_fraction Convert fraction to words (left as numeric if set to false).
-     *                              Optional. Defaults to true.
+     * @param string          $int_curr         An international currency symbol
+     *                                          as defined by the ISO 4217 standard (three characters)
+     * @param int             $decimal          A money total amount without fraction part (e.g. amount of dollars)
+     * @param bool|int|string $fraction         Fractional part of the money amount (e.g. amount of cents)
+     *                                          Optional. Defaults to false.
+     * @param bool            $convert_fraction Convert fraction to words (left as numeric if set to false).
+     *                                          Optional. Defaults to true.
      *
      * @return string The corresponding word representation for the currency
      *
@@ -364,7 +364,7 @@ class Words_hu extends Words
      *
      * @since  Numbers_Words 0.4
      */
-    public function toCurrencyWords(string $int_curr, int $decimal, $fraction = false, $convert_fraction = true): string
+    public function toCurrencyWords(string $int_curr, int $decimal, bool|int|string $fraction = false, bool $convert_fraction = true): string
     {
         $int_curr = strtoupper($int_curr);
         if (!isset($this->_currency_names[$int_curr])) {
@@ -386,7 +386,7 @@ class Words_hu extends Words
 
         if (false !== $fraction) {
             if ($convert_fraction) {
-                $ret .= $this->_sep . trim($this->_toWords($fraction));
+                $ret .= $this->_sep . trim($this->_toWords((string) $fraction));
             } else {
                 $ret .= $this->_sep . $fraction;
             }

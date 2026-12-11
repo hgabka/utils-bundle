@@ -18,7 +18,7 @@ interface UserInterface
      *
      * @param int $id The unique identifier
      *
-     * @return AbstractEntity
+     * @return $this
      */
     public function setId(?int $id);
 

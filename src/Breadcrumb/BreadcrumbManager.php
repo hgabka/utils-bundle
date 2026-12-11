@@ -7,6 +7,7 @@ use Countable;
 use IteratorAggregate;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Traversable;
 
 use function array_slice;
@@ -14,12 +15,17 @@ use function count;
 use function is_array;
 use function is_object;
 
+/**
+ * @implements IteratorAggregate<int, mixed>
+ */
 class BreadcrumbManager implements IteratorAggregate, Countable
 {
+    /** @var array<mixed> */
     protected array $breadCrumbs = [];
 
     protected bool $addHomepage = true;
 
+    /** @var array<string, string> */
     protected array $predefinedLabels = [];
 
     private ?Breadcrumb $waitingForLabel = null;
@@ -34,7 +40,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
     /**
      * Visszaadja a breadcrumbs-okat.
      *
-     * @return BreadCrumb[]
+     * @return Breadcrumb[]
      */
     public function getBreadcrumbs(): array
     {
@@ -48,8 +54,10 @@ class BreadcrumbManager implements IteratorAggregate, Countable
 
     /**
      * Egy új breadcrumb hozzáadása.
+     *
+     * @param array<string, mixed> $routeParams
      */
-    public function add(BreadCrumb|BreadcrumbInterface|string|null $bc = null, ?string $label = null, array $routeParams = []): static
+    public function add(Breadcrumb|BreadcrumbInterface|string|null $bc = null, ?string $label = null, array $routeParams = []): static
     {
         if ($bc instanceof BreadcrumbInterface) {
             $bcs = $bc->getBreadcrumb($this->getUser());
@@ -159,10 +167,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
      */
     public function getPredefinedLabel(string $route): string
     {
-        $map = [
-        ];
-
-        return $map[$route] ?? 'breadcrumb.' . $route;
+        return $this->predefinedLabels[$route] ?? 'breadcrumb.' . $route;
     }
 
     public function getIterator(): Traversable
@@ -182,7 +187,7 @@ class BreadcrumbManager implements IteratorAggregate, Countable
         return count($bc) === ($this->addHomepage ? 0 : 1);
     }
 
-    protected function getUser(): ?\Symfony\Component\Security\Core\User\UserInterface
+    protected function getUser(): ?UserInterface
     {
         $user = $this->security->getUser();
 

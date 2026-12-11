@@ -13,9 +13,9 @@ use Hgabka\UtilsBundle\AdminList\ItemAction\ItemActionInterface;
 use Hgabka\UtilsBundle\AdminList\ItemAction\SimpleItemAction;
 use Hgabka\UtilsBundle\AdminList\ListAction\ListActionInterface;
 use InvalidArgumentException;
+use Stringable;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\HttpFoundation\Request;
-use Stringable;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
 use function in_array;
@@ -44,7 +44,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     protected $page = 1;
 
     /**
-     * @var int
+     * @var null|int
      */
     protected $pagesize;
 
@@ -83,8 +83,10 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      */
     private array $bulkActions = [];
 
-    private \Symfony\Component\Form\AbstractType|string|null $type = null;
+    /** @var null|class-string<AbstractType> */
+    private ?string $type = null;
 
+    /** @var array<mixed> */
     private ?array $typeOptions = [];
 
     private ?string $listTemplate = '@HgabkaUtils/Default/list.html.twig';
@@ -176,6 +178,10 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Configure the types of items you can add.
+     *
+     * @param array<string, mixed> $params
+     *
+     * @return array<mixed>
      */
     public function getAddUrlFor(array $params = []): array
     {
@@ -184,8 +190,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         $friendlyName = explode('\\', $this->getEntityName());
         $friendlyName = array_pop($friendlyName);
         $re = '/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/';
-        $a = preg_split($re, $friendlyName);
-        $superFriendlyName = implode(' ', $a);
+        $superFriendlyName = implode(' ', preg_split($re, $friendlyName) ?: [$friendlyName]);
 
         return [
             $superFriendlyName => [
@@ -211,7 +216,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     public function getViewUrlFor(array|object $item): array
     {
         if (is_object($item)) {
-            $id = $item->getid();
+            $id = $this->getItemId($item);
         } else {
             $id = $item['id'];
         }
@@ -253,9 +258,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @throws InvalidArgumentException
      *
-     * @return AbstractType
+     * @return class-string<AbstractType>
      */
-    public function getAdminType(object $entity)
+    public function getAdminType(object $entity): string
     {
         if (null !== $this->type) {
             return $this->type;
@@ -268,6 +273,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         throw new InvalidArgumentException('You need to implement the getAdminType method in ' . static::class . ' or ' . $entity::class);
     }
 
+    /**
+     * @param null|class-string<AbstractType> $type
+     */
     public function setAdminType(?string $type): self
     {
         $this->type = $type;
@@ -275,6 +283,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
+    /**
+     * @param array<string, mixed> $typeOptions
+     */
     public function setAdminTypeOptions(?array $typeOptions): self
     {
         $this->typeOptions = $typeOptions;
@@ -284,12 +295,17 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return the default form admin type options.
+     *
+     * @return array<mixed>
      */
     public function getAdminTypeOptions(): array
     {
         return $this->typeOptions;
     }
 
+    /**
+     * @param array<mixed> $item
+     */
     public function canEdit(array|object $item): bool
     {
         return true;
@@ -297,6 +313,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Configure if it's possible to delete the given $item.
+     *
+     * @param array<mixed> $item
      */
     public function canDelete(array|object $item): bool
     {
@@ -311,6 +329,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return true;
     }
 
+    /**
+     * @param mixed $item
+     */
     public function canView($item): bool
     {
         return false;
@@ -348,7 +369,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
-     * @param FilterTypeInterface $type The filter type
+     * @param FilterTypeInterface  $type    The filter type
+     * @param array<string, mixed> $options
      */
     public function addFilter(
         string $columnName,
@@ -366,6 +388,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return 10;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getSortFields(): array
     {
         $array = [];
@@ -482,6 +507,11 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $this;
     }
 
+    /**
+     * @param array<mixed> $item
+     *
+     * @return mixed
+     */
     public function getValue(array|object $item, string $columnName)
     {
         if (is_array($item)) {
@@ -503,6 +533,9 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
         return $result;
     }
 
+    /**
+     * @param array<mixed> $item
+     */
     public function getStringValue(array|object $item, string $columnName): string
     {
         $result = $this->getValue($item, $columnName);
@@ -582,6 +615,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * You can override this method to do some custom things you need to do when adding an entity.
+     *
+     * @return mixed
      */
     public function decorateNewEntity(object $entity)
     {
@@ -722,6 +757,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Return extra parameters for use in list actions.
+     *
+     * @return array<mixed>
      */
     public function getExtraParameters(): array
     {
@@ -779,7 +816,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * Returns tab fields.
      *
-     * @return null|array|string
+     * @return null|array<mixed>|string
      */
     public function getDefaultSort()
     {
@@ -788,6 +825,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns tab fields.
+     *
+     * @return array<mixed>
      */
     public function getTabFields(): ?array
     {
@@ -796,6 +835,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns pagesize options.
+     *
+     * @return array<mixed>
      */
     public function getPagesizeOptions(): ?array
     {
@@ -812,6 +853,8 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Returns default filters.
+     *
+     * @return array<mixed>
      */
     public function getFilterDefaults(): array
     {
@@ -819,7 +862,17 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     }
 
     /**
+     * The identifier of the item (an entity or an object with a getId() method).
+     */
+    protected function getItemId(object $item): mixed
+    {
+        return method_exists($item, 'getId') ? $item->getId() : null;
+    }
+
+    /**
      * Creates filter defaults in the required format.
+     *
+     * @return array<mixed>
      */
     protected function createFilterDefaults(): array
     {
