@@ -352,3 +352,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.10.0
 
 - Kódkarbantartás: PHPStan 5-7. szint hibamentes. Javítások: `AdminListFactory` import, hiányzó `CsvWriterTerminate`, ORM hydratorok, `ApplyAclCommand` (futó changeset), vonalkód-típusok, `Words_*` (1000-es számok es/it/tr/pt_BR..., 100 és 0 pt_BR-ben, milliós egyes szám cs/et, duplikált pénznemkulcsok ru/tr). BC: `UserInterface`/`UserManagerInterface` bővült, `Configuration` alap `backend_user_class` az `AbstractUser`.
+
+## 8.11.0
+
+- Javítás: a `FormWidget` `getTypes()`, `getData()`, `getOptions()` és `persist()` metódusa nem hibázik azon a leszármazotton, amelyik nem hívja a szülő konstruktort (pl. a node-bundle `PermissionsFormWidget`-je).

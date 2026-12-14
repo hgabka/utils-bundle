@@ -20,13 +20,13 @@ class FormWidget implements FormWidgetInterface
     protected $identifier;
 
     /** @var array<mixed> */
-    protected ?array $types = null;
+    protected ?array $types = [];
 
     /** @var array<mixed> */
-    protected ?array $data = null;
+    protected ?array $data = [];
 
     /** @var array<mixed> */
-    protected ?array $options = null;
+    protected ?array $options = [];
 
     protected ?string $template = null;
 
