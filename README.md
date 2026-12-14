@@ -356,3 +356,4 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.11.0
 
 - Javítás: a `FormWidget` `getTypes()`, `getData()`, `getOptions()` és `persist()` metódusa nem hibázik azon a leszármazotton, amelyik nem hívja a szülő konstruktort (pl. a node-bundle `PermissionsFormWidget`-je).
+- Javítás: az oldalfában a mappa és az offline elemek ikonja is megjelenik (a két `data-jstree` attribútum közül a második elveszett).
