@@ -1,15 +1,20 @@
 {% set nodeId = menuitem.uniqueId %}
 
 <li id="{{ nodeId }}"
+    {# one attribute only: a second data-jstree would be ignored by the browser #}
+    {% set jstree = {} %}
     {% if menuitem.folder %}
-        data-jstree='{"type":"folder"}'
+        {% set jstree = { type: 'folder' } %}
     {% elseif menuitem.offline %}
-        data-jstree='{"type":"offline"}'
+        {% set jstree = { type: 'offline' } %}
+    {% endif %}
+    {% if menuitem.attributes.page is defined and menuitem.attributes.page.icon|default('') %}
+        {% set jstree = jstree|merge({ icon: menuitem.attributes.page.icon }) %}
+    {% endif %}
+    {% if jstree %}
+        data-jstree="{{ jstree|json_encode|e('html_attr') }}"
     {% endif %}
     {% if menuitem.attributes.page is defined %}
-        {% if menuitem.attributes.page.icon is defined %}
-            data-jstree='{{ {"icon": menuitem.attributes.page.icon}|json_encode }}'
-        {% endif %}
         data-page="{{ menuitem.attributes.page|json_encode }}"
     {% endif %}
     class="{% if menuitem.active or treeLevel == 1 %}jstree-open{% endif %}{% if menuitem.offline %} jstree-node--offline{% endif %}"{% if menuitem.role %} rel="{{menuitem.role}}"{% endif %}>
