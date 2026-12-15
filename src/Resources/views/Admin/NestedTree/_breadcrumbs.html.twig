@@ -3,6 +3,12 @@
     <li>
         <a href="{{ path('sonata_admin_dashboard') }}">{{ 'link_breadcrumb_dashboard' | trans({}, 'SonataAdminBundle') | raw }}</a>
     </li>
+    {# an admin can put its own list in front of the path: getBreadcrumbPrefix() as a list of {label, url} #}
+    {% for crumb in admin.breadcrumbPrefix is defined ? admin.breadcrumbPrefix : [] %}
+        <li>
+            {% if crumb.url %}<a href="{{ crumb.url }}">{{ crumb.label }}</a>{% else %}<span>{{ crumb.label }}</span>{% endif %}
+        </li>
+    {% endfor %}
     {% for breadcrumbitem in breadcrumbitems %}
         {% if block('breadcrumb_between') is defined %}
             {{ block('breadcrumb_between') }}
