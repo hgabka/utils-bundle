@@ -58,8 +58,11 @@
                         </span>
                 </button>
                 {% block admin_breadcrumb %}
+                    {# an admin can lead back to its own list instead of the dashboard: getBackUrl() and getBackLabel() #}
+                    {% set back_url = admin is defined and admin.backUrl is defined ? admin.backUrl : null %}
+                    {% set back_label = admin is defined and admin.backLabel is defined ? admin.backLabel : null %}
                     <ul class="breadcrumb app__content__breadcrumb">
-                        <li><a style="margin-left:55px;color:#333"href="{{ path('sonata_admin_dashboard') }}">« {{ 'kuma_admin.back'|trans }}</a></li>
+                        <li><a style="margin-left:55px;color:#333"href="{{ back_url ?: path('sonata_admin_dashboard') }}">« {{ back_label ?: 'kuma_admin.back'|trans }}</a></li>
                     </ul>
                 {% endblock %}
 
