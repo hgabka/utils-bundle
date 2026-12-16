@@ -358,3 +358,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - Javítás: a `FormWidget` `getTypes()`, `getData()`, `getOptions()` és `persist()` metódusa nem hibázik azon a leszármazotton, amelyik nem hívja a szülő konstruktort (pl. a node-bundle `PermissionsFormWidget`-je).
 - Javítás: az oldalfában a mappa és az offline elemek ikonja is megjelenik (a két `data-jstree` attribútum közül a második elveszett).
 - Biztonság: törölve a `widgetcommon` CKEditor plugin demóoldala (`samples/index.html`), amely a projektek nyilvános `public/ckeditor` mappájába került és külső szkripteket töltött be; `moment` 2.31.0. A meglévő projektekben a `public/ckeditor/plugins/widgetcommon/samples` mappát kézzel kell törölni.
+
+## 8.11.2
+
+- Javítás: a bal oldali fa keresőmezőjének placeholdere (node admin) fordítva jelenik meg („Keresés” a „Search” helyett).
