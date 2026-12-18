@@ -91,7 +91,7 @@
     "conflict": {
         "hgabka/email-bundle": "<8.11.0",
         "hgabka/media-bundle": "<8.12.0",
-        "hgabka/node-bundle": "<8.10.0",
+        "hgabka/node-bundle": "<8.14.4",
         "hgabka/pagepart-bundle": "<8.10.0",
         "hgabka/seo-bundle": "<8.10.0",
         "hgabka/settings-bundle": "<8.15.0",

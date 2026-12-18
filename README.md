@@ -396,3 +396,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.12.2
 
 - A dokumentált `mixed` paraméterek, visszatérési értékek és property-k natív `mixed` típust kaptak, a típus nélküli paraméterek `mixed` típusúak lettek (ugyanaz a jelentés, kiírva). Interfészeken és absztrakt metódusokon a visszatérési `mixed` szándékosan kimaradt, mert tiltaná a `void` implementációkat. Aki osztályt örökít és egy property-t újradeklarál, annak az is `mixed` típusú legyen. A `NestedTreeAdmin::toStringInTree()` explicit `null`-t ad vissza.
+
+## 8.12.3
+
+- A `conflict` blokk kizárja a `node-bundle` 8.14.4-nél régebbi verzióit: a `PermissionsFormWidget` a 8.12.2 óta típusos (`mixed`) `FormWidget::$identifier` property-t újradeklarálta típus nélkül, az osztály nem fordult le.
