@@ -50,7 +50,7 @@ class ExportField
     /**
      * @return mixed
      */
-    public function getOption(string $key)
+    public function getOption(string $key): mixed
     {
         return $this->options[$key] ?? null;
     }
@@ -59,7 +59,7 @@ class ExportField
      * @param mixed $key
      * @param mixed $value
      */
-    public function setOption($key, $value): void
+    public function setOption(mixed $key, mixed $value): void
     {
         $this->options[$key] = $value;
     }
@@ -67,7 +67,7 @@ class ExportField
     /**
      * @return mixed
      */
-    public function getLabel()
+    public function getLabel(): mixed
     {
         return $this->getOption('label');
     }

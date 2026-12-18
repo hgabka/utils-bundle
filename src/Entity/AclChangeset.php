@@ -63,7 +63,7 @@ class AclChangeset
      *
      * @var mixed
      */
-    protected $user;
+    protected mixed $user = null;
 
     /** @var null|array<mixed> */
     #[ORM\Column(name: 'changeset', type: Types::JSON)]
@@ -192,7 +192,7 @@ class AclChangeset
     /**
      * @param mixed $user
      */
-    public function setUser($user): self
+    public function setUser(mixed $user): self
     {
         $this->user = $user;
 
@@ -202,7 +202,7 @@ class AclChangeset
     /**
      * @return mixed
      */
-    public function getUser()
+    public function getUser(): mixed
     {
         return $this->user;
     }

@@ -29,7 +29,7 @@ readonly class ObjectAutocompleteViewTransformer implements DataTransformerInter
      *
      * @return array{items: list<array<string, mixed>>, labels: array<mixed>} the ids and the labels of the entities
      */
-    public function transform($collection): array
+    public function transform(mixed $collection): array
     {
         $result = [
             'items' => [],
@@ -54,7 +54,7 @@ readonly class ObjectAutocompleteViewTransformer implements DataTransformerInter
      *
      * @return ArrayCollection<int, mixed> a collection of entities
      */
-    public function reverseTransform($value): ArrayCollection
+    public function reverseTransform(mixed $value): ArrayCollection
     {
         $collection = new ArrayCollection();
 

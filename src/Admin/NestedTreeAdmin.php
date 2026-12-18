@@ -23,7 +23,7 @@ abstract class NestedTreeAdmin extends AbstractAdmin
      *
      * @return mixed
      */
-    public function toStringInTree($node)
+    public function toStringInTree(mixed $node): mixed
     {
         if (isset($node['name'])) {
             return $node['name'];
@@ -39,6 +39,8 @@ abstract class NestedTreeAdmin extends AbstractAdmin
         if (isset($node['translations']['hu']['title'])) {
             return $node['translations']['hu']['title'];
         }
+
+        return null;
     }
 
     public function getSubFormBuilder(): FormBuilderInterface

@@ -16,7 +16,7 @@ class OAuthUserFinder implements OAuthUserFinderInterface
     /**
      * {@inheritdoc}
      */
-    public function findUserByGoogleSignInData($email, $googleId)
+    public function findUserByGoogleSignInData(mixed $email, mixed $googleId)
     {
         $repository = $this->em->getRepository($this->userClass);
 

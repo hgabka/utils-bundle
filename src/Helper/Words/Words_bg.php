@@ -43,7 +43,7 @@ class Words_bg extends Words
      *
      * @var array<string, string>
      */
-    public $_misc_strings = [
+    public mixed $_misc_strings = [
         'deset' => 'десет',           // "ten"
         'edinadeset' => 'единадесет', // "eleven"
         'na' => 'на',                 // liaison particle for 12 to 19
@@ -60,7 +60,7 @@ class Words_bg extends Words
      *
      * @var array<int, array<int, string>>
      */
-    public $_digits = [
+    public mixed $_digits = [
         0 => [1 => 'едно', 'две', 'три', 'четири', 'пет', 'шест', 'седем', 'осем', 'девет'], // neuter
         1 => [1 => 'един', 'два'],                                                           // masculine
         -1 => [1 => 'една'],                                                                   // feminine
@@ -71,14 +71,14 @@ class Words_bg extends Words
      *
      * @var bool
      */
-    public $_digits_initialized = false;
+    public mixed $_digits_initialized = false;
 
     /**
      * A flag, that determines if the "and" word is placed already before the last non-empty group of digits.
      *
      * @var bool
      */
-    public $_last_and = false;
+    public mixed $_last_and = false;
 
     /**
      * The word for zero.
@@ -263,7 +263,7 @@ class Words_bg extends Words
      *
      * @since  PHP 4.2.3
      */
-    public function _splitNumber($num): array
+    public function _splitNumber(mixed $num): array
     {
         if (is_string($num)) {
             $ret = [];

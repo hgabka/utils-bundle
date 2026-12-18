@@ -19,7 +19,7 @@ class CsvWriterTerminate extends php_user_filter
      * @param resource $out
      * @param int      $consumed
      */
-    public function filter($in, $out, &$consumed, bool $closing): int
+    public function filter(mixed $in, mixed $out, mixed &$consumed, bool $closing): int
     {
         $terminate = is_array($this->params) && is_string($this->params['terminate'] ?? null) ? $this->params['terminate'] : "\n";
 

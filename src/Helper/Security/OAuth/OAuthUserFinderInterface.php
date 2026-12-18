@@ -16,5 +16,5 @@ interface OAuthUserFinderInterface
      *
      * @return mixed AbstractUser Implementation
      */
-    public function findUserByGoogleSignInData($email, $googleId);
+    public function findUserByGoogleSignInData(mixed $email, mixed $googleId);
 }

@@ -128,7 +128,7 @@ trait ExcelTrait
         }
     }
 
-    protected function getCellName($column, $row): string
+    protected function getCellName(mixed $column, mixed $row): string
     {
         return XlsxWriter::formatColumnName($column) . $row;
     }
@@ -141,7 +141,7 @@ trait ExcelTrait
      *
      * @throws Exception
      */
-    protected function setHeader(&$column, $value): void
+    protected function setHeader(mixed &$column, mixed $value): void
     {
         parent::setHeader($column, $value);
 
@@ -161,7 +161,7 @@ trait ExcelTrait
      *
      * @throws Exception
      */
-    protected function setCellValue($column, ?string $value, ?ExportField $field = null): void
+    protected function setCellValue(mixed $column, ?string $value, ?ExportField $field = null): void
     {
         $cell = XlsxWriter::formatColumnName($column) . $this->currentRow;
         $this->getActiveSheet()->setCellValue($cell, $value)

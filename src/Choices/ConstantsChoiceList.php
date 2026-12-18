@@ -27,7 +27,7 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAg
     /**
      * @return mixed
      */
-    public static function getI18nPrefix()
+    public static function getI18nPrefix(): mixed
     {
         return null;
     }
@@ -64,7 +64,7 @@ abstract class ConstantsChoiceList extends ArrayChoiceList implements IteratorAg
      *
      * @return array<mixed>
      */
-    protected function prefixElements(array $array, $prefix = null): array
+    protected function prefixElements(array $array, mixed $prefix = null): array
     {
         $prefix = $prefix ?: static::getI18nPrefix();
 

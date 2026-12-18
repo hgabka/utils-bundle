@@ -33,7 +33,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return array<mixed>
      */
-    public function getEditUrlFor($item): array
+    public function getEditUrlFor(mixed $item): array
     {
         $params = ['id' => $item['id']];
         $params = array_merge($params, $this->getExtraParameters());
@@ -51,7 +51,7 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
      *
      * @return array<mixed>
      */
-    public function getDeleteUrlFor($item): array
+    public function getDeleteUrlFor(mixed $item): array
     {
         $params = ['id' => $item['id']];
         $params = array_merge($params, $this->getExtraParameters());

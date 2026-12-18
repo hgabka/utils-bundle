@@ -12,7 +12,7 @@ class SimpleXmlElementExtended extends SimpleXMLElement
      * @param null       $namespace
      * @param null|mixed $value
      */
-    public function addChildWithCDATA(string $name, $value = null, $namespace = null): self
+    public function addChildWithCDATA(string $name, mixed $value = null, mixed $namespace = null): self
     {
         $newChild = $this->addChild($name, null, $namespace);
 

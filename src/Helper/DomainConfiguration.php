@@ -14,13 +14,13 @@ use Symfony\Component\HttpFoundation\RequestStack;
 class DomainConfiguration implements DomainConfigurationInterface
 {
     /** @var bool */
-    protected $multiLanguage;
+    protected mixed $multiLanguage = null;
 
     /** @var array<mixed> */
     protected ?array $requiredLocales = null;
 
     /** @var string */
-    protected $defaultLocale;
+    protected mixed $defaultLocale = null;
 
     public function __construct(protected ContainerInterface $container)
     {

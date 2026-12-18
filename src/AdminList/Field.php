@@ -73,7 +73,7 @@ class Field
      *
      * @return mixed
      */
-    public function getAliasObj($item)
+    public function getAliasObj(mixed $item): mixed
     {
         $relation = $this->alias->getRelation();
         $accessor = PropertyAccess::createPropertyAccessor();
@@ -90,7 +90,7 @@ class Field
      *
      * @return array<mixed>
      */
-    public function getColumnName($column): array|string
+    public function getColumnName(mixed $column): array|string
     {
         $abbr = $this->alias->getAbbr() . '.';
 

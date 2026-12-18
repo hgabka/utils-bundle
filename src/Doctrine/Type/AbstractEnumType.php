@@ -19,7 +19,7 @@ abstract class AbstractEnumType extends Type implements EnumTypeInterface
         return 'TEXT';
     }
 
-    public function convertToDatabaseValue($value, AbstractPlatform $platform): ?string
+    public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
     {
         if ($value instanceof BackedEnum) {
             return (string) $value->value;
@@ -28,7 +28,7 @@ abstract class AbstractEnumType extends Type implements EnumTypeInterface
         return null;
     }
 
-    public function convertToPHPValue($value, AbstractPlatform $platform): ?BackedEnum
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?BackedEnum
     {
         if (false === enum_exists($this->getEnumClass(), true)) {
             throw new LogicException('This class should be an enum');

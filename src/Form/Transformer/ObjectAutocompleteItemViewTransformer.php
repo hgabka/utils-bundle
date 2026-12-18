@@ -30,7 +30,7 @@ readonly class ObjectAutocompleteItemViewTransformer implements DataTransformerI
      *
      * @return mixed An array of entities
      */
-    public function transform($value): mixed
+    public function transform(mixed $value): mixed
     {
         if (!empty($value)) {
             if (is_string($value)) {
@@ -52,7 +52,7 @@ readonly class ObjectAutocompleteItemViewTransformer implements DataTransformerI
      *
      * @param mixed $value
      */
-    public function reverseTransform($value): mixed
+    public function reverseTransform(mixed $value): mixed
     {
         if (is_array($value)) {
             return $value['id'];

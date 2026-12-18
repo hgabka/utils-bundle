@@ -43,7 +43,7 @@ class DriveDownloader
      *
      * @return array<mixed>
      */
-    public function createDownloadContent($fileId, $token, $forcedFileName = null): array
+    public function createDownloadContent(mixed $fileId, mixed $token, mixed $forcedFileName = null): array
     {
         $client = new Client();
         $client->setDeveloperKey($this->apiKey);
@@ -110,7 +110,7 @@ class DriveDownloader
      * @param mixed $forcedFileName
      * @param mixed $token
      */
-    public function createDownloadResponse($fileId, $token, $disposition = ResponseHeaderBag::DISPOSITION_ATTACHMENT, $forcedFileName = null): Response
+    public function createDownloadResponse(mixed $fileId, mixed $token, mixed $disposition = ResponseHeaderBag::DISPOSITION_ATTACHMENT, mixed $forcedFileName = null): Response
     {
         [
             'content' => $content,
@@ -140,7 +140,7 @@ class DriveDownloader
      *
      * @return array<mixed>
      */
-    protected function guessDataFromExportLinks(Google_Service_Drive $service, $fileId, array $exportLinks): ?array
+    protected function guessDataFromExportLinks(Google_Service_Drive $service, mixed $fileId, array $exportLinks): ?array
     {
         foreach (
             [

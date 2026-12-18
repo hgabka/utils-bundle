@@ -14,14 +14,14 @@ class Fill implements FilterInterface
     private ?int $height = null;
 
     /** @var mixed */
-    private $position;
+    private mixed $position = null;
 
     /**
      * Fill constructor.
      *
      * @param mixed $position
      */
-    public function __construct(?int $width, ?int $height, $position)
+    public function __construct(?int $width, ?int $height, mixed $position)
     {
         $this->width = $width;
         $this->height = $height;

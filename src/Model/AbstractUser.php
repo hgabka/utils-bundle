@@ -185,7 +185,7 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
      *
      * @param mixed $role
      */
-    public function addRole($role): static
+    public function addRole(mixed $role): static
     {
         $role = strtoupper($role);
         if ($role === static::ROLE_DEFAULT) {
@@ -286,7 +286,7 @@ abstract class AbstractUser implements UserInterface, SecurityUserInterface, Pas
      *
      * @param mixed $role
      */
-    public function removeRole($role): static
+    public function removeRole(mixed $role): static
     {
         if (false !== $key = array_search(strtoupper($role), $this->roles, true)) {
             unset($this->roles[$key]);

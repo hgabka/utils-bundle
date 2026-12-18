@@ -308,7 +308,7 @@ class HtmlToText
      *
      * @param mixed $baseurl
      */
-    public function set_base_url($baseurl): void
+    public function set_base_url(mixed $baseurl): void
     {
         $this->setBaseUrl($baseurl);
     }
@@ -471,7 +471,7 @@ class HtmlToText
      *
      * @param string &$text HTML content
      */
-    protected function convertBlockquotes(&$text): void
+    protected function convertBlockquotes(mixed &$text): void
     {
         if (preg_match_all('/<\/*blockquote[^>]*>/i', $text, $matches, PREG_OFFSET_CAPTURE)) {
             $originalText = $text;

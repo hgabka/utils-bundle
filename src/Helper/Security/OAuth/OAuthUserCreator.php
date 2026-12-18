@@ -23,7 +23,7 @@ class OAuthUserCreator implements OAuthUserCreatorInterface
     /**
      * {@inheritdoc}
      */
-    public function getOrCreateUser($email, $googleId)
+    public function getOrCreateUser(mixed $email, mixed $googleId)
     {
         if ($this->isConfiguredDomain($email)) {
             $user = $this->userFinder->findUserByGoogleSignInData($email, $googleId);

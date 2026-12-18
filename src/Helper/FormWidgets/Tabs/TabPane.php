@@ -29,7 +29,7 @@ class TabPane
     /**
      * @var string
      */
-    protected $activeTab;
+    protected mixed $activeTab = null;
 
     protected ?FormInterface $form = null;
 

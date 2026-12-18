@@ -7,7 +7,7 @@ use function is_array;
 // @phpstan-ignore trait.unused
 trait ArrayAdminTrait
 {
-    public function getTemplate($name)
+    public function getTemplate(mixed $name)
     {
         if ('inner_list_row' === $name) {
             return '@HgabkaUtils/Admin/array_list_inner_row.html.twig';
@@ -20,7 +20,7 @@ trait ArrayAdminTrait
         return parent::getTemplate($name);
     }
 
-    public function getUrlsafeIdentifier($entity)
+    public function getUrlsafeIdentifier(mixed $entity)
     {
         return is_array($entity) ? $entity['id'] : parent::getUrlsafeIdentifier($entity);
     }
