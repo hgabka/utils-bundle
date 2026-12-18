@@ -33,9 +33,12 @@ trait NestedTreeFieldsTrait
     #[ORM\JoinColumn(referencedColumnName: 'id', onDelete: 'CASCADE')]
     private ?self $parent = null;
 
+    /**
+     * @var Collection<int, self>
+     */
     #[ORM\OneToMany(mappedBy: 'parent', targetEntity: self::class)]
     #[ORM\OrderBy(['lft' => SortDirection::Ascending])]
-    private ?Collection $children;
+    private Collection $children;
 
     public function __construct()
     {
@@ -102,12 +105,18 @@ trait NestedTreeFieldsTrait
         return $this;
     }
 
-    public function getChildren(): ?Collection
+    /**
+     * @return Collection<int, self>
+     */
+    public function getChildren(): Collection
     {
         return $this->children;
     }
 
-    public function setChildren(?Collection $children): self
+    /**
+     * @param Collection<int, self> $children
+     */
+    public function setChildren(Collection $children): self
     {
         $this->children = $children;
 

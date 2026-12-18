@@ -73,6 +73,7 @@
         "symfony/acl-bundle": "^2.0",
         "symfony/framework-bundle": "^7.0|^8.0",
         "liip/imagine-bundle": "^2.1",
+        "hgabka/doctrine-translatable": "^8.11.0",
         "hgabka/doctrine-translatable-bundle": "^7.1|^8.0",
         "google/apiclient": "^2.7",
         "guzzlehttp/guzzle": ">= 6.3",
@@ -88,13 +89,14 @@
         "symfony/yaml": "^7.0|^8.0"
     },
     "conflict": {
-        "hgabka/email-bundle": "<8.10.0",
-        "hgabka/media-bundle": "<8.10.0",
+        "hgabka/email-bundle": "<8.11.0",
+        "hgabka/media-bundle": "<8.12.0",
         "hgabka/node-bundle": "<8.10.0",
         "hgabka/pagepart-bundle": "<8.10.0",
         "hgabka/seo-bundle": "<8.10.0",
-        "hgabka/settings-bundle": "<8.10.0",
-        "hgabka/simple-content-bundle": "<8.10.0"
+        "hgabka/settings-bundle": "<8.15.0",
+        "hgabka/simple-content-bundle": "<8.11.0",
+        "hgabka/translator-bundle": "<8.13.0"
     },
     "suggest": {
         "phpoffice/phpspreadsheet": "Required for the XLSX export (XlsxWriter, ExcelTrait): ^2.4 or ^5.0"

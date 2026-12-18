@@ -48,10 +48,16 @@ class EntityTraitsTest extends TestCase
     private function translatable(): object
     {
         return new class() implements TranslatableInterface {
+            /**
+             * @use TranslatableTrait<TraitTranslation>
+             */
             use TranslatableTrait;
 
+            /**
+             * @var Collection<int|string, TraitTranslation>
+             */
             #[Hgabka\Translations(targetEntity: TraitTranslation::class)]
-            private Collection|array|null $translations;
+            private Collection $translations;
 
             public function __construct()
             {

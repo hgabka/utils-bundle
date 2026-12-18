@@ -62,12 +62,13 @@ readonly class AclHelper
     /**
      * Apply the ACL constraints to the specified proxy query, using the permission definition.
      *
-     * @throws Exception
-     */
-    /**
-     * @param ProxyQueryInterface<object> $query
+     * @template T of object
      *
-     * @return ProxyQueryInterface<object>
+     * @param ProxyQueryInterface<T> $query
+     *
+     * @throws Exception
+     *
+     * @return ProxyQueryInterface<T>
      */
     public function applyToProxyQuery(ProxyQueryInterface $query, PermissionDefinition $permissionDef): ProxyQueryInterface
     {
