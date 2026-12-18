@@ -9,7 +9,7 @@ namespace Hgabka\UtilsBundle\AdminList\ItemAction;
 class SimpleItemAction implements ItemActionInterface
 {
     /**
-     * @var callable
+     * @var null|callable
      */
     private mixed $routerGenerator = null;
 

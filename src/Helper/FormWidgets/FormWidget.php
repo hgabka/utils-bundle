@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Request;
 class FormWidget implements FormWidgetInterface
 {
     /**
-     * @var string
+     * @var null|string
      */
     protected mixed $identifier = null;
 

@@ -5,12 +5,8 @@ namespace Hgabka\UtilsBundle\Tests\Traits;
 use DateTimeImmutable;
 use RuntimeException;
 use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
-use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
-use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\UtilsBundle\Traits\NestedTreeFieldsTrait;
 use Hgabka\UtilsBundle\Traits\TimestampableEntity;
-use Hgabka\UtilsBundle\Traits\TranslatableTrait;
 use PHPUnit\Framework\TestCase;
 
 class EntityTraitsTest extends TestCase
@@ -45,30 +41,9 @@ class EntityTraitsTest extends TestCase
         $this->assertSame([1, 0, 4, $node, $children, $node], [$node->getLeft(), $node->getLevel(), $node->getRight(), $node->getRoot(), $node->getChildren(), $child->getParent()]);
     }
 
-    private function translatable(): object
+    private function translatable(): TraitTranslatable
     {
-        return new class() implements TranslatableInterface {
-            /**
-             * @use TranslatableTrait<TraitTranslation>
-             */
-            use TranslatableTrait;
-
-            /**
-             * @var Collection<int|string, TraitTranslation>
-             */
-            #[Hgabka\Translations(targetEntity: TraitTranslation::class)]
-            private Collection $translations;
-
-            public function __construct()
-            {
-                $this->translations = new ArrayCollection();
-            }
-
-            public static function getTranslationEntityClass(): string
-            {
-                return TraitTranslation::class;
-            }
-        };
+        return new TraitTranslatable();
     }
 
     public function testTranslateCreatesTranslationsPerLocale(): void

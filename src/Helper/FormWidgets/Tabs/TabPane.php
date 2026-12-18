@@ -27,7 +27,7 @@ class TabPane
     protected array $tabs = [];
 
     /**
-     * @var string
+     * @var null|string
      */
     protected mixed $activeTab = null;
 

@@ -20,7 +20,7 @@ class CsvWriter implements TypedWriterInterface
     protected ?string $escape = null;
 
     /**
-     * @var resource
+     * @var null|resource
      */
     protected mixed $file = null;
 
