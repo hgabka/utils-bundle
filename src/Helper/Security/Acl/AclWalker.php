@@ -3,12 +3,12 @@
 namespace Hgabka\UtilsBundle\Helper\Security\Acl;
 
 use Doctrine\ORM\Query\AST;
-use Doctrine\ORM\Query\SqlWalker;
+use Doctrine\ORM\Query\SqlOutputWalker;
 
 /**
  * AclWalker.
  */
-class AclWalker extends SqlWalker
+class AclWalker extends SqlOutputWalker
 {
     /**
      * Walks down a FromClause AST node, thereby generating the appropriate SQL.

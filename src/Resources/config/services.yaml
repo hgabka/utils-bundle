@@ -283,18 +283,6 @@ services:
         tags:
         -  { name: 'twig.extension' }
 
-    hgabka_utils.asset.tag_renderer:
-        class: Hgabka\UtilsBundle\Asset\TagRenderer
-        arguments: ['@webpack_encore.entrypoint_lookup_collection', '@assets.packages', []]
-        tags:
-            - { name: kernel.reset, method: reset }
-
-    hgabka_utils.advanced_entry_files.twig.extension:
-        class: Hgabka\UtilsBundle\Twig\Extension\AdvancedEntryFilesTwigExtension
-        arguments: ['@hgabka_utils.asset.tag_renderer']
-        tags:
-            -  { name: 'twig.extension' }
-
     hgabka_utils.google_drive_downloader:
         class: Hgabka\UtilsBundle\Google\DriveDownloader
         autowire: true

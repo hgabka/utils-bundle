@@ -13,7 +13,7 @@ composer require hgabka/utils-bundle
 Hgabka\UtilsBundle\HgabkaUtilsBundle::class => ['all' => true],
 ```
 
-Főbb függőségek: `hgabka/doctrine-translatable-bundle`, `liip/imagine-bundle`, `pagerfanta`, `phpoffice/phpspreadsheet`, `google/apiclient`, `symfony/webpack-encore-bundle`. A bundle a konténerben elvárja a `requiredlocales` (`hu|en` formátumú) és a `defaultlocale` paramétereket, ezekből képzi a `hgabka_utils.available_locales`, `hgabka_utils.admin_locales` és `hgabka_utils.default_admin_locale` paramétereket.
+Főbb függőségek: `hgabka/doctrine-translatable-bundle`, `liip/imagine-bundle`, `pagerfanta`, `phpoffice/phpspreadsheet`, `google/apiclient`. A bundle a konténerben elvárja a `requiredlocales` (`hu|en` formátumú) és a `defaultlocale` paramétereket, ezekből képzi a `hgabka_utils.available_locales`, `hgabka_utils.admin_locales` és `hgabka_utils.default_admin_locale` paramétereket.
 
 ### Repók
 
@@ -145,7 +145,6 @@ Az `AbstractLockableCommand` egyszerre csak egy példányban futó parancsokhoz 
 | `get_locales`, `get_backend_locales`, `locale_display_name`, `localeswitcher_widget` | nyelvek, nyelvváltó |
 | `adminlist_widget`, `permissionsadmin_widget`, `tabs_widget` | widgetek |
 | `form_errors_recursive`, `form_has_errors_recursive` | űrlaphibák |
-| `encore_entry_link_tags_advanced` | Webpack Encore bővített entry tagek (`Asset\TagRenderer`) |
 | `get_admin_menu`, `get_admin_panel_actions`, `hideSidebarInNodeEditAdmin` | admin felület |
 
 ### Egyéb helperek
@@ -400,3 +399,9 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.12.3
 
 - A `conflict` blokk kizárja a `node-bundle` 8.14.4-nél régebbi verzióit: a `PermissionsFormWidget` a 8.12.2 óta típusos (`mixed`) `FormWidget::$identifier` property-t újradeklarálta típus nélkül, az osztály nem fordult le.
+
+## 8.13.0
+
+- **Nem visszafelé kompatibilis:** kikerült a `Asset\TagRenderer` és az `encore_entry_link_tags_advanced` Twig függvény (`AdvancedEntryFilesTwigExtension`). A `TagRenderer` a WebpackEncoreBundle final osztályát terjesztette ki (deprecation), a függvényt egyik 8.x projekt sem használta. A helyettesítője a sima `encore_entry_link_tags`, a `preload: true` beállítás pedig a `Link` fejlécben megteszi a preloadot. A `symfony/webpack-encore-bundle` már nem követelmény.
+- Javítás: az `AclWalker` a `SqlOutputWalker`-ből származik (az ORM deprecationje a finalizer nélküli output walkerekre).
+- Figyelem: a 8.12.x óta az `AbstractSortableAdmin::$sortField` és a többi védett property natív `mixed` típusú, a leszármazottaknak is így kell újradeklarálniuk (`protected mixed $sortField = 'ordering';`).
