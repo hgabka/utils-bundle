@@ -81,10 +81,22 @@
         "babdev/pagerfanta-bundle": "~4.0"
     },
     "require-dev": {
-        "phpoffice/phpspreadsheet": "^2.4|^5.0",
+        "doctrine/doctrine-bundle": "^3.4",
+        "gedmo/doctrine-extensions": "^3.22",
         "hgabka/acl-bundle": "^7.1|^8.0",
+        "hgabka/node-bundle": "^8.15",
+        "phpoffice/phpspreadsheet": "^2.4|^5.0",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-doctrine": "^2.1",
         "phpunit/phpunit": "^10.5|^11.0|^12.0|^13.0",
+        "sonata-project/admin-bundle": "^4.46",
+        "sonata-project/doctrine-orm-admin-bundle": "^4.22",
+        "symfony/form": "^8.0",
+        "symfony/intl": "^8.0",
+        "symfony/maker-bundle": "^1.60",
         "symfony/security-acl": "^7.1|^8.0",
+        "symfony/translation": "^8.0",
+        "symfony/validator": "^8.0",
         "symfony/yaml": "^7.0|^8.0"
     },
     "conflict": {

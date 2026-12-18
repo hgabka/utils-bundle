@@ -10,7 +10,7 @@ use Symfony\Contracts\EventDispatcher\Event;
 class AdminListEvent extends Event
 {
     /**
-     * @var object
+     * @var null|object
      */
     protected mixed $entity = null;
 
