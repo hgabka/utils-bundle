@@ -405,3 +405,8 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - **Nem visszafelé kompatibilis:** kikerült a `Asset\TagRenderer` és az `encore_entry_link_tags_advanced` Twig függvény (`AdvancedEntryFilesTwigExtension`). A `TagRenderer` a WebpackEncoreBundle final osztályát terjesztette ki (deprecation), a függvényt egyik 8.x projekt sem használta. A helyettesítője a sima `encore_entry_link_tags`, a `preload: true` beállítás pedig a `Link` fejlécben megteszi a preloadot. A `symfony/webpack-encore-bundle` már nem követelmény.
 - Javítás: az `AclWalker` a `SqlOutputWalker`-ből származik (az ORM deprecationje a finalizer nélküli output walkerekre).
 - Figyelem: a 8.12.x óta az `AbstractSortableAdmin::$sortField` és a többi védett property natív `mixed` típusú, a leszármazottaknak is így kell újradeklarálniuk (`protected mixed $sortField = 'ordering';`).
+
+## 8.13.1
+
+- Javítás: a `mixed` natív típusú, `null` alapértékű property-k PHPDoc-ja `null|` típust kapott (`FormWidget::$identifier`, `TabPane::$activeTab`, `DomainConfiguration`, `AdminListEvent::$entity`, `CsvWriter::$file`, `SimpleItemAction::$routerGenerator`), PHPStan 7-es szinten így hibamentes.
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
