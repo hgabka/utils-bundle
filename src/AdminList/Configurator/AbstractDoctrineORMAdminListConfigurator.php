@@ -45,7 +45,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      *
      * @return array<mixed>
      */
-    public function getEditUrlFor($item): array
+    public function getEditUrlFor(mixed $item): array
     {
         $params = ['id' => $this->getItemId($item)];
         $params = array_merge($params, $this->getExtraParameters());
@@ -63,7 +63,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
      *
      * @return array<mixed>
      */
-    public function getDeleteUrlFor($item): array
+    public function getDeleteUrlFor(mixed $item): array
     {
         $params = ['id' => $this->getItemId($item)];
         $params = array_merge($params, $this->getExtraParameters());
@@ -189,7 +189,7 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
     /**
      * @return mixed
      */
-    protected function getOrderByColumn()
+    protected function getOrderByColumn(): mixed
     {
         $orderBy = $this->orderBy;
         if (!strpos($orderBy, '.')) {

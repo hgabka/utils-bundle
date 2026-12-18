@@ -24,7 +24,7 @@ class FilterBuilder
     /**
      * @var array<mixed>
      */
-    private $currentParameters = [];
+    private mixed $currentParameters = [];
 
     /**
      * @param FilterTypeInterface  $type    The filter type

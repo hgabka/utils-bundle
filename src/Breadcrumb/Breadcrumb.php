@@ -8,13 +8,13 @@ class Breadcrumb
     public const string LABEL_SUFFIX = '';
 
     /** @var mixed */
-    protected $route;
+    protected mixed $route = null;
 
     /** @var mixed */
-    protected $routeParams;
+    protected mixed $routeParams = null;
 
     /** @var mixed */
-    protected $label;
+    protected mixed $label = null;
 
     /** @var array<mixed> */
     protected ?array $i18nParams = null;
@@ -26,7 +26,7 @@ class Breadcrumb
      * @param mixed                $route
      * @param array<string, mixed> $routeParams
      */
-    public function __construct($route, array $routeParams = [], ?string $label = null, array $i18nParams = [])
+    public function __construct(mixed $route, array $routeParams = [], ?string $label = null, array $i18nParams = [])
     {
         $this->setRoute($route);
         $this->setRouteParams($routeParams);
@@ -37,7 +37,7 @@ class Breadcrumb
     /**
      * @return mixed
      */
-    public function getRoute()
+    public function getRoute(): mixed
     {
         return $this->route;
     }
@@ -45,7 +45,7 @@ class Breadcrumb
     /**
      * @param mixed $route
      */
-    public function setRoute($route): static
+    public function setRoute(mixed $route): static
     {
         $this->route = $route ?? null;
 
@@ -55,7 +55,7 @@ class Breadcrumb
     /**
      * @return mixed
      */
-    public function getRouteParams()
+    public function getRouteParams(): mixed
     {
         return $this->routeParams;
     }
@@ -63,7 +63,7 @@ class Breadcrumb
     /**
      * @param mixed $routeParams
      */
-    public function setRouteParams($routeParams): static
+    public function setRouteParams(mixed $routeParams): static
     {
         $this->routeParams = $routeParams;
 
@@ -73,7 +73,7 @@ class Breadcrumb
     /**
      * @return mixed
      */
-    public function getLabel()
+    public function getLabel(): mixed
     {
         return $this->label;
     }
@@ -81,7 +81,7 @@ class Breadcrumb
     /**
      * @param mixed $label
      */
-    public function setLabel($label): static
+    public function setLabel(mixed $label): static
     {
         if (empty($label)) {
             $label = static::LABEL_PREFIX . $this->getRoute() . static::LABEL_SUFFIX;

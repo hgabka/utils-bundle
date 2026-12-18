@@ -43,7 +43,7 @@ class Words_fr extends Words
      *
      * @var array<int, string>
      */
-    public $_misc_numbers = [
+    public mixed $_misc_numbers = [
         10 => 'dix',      // 10
         'onze',     // 11
         'douze',    // 12
@@ -64,7 +64,7 @@ class Words_fr extends Words
      *
      * @var array<int, string>
      */
-    public $_digits = [1 => 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
+    public mixed $_digits = [1 => 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
 
     /**
      * The word for zero.
@@ -223,7 +223,7 @@ class Words_fr extends Words
      *
      * @since  PHP 4.2.3
      */
-    public function _splitNumber($num): array
+    public function _splitNumber(mixed $num): array
     {
         if (is_string($num)) {
             $ret = [];

@@ -23,7 +23,7 @@ class NestedTreeRepository extends BaseTreeRepository
     /**
      * @return mixed
      */
-    public function getRoot()
+    public function getRoot(): mixed
     {
         $rootNodes = $this->getRootNodes();
         foreach ($rootNodes as $rootNode) {
@@ -139,7 +139,7 @@ class NestedTreeRepository extends BaseTreeRepository
     /**
      * @return mixed
      */
-    public function getAllObjects(?int $limit = null)
+    public function getAllObjects(?int $limit = null): mixed
     {
         return $this->getAllObjectsQueryBuilder($limit)->getQuery()->getResult();
     }

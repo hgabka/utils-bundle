@@ -31,7 +31,7 @@ class ExportFieldDescriptor
      * @param mixed                $key
      * @param array<string, mixed> $options
      */
-    public function add($key, ?string $type = null, array $options = []): self
+    public function add(mixed $key, ?string $type = null, array $options = []): self
     {
         if (!isset($options['label'])) {
             $options['label'] = 'label.export.' . str_replace('.', '_', $key);
@@ -59,7 +59,7 @@ class ExportFieldDescriptor
     /**
      * @param mixed $key
      */
-    public function remove($key): void
+    public function remove(mixed $key): void
     {
         unset($this->fields[$key]);
     }
@@ -69,7 +69,7 @@ class ExportFieldDescriptor
      *
      * @return null|mixed
      */
-    public function get($key)
+    public function get(mixed $key)
     {
         if (empty($this->fields[$key])) {
             throw new InvalidArgumentException('Invalid export key: ' . $key);
@@ -83,7 +83,7 @@ class ExportFieldDescriptor
      * @param mixed $option
      * @param mixed $value
      */
-    public function setFieldOption($key, $option, $value): void
+    public function setFieldOption(mixed $key, mixed $option, mixed $value): void
     {
         $field = $this->get($key);
 
@@ -94,7 +94,7 @@ class ExportFieldDescriptor
      * @param mixed $key
      * @param mixed $label
      */
-    public function setLabel($key, $label): void
+    public function setLabel(mixed $key, mixed $label): void
     {
         $this->setFieldOption($key, 'label', $label);
     }
@@ -102,7 +102,7 @@ class ExportFieldDescriptor
     /**
      * @param mixed $keys
      */
-    public function reorder($keys): void
+    public function reorder(mixed $keys): void
     {
         $newFields = [];
         foreach ($keys as $key) {

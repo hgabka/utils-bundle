@@ -30,7 +30,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
     /**
      * @var null|array<string, mixed>|callable|string
      */
-    private $customSortBy;
+    private mixed $customSortBy = null;
 
     private ?string $sortOrder = null;
 
@@ -60,7 +60,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
      *
      * @return mixed
      */
-    public function __call(string $name, array $args)
+    public function __call(string $name, array $args): mixed
     {
         return $this->queryBuilder->$name(...$args);
     }
@@ -68,7 +68,7 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
     /**
      * @return mixed
      */
-    public function __get(string $name)
+    public function __get(string $name): mixed
     {
         return $this->queryBuilder->$name;
     }

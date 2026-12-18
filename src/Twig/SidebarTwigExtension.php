@@ -25,7 +25,7 @@ class SidebarTwigExtension extends AbstractExtension
      *
      * @param mixed $node
      */
-    public function hideSidebarInNodeEditAdmin($node): bool
+    public function hideSidebarInNodeEditAdmin(mixed $node): bool
     {
         // the interface belongs to the node bundle (it is optional)
         $interface = self::HIDE_SIDEBAR_INTERFACE;

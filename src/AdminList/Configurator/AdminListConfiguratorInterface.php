@@ -44,7 +44,7 @@ interface AdminListConfiguratorInterface
      *
      * @return array<mixed>
      */
-    public function getEditUrlFor($item): array;
+    public function getEditUrlFor(mixed $item): array;
 
     /**
      * Configure the types of items you can add.
@@ -62,7 +62,7 @@ interface AdminListConfiguratorInterface
      *
      * @return array<mixed>
      */
-    public function getDeleteUrlFor($item): array;
+    public function getDeleteUrlFor(mixed $item): array;
 
     /**
      * Return the url to list all the items.
@@ -109,7 +109,7 @@ interface AdminListConfiguratorInterface
     /**
      * @param mixed $item
      */
-    public function canView($item): bool;
+    public function canView(mixed $item): bool;
 
     /**
      * Configure if it's possible to delete the given $item.

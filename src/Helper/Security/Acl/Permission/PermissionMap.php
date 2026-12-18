@@ -49,7 +49,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      *
      * @return null|array<mixed> may return null if permission/object combination is not supported
      */
-    public function getMasks($permission, $object): ?array
+    public function getMasks(mixed $permission, mixed $object): ?array
     {
         if (!isset($this->map[$permission])) {
             return null;
@@ -63,7 +63,7 @@ class PermissionMap implements PermissionMapInterface, MaskBuilderRetrievalInter
      *
      * @param mixed $permission
      */
-    public function contains($permission): bool
+    public function contains(mixed $permission): bool
     {
         return isset($this->map[$permission]);
     }

@@ -22,7 +22,7 @@ class CsvWriter implements TypedWriterInterface
     /**
      * @var resource
      */
-    protected $file;
+    protected mixed $file = null;
 
     protected ?bool $showHeaders = null;
 

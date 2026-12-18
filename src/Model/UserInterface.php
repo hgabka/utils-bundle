@@ -91,10 +91,10 @@ interface UserInterface
     /**
      * @param mixed $role
      */
-    public function addRole($role): static;
+    public function addRole(mixed $role): static;
 
     /**
      * @param mixed $role
      */
-    public function removeRole($role): static;
+    public function removeRole(mixed $role): static;
 }

@@ -17,7 +17,7 @@ class FormWidget implements FormWidgetInterface
     /**
      * @var string
      */
-    protected $identifier;
+    protected mixed $identifier = null;
 
     /** @var array<mixed> */
     protected ?array $types = [];
@@ -113,7 +113,7 @@ class FormWidget implements FormWidgetInterface
      * @param mixed                $data    the data of the type (a form model, an entity ...)
      * @param array<string, mixed> $options
      */
-    public function addType(string $name, AbstractType|string|null $type, $data = null, array $options = []): self
+    public function addType(string $name, AbstractType|string|null $type, mixed $data = null, array $options = []): self
     {
         // Get fully qualified class name of form if not provided as string
         if ($type instanceof AbstractType) {

@@ -118,7 +118,7 @@ class MaskBuilder extends AbstractMaskBuilder
      *
      * @throws InvalidArgumentException
      */
-    public function resolveMask($code): int
+    public function resolveMask(mixed $code): int
     {
         if (is_string($code)) {
             if (!defined($name = sprintf('static::MASK_%s', strtoupper($code)))) {

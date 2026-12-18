@@ -8,7 +8,7 @@ class NumberToText
      * @param mixed $lang
      * @param mixed $num
      */
-    public function convert($num, $lang): string
+    public function convert(mixed $num, mixed $lang): string
     {
         $minus = '-' === $num[0];
 

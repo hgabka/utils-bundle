@@ -18,7 +18,7 @@ abstract class AbstractSortableAdmin extends AbstractAdmin
     /**
      * @var string
      */
-    protected $sortField = 'position';
+    protected mixed $sortField = 'position';
 
     protected bool $descending = false;
 

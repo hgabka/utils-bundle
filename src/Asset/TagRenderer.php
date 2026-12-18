@@ -26,7 +26,7 @@ class TagRenderer extends BaseTagRenderer
      * @param mixed                $entrypointLookupCollection
      */
     public function __construct(// @phpstan-ignore constructor.unusedParameter
-        $entrypointLookupCollection,
+        mixed $entrypointLookupCollection,
         private Packages $packages,
         private array $defaultAttributes = [],
         array $defaultScriptAttributes = [],

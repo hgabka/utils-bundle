@@ -14,7 +14,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 class DatepickerType extends AbstractType
 {
     /** @var mixed */
-    protected $jsOpts = [
+    protected mixed $jsOpts = [
         'format' => 'YYYY-MM-DD',
         'locale' => 'hu',
         'use_button' => true,

@@ -80,7 +80,7 @@ class XmlWriter implements TypedWriterInterface
      * @param mixed $data
      * @param mixed $parent
      */
-    protected function addNodesFromArray($parent, $data): void
+    protected function addNodesFromArray(mixed $parent, mixed $data): void
     {
         foreach ($data as $subKey => $subData) {
             if (is_string($subData)) {

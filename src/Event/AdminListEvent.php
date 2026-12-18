@@ -12,7 +12,7 @@ class AdminListEvent extends Event
     /**
      * @var object
      */
-    protected $entity;
+    protected mixed $entity = null;
 
     protected ?Response $response = null;
 

@@ -11,7 +11,7 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @var callable
      */
-    private $routerGenerator;
+    private mixed $routerGenerator = null;
 
     private ?string $icon = null;
 
@@ -34,7 +34,7 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @param mixed $item
      */
-    public function getUrlFor($item): ?array
+    public function getUrlFor(mixed $item): ?array
     {
         return ($this->routerGenerator)($item);
     }
@@ -42,7 +42,7 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @param mixed $item
      */
-    public function getIconFor($item): ?string
+    public function getIconFor(mixed $item): ?string
     {
         return $this->icon;
     }
@@ -50,7 +50,7 @@ class SimpleItemAction implements ItemActionInterface
     /**
      * @param mixed $item
      */
-    public function getLabelFor($item): ?string
+    public function getLabelFor(mixed $item): ?string
     {
         return $this->label;
     }

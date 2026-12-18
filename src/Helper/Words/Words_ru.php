@@ -504,7 +504,7 @@ class Words_ru extends Words
      *
      * @author Andrey Demenev <demenev@on-line.jar.ru>
      */
-    public function _groupToWords(int $num, int $gender, &$case): string
+    public function _groupToWords(int $num, int $gender, mixed &$case): string
     {
         $ret = '';
         $case = 3;

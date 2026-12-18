@@ -41,22 +41,22 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @var int
      */
-    protected $page = 1;
+    protected mixed $page = 1;
 
     /**
      * @var null|int
      */
-    protected $pagesize;
+    protected mixed $pagesize = null;
 
     /**
      * @var string
      */
-    protected $orderBy = '';
+    protected mixed $orderBy = '';
 
     /**
      * @var string
      */
-    protected $orderDirection = '';
+    protected mixed $orderDirection = '';
 
     /**
      * @var Field[]
@@ -332,7 +332,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @param mixed $item
      */
-    public function canView($item): bool
+    public function canView(mixed $item): bool
     {
         return false;
     }
@@ -430,7 +430,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      * @param string   $icon           The icon, only used when the template equals null
      * @param string   $template       The template, when not specified the label is shown
      */
-    public function addSimpleItemAction(string $label, $routeGenerator, string $icon, ?string $template = null): self
+    public function addSimpleItemAction(string $label, mixed $routeGenerator, string $icon, ?string $template = null): self
     {
         return $this->addItemAction(new SimpleItemAction($routeGenerator, $icon, $label, $template));
     }
@@ -512,7 +512,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return mixed
      */
-    public function getValue(array|object $item, string $columnName)
+    public function getValue(array|object $item, string $columnName): mixed
     {
         if (is_array($item)) {
             if (isset($item[$columnName])) {
@@ -618,7 +618,7 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
      *
      * @return mixed
      */
-    public function decorateNewEntity(object $entity)
+    public function decorateNewEntity(object $entity): mixed
     {
         return $entity;
     }

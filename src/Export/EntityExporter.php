@@ -137,7 +137,7 @@ abstract class EntityExporter
     /**
      * @param mixed $column
      */
-    abstract protected function setCellValue($column, string $value, ?ExportField $field = null): void;
+    abstract protected function setCellValue(mixed $column, string $value, ?ExportField $field = null): void;
 
     abstract protected function saveContent(?string $filename): void;
 
@@ -202,7 +202,7 @@ abstract class EntityExporter
     /**
      * @param mixed $column
      */
-    protected function writeColumn(&$column, ExportField $field, object $entity, int $row): void
+    protected function writeColumn(mixed &$column, ExportField $field, object $entity, int $row): void
     {
         $options = $field->getOptions();
 
@@ -233,7 +233,7 @@ abstract class EntityExporter
      * @param mixed $column
      * @param mixed $value
      */
-    protected function addCellValue(&$column, $value, ?object $entity = null, ?callable $callback = null, ?ExportField $field = null, ?int $row = null): void
+    protected function addCellValue(mixed &$column, mixed $value, ?object $entity = null, ?callable $callback = null, ?ExportField $field = null, ?int $row = null): void
     {
         $value = is_callable($callback) ? $callback($value, $entity, $row) : $value;
         if ((null === $field || false !== $field->getOption('trim')) && is_string($value)) {
@@ -255,7 +255,7 @@ abstract class EntityExporter
      * @param mixed $column
      * @param mixed $field
      */
-    protected function addCellValueDate(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
+    protected function addCellValueDate(mixed &$column, mixed $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         $dateValue = $this->getEntityFieldValue($entity, $field);
         if ($dateValue instanceof DateTimeInterface) {
@@ -270,7 +270,7 @@ abstract class EntityExporter
      * @param mixed $column
      * @param mixed $field
      */
-    protected function addCellValueAuto(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
+    protected function addCellValueAuto(mixed &$column, mixed $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         if (str_contains($field, '.')) {
             $this->addCellValueRelation($column, $field, $entity, $callback, $exportField, $row);
@@ -283,7 +283,7 @@ abstract class EntityExporter
      * @param mixed $column
      * @param mixed $field
      */
-    protected function addCellValueBool(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
+    protected function addCellValueBool(mixed &$column, mixed $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         $this->addCellValueAuto($column, $field, $entity, null === $callback ? function ($value) {
             return $this->trans('general.label.' . ($value ? 'yes' : 'no'));
@@ -294,7 +294,7 @@ abstract class EntityExporter
      * @param mixed $column
      * @param mixed $field
      */
-    protected function addCellValueRelation(&$column, $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
+    protected function addCellValueRelation(mixed &$column, mixed $field, ?object $entity = null, ?callable $callback = null, ?ExportField $exportField = null, ?int $row = null): void
     {
         $this->addCellValue($column, $this->getRelationValue($entity, $field), $entity, $callback, $exportField, $row);
     }

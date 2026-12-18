@@ -35,7 +35,7 @@ trait CsvTrait
         fclose($fp);
     }
 
-    protected function setCellValue($column, $value, ?ExportField $field = null): void
+    protected function setCellValue(mixed $column, mixed $value, ?ExportField $field = null): void
     {
         if (!array_key_exists($this->currentRow, $this->rows)) {
             $this->rows[$this->currentRow] = [];

@@ -15,7 +15,7 @@ readonly class Formatter
     /**
      * @param mixed $price
      */
-    public function formatPrice($price, int $decimals = 0, string $decimalSeparator = ',', string $thousandsSeparator = ' ', ?string $withCurrency = null): string
+    public function formatPrice(mixed $price, int $decimals = 0, string $decimalSeparator = ',', string $thousandsSeparator = ' ', ?string $withCurrency = null): string
     {
         return $this->formatNumber($price, $decimals, $decimalSeparator, $thousandsSeparator) . ($withCurrency ? ' ' . $withCurrency : '');
     }
@@ -23,7 +23,7 @@ readonly class Formatter
     /**
      * @param mixed $number
      */
-    public function formatNumber($number, int $decimals = 0, string $decimalSeparator = ',', string $thousandsSeparator = ' '): string
+    public function formatNumber(mixed $number, int $decimals = 0, string $decimalSeparator = ',', string $thousandsSeparator = ' '): string
     {
         return number_format($number, $decimals, $decimalSeparator, $thousandsSeparator);
     }

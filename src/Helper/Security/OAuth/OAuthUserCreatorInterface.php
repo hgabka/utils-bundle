@@ -20,5 +20,5 @@ interface OAuthUserCreatorInterface
      *
      * @return mixed AbstractUser Implementation
      */
-    public function getOrCreateUser($email, $googleId);
+    public function getOrCreateUser(mixed $email, mixed $googleId);
 }

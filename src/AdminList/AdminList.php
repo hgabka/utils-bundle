@@ -95,7 +95,7 @@ class AdminList
     /**
      * @param mixed $item
      */
-    public function canEdit($item): bool
+    public function canEdit(mixed $item): bool
     {
         return $this->configurator->canEdit($item);
     }
@@ -108,7 +108,7 @@ class AdminList
     /**
      * @param mixed $item
      */
-    public function canView($item): bool
+    public function canView(mixed $item): bool
     {
         return $this->configurator->canView($item);
     }
@@ -134,7 +134,7 @@ class AdminList
      *
      * @return array<mixed>
      */
-    public function getEditUrlFor($item): array
+    public function getEditUrlFor(mixed $item): array
     {
         return $this->configurator->getEditUrlFor($item);
     }
@@ -144,7 +144,7 @@ class AdminList
      *
      * @return mixed
      */
-    public function getViewUrlFor($item)
+    public function getViewUrlFor(mixed $item): mixed
     {
         return $this->configurator->getViewUrlFor($item);
     }
@@ -154,7 +154,7 @@ class AdminList
      *
      * @return array<mixed>
      */
-    public function getDeleteUrlFor($item): array
+    public function getDeleteUrlFor(mixed $item): array
     {
         return $this->configurator->getDeleteUrlFor($item);
     }
@@ -172,7 +172,7 @@ class AdminList
     /**
      * @param mixed $item
      */
-    public function canDelete($item): bool
+    public function canDelete(mixed $item): bool
     {
         return $this->configurator->canDelete($item);
     }
@@ -195,7 +195,7 @@ class AdminList
      *
      * @return mixed
      */
-    public function getValue(array|object $object, string $attribute)
+    public function getValue(array|object $object, string $attribute): mixed
     {
         return $this->configurator->getValue($object, $attribute);
     }
