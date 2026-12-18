@@ -69,13 +69,31 @@ A `Hgabka\UtilsBundle\Traits\TranslatableTrait` a [`hgabka/doctrine-translatable
 #[ORM\Entity]
 class Article implements TranslatableInterface
 {
+    /**
+     * @use TranslatableTrait<ArticleTranslation>
+     */
     use TranslatableTrait;
 
+    /**
+     * @var Collection<int|string, ArticleTranslation>
+     */
     #[Hgabka\Translations(targetEntity: ArticleTranslation::class)]
-    private Collection|array|null $translations = null;
+    private Collection $translations;
+
+    public function __construct()
+    {
+        $this->translations = new ArrayCollection();
+    }
+
+    public static function getTranslationEntityClass(): string
+    {
+        return ArticleTranslation::class;
+    }
     // ...
 }
 ```
+
+A trait sablon (`@template T`): a `@use TranslatableTrait<ArticleTranslation>` mondja meg, melyik osztály a fordítás, így a `translate()` és a `getTranslations()` pontos típust ad (PHPStan szerint is). A `$translations` mindig `Collection` (a konstruktorban inicializálva), a fordítás oldalán a `TranslationTrait<Article>` hasonlóan a `$translatable` típusát adja.
 
 ### Sonata admin
 
@@ -362,3 +380,11 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.11.2
 
 - Javítás: a bal oldali fa keresőmezőjének placeholdere (node admin) fordítva jelenik meg („Keresés” a „Search” helyett).
+
+## 8.12.0
+
+- Új követelmény: `hgabka/doctrine-translatable` ^8.11.0 (generikus `TranslatableInterface`/`TranslationInterface`).
+- **Nem visszafelé kompatibilis:** a `Traits\TranslatableTrait` típusos sablon (`@template T`), a használó osztály `@use TranslatableTrait<MyTranslation>`-nal adja meg a fordítás osztályát. A `getTranslationEntityClass()` mostantól absztrakt statikus metódus (`@return class-string<T>`), minden használó osztálynak definiálnia kell. A `$translations` property `Collection` típusú és a konstruktorban inicializált. Az `Entity\TranslatableTrait` (második, típusos másolat) megszűnt, a `Traits\TranslatableTrait` marad.
+- A `NestedTreeFieldsTrait` `$children` property-je, `getChildren()` és `setChildren()` metódusa null nélküli `Collection<int, self>`.
+- Az `AclHelper::applyToProxyQuery()` generikus (`@template T`): az átadott `ProxyQueryInterface<T>` típusát adja vissza.
+- A `conflict` blokk frissítve: a régebbi `email-bundle` (<8.11.0), `media-bundle` (<8.12.0), `settings-bundle` (<8.15.0), `simple-content-bundle` (<8.11.0) és `translator-bundle` (<8.13.0) a megszűnt trait miatt nem használható ezzel a verzióval.

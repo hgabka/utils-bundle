@@ -4,30 +4,49 @@ namespace Hgabka\UtilsBundle\Traits;
 
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\Entity\TranslatableTrait as BaseTranslatableTrait;
+use Hgabka\Doctrine\Translatable\TranslationInterface;
 use RuntimeException;
 
-// @phpstan-ignore trait.unused
+/**
+ * The translations of an entity and its current locale. The using class names its translation class with
+ * "@use TranslatableTrait<MyTranslation>", and has the $translations collection (see the base trait) and the static
+ * getTranslationEntityClass().
+ *
+ * @template T of TranslationInterface
+ */
 trait TranslatableTrait
 {
+    /**
+     * @use BaseTranslatableTrait<T>
+     */
     use BaseTranslatableTrait;
 
     /**
      * @Hgabka\CurrentLocale
      */
     #[Hgabka\CurrentLocale]
-    private $currentLocale;
+    private ?string $currentLocale = null;
 
     /**
      * Cache current translation. Useful in Doctrine 2.4+.
+     *
+     * @var null|T
      */
-    private $currentTranslation;
+    private ?TranslationInterface $currentTranslation = null;
 
-    public function getCurrentLocale()
+    /**
+     * The class of the translations of this entity.
+     *
+     * @return class-string<T>
+     */
+    abstract public static function getTranslationEntityClass(): string;
+
+    public function getCurrentLocale(): ?string
     {
         return $this->currentLocale;
     }
 
-    public function setCurrentLocale($locale)
+    public function setCurrentLocale(?string $locale): self
     {
         $this->currentLocale = $locale;
 
@@ -35,11 +54,9 @@ trait TranslatableTrait
     }
 
     /**
-     * Translation helper method.
-     *
-     * @param null|mixed $locale
+     * @return null|T
      */
-    public function translate($locale = null)
+    public function translate(?string $locale = null): ?TranslationInterface
     {
         if (null === $locale) {
             $locale = $this->currentLocale;
@@ -53,8 +70,9 @@ trait TranslatableTrait
             return $this->currentTranslation;
         }
 
-        if (!$translation = $this->translations->get($locale)) {
-            $class = self::getTranslationEntityClass();
+        $translation = $this->translations->get($locale);
+        if (null === $translation) {
+            $class = static::getTranslationEntityClass();
             $translation = new $class();
             $translation->setLocale($locale);
             $this->addTranslation($translation);
