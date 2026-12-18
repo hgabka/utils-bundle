@@ -388,3 +388,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - A `NestedTreeFieldsTrait` `$children` property-je, `getChildren()` és `setChildren()` metódusa null nélküli `Collection<int, self>`.
 - Az `AclHelper::applyToProxyQuery()` generikus (`@template T`): az átadott `ProxyQueryInterface<T>` típusát adja vissza.
 - A `conflict` blokk frissítve: a régebbi `email-bundle` (<8.11.0), `media-bundle` (<8.12.0), `settings-bundle` (<8.15.0), `simple-content-bundle` (<8.11.0) és `translator-bundle` (<8.13.0) a megszűnt trait miatt nem használható ezzel a verzióval.
+
+## 8.12.1
+
+- Javítás: a `HgabkaUtils::getAvailableLocales()` doc-ja `array<mixed>` helyett `list<string>` (a `requiredlocales` paraméterből `explode()`-dal jön), így a használó kód PHPStan 7-es szinten is hibamentes.

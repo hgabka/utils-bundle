@@ -78,7 +78,7 @@ readonly class HgabkaUtils
     }
 
     /**
-     * @return array<mixed>
+     * @return list<string>
      */
     public function getAvailableLocales(): array
     {
