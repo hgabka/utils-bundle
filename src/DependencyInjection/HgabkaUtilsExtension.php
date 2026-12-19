@@ -107,6 +107,7 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $config = $this->processConfiguration(new Configuration(), $configs);
         $this->configureTwigBundle($container, $config);
         $this->configureDoctrineBundle($container);
+        $this->configureEnabledLocales($container);
     }
 
     public function process(ContainerBuilder $container): void
@@ -180,6 +181,33 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
     /**
      * Registers the longblob type through DoctrineBundle: the static Type registry is deprecated since DBAL 4.6.
      */
+    /**
+     * The locales of the site ("requiredlocales") are the enabled locales of the framework, unless the application gives its own.
+     */
+    protected function configureEnabledLocales(ContainerBuilder $container): void
+    {
+        if (!$container->hasExtension('framework') || !$container->hasParameter('requiredlocales')) {
+            return;
+        }
+
+        foreach ($container->getExtensionConfig('framework') as $config) {
+            if (array_key_exists('enabled_locales', $config)) {
+                return;
+            }
+        }
+
+        $locales = $container->getParameterBag()->resolveValue($container->getParameter('requiredlocales'));
+        // a value of an environment variable is not known yet, the framework needs the list itself
+        if (!is_string($locales) || str_contains($locales, '%') || str_starts_with($locales, 'env_')) {
+            return;
+        }
+
+        $locales = array_values(array_filter(array_map(trim(...), explode('|', $locales))));
+        if ([] !== $locales) {
+            $container->prependExtensionConfig('framework', ['enabled_locales' => $locales]);
+        }
+    }
+
     protected function configureDoctrineBundle(ContainerBuilder $container): void
     {
         if (!$container->hasExtension('doctrine')) {

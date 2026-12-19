@@ -151,4 +151,39 @@ class ConfigurationAndExtensionTest extends TestCase
 
         return $container->getExtensionConfig('doctrine')[0]['dbal'];
     }
+
+    public function testTheSiteLocalesAreTheEnabledLocalesOfTheFramework(): void
+    {
+        $this->assertSame([['enabled_locales' => ['hu', 'en']], []], $this->prependedFrameworkConfig('hu|en', []));
+    }
+
+    public function testTheEnabledLocalesOfTheApplicationStay(): void
+    {
+        $this->assertSame([['enabled_locales' => ['de']]], $this->prependedFrameworkConfig('hu|en', ['enabled_locales' => ['de']]));
+    }
+
+    public function testLocalesOfAnEnvironmentVariableAreLeftAlone(): void
+    {
+        $this->assertSame([[]], $this->prependedFrameworkConfig('%env(LOCALES)%', []));
+    }
+
+    /**
+     * @param array<string, mixed> $appConfig
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function prependedFrameworkConfig(string $locales, array $appConfig): array
+    {
+        $extension = $this->createStub(ExtensionInterface::class);
+        $extension->method('getAlias')->willReturn('framework');
+
+        $container = $this->container();
+        $container->setParameter('requiredlocales', $locales);
+        $container->registerExtension($extension);
+        $container->loadFromExtension('framework', $appConfig);
+
+        new HgabkaUtilsExtension()->prepend($container);
+
+        return $container->getExtensionConfig('framework');
+    }
 }
