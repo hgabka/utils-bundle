@@ -13,7 +13,7 @@ composer require hgabka/utils-bundle
 Hgabka\UtilsBundle\HgabkaUtilsBundle::class => ['all' => true],
 ```
 
-Főbb függőségek: `hgabka/doctrine-translatable-bundle`, `liip/imagine-bundle`, `pagerfanta`, `phpoffice/phpspreadsheet`, `google/apiclient`. A bundle a konténerben elvárja a `requiredlocales` (`hu|en` formátumú) és a `defaultlocale` paramétereket, ezekből képzi a `hgabka_utils.available_locales`, `hgabka_utils.admin_locales` és `hgabka_utils.default_admin_locale` paramétereket.
+Főbb függőségek: `hgabka/doctrine-translatable-bundle`, `liip/imagine-bundle`, `pagerfanta`, `phpoffice/phpspreadsheet`, `google/apiclient`. A bundle a konténerben elvárja a `requiredlocales` (`hu|en` formátumú) és a `defaultlocale` paramétereket, ezekből képzi a `hgabka_utils.available_locales`, `hgabka_utils.admin_locales` és `hgabka_utils.default_admin_locale` paramétereket. A `framework.enabled_locales` is ebből jön, ha a projekt nem adja meg: a Symfony ekkor csak ezeknek a nyelveknek (és a fallbackeknek) a fordításait tölti be, és a `{_locale}` útvonal-paraméter is ezekre korlátozódik.
 
 ### Repók
 
@@ -410,3 +410,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 
 - Javítás: a `mixed` natív típusú, `null` alapértékű property-k PHPDoc-ja `null|` típust kapott (`FormWidget::$identifier`, `TabPane::$activeTab`, `DomainConfiguration`, `AdminListEvent::$entity`, `CsvWriter::$file`, `SimpleItemAction::$routerGenerator`), PHPStan 7-es szinten így hibamentes.
 - Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+
+## 8.14.0
+
+- A `framework.enabled_locales` alapértéke a `requiredlocales` paraméter nyelvei. Ha a projekt más nyelven is használ fordítást vagy útvonalat, adja meg a teljes listát a `framework.enabled_locales`-ben (az felülírja), vagy `[]`-t a korábbi viselkedéshez.
