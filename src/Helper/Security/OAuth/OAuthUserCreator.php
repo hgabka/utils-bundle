@@ -6,17 +6,17 @@ use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\UtilsBundle\Model\AbstractUser;
 use LogicException;
 
-class OAuthUserCreator implements OAuthUserCreatorInterface
+readonly class OAuthUserCreator implements OAuthUserCreatorInterface
 {
     /**
      * @param null|list<array{domain_name: string, access_levels: list<string>}> $hostedDomains
      * @param class-string                                                       $userClass
      */
     public function __construct(
-        private readonly EntityManagerInterface $em,
-        private readonly ?array $hostedDomains,
-        private readonly string $userClass,
-        private readonly OAuthUserFinderInterface $userFinder,
+        private EntityManagerInterface $em,
+        private ?array $hostedDomains,
+        private string $userClass,
+        private OAuthUserFinderInterface $userFinder,
     ) {
     }
 

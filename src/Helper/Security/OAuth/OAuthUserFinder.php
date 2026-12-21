@@ -4,12 +4,12 @@ namespace Hgabka\UtilsBundle\Helper\Security\OAuth;
 
 use Doctrine\ORM\EntityManagerInterface;
 
-class OAuthUserFinder implements OAuthUserFinderInterface
+readonly class OAuthUserFinder implements OAuthUserFinderInterface
 {
     /**
      * @param class-string $userClass
      */
-    public function __construct(private readonly EntityManagerInterface $em, private readonly string $userClass)
+    public function __construct(private EntityManagerInterface $em, private string $userClass)
     {
     }
 
