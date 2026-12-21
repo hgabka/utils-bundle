@@ -418,3 +418,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.15.0
 
 - Új: `Attribute\AsCronJob`: egy konzolparancsra tett jelölés, hogy mikor és milyen opciókkal kell futtatni (`#[AsCronJob(schedule: '0 * * * *')]`). Csak jelölés: a `hgabka/cron-bundle` futtatja, nélküle nem csinál semmit, ezért a bundle-ek függés nélkül adhatnak alapértelmezett ütemezést a parancsaikhoz. Egy parancson több is lehet (ugyanaz a parancs más opcióval), paraméterei: `schedule`, `options`, `name`, `timeout`, `enabled`, `requires`, `description`. A `description` fordítási kulcs is lehet a `messages` doménben (az admin lefordítva mutatja, ha van hozzá fordítás, egyébként a szöveget).
+
+## 8.16.0
+
+- Új: `AsCronJob::$manual` (alapból `true`): `false` esetén a feladat kézzel nem futtatható (a `hgabka/cron-bundle` admin „Futtatás most” gombja nincs, a `hgabka:cron:run --job` csak `--force`-szal). Olyan feladatnak, amely nem futhat az idején kívül (pl. havi számlázás). A projekt a cron-bundle konfigurációjában felülírhatja.
