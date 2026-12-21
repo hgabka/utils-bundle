@@ -29,7 +29,7 @@ final readonly class AsCronJob
      * @param int         $timeout     seconds, then the job is stopped
      * @param bool        $enabled     whether the job runs unless the project says otherwise: a job that the projects differ in is off by default
      * @param null|string $requires    a class the job needs (e.g. an HTTP client); without it the job is not available
-     * @param null|string $description what the job is for, for the admin
+     * @param null|string $description what the job is for, for the admin: a translation key of the "messages" domain (translated there), or a plain text
      */
     public function __construct(
         public string $schedule,

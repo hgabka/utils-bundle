@@ -415,6 +415,6 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 
 - A `framework.enabled_locales` alapértéke a `requiredlocales` paraméter nyelvei. Ha a projekt más nyelven is használ fordítást vagy útvonalat, adja meg a teljes listát a `framework.enabled_locales`-ben (az felülírja), vagy `[]`-t a korábbi viselkedéshez.
 
-## 8.15.0 (kiadatlan)
+## 8.15.0
 
-- Új: `Attribute\AsCronJob`: egy konzolparancsra tett jelölés, hogy mikor és milyen opciókkal kell futtatni (`#[AsCronJob(schedule: '0 * * * *')]`). Csak jelölés: a `hgabka/cron-bundle` futtatja, nélküle nem csinál semmit, ezért a bundle-ek függés nélkül adhatnak alapértelmezett ütemezést a parancsaikhoz. Egy parancson több is lehet (ugyanaz a parancs más opcióval), paraméterei: `schedule`, `options`, `name`, `timeout`, `enabled`, `requires`, `description`.
+- Új: `Attribute\AsCronJob`: egy konzolparancsra tett jelölés, hogy mikor és milyen opciókkal kell futtatni (`#[AsCronJob(schedule: '0 * * * *')]`). Csak jelölés: a `hgabka/cron-bundle` futtatja, nélküle nem csinál semmit, ezért a bundle-ek függés nélkül adhatnak alapértelmezett ütemezést a parancsaikhoz. Egy parancson több is lehet (ugyanaz a parancs más opcióval), paraméterei: `schedule`, `options`, `name`, `timeout`, `enabled`, `requires`, `description`. A `description` fordítási kulcs is lehet a `messages` doménben (az admin lefordítva mutatja, ha van hozzá fordítás, egyébként a szöveget).
