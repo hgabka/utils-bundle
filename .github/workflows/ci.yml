@@ -8,3 +8,6 @@ on:
 jobs:
     check:
         uses: hgabka/ci/.github/workflows/bundle.yml@v1
+
+    biome:
+        uses: hgabka/ci/.github/workflows/biome.yml@v1

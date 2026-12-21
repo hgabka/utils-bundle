@@ -1254,7 +1254,7 @@ hgutils.pageEditor = (function(window, undefined) {
         var $holder = $('#pagetemplate_template_holder'),
             $checkedTemplateCheckbox = $('input[name=pagetemplate_template_choice]:checked'),
             newValue = $checkedTemplateCheckbox.val(),
-            modal = $btn.data(modal);
+            modal = '#' + $btn.data('modal');
 
         // Hide modal
         $(modal).modal('hide');
@@ -2725,6 +2725,7 @@ hgutils.nestedForm = (function(window, undefined) {
 
 })(window);
 
+// biome-ignore lint/correctness/noInvalidUseBeforeDeclaration: namespace idiom, the variable may already exist on the page
 var kunstmaanbundles = kunstmaanbundles || {};
 
 hgutils.colorpicker = (function(window, undefined) {

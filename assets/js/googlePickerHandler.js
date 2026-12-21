@@ -46,13 +46,13 @@ class GooglePickerHandler
         } else {
             this.options = defOptions;
         }
-        if (! 'developerKey' in this.options) {
+        if (!('developerKey' in this.options)) {
             throw 'Missing option: developerKey';
         }
-        if (! 'clientId' in this.options) {
+        if (!('clientId' in this.options)) {
             throw 'Missing option: clientId';
         }
-        if (! 'appId' in this.options) {
+        if (!('appId' in this.options)) {
             throw 'Missing option: appId';
         }
     }

@@ -42,7 +42,7 @@ pageEditor.pageEditor = (function(window, undefined) {
         var $holder = $('#pagetemplate_template_holder'),
             $checkedTemplateCheckbox = $('input[name=pagetemplate_template_choice]:checked'),
             newValue = $checkedTemplateCheckbox.val(),
-            modal = $btn.data(modal);
+            modal = '#' + $btn.data('modal');
 
         // Hide modal
         $(modal).modal('hide');

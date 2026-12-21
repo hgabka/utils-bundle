@@ -1,0 +1,65 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "root": true,
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "assets/js/*.js",
+      "assets/js/dynamic-collection/**",
+      "assets/js/sortable-admin/**",
+      "assets/js/sortable-collection/**",
+      "assets/js/recaptcha/**",
+      "!assets/js/select2.js",
+      "!assets/js/velocity.js",
+      "!assets/js/bootstrap-*.js",
+      "!assets/js/typeahead.js",
+      "!assets/js/alertify.js",
+      "!assets/js/jquery.typewatch.js",
+      "!assets/js/jquery.inputfilter.js",
+      "!assets/js/iCheck.js",
+      "!assets/js/sortable.js",
+      "src/Resources/public/js/**"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "complexity": {
+        "useArrowFunction": "off",
+        "useOptionalChain": "off",
+        "noCommaOperator": "off",
+        "noUselessThisAlias": "off",
+        "noUselessTernary": "off"
+      },
+      "style": {
+        "useTemplate": "off",
+        "useConst": "off"
+      },
+      "correctness": {
+        "noUnusedFunctionParameters": "off",
+        "noUnusedVariables": "off",
+        "noInnerDeclarations": "off"
+      },
+      "suspicious": {
+        "noAssignInExpressions": "off",
+        "noDoubleEquals": "off",
+        "noShadowRestrictedNames": "off",
+        "noRedundantUseStrict": "off",
+        "noPrototypeBuiltins": "off",
+        "noUselessEscapeInString": "off",
+        "noRedeclare": "off"
+      }
+    }
+  }
+}

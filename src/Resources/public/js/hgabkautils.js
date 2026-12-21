@@ -1,3 +1,4 @@
+// biome-ignore lint/correctness/noInvalidUseBeforeDeclaration: namespace idiom, the variable may already exist on the page
 var hgabkautils = hgabkautils || {};
 
 hgabkautils.ajaxModal = (function ($, window, undefined) {
