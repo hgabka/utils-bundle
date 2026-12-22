@@ -2123,9 +2123,63 @@ html {
     color: #666;
 }
 
+.pp-chooser .modal-body > .row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 15px;
+    margin: 0;
+    min-width: 0;
+}
+
+.pp-chooser .modal-body > .row::before,
+.pp-chooser .modal-body > .row::after,
+.pp-chooser .modal-body > .row:before,
+.pp-chooser .modal-body > .row:after {
+    display: none !important;
+    content: none !important;
+}
+
+@media (max-width: 991px) {
+    .pp-chooser .modal-body > .row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .pp-chooser .modal-body > .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.pp-chooser .modal-body > .row > .pp-search__item {
+    float: none;
+    flex: none;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+}
+
+.pp-chooser .pp_modal__preview {
+    height: calc(100% - 1rem);
+}
+
+.pp-chooser .pp_modal__preview__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.pp-chooser .pp_modal__preview__card__name {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
 .pp_modal__preview {
     display: block;
-    margin: 1rem 0;
+    margin: .5rem 0;
     min-width: 100%;
     cursor: pointer;
 }
@@ -2154,13 +2208,49 @@ html {
     border-radius: 4px 4px 0 0;
 }
 
+.pp_modal__preview__card__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px 4px 0 0;
+}
+
+.pp_modal__preview__card__media .pp_modal__preview__card__image {
+    display: block;
+}
+
+.pp_modal__preview__card__description {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(20, 24, 33, .85);
+    color: #fff;
+    font-size: 12.5px;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 200ms ease-in-out;
+    pointer-events: none;
+}
+
+.pp_modal__preview:hover .pp_modal__preview__card__description,
+.pp_modal__preview:focus .pp_modal__preview__card__description {
+    opacity: 1;
+}
+
 .pp_modal__preview__card__name {
-    padding: 10px 15px;
-    color: #2b303b;
-    font-size: 14px;
+    padding: 8px 10px;
+    background: #5d6676;
+    color: #fff;
+    font-size: 15px;
     font-weight: 600;
     text-align: center;
-    border-top: 1px solid #e6e9ee;
+    border-radius: 0 0 4px 4px;
 }
 
 @media (min-width: 768px) {
