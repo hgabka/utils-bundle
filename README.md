@@ -443,3 +443,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 
 - Új: a pagepart-admin időzítő gombja és modálja (óra ikon, az admin dátumválasztójával); a pagepart-választó modál 5 oszlopos, kompakt kártyákkal és hover-leírással.
 
+## 8.17.6
+
+- Az időzítő modál (pageparteditor) a picker formátumával és nyelvével olvassa vissza a dátumot (a mentett érték változatlanul `YYYY-MM-DDTHH:mm`).
+

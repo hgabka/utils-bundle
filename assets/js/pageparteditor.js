@@ -104,32 +104,49 @@ pagepartEditor.pagepartEditor = function (window) {
             return value ? value.replace('T', ' ') : '';
         };
 
-        // The hidden fields hold 2026-12-24T08:00, the picker shows 2026-12-24 08:00
-        var toPicker = function (value) {
-            return value ? value.replace('T', ' ') : '';
+        // The hidden fields hold 2026-12-24T08:00 (what the server reads); the picker shows it in the format and language
+        // of the admin (e.g. "2026. december 24. 08:00"), so the text of the picker never goes to the server
+        var STORED_FORMAT = 'YYYY-MM-DDTHH:mm';
+
+        var pickerFormat = function ($input) {
+            return String($input.closest('.js-datepicker').data('format') || 'YYYY-MM-DD HH:mm');
+        };
+
+        var pickerLocale = function ($input) {
+            return String($input.closest('.js-datepicker').data('locale') || 'en');
+        };
+
+        var toPicker = function ($input, value) {
+            if (!value) {
+                return '';
+            }
+
+            return window.moment(value, STORED_FORMAT).locale(pickerLocale($input)).format(pickerFormat($input));
         };
 
         // '' is no value, null is an unreadable text
-        var fromPicker = function (text) {
-            text = $.trim(text || '');
+        var fromPicker = function ($input) {
+            var text = $.trim($input.val() || '');
             if (text === '') {
                 return '';
             }
 
-            return /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(text) ? text.replace(' ', 'T') : null;
+            var parsed = window.moment(text, pickerFormat($input), pickerLocale($input), true);
+
+            return parsed.isValid() ? parsed.format(STORED_FORMAT) : null;
         };
 
         var setPicker = function ($input, value) {
             var picker = $input.data('DateTimePicker');
 
-            $input.val(toPicker(value));
+            $input.val(toPicker($input, value));
             if (picker && typeof picker.setDate === 'function') {
                 try {
-                    picker.setDate(value ? window.moment(toPicker(value), 'YYYY-MM-DD HH:mm') : null);
+                    picker.setDate(value ? window.moment(value, STORED_FORMAT).locale(pickerLocale($input)) : null);
                 } catch (e) {
                     // the text is already in the field
                 }
-                $input.val(toPicker(value));
+                $input.val(toPicker($input, value));
             }
         };
 
@@ -186,7 +203,7 @@ pagepartEditor.pagepartEditor = function (window) {
         };
 
         var validate = function ($modal) {
-            var invalid = isInvalid(fromPicker($modal.find('.js-pp-schedule-from').val()), fromPicker($modal.find('.js-pp-schedule-until').val()));
+            var invalid = isInvalid(fromPicker($modal.find('.js-pp-schedule-from')), fromPicker($modal.find('.js-pp-schedule-until')));
 
             $modal.find('.js-pp-schedule-error').toggle(invalid);
             $modal.find('.js-pp-schedule-until').closest('.form-group').toggleClass('has-error', invalid);
@@ -219,8 +236,8 @@ pagepartEditor.pagepartEditor = function (window) {
 
         $body.on('click', '.js-pp-schedule-apply', function () {
             var $modal = $(this).closest('.js-pp-schedule-modal');
-            var from = fromPicker($modal.find('.js-pp-schedule-from').val());
-            var until = fromPicker($modal.find('.js-pp-schedule-until').val());
+            var from = fromPicker($modal.find('.js-pp-schedule-from'));
+            var until = fromPicker($modal.find('.js-pp-schedule-until'));
 
             if (!$activeItem || isInvalid(from, until)) {
                 return;
