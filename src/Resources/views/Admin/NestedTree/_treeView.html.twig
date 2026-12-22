@@ -1,4 +1,6 @@
-<li id="node-{{ treeNode.id }}" class="{% if treeNode.id in parentIds %}jstree-open{% endif %}" data-jstree='{"type":"folder"}'
+{# an admin can give a node its own icon: getTreeIcon(node) returns the CSS classes or null #}
+{% set treeIcon = admin.treeIcon is defined ? admin.treeIcon(treeNode) : null %}
+<li id="node-{{ treeNode.id }}" class="{% if treeNode.id in parentIds %}jstree-open{% endif %}" data-jstree="{{ (treeIcon ? {type: 'folder', icon: treeIcon} : {type: 'folder'})|json_encode|e('html_attr') }}"
     data-page="{{ {'class': 'category', 'children': [{'class' : 'category'}]}|json_encode }}"
     {% if not admin.hasAccess('reorder') or (treeNode.unmovable is defined and treeNode.unmovable is same as false) or (admin.canBeMoved is defined and admin.canBeMoved(treeNode.id) is same as false) %}data-unmovable="true"{% endif %}
     data-folder-id="{{ treeNode.id }}"

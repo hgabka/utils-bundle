@@ -422,3 +422,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.16.0
 
 - Új: `AsCronJob::$manual` (alapból `true`): `false` esetén a feladat kézzel nem futtatható (a `hgabka/cron-bundle` admin „Futtatás most” gombja nincs, a `hgabka:cron:run --job` csak `--force`-szal). Olyan feladatnak, amely nem futhat az idején kívül (pl. havi számlázás). A projekt a cron-bundle konfigurációjában felülírhatja.
+
+## 8.17.0
+
+- A fa-szerkesztőben (`NestedTreeAdmin`) egy elem saját ikont kaphat: ha az admin definiál egy `getTreeIcon(array $node): ?string` metódust, a visszaadott CSS osztály lesz az elem ikonja; `null` vagy a metódus hiánya esetén marad a mappa ikon.
