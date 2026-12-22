@@ -1263,6 +1263,41 @@ select.input-sm, .input-group-sm > select.form-control, .input-group-sm > select
 .region__actions__min:focus {
     outline: 0; }
 
+.pp__actions__action--schedule.is-scheduled {
+    background: #f0ad4e;
+    color: #fff;
+}
+
+.pp__actions__action--schedule.is-active {
+    background: #5cb85c;
+    color: #fff;
+}
+
+.pp__actions__action--schedule.is-expired {
+    background: #999;
+    color: #fff;
+}
+
+.pp__actions__action--schedule.is-pending::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d9534f;
+    border: 1px solid #fff;
+}
+
+.pp__actions__action--schedule:hover {
+    background: #2997ce;
+}
+
+.pp-schedule__hint {
+    margin-bottom: 0;
+}
+
 .pp__actions__action--del:hover {
     background: #d9534f; }
 

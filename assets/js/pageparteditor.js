@@ -23,7 +23,7 @@ pagepartEditor.pagepartEditor = function (window) {
 
     var init, addPagePart, editPagePart, deletePagePart, movePagePartUp, movePagePartDown, subscribeToEvent,
         unSubscribeToEvent, executeEvent, reInit, reOrder, resizePagePartView, resizeAllRegionPp,
-        addPagePartExtended, requestNewPagePart, initPagePartSearch, target;
+        addPagePartExtended, requestNewPagePart, initPagePartSearch, initSchedule, target;
 
     // The admin may load more than one jQuery/Bootstrap pair (Sonata's global one + the bundled one): the modal
     // must be driven through the jQuery whose Bootstrap matches the loaded CSS, i.e. the global one
@@ -87,6 +87,150 @@ pagepartEditor.pagepartEditor = function (window) {
             resizeAllRegionPp($(this));
 
             e.preventDefault();
+        });
+
+        initSchedule($body);
+    };
+
+    // Schedule (visible from / until): the values live in two hidden fields of the pagepart and are saved with the page
+    initSchedule = function ($body) {
+        var $activeItem = null;
+
+        var momentOf = function (value) {
+            return value ? new Date(value) : null;
+        };
+
+        var readable = function (value) {
+            return value ? value.replace('T', ' ') : '';
+        };
+
+        // The hidden fields hold 2026-12-24T08:00, the picker shows 2026-12-24 08:00
+        var toPicker = function (value) {
+            return value ? value.replace('T', ' ') : '';
+        };
+
+        // '' is no value, null is an unreadable text
+        var fromPicker = function (text) {
+            text = $.trim(text || '');
+            if (text === '') {
+                return '';
+            }
+
+            return /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(text) ? text.replace(' ', 'T') : null;
+        };
+
+        var setPicker = function ($input, value) {
+            var picker = $input.data('DateTimePicker');
+
+            $input.val(toPicker(value));
+            if (picker && typeof picker.setDate === 'function') {
+                try {
+                    picker.setDate(value ? window.moment(toPicker(value), 'YYYY-MM-DD HH:mm') : null);
+                } catch (e) {
+                    // the text is already in the field
+                }
+                $input.val(toPicker(value));
+            }
+        };
+
+        var isInvalid = function (from, until) {
+            // the values are like 2026-12-24T08:00: they compare as text
+            if (from === null || until === null) {
+                return true;
+            }
+
+            return from !== '' && until !== '' && until <= from;
+        };
+
+        var refreshButton = function ($item, $modal, pending) {
+            var from = $item.find('.js-pp-visible-from').val() || '';
+            var until = $item.find('.js-pp-visible-until').val() || '';
+            var now = new Date();
+            var state = 'none';
+            var text;
+
+            if (from || until) {
+                if (from && now < momentOf(from)) {
+                    state = 'scheduled';
+                } else if (until && now >= momentOf(until)) {
+                    state = 'expired';
+                } else {
+                    state = 'active';
+                }
+            }
+
+            if (from && until) {
+                text = String($modal.data('text-both'));
+            } else if (from) {
+                text = String($modal.data('text-from'));
+            } else if (until) {
+                text = String($modal.data('text-until'));
+            } else {
+                text = String($modal.data('text-none'));
+            }
+            text = text.replace('%from%', readable(from)).replace('%until%', readable(until));
+
+            if (state !== 'none') {
+                text += ' (' + $modal.data('state-' + state) + ')';
+            }
+            if (pending) {
+                text += ' - ' + $modal.data('text-pending');
+            }
+
+            $item.find('.js-schedule-pp-btn')
+                .removeClass('is-none is-scheduled is-active is-expired')
+                .addClass('is-' + state)
+                .toggleClass('is-pending', !!pending)
+                .attr('title', text)
+                .attr('data-original-title', text);
+        };
+
+        var validate = function ($modal) {
+            var invalid = isInvalid(fromPicker($modal.find('.js-pp-schedule-from').val()), fromPicker($modal.find('.js-pp-schedule-until').val()));
+
+            $modal.find('.js-pp-schedule-error').toggle(invalid);
+            $modal.find('.js-pp-schedule-until').closest('.form-group').toggleClass('has-error', invalid);
+            $modal.find('.js-pp-schedule-apply').prop('disabled', invalid);
+        };
+
+        $body.on('click', '.js-schedule-pp-btn', function (e) {
+            var $button = $(this);
+            var $modal = $($button.data('target'));
+
+            e.preventDefault();
+            $activeItem = $('#' + $button.data('target-id') + '-pp-container');
+            setPicker($modal.find('.js-pp-schedule-from'), $activeItem.find('.js-pp-visible-from').val() || '');
+            setPicker($modal.find('.js-pp-schedule-until'), $activeItem.find('.js-pp-visible-until').val() || '');
+            validate($modal);
+            modalJq($button.data('target')).modal('show');
+        });
+
+        $body.on('input change dp.change', '.js-pp-schedule-from, .js-pp-schedule-until', function () {
+            validate($(this).closest('.js-pp-schedule-modal'));
+        });
+
+        $body.on('click', '.js-pp-schedule-clear', function () {
+            var $modal = $(this).closest('.js-pp-schedule-modal');
+
+            setPicker($modal.find('.js-pp-schedule-from'), '');
+            setPicker($modal.find('.js-pp-schedule-until'), '');
+            validate($modal);
+        });
+
+        $body.on('click', '.js-pp-schedule-apply', function () {
+            var $modal = $(this).closest('.js-pp-schedule-modal');
+            var from = fromPicker($modal.find('.js-pp-schedule-from').val());
+            var until = fromPicker($modal.find('.js-pp-schedule-until').val());
+
+            if (!$activeItem || isInvalid(from, until)) {
+                return;
+            }
+
+            $activeItem.find('.js-pp-visible-from').val(from);
+            $activeItem.find('.js-pp-visible-until').val(until);
+            refreshButton($activeItem, $modal, true);
+            checkIfEdited.checkIfEdited.edited();
+            modalJq('#' + $modal.attr('id')).modal('hide');
         });
     };
 
