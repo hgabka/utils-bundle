@@ -208,3 +208,4 @@ hg_utils:
         subcreate: '%subentity% létrehozása'
         subnew: 'Új %subentity%'
         delete: '%entity% törlése'
+        move_error: 'Az áthelyezést nem lehetett elmenteni.'

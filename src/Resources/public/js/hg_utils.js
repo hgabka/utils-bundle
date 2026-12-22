@@ -158,7 +158,8 @@ hgutils.sidebartree = (function($, window, undefined) {
         $sidebar = $('#app__sidebar'),
         $sidebarNavContainer = $('#app__sidebar__navigation'),
         $searchField = $('#app__sidebar__search'),
-        movingConfirmation = $sidebarNavContainer.data('moving-confirmation') || "You sure?";
+        movingConfirmation = $sidebarNavContainer.data('moving-confirmation') || "You sure?",
+        movingError = $sidebarNavContainer.data('moving-error') || "The move was not saved.";
 
     init = function() {
         if($sidebarNavContainer !== 'undefined' && $sidebarNavContainer !== null) {
@@ -240,7 +241,14 @@ hgutils.sidebartree = (function($, window, undefined) {
                 function(){
                     console.log('move_node saved');
                 }
-            );
+            ).fail(function(xhr) {
+                // The server refused the move (or could not make it): the tree on the page moved the node, the saved
+                // tree did not. Tell the editor why (the controller may send {"Error": "..."}) and show the saved tree again.
+                var message = (xhr.responseJSON && xhr.responseJSON.Error) || movingError;
+
+                window.alert(message);
+                window.location.reload();
+            });
         });
 
 

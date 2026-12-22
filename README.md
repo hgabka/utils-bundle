@@ -430,3 +430,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.17.1
 
 - Javítás: a `NestedTreeCRUDController` egy belső típusjelölése a PHPStan 2.4.1-gyel hibát adott. A működés nem változott.
+
+## 8.17.2
+
+- Javítás: a fa-szerkesztőben (`NestedTreeAdmin`) egy sikertelen áthelyezés (a szerver hibával válaszol, pl. `422`) után a felület nem hagyja a csomópontot az új helyén: kiírja a szerver üzenetét (ha a válasz `{"Error": "..."}`, különben az alapértelmezett `hg_utils.nested_tree.move_error` szöveget), és újratölti az oldalt, így a mentett fa látszik.

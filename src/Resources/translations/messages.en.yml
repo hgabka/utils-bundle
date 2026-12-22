@@ -207,3 +207,4 @@ hg_utils:
         subcreate: 'Add %subentity%'
         subnew: 'Add %subentity%'
         delete: 'Delete %entity%'
+        move_error: 'The move could not be saved.'
