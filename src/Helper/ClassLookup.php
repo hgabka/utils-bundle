@@ -9,7 +9,7 @@ use function is_string;
 /**
  * Helper for looking up the classname, not the ORM proxy.
  */
-class ClassLookup
+readonly class ClassLookup
 {
     /**
      * Get full class name of object (ie. class name including full namespace), the real class for ORM proxies.

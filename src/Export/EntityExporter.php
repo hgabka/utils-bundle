@@ -67,12 +67,18 @@ abstract class EntityExporter
 
     abstract public function getData(): Generator;
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function save(string $filename): void
     {
         $this->write();
         $this->saveContent($filename);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function getStreamedResponse(string $filename): StreamedResponse
     {
         return new StreamedResponse(function () {
@@ -98,6 +104,8 @@ abstract class EntityExporter
 
     /**
      * @param array<string, mixed> $params
+     *
+     * @throws InvalidArgumentException
      */
     protected function trans(string $id, array $params = [], string $domain = 'messages'): string
     {
@@ -149,6 +157,9 @@ abstract class EntityExporter
     {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     protected function writeHeader(): void
     {
         $i = 0;
@@ -201,6 +212,8 @@ abstract class EntityExporter
 
     /**
      * @param mixed $column
+     *
+     * @throws InvalidArgumentException
      */
     protected function writeColumn(mixed &$column, ExportField $field, object $entity, int $row): void
     {
@@ -299,6 +312,9 @@ abstract class EntityExporter
         $this->addCellValue($column, $this->getRelationValue($entity, $field), $entity, $callback, $exportField, $row);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     protected function writeData(): void
     {
         set_time_limit(0);
@@ -341,6 +357,9 @@ abstract class EntityExporter
         $this->postWriteData($this->getHeaders());
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     protected function write(): void
     {
         $this->init();
@@ -355,6 +374,9 @@ abstract class EntityExporter
         return null === $this->encoding || in_array(strtolower($this->encoding), ['utf-8', 'utf8'], true);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     protected function createResponse(
         string $tmpName,
         string $filename,

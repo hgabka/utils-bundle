@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\Security;
 
 use Hgabka\UtilsBundle\Model\AbstractUser;
+use InvalidArgumentException;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAccountStatusException;
 use Symfony\Component\Security\Core\User\UserCheckerInterface;
@@ -15,6 +16,10 @@ readonly class UserChecker implements UserCheckerInterface
     {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws CustomUserMessageAccountStatusException
+     */
     public function checkPreAuth(UserInterface $user): void
     {
         if (!$user instanceof AbstractUser) {

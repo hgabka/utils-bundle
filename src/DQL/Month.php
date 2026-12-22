@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\DQL;
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
 use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\Parser;
+use Doctrine\ORM\Query\QueryException;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
@@ -19,6 +20,9 @@ class Month extends FunctionNode
         return 'MONTH(' . $sqlWalker->walkArithmeticPrimary($this->date) . ')';
     }
 
+    /**
+     * @throws QueryException
+     */
     public function parse(Parser $parser): void
     {
         $parser->match(TokenType::T_IDENTIFIER);

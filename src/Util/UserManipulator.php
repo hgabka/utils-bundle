@@ -2,9 +2,13 @@
 
 namespace Hgabka\UtilsBundle\Util;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\UtilsBundle\Model\UserInterface;
 use Hgabka\UtilsBundle\Model\UserManager;
 use InvalidArgumentException;
+use LogicException;
+use RuntimeException;
 
 /**
  * Executes some manipulations on the users.
@@ -33,6 +37,11 @@ class UserManipulator
 
     /**
      * Creates a user and returns it.
+     *
+     * @throws LogicException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     public function create(string $username, string $password, string $email, bool $active, bool $superadmin): UserInterface
     {
@@ -49,6 +58,11 @@ class UserManipulator
 
     /**
      * Activates the given user.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     public function activate(string $username): void
     {
@@ -59,6 +73,11 @@ class UserManipulator
 
     /**
      * Deactivates the given user.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     public function deactivate(string $username): void
     {
@@ -69,6 +88,11 @@ class UserManipulator
 
     /**
      * Changes the password for the given user.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     public function changePassword(string $username, string $password): void
     {
@@ -79,6 +103,11 @@ class UserManipulator
 
     /**
      * Promotes the given user.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     public function promote(string $username): void
     {
@@ -89,6 +118,11 @@ class UserManipulator
 
     /**
      * Demotes the given user.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     public function demote(string $username): void
     {
@@ -99,6 +133,11 @@ class UserManipulator
 
     /**
      * Adds role to the given user.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      *
      * @return bool true if role was added, false if user already had the role
      */
@@ -116,6 +155,11 @@ class UserManipulator
 
     /**
      * Removes role from the given user.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      *
      * @return bool true if role was removed, false if user didn't have the role
      */

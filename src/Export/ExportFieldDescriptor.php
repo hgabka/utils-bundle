@@ -4,6 +4,8 @@ namespace Hgabka\UtilsBundle\Export;
 
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use InvalidArgumentException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ExportFieldDescriptor
@@ -30,6 +32,8 @@ class ExportFieldDescriptor
     /**
      * @param mixed                $key
      * @param array<string, mixed> $options
+     *
+     * @throws InvalidArgumentException
      */
     public function add(mixed $key, ?string $type = null, array $options = []): self
     {
@@ -67,6 +71,8 @@ class ExportFieldDescriptor
     /**
      * @param mixed $key
      *
+     * @throws InvalidArgumentException
+     *
      * @return null|mixed
      */
     public function get(mixed $key)
@@ -82,6 +88,8 @@ class ExportFieldDescriptor
      * @param mixed $key
      * @param mixed $option
      * @param mixed $value
+     *
+     * @throws InvalidArgumentException
      */
     public function setFieldOption(mixed $key, mixed $option, mixed $value): void
     {
@@ -93,6 +101,8 @@ class ExportFieldDescriptor
     /**
      * @param mixed $key
      * @param mixed $label
+     *
+     * @throws InvalidArgumentException
      */
     public function setLabel(mixed $key, mixed $label): void
     {
@@ -101,6 +111,8 @@ class ExportFieldDescriptor
 
     /**
      * @param mixed $keys
+     *
+     * @throws InvalidArgumentException
      */
     public function reorder(mixed $keys): void
     {
@@ -125,6 +137,10 @@ class ExportFieldDescriptor
         $this->fields = [];
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getSchemeAndHttpHost(): string
     {
         return $this->hgabkaUtils->getSchemeAndHttpHost();

@@ -6,6 +6,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -18,6 +19,9 @@ class WysiwygType extends AbstractType
         return TextareaType::class;
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver

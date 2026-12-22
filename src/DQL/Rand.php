@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\DQL;
 
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
 use Doctrine\ORM\Query\Parser;
+use Doctrine\ORM\Query\QueryException;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
@@ -16,6 +17,9 @@ class Rand extends FunctionNode
 {
     public const string FUNCTION_NAME = 'RAND';
 
+    /**
+     * @throws QueryException
+     */
     public function parse(Parser $parser): void
     {
         $parser->match(TokenType::T_IDENTIFIER);

@@ -5,6 +5,9 @@ namespace Hgabka\UtilsBundle\Google;
 use Google\Client;
 use Google_Service_Drive;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use InvalidArgumentException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\HttpFoundation\Exception\SuspiciousOperationException;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
@@ -40,6 +43,10 @@ class DriveDownloader
      * @param mixed $fileId
      * @param mixed $forcedFileName
      * @param mixed $token
+     *
+     * @throws InvalidArgumentException
+     * @throws SuspiciousOperationException
+     * @throws ServiceCircularReferenceException
      *
      * @return array<mixed>
      */
@@ -109,6 +116,10 @@ class DriveDownloader
      * @param mixed $fileId
      * @param mixed $forcedFileName
      * @param mixed $token
+     *
+     * @throws InvalidArgumentException
+     * @throws SuspiciousOperationException
+     * @throws ServiceCircularReferenceException
      */
     public function createDownloadResponse(mixed $fileId, mixed $token, mixed $disposition = ResponseHeaderBag::DISPOSITION_ATTACHMENT, mixed $forcedFileName = null): Response
     {

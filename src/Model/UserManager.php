@@ -2,10 +2,14 @@
 
 namespace Hgabka\UtilsBundle\Model;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\UtilsBundle\Util\PasswordUpdater;
 use LogicException;
+use RuntimeException;
 
 /**
  * Abstract User Manager implementation which can be used as base class for your
@@ -31,6 +35,8 @@ class UserManager implements UserManagerInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws LogicException
      */
     public function createUser(): UserInterface
     {
@@ -84,6 +90,8 @@ class UserManager implements UserManagerInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws RuntimeException
      */
     public function updatePassword(UserInterface $user): void
     {
@@ -92,6 +100,9 @@ class UserManager implements UserManagerInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function deleteUser(UserInterface $user): void
     {
@@ -134,6 +145,9 @@ class UserManager implements UserManagerInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws ORMException
+     * @throws ORMInvalidArgumentException
      */
     public function reloadUser(UserInterface $user): void
     {
@@ -142,6 +156,10 @@ class UserManager implements UserManagerInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     public function updateUser(UserInterface $user, bool $andFlush = true): void
     {

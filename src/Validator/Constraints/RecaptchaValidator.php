@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\Validator\Constraints;
 
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Intl\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Constraint;
@@ -25,6 +26,10 @@ class RecaptchaValidator extends ConstraintValidator
 
     /**
      * {@inheritdoc}
+     *
+     * @throws UnexpectedTypeException
+     * @throws ValidatorException
+     * @throws BadRequestException
      */
     public function validate(mixed $value, Constraint $constraint): void
     {

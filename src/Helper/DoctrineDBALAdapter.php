@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Helper;
 
+use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Pagerfanta\Adapter\AdapterInterface;
 use Pagerfanta\Exception\LogicException;
@@ -24,6 +25,9 @@ readonly class DoctrineDBALAdapter implements AdapterInterface
      * @param bool         $useDistinct  when set to true it'll count the countfield with a distinct in front of it
      *
      * @api
+     *
+     * @throws Exception
+     * @throws LogicException
      */
     public function __construct(
         private QueryBuilder $queryBuilder,
@@ -51,6 +55,8 @@ readonly class DoctrineDBALAdapter implements AdapterInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws Exception
      */
     public function getNbResults(): int
     {
@@ -66,6 +72,8 @@ readonly class DoctrineDBALAdapter implements AdapterInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws Exception
      */
     public function getSlice(int $offset, int $length): iterable
     {

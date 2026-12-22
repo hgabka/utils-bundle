@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Export\Writer;
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use PhpOffice\PhpSpreadsheet\Writer\Exception;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 use function chr;
@@ -77,6 +78,8 @@ class XlsxWriter implements TypedWriterInterface
 
     /**
      * Save Excel file.
+     *
+     * @throws Exception
      */
     public function close(): void
     {

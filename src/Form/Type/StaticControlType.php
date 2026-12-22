@@ -7,8 +7,12 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 
 use function is_string;
 
@@ -18,6 +22,9 @@ class StaticControlType extends AbstractType
     {
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
@@ -36,6 +43,11 @@ class StaticControlType extends AbstractType
         $view->vars['is_html'] = !empty($options['html']) || !empty($options['template']);
     }
 
+    /**
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
+     */
     public function finishView(FormView $view, FormInterface $form, array $options): void
     {
         $value = is_string($view->vars['value']) || $view->vars['value'] instanceof Stringable ? (string) $view->vars['value'] : '';

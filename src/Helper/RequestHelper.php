@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Helper;
 
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -9,8 +10,11 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * Mirrors its exact lookup order: attributes, then query, then request (POST) body.
  */
-class RequestHelper
+readonly class RequestHelper
 {
+    /**
+     * @throws BadRequestException
+     */
     public static function get(Request $request, string $key, mixed $default = null): mixed
     {
         if ($request->attributes->has($key)) {

@@ -8,7 +8,7 @@ use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 /**
  * This listener will make sure the id isn't copied for AbstractEntities.
  */
-class CloneListener
+readonly class CloneListener
 {
     public function onDeepCloneAndSave(DeepCloneAndSaveEvent $event): void
     {

@@ -2,6 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Imagine\Filter;
 
+use Imagine\Exception\InvalidArgumentException;
+use Imagine\Exception\OutOfBoundsException;
+use Imagine\Exception\RuntimeException;
 use Imagine\Filter\FilterInterface;
 use Imagine\Image\Box;
 use Imagine\Image\ImageInterface;
@@ -30,6 +33,10 @@ class Fill implements FilterInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws InvalidArgumentException
+     * @throws OutOfBoundsException
+     * @throws RuntimeException
      */
     public function apply(ImageInterface $image): ImageInterface
     {

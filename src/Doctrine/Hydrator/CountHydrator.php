@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Doctrine\Hydrator;
 
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\Internal\Hydration\AbstractHydrator;
 
 class CountHydrator extends AbstractHydrator
@@ -11,6 +12,8 @@ class CountHydrator extends AbstractHydrator
 
     /**
      * {@inheritdoc}
+     *
+     * @throws Exception
      */
     protected function hydrateAllData(): mixed
     {

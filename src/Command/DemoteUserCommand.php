@@ -2,7 +2,11 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\UtilsBundle\Util\UserManipulator;
+use InvalidArgumentException;
+use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Output\OutputInterface;
 
@@ -26,6 +30,11 @@ class DemoteUserCommand extends RoleCommand
 
     /**
      * {@inheritdoc}
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws RuntimeException
      */
     protected function executeRoleCommand(UserManipulator $manipulator, OutputInterface $output, string $username, bool $super, string $role): void
     {

@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\Helper;
 
 use DateInterval;
+use DateMalformedIntervalStringException;
 use DatePeriod;
 use DateTime;
 use DateTimeInterface;
@@ -15,6 +16,11 @@ use Hgabka\UtilsBundle\Util\HtmlToText;
 use InvalidArgumentException;
 use Locale;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
+use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
+use Symfony\Component\HttpFoundation\Exception\SuspiciousOperationException;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -22,6 +28,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Polyfill\Intl\Icu\Exception\MethodNotImplementedException;
 use Traversable;
 
 use function array_key_exists;
@@ -58,6 +65,11 @@ readonly class HgabkaUtils
     {
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getCurrentLocale(?string $baseLocale = null): ?string
     {
         $availableLocales = $this->getAvailableLocales();
@@ -78,6 +90,8 @@ readonly class HgabkaUtils
     }
 
     /**
+     * @throws ParameterNotFoundException
+     *
      * @return list<string>
      */
     public function getAvailableLocales(): array
@@ -85,11 +99,23 @@ readonly class HgabkaUtils
         return explode('|', $this->stringParameter('requiredlocales'));
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     * @throws SessionNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getAdminLocale(): string
     {
         return $this->getSession()->get('hgabka_utils.admin_locale', $this->stringParameter('hgabka_utils.default_admin_locale'));
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     * @throws SessionNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function setAdminLocale(?string $adminLocale): void
     {
         if (in_array($adminLocale, (array) $this->container->getParameter('hgabka_utils.admin_locales'), true)) {
@@ -98,6 +124,11 @@ readonly class HgabkaUtils
     }
 
     /**
+     * @throws MethodNotImplementedException
+     * @throws ParameterNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return array<mixed>
      */
     public function getLocaleChoices(): array
@@ -112,16 +143,27 @@ readonly class HgabkaUtils
         return $result;
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     */
     public function getDefaultLocale(): string
     {
         return $this->stringParameter('defaultlocale');
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getMasterRequest(): ?Request
     {
         return $this->getRequestStack()->getMainRequest();
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getRequestStack(): RequestStack
     {
         $requestStack = $this->container->get('request_stack');
@@ -130,11 +172,17 @@ readonly class HgabkaUtils
         return $requestStack;
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     */
     public function getProjectDir(): string
     {
         return $this->stringParameter('kernel.project_dir');
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     */
     public function getWebDir(): string
     {
         return $this->stringParameter('kernel.project_dir') . '/web';
@@ -151,6 +199,9 @@ readonly class HgabkaUtils
     }
 
     /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return array<string, mixed> the fields of the entity, the associations (up to $maxLevel deep) as nested arrays
      */
     public function entityToArray(?object $entity, int $maxLevel = 2, int $currentLevel = 0): array
@@ -212,6 +263,8 @@ readonly class HgabkaUtils
      * Returns subject replaced with regular expression matchs.
      *
      * @param array<string, string> $replacePairs array of search => replace pairs
+     *
+     * @throws InvalidArgumentException
      */
     public function pregtr(string $search, array $replacePairs): string
     {
@@ -241,6 +294,8 @@ readonly class HgabkaUtils
      *
      * @param string $lower_case_and_underscored_word string to camelize
      *
+     * @throws InvalidArgumentException
+     *
      * @return string camelized string
      */
     public function camelize(string $lower_case_and_underscored_word): string
@@ -250,6 +305,8 @@ readonly class HgabkaUtils
 
     /**
      * Returns the underscore-syntaxed version of the CamelCased string (null gives an empty string).
+     *
+     * @throws InvalidArgumentException
      */
     public function underscore(?string $camel_cased_word): string
     {
@@ -278,6 +335,8 @@ readonly class HgabkaUtils
     /**
      * Returns classname in underscored form, with "_id" tacked on at the end.
      * This is for use in dealing with foreign keys in the database.
+     *
+     * @throws InvalidArgumentException
      */
     public function foreign_key(string $class_name, bool $separate_with_underscore = true): string
     {
@@ -289,6 +348,8 @@ readonly class HgabkaUtils
      *
      * @param string $class_name name of class to get database table name for
      *
+     * @throws InvalidArgumentException
+     *
      * @return string name of the databse table for given class
      */
     public function tableize(string $class_name): string
@@ -298,6 +359,8 @@ readonly class HgabkaUtils
 
     /**
      * Returns model class name for given database table.
+     *
+     * @throws InvalidArgumentException
      *
      * @return string classified table name
      */
@@ -327,6 +390,8 @@ readonly class HgabkaUtils
      * Adds a path to the PHP include_path setting.
      *
      * @param string $position Either 'front' or 'back'
+     *
+     * @throws InvalidArgumentException
      *
      * @return false|string The old include path (false on failure)
      */
@@ -930,6 +995,9 @@ readonly class HgabkaUtils
      *
      * @param bool $returnArray Tömbben adja vissza a dátumokat?
      *
+     * @throws DateMalformedIntervalStringException
+     * @throws Exception
+     *
      * @return array<mixed>|DatePeriod<DateTimeInterface, null|DateTimeInterface, null|int>
      */
     public function getDatePeriod(DateTimeInterface|int|string $from, DateTimeInterface|int|string $to, ?string $interval = null, bool $returnArray = false, ?int $intervalOptions = null): DatePeriod|array
@@ -952,6 +1020,9 @@ readonly class HgabkaUtils
         return $period;
     }
 
+    /**
+     * @throws Exception
+     */
     public function getDateDiff(DateTimeInterface|int|string $from, DateTimeInterface|int|string $to, ?string $format = null): int|string
     {
         $from = $this->createDateTime($from);
@@ -1290,6 +1361,10 @@ readonly class HgabkaUtils
         return $object->$property;
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getSchemeAndHttpHost(): string
     {
         $router = $this->getRouter();
@@ -1299,6 +1374,10 @@ readonly class HgabkaUtils
         return $request ? $request->getSchemeAndHttpHost() : $context->getScheme() . '://' . $context->getHost();
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getScheme(): string
     {
         $router = $this->getRouter();
@@ -1308,6 +1387,11 @@ readonly class HgabkaUtils
         return $request ? $request->getScheme() : $context->getScheme();
     }
 
+    /**
+     * @throws SuspiciousOperationException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getHost(): string
     {
         $router = $this->getRouter();
@@ -1317,6 +1401,10 @@ readonly class HgabkaUtils
         return $request ? $request->getHost() : $context->getHost();
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getPort(): int|string|null
     {
         $router = $this->getRouter();
@@ -1331,6 +1419,9 @@ readonly class HgabkaUtils
      * Returns the HTTP host being requested.
      *
      * The port name will be appended to the host if it's non-standard.
+     *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
      */
     public function getHttpHost(): string
     {
@@ -1351,6 +1442,12 @@ readonly class HgabkaUtils
         return $context->getHost() . ':' . $port;
     }
 
+    /**
+     * @throws MethodNotImplementedException
+     * @throws ParameterNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getIntlLocale(?string $culture, ?string $locale = null): string|false
     {
         $locale = $this->getCurrentLocale($locale);
@@ -1440,6 +1537,9 @@ readonly class HgabkaUtils
         return $string;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function setNoCacheResponseHeaders(?Response $response = null): ?Response
     {
         if (null === $response) {
@@ -1479,12 +1579,19 @@ readonly class HgabkaUtils
 
     /**
      * There is no "session" service any more (Symfony 6+): the session belongs to the request.
+     *
+     * @throws SessionNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
      */
     private function getSession(): SessionInterface
     {
         return $this->getRequestStack()->getSession();
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     */
     private function stringParameter(string $name): string
     {
         /** @var string $value */
@@ -1493,6 +1600,10 @@ readonly class HgabkaUtils
         return $value;
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     private function getRouter(): RouterInterface
     {
         $router = $this->container->get('router');

@@ -3,6 +3,8 @@
 namespace Hgabka\UtilsBundle\Repository;
 
 use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\NoResultException;
 use Hgabka\UtilsBundle\Entity\AclChangeset;
 use SortDirection;
 
@@ -15,6 +17,8 @@ class AclChangesetRepository extends EntityRepository
 {
     /**
      * Find a changeset with status RUNNING.
+     *
+     * @throws NonUniqueResultException
      *
      * @return null|AclChangeset
      */
@@ -33,6 +37,8 @@ class AclChangesetRepository extends EntityRepository
     /**
      * Fetch the oldest acl changeset for state NEW.
      *
+     * @throws NonUniqueResultException
+     *
      * @return null|AclChangeset
      */
     public function findNewChangeset(): mixed
@@ -49,6 +55,9 @@ class AclChangesetRepository extends EntityRepository
 
     /**
      * Check if there are pending changesets.
+     *
+     * @throws NoResultException
+     * @throws NonUniqueResultException
      */
     public function hasPendingChangesets(): bool
     {

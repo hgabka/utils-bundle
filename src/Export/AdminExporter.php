@@ -27,6 +27,9 @@ abstract class AdminExporter extends EntityExporter
         return $this->admin->getClass();
     }
 
+    /**
+     * @throws LogicException
+     */
     public function getData(): Generator
     {
         $query = $this->createQuery();
@@ -40,6 +43,8 @@ abstract class AdminExporter extends EntityExporter
     }
 
     /**
+     * @throws LogicException
+     *
      * @return ProxyQuery<object>
      */
     protected function createQuery(): ProxyQuery

@@ -2,10 +2,15 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Exception;
 use Hgabka\UtilsBundle\Util\UserManipulator;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Exception\InvalidArgumentException;
+use Symfony\Component\Console\Exception\LogicException;
+use Symfony\Component\Console\Exception\RuntimeException;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -22,6 +27,8 @@ class ChangePasswordCommand extends Command
 
     /**
      * {@inheritdoc}
+     *
+     * @throws InvalidArgumentException
      */
     protected function configure(): void
     {
@@ -48,6 +55,12 @@ class ChangePasswordCommand extends Command
 
     /**
      * {@inheritdoc}
+     *
+     * @throws InvalidArgumentException
+     * @throws \InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws \RuntimeException
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
@@ -63,6 +76,10 @@ class ChangePasswordCommand extends Command
 
     /**
      * {@inheritdoc}
+     *
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     * @throws RuntimeException
      */
     protected function interact(InputInterface $input, OutputInterface $output): void
     {

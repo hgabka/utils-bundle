@@ -3,7 +3,9 @@
 namespace Hgabka\UtilsBundle\HttpCache;
 
 use FilesystemIterator;
+use Symfony\Component\Filesystem\Exception\IOException;
 use Symfony\Component\Filesystem\Filesystem;
+use UnexpectedValueException;
 
 use function defined;
 
@@ -31,6 +33,10 @@ class Manager
         $this->fosHttpCacheManager = $fosHttpCacheManager;
     }
 
+    /**
+     * @throws IOException
+     * @throws UnexpectedValueException
+     */
     public function forcePurgeAll(): void
     {
         $cacheDir = $this->cacheDir . DIRECTORY_SEPARATOR . 'http_cache';

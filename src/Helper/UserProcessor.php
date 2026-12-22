@@ -3,6 +3,8 @@
 namespace Hgabka\UtilsBundle\Helper;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -25,6 +27,9 @@ class UserProcessor
 
     /**
      * @param array<string, mixed> $record
+     *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
      *
      * @return array<string, mixed>
      */

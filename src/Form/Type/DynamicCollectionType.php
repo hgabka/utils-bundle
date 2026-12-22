@@ -7,6 +7,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\KeyValueHydrator;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
+use Symfony\Component\Form\Exception\InvalidArgumentException;
+use Symfony\Component\Form\Exception\OutOfBoundsException;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -14,6 +16,7 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
@@ -23,6 +26,9 @@ class DynamicCollectionType extends AbstractType
     {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -161,6 +167,8 @@ class DynamicCollectionType extends AbstractType
 
     /**
      * {@inheritdoc}
+     *
+     * @throws OutOfBoundsException
      */
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
@@ -196,6 +204,8 @@ class DynamicCollectionType extends AbstractType
 
     /**
      * {@inheritdoc}
+     *
+     * @throws AccessException
      */
     public function configureOptions(OptionsResolver $resolver): void
     {

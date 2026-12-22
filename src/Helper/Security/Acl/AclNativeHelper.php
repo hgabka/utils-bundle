@@ -37,6 +37,7 @@ readonly class AclNativeHelper
      *
      * @throws Exception
      * @throws MappingException
+     * @throws InvalidArgumentException
      */
     public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): QueryBuilder
     {

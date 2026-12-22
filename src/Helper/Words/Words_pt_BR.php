@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Helper\Words;
 
+use Exception;
 use Hgabka\UtilsBundle\Helper\Number\Words;
 
 use function array_key_exists;
@@ -193,11 +194,13 @@ class Words_pt_BR extends Words
      *
      * @param int $num An integer between -999E54 and 999E54
      *
-     * @return string The corresponding word representation
-     *
      * @author Igor Feghali <ifeghali@php.net>
      *
      * @since  Numbers_Words 0.16.3
+     *
+     * @throws Exception
+     *
+     * @return string The corresponding word representation
      */
     public function _toWords(int $num): string
     {
@@ -347,11 +350,13 @@ class Words_pt_BR extends Words
      * @param bool            $convert_fraction Convert fraction to words (left as numeric if set to false).
      *                                          Optional. Defaults to true.
      *
-     * @return string The corresponding word representation for the currency
-     *
      * @author Igor Feghali <ifeghali@php.net>
      *
      * @since  Numbers_Words 0.11.0
+     *
+     * @throws Exception
+     *
+     * @return string The corresponding word representation for the currency
      */
     public function toCurrencyWords(string $int_curr, int $decimal, bool|int|string $fraction = false, bool $convert_fraction = true): string
     {

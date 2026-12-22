@@ -7,7 +7,7 @@ use Symfony\Component\HttpFoundation\Request;
 /**
  * MenuAdaptor to add the Modules MenuItem to the top menu.
  */
-class ModulesMenuAdaptor implements MenuAdaptorInterface
+readonly class ModulesMenuAdaptor implements MenuAdaptorInterface
 {
     /**
      * In this method you can add children for a specific parent, but also remove and change the already created children.

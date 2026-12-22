@@ -2,15 +2,19 @@
 
 namespace Hgabka\UtilsBundle\Command;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\UtilsBundle\Entity\AclChangeset;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionAdmin;
 use Hgabka\UtilsBundle\Helper\Shell\Shell;
+use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Security\Acl\Exception\AclAlreadyExistsException;
 
 /**
  * Symfony CLI command to apply the {@link AclChangeSet} with status {@link AclChangeSet::STATUS_NEW} to their entities.
@@ -39,6 +43,11 @@ class ApplyAclCommand extends Command
 
     /**
      * Apply the {@link AclChangeSet} with status {@link AclChangeSet::STATUS_NEW} to their entities.
+     *
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     * @throws AclAlreadyExistsException
+     * @throws InvalidArgumentException
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
@@ -77,6 +86,10 @@ class ApplyAclCommand extends Command
         return Command::SUCCESS;
     }
 
+    /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     private function isRunning(): bool
     {
         // Check if we have records in running state, if so read PID & check if process is active

@@ -3,6 +3,8 @@
 namespace Hgabka\UtilsBundle\Helper\FormWidgets\Tabs;
 
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\UtilsBundle\Helper\FormHelper;
 use Hgabka\UtilsBundle\Helper\FormWidgets\FormWidget;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -59,6 +61,10 @@ class Tab implements TabInterface
         $this->widget->bindRequest($request);
     }
 
+    /**
+     * @throws ORMException
+     * @throws ORMInvalidArgumentException
+     */
     public function persist(EntityManager $em): void
     {
         $this->widget->persist($em);

@@ -3,6 +3,8 @@
 namespace Hgabka\UtilsBundle\Helper\Menu;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
@@ -46,6 +48,9 @@ class MenuBuilder
 
     /**
      * Get current menu item.
+     *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
      */
     public function getCurrent(): ?MenuItem
     {
@@ -73,6 +78,9 @@ class MenuBuilder
     /**
      * Get breadcrumb path for current menu item.
      *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return MenuItem[]
      */
     public function getBreadCrumb(): array
@@ -89,6 +97,9 @@ class MenuBuilder
 
     /**
      * Get top parent menu of current menu item.
+     *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
      */
     public function getLowestTopChild(): ?TopMenuItem
     {
@@ -106,6 +117,9 @@ class MenuBuilder
     /**
      * Get all top menu items.
      *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return MenuItem[]
      */
     public function getTopChildren(): array
@@ -116,6 +130,9 @@ class MenuBuilder
     /**
      * Get immediate children of the specified menu item.
      *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return MenuItem[]
      */
     public function getChildren(?MenuItem $parent = null): array
@@ -125,6 +142,9 @@ class MenuBuilder
 
     /**
      * Asks every adaptor (by priority) for the children of the parent (null: the top menu items).
+     *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
      *
      * @return MenuItem[]
      */

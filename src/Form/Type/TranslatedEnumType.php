@@ -7,12 +7,18 @@ use Closure;
 use Hgabka\UtilsBundle\Enums\TranslatableEnumInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
+use Symfony\Component\OptionsResolver\Exception\UndefinedOptionsException;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use UnitEnum;
 
 class TranslatedEnumType extends AbstractType
 {
+    /**
+     * @throws AccessException
+     * @throws UndefinedOptionsException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver

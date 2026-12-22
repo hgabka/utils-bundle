@@ -5,6 +5,9 @@ namespace Hgabka\UtilsBundle\Twig;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionAdmin;
 use Symfony\Component\Form\FormView;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -29,6 +32,10 @@ class AdminPermissionsTwigExtension extends AbstractExtension
      * Renders the permission admin widget.
      *
      * @param array<string, mixed> $parameters Extra parameters
+     *
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
      */
     public function renderWidget(Environment $env, PermissionAdmin $permissionAdmin, FormView $form, array $parameters = []): string
     {

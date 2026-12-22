@@ -5,6 +5,7 @@ namespace Hgabka\UtilsBundle\Helper;
 use DateTimeInterface;
 use IntlDateFormatter;
 use IntlTimeZone;
+use Symfony\Polyfill\Intl\Icu\Exception\MethodArgumentValueNotImplementedException;
 
 readonly class Formatter
 {
@@ -94,6 +95,9 @@ readonly class Formatter
         return strtr(str_ireplace($searches, $replacements, $text), ['![[' => $prefix, ']]!' => $postfix]);
     }
 
+    /**
+     * @throws MethodArgumentValueNotImplementedException
+     */
     public function formatDate(DateTimeInterface $date, string $dateFormat = 'full', string $timeFormat = 'none', ?string $format = 'yyyy. MMMM d.'): string
     {
         $formatValues = [

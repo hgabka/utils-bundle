@@ -11,7 +11,7 @@ use function is_object;
 /**
  * Helper class for forms.
  */
-class FormHelper
+readonly class FormHelper
 {
     /**
      * Return if there are error messages.

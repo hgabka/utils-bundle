@@ -3,6 +3,10 @@
 namespace Hgabka\UtilsBundle\Helper;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
+use Symfony\Component\HttpFoundation\Exception\SuspiciousOperationException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -22,6 +26,9 @@ class DomainConfiguration implements DomainConfigurationInterface
     /** @var null|string */
     protected mixed $defaultLocale = null;
 
+    /**
+     * @throws ParameterNotFoundException
+     */
     public function __construct(protected ContainerInterface $container)
     {
         $this->multiLanguage = (bool) $this->container->getParameter(
@@ -34,6 +41,11 @@ class DomainConfiguration implements DomainConfigurationInterface
         );
     }
 
+    /**
+     * @throws SuspiciousOperationException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getHost(): string
     {
         $request = $this->getMasterRequest();
@@ -43,6 +55,10 @@ class DomainConfiguration implements DomainConfigurationInterface
     }
 
     /**
+     * @throws SuspiciousOperationException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return array<mixed>
      */
     public function getHosts(): array
@@ -130,6 +146,10 @@ class DomainConfiguration implements DomainConfigurationInterface
         return null;
     }
 
+    /**
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     protected function getMasterRequest(): ?Request
     {
         /** @var RequestStack $requestStack */
@@ -138,6 +158,9 @@ class DomainConfiguration implements DomainConfigurationInterface
         return $requestStack->getMainRequest();
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     */
     private function stringParam(string $name): string
     {
         /** @var string $value */

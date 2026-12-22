@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Export\Writer;
 
+use Exception;
 use Hgabka\UtilsBundle\Helper\SimpleXmlElementExtended;
 
 use function is_array;
@@ -46,6 +47,9 @@ class XmlWriter implements TypedWriterInterface
         return 'xml';
     }
 
+    /**
+     * @throws Exception
+     */
     public function open(): void
     {
         $this->xml = new SimpleXmlElementExtended('<?xml version="1.0" encoding="utf-8" ?><' . $this->rootTag . ' />');

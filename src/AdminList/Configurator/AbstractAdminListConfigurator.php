@@ -15,7 +15,12 @@ use Hgabka\UtilsBundle\AdminList\ListAction\ListActionInterface;
 use InvalidArgumentException;
 use Stringable;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
+use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
+use Symfony\Component\HttpFoundation\Exception\UnexpectedValueException;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\PropertyAccess\Exception\AccessException;
+use Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
 use function in_array;
@@ -510,6 +515,10 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
     /**
      * @param array<mixed> $item
      *
+     * @throws AccessException
+     * @throws UnexpectedTypeException
+     * @throws \Symfony\Component\PropertyAccess\Exception\InvalidArgumentException
+     *
      * @return mixed
      */
     public function getValue(array|object $item, string $columnName): mixed
@@ -535,6 +544,10 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * @param array<mixed> $item
+     *
+     * @throws AccessException
+     * @throws UnexpectedTypeException
+     * @throws \Symfony\Component\PropertyAccess\Exception\InvalidArgumentException
      */
     public function getStringValue(array|object $item, string $columnName): string
     {
@@ -641,6 +654,10 @@ abstract class AbstractAdminListConfigurator implements AdminListConfiguratorInt
 
     /**
      * Bind current request.
+     *
+     * @throws BadRequestException
+     * @throws SessionNotFoundException
+     * @throws UnexpectedValueException
      */
     public function bindRequest(Request $request): void
     {

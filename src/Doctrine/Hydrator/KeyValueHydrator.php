@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Doctrine\Hydrator;
 
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\Internal\Hydration\AbstractHydrator;
 
 use function count;
@@ -12,6 +13,8 @@ class KeyValueHydrator extends AbstractHydrator
 
     /**
      * Hydrators all data at once.
+     *
+     * @throws Exception
      *
      * @return array<int|string, mixed>
      */

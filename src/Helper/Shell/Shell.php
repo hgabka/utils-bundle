@@ -7,7 +7,7 @@ use function count;
 /**
  * A wrapper class which makes it possible to execute shell commands in the background.
  */
-class Shell implements ShellInterface
+readonly class Shell implements ShellInterface
 {
     /**
      * @return null|false|string The process id

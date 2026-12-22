@@ -5,6 +5,9 @@ namespace Hgabka\UtilsBundle\Twig;
 use Hgabka\UtilsBundle\AdminList\AdminList;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -47,6 +50,10 @@ class AdminListTwigExtension extends AbstractExtension
      * @param string               $basepath  The base path
      * @param array<string, mixed> $urlparams Additional url params
      * @param array<string, mixed> $addparams Add params
+     *
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
      *
      * @return string The html markup
      */

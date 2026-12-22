@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Imagine\Filter;
 
+use Imagine\Exception\InvalidArgumentException;
+use Imagine\Exception\RuntimeException;
 use Imagine\Filter\FilterInterface;
 use Imagine\Image\Box;
 use Imagine\Image\ImageInterface;
@@ -27,6 +29,10 @@ class Fit implements FilterInterface
         $this->mode = $mode;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     */
     public function apply(ImageInterface $image): ImageInterface
     {
         $origWidth = $image->getSize()->getWidth();

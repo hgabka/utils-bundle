@@ -6,7 +6,9 @@ use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use Doctrine\Persistence\Mapping\MappingException;
 use InvalidArgumentException;
+use ReflectionException;
 use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface as DoctrineProxyQueryInterface;
 use Sonata\DoctrineORMAdminBundle\Util\SmartPaginatorFactory;
@@ -101,6 +103,9 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
     }
 
     /**
+     * @throws MappingException
+     * @throws ReflectionException
+     *
      * @return Query<mixed, mixed>
      */
     public function getDoctrineQuery(): Query
@@ -181,6 +186,9 @@ class CustomSortProxyQuery implements DoctrineProxyQueryInterface
         return $this->sortBy;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function setSortOrder(string $sortOrder): ProxyQueryInterface
     {
         if (!in_array(strtoupper($sortOrder), $validSortOrders = ['ASC', 'DESC'], true)) {

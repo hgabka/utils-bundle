@@ -16,6 +16,9 @@ class TaxNoValidator extends ConstraintValidator
     {
     }
 
+    /**
+     * @throws UnexpectedTypeException
+     */
     public function validate(mixed $value, Constraint $constraint): void
     {
         if (!$constraint instanceof TaxNo) {

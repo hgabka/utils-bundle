@@ -19,6 +19,9 @@ class Cipher implements CipherInterface
 
     private ?string $secret = null;
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function __construct(string $secret)
     {
         if (empty($secret)) {

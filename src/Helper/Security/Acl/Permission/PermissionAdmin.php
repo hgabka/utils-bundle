@@ -2,15 +2,21 @@
 
 namespace Hgabka\UtilsBundle\Helper\Security\Acl\Permission;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\UtilsBundle\Entity\AclChangeset;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Entity\Role;
 use Hgabka\UtilsBundle\Helper\Shell\Shell;
 use Hgabka\UtilsBundle\Model\AbstractUser;
+use InvalidArgumentException;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Security\Acl\Domain\RoleSecurityIdentity;
+use Symfony\Component\Security\Acl\Exception\AclAlreadyExistsException;
 use Symfony\Component\Security\Acl\Exception\AclNotFoundException;
 use Symfony\Component\Security\Acl\Model\AclInterface;
 use Symfony\Component\Security\Acl\Model\AuditableEntryInterface;
@@ -153,6 +159,13 @@ class PermissionAdmin
 
     /**
      * Handle form entry of permission changes.
+     *
+     * @throws BadRequestException
+     * @throws AclAlreadyExistsException
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws ORMInvalidArgumentException
+     * @throws UniqueConstraintViolationException
      */
     public function bindRequest(Request $request): bool
     {
@@ -188,6 +201,10 @@ class PermissionAdmin
      *
      * @param EntityInterface                                $entity  The entity
      * @param array<string, array<string, list<int|string>>> $changes
+     *
+     * @throws ORMException
+     * @throws ORMInvalidArgumentException
+     * @throws UniqueConstraintViolationException
      */
     public function createAclChangeSet(EntityInterface $entity, array $changes, UserInterface $user): AclChangeset
     {
@@ -207,6 +224,9 @@ class PermissionAdmin
      */
     /**
      * @param null|array<string, array<string, list<int|string>>> $changeset
+     *
+     * @throws AclAlreadyExistsException
+     * @throws InvalidArgumentException
      */
     public function applyAclChangeset(EntityInterface $entity, ?array $changeset, bool $recursive = true): void
     {

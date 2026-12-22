@@ -3,6 +3,8 @@
 namespace Hgabka\UtilsBundle\Util;
 
 use Hgabka\UtilsBundle\Model\UserInterface;
+use RuntimeException;
+use Symfony\Component\PasswordHasher\Exception\InvalidPasswordException;
 use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
 
 /**
@@ -16,6 +18,10 @@ readonly class PasswordUpdater implements PasswordUpdaterInterface
     {
     }
 
+    /**
+     * @throws InvalidPasswordException
+     * @throws RuntimeException
+     */
     public function hashPassword(UserInterface $user): void
     {
         $plainPassword = $user->getPlainPassword();

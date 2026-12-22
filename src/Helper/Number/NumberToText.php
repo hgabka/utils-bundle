@@ -2,11 +2,15 @@
 
 namespace Hgabka\UtilsBundle\Helper\Number;
 
-class NumberToText
+use Exception;
+
+readonly class NumberToText
 {
     /**
      * @param mixed $lang
      * @param mixed $num
+     *
+     * @throws Exception
      */
     public function convert(mixed $num, mixed $lang): string
     {
@@ -21,6 +25,9 @@ class NumberToText
         return $nw->toWords((int) $num, $lang);
     }
 
+    /**
+     * @throws Exception
+     */
     public function convertEuro(float|int|string $num, string $lang): string
     {
         $num = (string) $num;

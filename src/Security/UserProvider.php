@@ -22,11 +22,17 @@ final readonly class UserProvider implements UserProviderInterface
     {
     }
 
+    /**
+     * @throws AuthenticationException
+     */
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
         return $this->loadUserByUsername($identifier);
     }
 
+    /**
+     * @throws AuthenticationException
+     */
     public function loadUserByUsername(string $username): UserInterface
     {
         $user = $this->findOneUserBy(['username' => $username]);
@@ -38,6 +44,9 @@ final readonly class UserProvider implements UserProviderInterface
         return $user;
     }
 
+    /**
+     * @throws AuthenticationException
+     */
     public function refreshUser(UserInterface $user): UserInterface
     {
         assert($user instanceof BundleUserInterface);

@@ -2,15 +2,22 @@
 
 namespace Hgabka\UtilsBundle\Controller;
 
+use Doctrine\ORM\Exception\ORMException;
 use Doctrine\Persistence\ManagerRegistry;
+use Exception;
 use Hgabka\UtilsBundle\Admin\NestedTreeAdmin;
 use Hgabka\UtilsBundle\Entity\AbstractNestedTreeEntity;
 use Hgabka\UtilsBundle\Entity\NestedTreeEntityInterface;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Hgabka\UtilsBundle\Repository\NestedTreeRepository;
+use InvalidArgumentException;
 use LogicException;
 use Sonata\AdminBundle\Controller\CRUDController;
+use Sonata\AdminBundle\Exception\LockException;
 use Sonata\AdminBundle\Exception\ModelManagerException;
+use Sonata\AdminBundle\Exception\ModelManagerThrowable;
+use Symfony\Component\Form\Exception\RuntimeException;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,6 +32,17 @@ class NestedTreeCRUDController extends CRUDController
     {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws LockException
+     * @throws LogicException
+     * @throws ModelManagerThrowable
+     * @throws RuntimeException
+     * @throws \Symfony\Component\Form\Exception\LogicException
+     * @throws BadRequestException
+     * @throws Exception
+     * @throws ORMException
+     */
     public function listAction(Request $request): Response
     {
         $this->admin->checkAccess('list');
@@ -96,6 +114,11 @@ class NestedTreeCRUDController extends CRUDController
         );
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws \RuntimeException
+     * @throws LogicException
+     */
     public function reorderAction(Request $request): Response
     {
         $this->admin->checkAccess('reorder');
@@ -139,6 +162,16 @@ class NestedTreeCRUDController extends CRUDController
         );
     }
 
+    /**
+     * @throws BadRequestException
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     * @throws ModelManagerThrowable
+     * @throws RuntimeException
+     * @throws \Symfony\Component\Form\Exception\LogicException
+     * @throws Exception
+     * @throws ORMException
+     */
     public function subCreateAction(Request $request): Response
     {
         $this->admin->checkAccess('create');
@@ -199,6 +232,13 @@ class NestedTreeCRUDController extends CRUDController
         );
     }
 
+    /**
+     * @throws Exception
+     * @throws InvalidArgumentException
+     * @throws LockException
+     * @throws LogicException
+     * @throws ModelManagerThrowable
+     */
     public function deleteAction(Request $request): Response
     {
         $this->assertObjectExists($request, true);
@@ -272,6 +312,8 @@ class NestedTreeCRUDController extends CRUDController
     }
 
     /**
+     * @throws LogicException
+     *
      * @return NestedTreeAdmin<NestedTreeEntityInterface>
      */
     private function getNestedTreeAdmin(): NestedTreeAdmin
@@ -284,6 +326,8 @@ class NestedTreeCRUDController extends CRUDController
     }
 
     /**
+     * @throws LogicException
+     *
      * @return NestedTreeRepository<NestedTreeEntityInterface>
      */
     private function getTreeRepository(): NestedTreeRepository

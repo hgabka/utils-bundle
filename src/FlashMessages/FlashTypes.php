@@ -7,7 +7,7 @@ namespace Hgabka\UtilsBundle\FlashMessages;
  *
  * Enabled flash types.
  */
-class FlashTypes
+readonly class FlashTypes
 {
     public const string SUCCESS = 'success';
     public const string ERROR = 'error';

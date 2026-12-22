@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\AdminList\FilterType\ORM;
 
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 
 use function in_array;
@@ -14,6 +15,8 @@ class BooleanFilterType extends AbstractORMFilterType
     /**
      * @param string       $uniqueId The unique identifier
      * @param array<mixed> $data
+     *
+     * @throws BadRequestException
      */
     public function bindRequest(Request $request, array &$data, string $uniqueId): void
     {

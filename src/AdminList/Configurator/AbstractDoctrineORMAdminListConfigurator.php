@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
@@ -10,8 +11,12 @@ use Hgabka\UtilsBundle\AdminList\FilterType\ORM\AbstractORMFilterType;
 use Hgabka\UtilsBundle\AdminList\SortableInterface;
 use Hgabka\UtilsBundle\Helper\Security\Acl\AclHelper;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionDefinition;
+use InvalidArgumentException;
 use Iterator;
 use Pagerfanta\Doctrine\ORM\QueryAdapter;
+use Pagerfanta\Exception\LessThan1CurrentPageException;
+use Pagerfanta\Exception\LessThan1MaxPerPageException;
+use Pagerfanta\Exception\OutOfRangeCurrentPageException;
 use Pagerfanta\Pagerfanta;
 use SortDirection;
 
@@ -75,6 +80,12 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
     }
 
     /**
+     * @throws LessThan1CurrentPageException
+     * @throws LessThan1MaxPerPageException
+     * @throws OutOfRangeCurrentPageException
+     * @throws Exception
+     * @throws InvalidArgumentException
+     *
      * @return null|Pagerfanta<mixed>
      */
     public function getPagerfanta(): ?Pagerfanta
@@ -95,12 +106,25 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
         $queryBuilder->where('1=1');
     }
 
+    /**
+     * @throws LessThan1CurrentPageException
+     * @throws LessThan1MaxPerPageException
+     * @throws OutOfRangeCurrentPageException
+     * @throws Exception
+     * @throws InvalidArgumentException
+     */
     public function getCount(): int
     {
         return $this->getPagerfanta()->getNbResults();
     }
 
     /**
+     * @throws LessThan1CurrentPageException
+     * @throws LessThan1MaxPerPageException
+     * @throws OutOfRangeCurrentPageException
+     * @throws Exception
+     * @throws InvalidArgumentException
+     *
      * @return iterable<mixed>
      */
     public function getItems(): iterable
@@ -110,6 +134,9 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
 
     /**
      * Return an iterator for all items that matches the current filtering.
+     *
+     * @throws Exception
+     * @throws InvalidArgumentException
      */
     public function getIterator(): Iterator
     {
@@ -117,6 +144,9 @@ abstract class AbstractDoctrineORMAdminListConfigurator extends AbstractAdminLis
     }
 
     /**
+     * @throws Exception
+     * @throws InvalidArgumentException
+     *
      * @return null|Query<mixed, mixed>
      */
     public function getQuery(): ?Query

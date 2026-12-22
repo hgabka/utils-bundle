@@ -4,10 +4,15 @@ namespace Hgabka\UtilsBundle\Controller;
 
 use Doctrine\Persistence\ManagerRegistry;
 use Hgabka\UtilsBundle\Admin\AbstractSortableAdmin;
+use InvalidArgumentException;
 use LogicException;
 use Sonata\AdminBundle\Controller\CRUDController;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\PropertyAccess\Exception\AccessException;
+use Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
 /**
@@ -15,6 +20,15 @@ use Symfony\Component\PropertyAccess\PropertyAccess;
  */
 class SortableCRUDController extends CRUDController
 {
+    /**
+     * @throws AccessException
+     * @throws BadRequestException
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     * @throws NotFoundHttpException
+     * @throws UnexpectedTypeException
+     * @throws \Symfony\Component\PropertyAccess\Exception\InvalidArgumentException
+     */
     public function sortingAction(Request $request, ManagerRegistry $doctrine): Response
     {
         if (!$request->isXmlHttpRequest()) {

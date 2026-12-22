@@ -4,6 +4,8 @@ namespace Hgabka\UtilsBundle\AdminList;
 
 use Hgabka\UtilsBundle\AdminList\FilterType\FilterTypeInterface;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
+use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
 use Symfony\Component\HttpFoundation\Request;
 
 use function count;
@@ -77,6 +79,9 @@ class FilterBuilder
 
     /**
      * @param array<mixed> $defaults
+     *
+     * @throws BadRequestException
+     * @throws SessionNotFoundException
      */
     public function bindRequest(Request $request, array $defaults = []): void
     {

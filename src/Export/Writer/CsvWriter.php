@@ -32,6 +32,9 @@ class CsvWriter implements TypedWriterInterface
 
     private ?string $terminate = null;
 
+    /**
+     * @throws RuntimeException
+     */
     public function __construct(
         string $filename,
         string $delimiter = ',',
@@ -73,6 +76,8 @@ class CsvWriter implements TypedWriterInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws RuntimeException
      */
     public function open(): void
     {
@@ -104,6 +109,8 @@ class CsvWriter implements TypedWriterInterface
      * {@inheritdoc}
      *
      * @param array<mixed> $data
+     *
+     * @throws InvalidDataFormatException
      */
     public function write(array $data): void
     {

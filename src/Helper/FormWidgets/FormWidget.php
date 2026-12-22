@@ -3,6 +3,8 @@
 namespace Hgabka\UtilsBundle\Helper\FormWidgets;
 
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\UtilsBundle\Helper\FormHelper;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -65,6 +67,10 @@ class FormWidget implements FormWidgetInterface
     {
     }
 
+    /**
+     * @throws ORMException
+     * @throws ORMInvalidArgumentException
+     */
     public function persist(EntityManager $em): void
     {
         foreach ($this->data as $item) {

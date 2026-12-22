@@ -7,6 +7,7 @@ use Hgabka\UtilsBundle\Util\UserManipulator;
 use InvalidArgumentException;
 use RuntimeException;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Exception\LogicException;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -28,6 +29,8 @@ abstract class RoleCommand extends Command
 
     /**
      * {@inheritdoc}
+     *
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
      */
     protected function configure(): void
     {
@@ -41,6 +44,10 @@ abstract class RoleCommand extends Command
 
     /**
      * {@inheritdoc}
+     *
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
@@ -69,6 +76,10 @@ abstract class RoleCommand extends Command
 
     /**
      * {@inheritdoc}
+     *
+     * @throws LogicException
+     * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
+     * @throws \Symfony\Component\Console\Exception\RuntimeException
      */
     protected function interact(InputInterface $input, OutputInterface $output): void
     {

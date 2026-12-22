@@ -4,6 +4,9 @@ namespace Hgabka\UtilsBundle\Twig;
 
 use Hgabka\UtilsBundle\Helper\FormWidgets\Tabs\TabPane;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -26,6 +29,10 @@ class TabsTwigExtension extends AbstractExtension
 
     /**
      * @param array<string, mixed> $options The extra options
+     *
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
      */
     public function renderWidget(Environment $env, TabPane $tabPane, array $options = [], string $template = '@HgabkaUtils/TabsTwigExtension/widget.html.twig'): string
     {

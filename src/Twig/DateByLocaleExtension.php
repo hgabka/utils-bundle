@@ -3,6 +3,7 @@
 namespace Hgabka\UtilsBundle\Twig;
 
 use IntlDateFormatter as DateFormatter;
+use Symfony\Polyfill\Intl\Icu\Exception\MethodArgumentValueNotImplementedException;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 
@@ -26,6 +27,8 @@ class DateByLocaleExtension extends AbstractExtension
      *
      * @param mixed  $date    Unix timestamp to format
      * @param string $pattern The pattern to use
+     *
+     * @throws MethodArgumentValueNotImplementedException
      */
     public static function localeDateFilter(mixed $date, string $locale = 'hu', string $dateType = 'medium', string $timeType = 'none', ?string $pattern = null): string|false
     {

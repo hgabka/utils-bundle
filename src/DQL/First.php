@@ -2,9 +2,11 @@
 
 namespace Hgabka\UtilsBundle\DQL;
 
+use Doctrine\ORM\Query\AST\ASTException;
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
 use Doctrine\ORM\Query\AST\Subselect;
 use Doctrine\ORM\Query\Parser;
+use Doctrine\ORM\Query\QueryException;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
@@ -20,6 +22,8 @@ class First extends FunctionNode
 
     /**
      * {@inheritdoc}
+     *
+     * @throws QueryException
      */
     public function parse(Parser $parser): void
     {
@@ -31,6 +35,8 @@ class First extends FunctionNode
 
     /**
      * {@inheritdoc}
+     *
+     * @throws ASTException
      */
     public function getSql(SqlWalker $sqlWalker): string
     {

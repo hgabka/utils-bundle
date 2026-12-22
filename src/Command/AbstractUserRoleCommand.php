@@ -9,6 +9,8 @@ use Symfony\Bundle\MakerBundle\Exception\RuntimeCommandException;
 use Symfony\Bundle\MakerBundle\Generator;
 use Symfony\Bundle\MakerBundle\Util\ClassNameDetails;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Exception\InvalidArgumentException;
+use Symfony\Component\Console\Exception\LogicException;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -22,6 +24,10 @@ abstract class AbstractUserRoleCommand extends Command
         parent::__construct();
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     */
     public function interact(InputInterface $input, OutputInterface $output): void
     {
         $io = new ConsoleStyle($input, $output);
@@ -94,6 +100,9 @@ abstract class AbstractUserRoleCommand extends Command
         return $entities;
     }
 
+    /**
+     * @throws RuntimeCommandException
+     */
     public function validateUserClass(?string $value = null): string
     {
         if (null === $value || '' === $value) {
@@ -103,6 +112,9 @@ abstract class AbstractUserRoleCommand extends Command
         return $value;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     protected function configure(): void
     {
         $this
@@ -130,6 +142,10 @@ abstract class AbstractUserRoleCommand extends Command
         return $metadata;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeCommandException
+     */
     protected function getUserFromArguments(InputInterface $input): UserInterface
     {
         if (null === $this->generator) {
@@ -158,6 +174,9 @@ abstract class AbstractUserRoleCommand extends Command
         return $user;
     }
 
+    /**
+     * @throws LogicException
+     */
     private function createEntityClassQuestion(string $questionText): Question
     {
         $question = new Question($questionText);

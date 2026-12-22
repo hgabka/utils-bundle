@@ -3,9 +3,15 @@
 namespace Hgabka\UtilsBundle\Form\Type;
 
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
+use Symfony\Component\OptionsResolver\Exception\UndefinedOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Polyfill\Intl\Icu\Exception\MethodNotImplementedException;
 
 use function in_array;
 
@@ -15,6 +21,14 @@ class LocaleType extends AbstractType
     {
     }
 
+    /**
+     * @throws AccessException
+     * @throws UndefinedOptionsException
+     * @throws MethodNotImplementedException
+     * @throws ParameterNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $cultures = $this->hgabkaUtils->getLocaleChoices();

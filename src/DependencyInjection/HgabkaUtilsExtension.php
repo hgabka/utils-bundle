@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\DependencyInjection;
 
+use Exception;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\ColumnHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\CountHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\IndexedHydrator;
@@ -30,6 +31,11 @@ use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Exception\BadMethodCallException;
+use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
+use Symfony\Component\DependencyInjection\Exception\OutOfBoundsException;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader;
@@ -46,6 +52,9 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
 
     /**
      * {@inheritdoc}
+     *
+     * @throws Exception
+     * @throws OutOfBoundsException
      */
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -100,6 +109,9 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
 
     /**
      * {@inheritdoc}
+     *
+     * @throws BadMethodCallException
+     * @throws ParameterNotFoundException
      */
     public function prepend(ContainerBuilder $container): void
     {
@@ -110,6 +122,11 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $this->configureEnabledLocales($container);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws ParameterNotFoundException
+     * @throws ServiceNotFoundException
+     */
     public function process(ContainerBuilder $container): void
     {
         $keyValueHydrator = [KeyValueHydrator::HYDRATOR_NAME, KeyValueHydrator::class];
@@ -183,6 +200,8 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
      */
     /**
      * The locales of the site ("requiredlocales") are the enabled locales of the framework, unless the application gives its own.
+     *
+     * @throws ParameterNotFoundException
      */
     protected function configureEnabledLocales(ContainerBuilder $container): void
     {

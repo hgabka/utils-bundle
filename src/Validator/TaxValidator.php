@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Validator;
 
-class TaxValidator
+readonly class TaxValidator
 {
     public function validateTaxNo(string $value): bool
     {

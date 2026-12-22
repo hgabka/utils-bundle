@@ -2,7 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Helper\Security\OAuth;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\UtilsBundle\Model\AbstractUser;
 use LogicException;
 
@@ -22,6 +24,10 @@ readonly class OAuthUserCreator implements OAuthUserCreatorInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws LogicException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function getOrCreateUser(mixed $email, mixed $googleId)
     {

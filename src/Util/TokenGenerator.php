@@ -2,10 +2,14 @@
 
 namespace Hgabka\UtilsBundle\Util;
 
-class TokenGenerator implements TokenGeneratorInterface
+use Random\RandomException;
+
+readonly class TokenGenerator implements TokenGeneratorInterface
 {
     /**
      * {@inheritdoc}
+     *
+     * @throws RandomException
      */
     public function generateToken(): string
     {

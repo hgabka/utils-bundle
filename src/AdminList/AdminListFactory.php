@@ -8,7 +8,7 @@ use Hgabka\UtilsBundle\AdminList\Configurator\ExportListConfiguratorInterface;
 /**
  * AdminListFactory.
  */
-class AdminListFactory
+readonly class AdminListFactory
 {
     public function createList(AdminListConfiguratorInterface $configurator): AdminList
     {

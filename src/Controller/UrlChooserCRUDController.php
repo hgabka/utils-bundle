@@ -4,9 +4,14 @@ namespace Hgabka\UtilsBundle\Controller;
 
 use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Sonata\AdminBundle\Controller\CRUDController;
+use Symfony\Component\Form\Exception\LogicException;
+use Symfony\Component\Form\Exception\RuntimeException;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 /**
  * @extends CRUDController<object>
@@ -15,6 +20,10 @@ class UrlChooserCRUDController extends CRUDController
 {
     /**
      * Create action.
+     *
+     * @throws LogicException
+     * @throws RuntimeException
+     * @throws AccessDeniedException
      */
     public function createAction(Request $request): Response
     {
@@ -55,6 +64,12 @@ class UrlChooserCRUDController extends CRUDController
 
     /**
      * Edit action.
+     *
+     * @throws LogicException
+     * @throws RuntimeException
+     * @throws AccessDeniedException
+     * @throws BadRequestException
+     * @throws NotFoundHttpException
      *
      * @return RedirectResponse|Response
      */

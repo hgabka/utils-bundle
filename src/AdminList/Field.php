@@ -3,6 +3,9 @@
 namespace Hgabka\UtilsBundle\AdminList;
 
 use Exception;
+use Symfony\Component\PropertyAccess\Exception\AccessException;
+use Symfony\Component\PropertyAccess\Exception\InvalidArgumentException;
+use Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
 /**
@@ -71,6 +74,10 @@ class Field
     /**
      * @param mixed $item
      *
+     * @throws AccessException
+     * @throws InvalidArgumentException
+     * @throws UnexpectedTypeException
+     *
      * @return mixed
      */
     public function getAliasObj(mixed $item): mixed
@@ -87,6 +94,8 @@ class Field
 
     /**
      * @param mixed $column
+     *
+     * @throws Exception
      *
      * @return array<mixed>
      */

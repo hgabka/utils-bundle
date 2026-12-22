@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Security;
 
 use Symfony\Bundle\SecurityBundle\Security\FirewallConfig;
 use Symfony\Bundle\SecurityBundle\Security\FirewallMap;
+use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
@@ -35,6 +36,9 @@ readonly class LoginManager
         return $this->firewallMap->getFirewallConfig($request);
     }
 
+    /**
+     * @throws SessionNotFoundException
+     */
     public function loginUser(UserInterface $user, string $firewallName): void
     {
         $currentFirewallName = $this->getFirewallConfig()?->getName();

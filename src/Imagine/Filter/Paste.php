@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Imagine\Filter;
 
+use Imagine\Exception\InvalidArgumentException;
+use Imagine\Exception\RuntimeException;
 use Imagine\Filter\FilterInterface;
 use Imagine\Image\Box;
 use Imagine\Image\ImageInterface;
@@ -35,6 +37,10 @@ class Paste implements FilterInterface
         $this->position = $position;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     */
     public function apply(ImageInterface $image): ImageInterface
     {
         $imageWidth = $image->getSize()->getWidth();

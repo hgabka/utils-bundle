@@ -2,9 +2,11 @@
 
 namespace Hgabka\UtilsBundle\DQL;
 
+use Doctrine\ORM\Query\AST\ASTException;
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
 use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\Parser;
+use Doctrine\ORM\Query\QueryException;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
@@ -20,6 +22,8 @@ class Format extends FunctionNode
 
     /**
      * {@inheritdoc}
+     *
+     * @throws QueryException
      */
     public function parse(Parser $parser): void
     {
@@ -35,6 +39,9 @@ class Format extends FunctionNode
         $parser->match(TokenType::T_CLOSE_PARENTHESIS);
     }
 
+    /**
+     * @throws ASTException
+     */
     public function getSql(SqlWalker $sqlWalker): string
     {
         return 'FORMAT(' . $this->dispatchNode($this->arithmeticExpression, $sqlWalker) . (null !== $this->decimals ? ', ' . $this->dispatchNode($this->decimals, $sqlWalker) : '') . ')';

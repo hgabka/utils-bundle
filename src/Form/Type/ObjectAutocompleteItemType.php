@@ -6,6 +6,7 @@ use Hgabka\UtilsBundle\Form\Transformer\ObjectAutocompleteItemViewTransformer;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ObjectAutocompleteItemType extends AbstractType
@@ -35,6 +36,8 @@ class ObjectAutocompleteItemType extends AbstractType
 
     /**
      * {@inheritdoc}
+     *
+     * @throws AccessException
      */
     public function configureOptions(OptionsResolver $resolver): void
     {

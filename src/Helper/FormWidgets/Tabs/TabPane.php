@@ -5,11 +5,14 @@ namespace Hgabka\UtilsBundle\Helper\FormWidgets\Tabs;
 use Doctrine\ORM\EntityManager;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
 use Hgabka\UtilsBundle\Helper\Slugifier;
+use Symfony\Component\Form\Exception\LogicException;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 
 use function count;
 use function in_array;
@@ -37,6 +40,9 @@ class TabPane
 
     protected ?Slugifier $slugifier = null;
 
+    /**
+     * @throws BadRequestException
+     */
     public function __construct(
         string $identifier,
         Request $request,
@@ -52,6 +58,9 @@ class TabPane
         }
     }
 
+    /**
+     * @throws InvalidOptionsException
+     */
     public function buildForm(): ?FormInterface
     {
         $builder = $this->formFactory->createBuilder(FormType::class, null);
@@ -180,6 +189,9 @@ class TabPane
         return $this->formView;
     }
 
+    /**
+     * @throws LogicException
+     */
     public function isValid(): bool
     {
         return $this->form->isValid();

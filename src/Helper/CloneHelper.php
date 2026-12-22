@@ -2,8 +2,10 @@
 
 namespace Hgabka\UtilsBundle\Helper;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\UtilsBundle\Event\DeepCloneAndSaveEvent;
 use Hgabka\UtilsBundle\Event\Events;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
@@ -16,6 +18,8 @@ readonly class CloneHelper
 
     /**
      * @throws ORMException
+     * @throws ORMInvalidArgumentException
+     * @throws UniqueConstraintViolationException
      */
     public function deepCloneAndSave(object $entity): object
     {

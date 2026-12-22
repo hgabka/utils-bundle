@@ -3,7 +3,14 @@
 namespace Hgabka\UtilsBundle\Twig;
 
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
+use Symfony\Polyfill\Intl\Icu\Exception\MethodNotImplementedException;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -34,6 +41,10 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
      *
      * @param array<string, mixed> $parameters The route parameters
      * @param array<mixed>         $locales
+     *
+     * @throws LoaderError
+     * @throws RuntimeError
+     * @throws SyntaxError
      */
     public function renderWidget(Environment $env, array $locales, string $route, array $parameters = []): string
     {
@@ -53,6 +64,8 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
     }
 
     /**
+     * @throws ParameterNotFoundException
+     *
      * @return array<mixed>
      */
     public function getLocales(): array
@@ -61,6 +74,8 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
     }
 
     /**
+     * @throws ParameterNotFoundException
+     *
      * @return array<mixed>
      */
     public function getBackendLocales(): array
@@ -68,6 +83,12 @@ class LocaleSwitcherTwigExtension extends AbstractExtension
         return $this->hgabkaUtils->getAvailableLocales();
     }
 
+    /**
+     * @throws MethodNotImplementedException
+     * @throws ParameterNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function getLocaleDisplayName(?string $culture, ?string $locale = null): string|false
     {
         return $this->hgabkaUtils->getIntlLocale($culture, $locale);

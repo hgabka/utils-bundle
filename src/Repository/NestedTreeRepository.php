@@ -2,12 +2,16 @@
 
 namespace Hgabka\UtilsBundle\Repository;
 
+use BadMethodCallException;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityNotFoundException;
+use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\QueryBuilder;
 use Exception;
 use Gedmo\Tree\Entity\Repository\NestedTreeRepository as BaseTreeRepository;
 use Hgabka\UtilsBundle\Entity\NestedTreeEntityInterface;
+use InvalidArgumentException;
 use Stringable;
 
 use function array_key_exists;
@@ -33,6 +37,10 @@ class NestedTreeRepository extends BaseTreeRepository
         return null;
     }
 
+    /**
+     * @throws Exception
+     * @throws ORMException
+     */
     public function save(NestedTreeEntityInterface $object): void
     {
         $em = $this->getEntityManager();
@@ -55,6 +63,10 @@ class NestedTreeRepository extends BaseTreeRepository
         }
     }
 
+    /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     public function delete(NestedTreeEntityInterface $object): void
     {
         $em = $this->getEntityManager();
@@ -68,6 +80,8 @@ class NestedTreeRepository extends BaseTreeRepository
      * Used as querybuilder for Category entity selectors.
      *
      * @param null|NestedTreeEntityInterface $ignoreSubtree Category (with children) that has to be filtered out (optional)
+     *
+     * @throws InvalidArgumentException
      */
     public function selectTreeQueryBuilder(?NestedTreeEntityInterface $ignoreSubtree = null): QueryBuilder
     {
@@ -92,6 +106,8 @@ class NestedTreeRepository extends BaseTreeRepository
     }
 
     /**
+     * @throws \Gedmo\Exception\InvalidArgumentException
+     *
      * @return array<mixed>
      */
     public function getParentIds(NestedTreeEntityInterface $object): array
@@ -107,6 +123,10 @@ class NestedTreeRepository extends BaseTreeRepository
         return $ids;
     }
 
+    /**
+     * @throws EntityNotFoundException
+     * @throws \Gedmo\Exception\InvalidArgumentException
+     */
     public function getRootFor(NestedTreeEntityInterface $object): ?object
     {
         $ids = $this->getParentIds($object);
@@ -115,6 +135,8 @@ class NestedTreeRepository extends BaseTreeRepository
     }
 
     /**
+     * @throws \Gedmo\Exception\InvalidArgumentException
+     *
      * @return array<mixed>
      */
     public function getHierarchy(?NestedTreeEntityInterface $root = null, bool $includeNode = false): array|string
@@ -144,6 +166,9 @@ class NestedTreeRepository extends BaseTreeRepository
         return $this->getAllObjectsQueryBuilder($limit)->getQuery()->getResult();
     }
 
+    /**
+     * @throws EntityNotFoundException
+     */
     public function getObject(?int $id): object
     {
         $category = $this->find($id);
@@ -188,6 +213,9 @@ class NestedTreeRepository extends BaseTreeRepository
         return $ret;
     }
 
+    /**
+     * @throws BadMethodCallException
+     */
     private function persistInOrderedTree(NestedTreeEntityInterface $object, NestedTreeEntityInterface $parent): void
     {
         // Find where to insert the new item
@@ -200,6 +228,10 @@ class NestedTreeRepository extends BaseTreeRepository
         }
     }
 
+    /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     private function deleteChildren(NestedTreeEntityInterface $object): void
     {
         $em = $this->getEntityManager();

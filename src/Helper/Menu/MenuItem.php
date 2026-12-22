@@ -2,6 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Helper\Menu;
 
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
+
 /**
  * A MenuItem is part of the menu in the admin interface, this will be build by the {@link MenuBuilder}.
  */
@@ -165,6 +168,9 @@ class MenuItem
     /**
      * Get children of current menu item.
      *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return null|MenuItem[]
      */
     public function getChildren(): ?array
@@ -191,6 +197,9 @@ class MenuItem
     /**
      * Get children of current menu item that have the appearInNavigation flag set.
      *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return MenuItem[]
      */
     public function getNavigationChildren(): array
@@ -208,6 +217,9 @@ class MenuItem
 
     /**
      * Return top children of current menu item.
+     *
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
      *
      * @return TopMenuItem[]
      */

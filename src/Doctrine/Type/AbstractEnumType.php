@@ -28,6 +28,9 @@ abstract class AbstractEnumType extends Type implements EnumTypeInterface
         return null;
     }
 
+    /**
+     * @throws LogicException
+     */
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?BackedEnum
     {
         if (false === enum_exists($this->getEnumClass(), true)) {

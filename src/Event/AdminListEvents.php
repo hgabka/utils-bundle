@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Event;
 
-class AdminListEvents
+readonly class AdminListEvents
 {
     /**
      * When adding, triggered after the form is validated,

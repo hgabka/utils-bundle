@@ -73,6 +73,8 @@ class AdminList
 
     /**
      * Return an iterator for all items that matches the current filtering.
+     *
+     * @throws LogicException
      */
     public function getIterator(): Iterator
     {

@@ -2,9 +2,11 @@
 
 namespace Hgabka\UtilsBundle\DQL;
 
+use Doctrine\ORM\Query\AST\ASTException;
 use Doctrine\ORM\Query\AST\Functions\FunctionNode;
 use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\Parser;
+use Doctrine\ORM\Query\QueryException;
 use Doctrine\ORM\Query\SqlWalker;
 use Doctrine\ORM\Query\TokenType;
 
@@ -18,6 +20,9 @@ class Cast extends FunctionNode
 
     protected ?string $second = null;
 
+    /**
+     * @throws ASTException
+     */
     public function getSql(SqlWalker $sqlWalker): string
     {
         return sprintf(
@@ -27,6 +32,9 @@ class Cast extends FunctionNode
         );
     }
 
+    /**
+     * @throws QueryException
+     */
     public function parse(Parser $parser): void
     {
         $parser->match(TokenType::T_IDENTIFIER);

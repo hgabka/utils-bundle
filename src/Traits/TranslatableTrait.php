@@ -54,6 +54,8 @@ trait TranslatableTrait
     }
 
     /**
+     * @throws RuntimeException
+     *
      * @return null|T
      */
     public function translate(?string $locale = null): ?TranslationInterface

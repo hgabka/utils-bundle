@@ -9,7 +9,7 @@ use const LC_ALL;
 /**
  * Slugifier is a helper to slugify a certain string.
  */
-class Slugifier implements SlugifierInterface
+readonly class Slugifier implements SlugifierInterface
 {
     /**
      * @param array<mixed> $replace

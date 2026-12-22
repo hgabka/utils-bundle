@@ -3,9 +3,14 @@
 namespace Hgabka\UtilsBundle\AdminList\Configurator;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Hgabka\UtilsBundle\Helper\DoctrineDBALAdapter;
 use Iterator;
+use Pagerfanta\Exception\LessThan1CurrentPageException;
+use Pagerfanta\Exception\LessThan1MaxPerPageException;
+use Pagerfanta\Exception\LogicException;
+use Pagerfanta\Exception\OutOfRangeCurrentPageException;
 use Pagerfanta\Pagerfanta;
 
 /**
@@ -63,6 +68,12 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
     }
 
     /**
+     * @throws LessThan1CurrentPageException
+     * @throws LessThan1MaxPerPageException
+     * @throws OutOfRangeCurrentPageException
+     * @throws Exception
+     * @throws LogicException
+     *
      * @return null|Pagerfanta<mixed>
      */
     public function getPagerfanta(): ?Pagerfanta
@@ -92,12 +103,25 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
         $queryBuilder->where('1=1');
     }
 
+    /**
+     * @throws LessThan1CurrentPageException
+     * @throws LessThan1MaxPerPageException
+     * @throws OutOfRangeCurrentPageException
+     * @throws Exception
+     * @throws LogicException
+     */
     public function getCount(): int
     {
         return $this->getPagerfanta()->getNbResults();
     }
 
     /**
+     * @throws LessThan1CurrentPageException
+     * @throws LessThan1MaxPerPageException
+     * @throws OutOfRangeCurrentPageException
+     * @throws Exception
+     * @throws LogicException
+     *
      * @return iterable<mixed>
      */
     public function getItems(): iterable
@@ -107,6 +131,8 @@ abstract class AbstractDoctrineDBALAdminListConfigurator extends AbstractAdminLi
 
     /**
      * Return an iterator for all items that matches the current filtering.
+     *
+     * @throws Exception
      */
     public function getIterator(): Iterator
     {

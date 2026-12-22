@@ -6,7 +6,7 @@ use Hgabka\UtilsBundle\Doctrine\Type\AbstractEnumType;
 
 class SuitType extends AbstractEnumType
 {
-    public const NAME = 'suit';
+    public const string NAME = 'suit';
 
     public static function getEnumClass(): string
     {

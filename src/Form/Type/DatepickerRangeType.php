@@ -4,6 +4,7 @@ namespace Hgabka\UtilsBundle\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class DatepickerRangeType extends AbstractType
@@ -16,6 +17,9 @@ class DatepickerRangeType extends AbstractType
         ;
     }
 
+    /**
+     * @throws AccessException
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

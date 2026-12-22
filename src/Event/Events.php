@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\Event;
 
-class Events
+readonly class Events
 {
     /**
      * The onDeepClone event occurs for a given entity while it's being deep cloned. here it's possible to set

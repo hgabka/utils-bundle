@@ -14,6 +14,8 @@ use InvalidArgumentException;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
 use Symfony\Component\Security\Acl\Domain\ObjectIdentityRetrievalStrategy;
 use Symfony\Component\Security\Acl\Domain\RoleSecurityIdentity;
+use Symfony\Component\Security\Acl\Exception\AclAlreadyExistsException;
+use Symfony\Component\Security\Acl\Exception\AclNotFoundException;
 use Symfony\Component\Security\Acl\Model\MutableAclProviderInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
@@ -49,6 +51,9 @@ readonly class AclHelper
      * @throws Exception
      */
     /**
+     * @throws Exception
+     * @throws InvalidArgumentException
+     *
      * @return Query<mixed, mixed>
      */
     public function apply(QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): Query
@@ -67,6 +72,7 @@ readonly class AclHelper
      * @param ProxyQueryInterface<T> $query
      *
      * @throws Exception
+     * @throws InvalidArgumentException
      *
      * @return ProxyQueryInterface<T>
      */
@@ -105,6 +111,10 @@ readonly class AclHelper
         return $this->tokenStorage;
     }
 
+    /**
+     * @throws AclAlreadyExistsException
+     * @throws AclNotFoundException
+     */
     public function updateAcl(object $originalNode, object $nodeNewPage): void
     {
         $originalIdentity = $this->oiaStrategy->getObjectIdentity($originalNode);
@@ -149,6 +159,9 @@ readonly class AclHelper
         return $queryBuilder;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     private function getMask(PermissionDefinition $permissionDef): int
     {
         $builder = new MaskBuilder();
@@ -165,6 +178,7 @@ readonly class AclHelper
      * @param ProxyQueryInterface<object>|Query<mixed, mixed> $query
      *
      * @throws Exception
+     * @throws InvalidArgumentException
      */
     private function applyHints(object $query, QueryBuilder $queryBuilder, PermissionDefinition $permissionDef): void
     {

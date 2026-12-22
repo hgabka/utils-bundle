@@ -2,6 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Tests\Traits;
 
+use PHPUnit\Framework\ExpectationFailedException;
+use PHPUnit\Framework\Exception;
 use DateTimeImmutable;
 use RuntimeException;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -11,6 +13,9 @@ use PHPUnit\Framework\TestCase;
 
 class EntityTraitsTest extends TestCase
 {
+    /**
+     * @throws ExpectationFailedException
+     */
     public function testTimestampableAccessors(): void
     {
         $entity = new class() {
@@ -24,6 +29,10 @@ class EntityTraitsTest extends TestCase
         $this->assertNull($entity->setCreatedAt(null)->getCreatedAt());
     }
 
+    /**
+     * @throws Exception
+     * @throws ExpectationFailedException
+     */
     public function testNestedTreeFields(): void
     {
         $node = new class() {
@@ -46,6 +55,11 @@ class EntityTraitsTest extends TestCase
         return new TraitTranslatable();
     }
 
+    /**
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws RuntimeException
+     */
     public function testTranslateCreatesTranslationsPerLocale(): void
     {
         $entity = $this->translatable();
@@ -61,6 +75,10 @@ class EntityTraitsTest extends TestCase
         $this->assertSame($entity, $hu->getTranslatable());
     }
 
+    /**
+     * @throws ExpectationFailedException
+     * @throws RuntimeException
+     */
     public function testTranslateUsesTheCurrentLocaleByDefault(): void
     {
         $entity = $this->translatable();
@@ -70,6 +88,9 @@ class EntityTraitsTest extends TestCase
         $this->assertSame('de', $entity->getCurrentLocale());
     }
 
+    /**
+     * @throws RuntimeException
+     */
     public function testTranslateWithoutAnyLocaleFails(): void
     {
         $this->expectException(RuntimeException::class);

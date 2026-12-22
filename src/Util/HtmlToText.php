@@ -247,6 +247,8 @@ class HtmlToText
 
     /**
      * @deprecated
+     *
+     * @throws InvalidArgumentException
      */
     public function set_html(mixed $html, bool $from_file = false): self
     {

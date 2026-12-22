@@ -2,6 +2,7 @@
 
 namespace Hgabka\UtilsBundle\DQL;
 
+use Doctrine\ORM\Query\AST\ASTException;
 use Doctrine\ORM\Query\AST\Node;
 use Doctrine\ORM\Query\SqlWalker;
 
@@ -10,6 +11,9 @@ use Doctrine\ORM\Query\SqlWalker;
  */
 trait DispatchesNodes
 {
+    /**
+     * @throws ASTException
+     */
     protected function dispatchNode(Node|string|null $node, SqlWalker $sqlWalker): string
     {
         return $node instanceof Node ? $node->dispatch($sqlWalker) : (string) $node;
