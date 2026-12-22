@@ -434,3 +434,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.17.2
 
 - Javítás: a fa-szerkesztőben (`NestedTreeAdmin`) egy sikertelen áthelyezés (a szerver hibával válaszol, pl. `422`) után a felület nem hagyja a csomópontot az új helyén: kiírja a szerver üzenetét (ha a válasz `{"Error": "..."}`, különben az alapértelmezett `hg_utils.nested_tree.move_error` szöveget), és újratölti az oldalt, így a mentett fa látszik.
+
+## 8.17.3
+
+- Javítás: a Select2 3.x régi stíluslapja (`assets/css/select2.css`) a Select2 4.x keresőmezőire is ráfogta a szabályait. A többes választóban a keresőmezőn megjelent a régi nagyító, a mező a kiválasztott elem alatt külön sorba tört, rossz magasságú volt, és a `z-index: 10000` miatt egy legördülő alatt átütött. Mostantól a 4.x keresőmezői (a többes választóban és a legördülőben) nem kapják meg a háttérképet, a réteget, a szélességet és a magasságot, a Sonata `bootstrap` téma értékei érvényesülnek. Az üres, placeholderes többes választó keresőmezője kitölti a sort, így rejtett fülön sem csonkul a placeholder. Az admin asseteket újra kell buildelni.
