@@ -272,7 +272,7 @@ class NestedTreeCRUDController extends CRUDController
     }
 
     /**
-     * @return NestedTreeAdmin<object>
+     * @return NestedTreeAdmin<NestedTreeEntityInterface>
      */
     private function getNestedTreeAdmin(): NestedTreeAdmin
     {

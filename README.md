@@ -426,3 +426,7 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.17.0
 
 - A fa-szerkesztőben (`NestedTreeAdmin`) egy elem saját ikont kaphat: ha az admin definiál egy `getTreeIcon(array $node): ?string` metódust, a visszaadott CSS osztály lesz az elem ikonja; `null` vagy a metódus hiánya esetén marad a mappa ikon.
+
+## 8.17.1
+
+- Javítás: a `NestedTreeCRUDController` egy belső típusjelölése a PHPStan 2.4.1-gyel hibát adott. A működés nem változott.
