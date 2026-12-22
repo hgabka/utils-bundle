@@ -438,3 +438,8 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 ## 8.17.3
 
 - Javítás: a Select2 3.x régi stíluslapja (`assets/css/select2.css`) a Select2 4.x keresőmezőire is ráfogta a szabályait. A többes választóban a keresőmezőn megjelent a régi nagyító, a mező a kiválasztott elem alatt külön sorba tört, rossz magasságú volt, és a `z-index: 10000` miatt egy legördülő alatt átütött. Mostantól a 4.x keresőmezői (a többes választóban és a legördülőben) nem kapják meg a háttérképet, a réteget, a szélességet és a magasságot, a Sonata `bootstrap` téma értékei érvényesülnek. Az üres, placeholderes többes választó keresőmezője kitölti a sort, így rejtett fülön sem csonkul a placeholder. Az admin asseteket újra kell buildelni.
+
+## 8.17.5
+
+- Új: a pagepart-admin időzítő gombja és modálja (óra ikon, az admin dátumválasztójával); a pagepart-választó modál 5 oszlopos, kompakt kártyákkal és hover-leírással.
+
