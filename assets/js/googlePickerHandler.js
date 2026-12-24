@@ -22,7 +22,12 @@ class GooglePickerHandler
             scope: 'https://www.googleapis.com/auth/drive.file',
             pickerCallback: this.pickerCallback,
             selectCallback: (fileId, token) => {
-                alert(fileId);
+                // the dialog of the bundle where the layout has it, else the one of the browser
+                if (window.myAlert && document.getElementById('alertifyDialog')) {
+                    window.myAlert(String(fileId));
+                } else {
+                    window.alert(fileId);
+                }
             },
             authLoadedCallback: (token) => {
                 this.createPicker();

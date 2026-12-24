@@ -3,7 +3,9 @@ sidebarTree = {}
 sidebarTree.sidebartree = (function($, window, undefined) {
 
     var init,
-        canBeMoved,
+        canBeMoved, confirmMove, plainText,
+        // the moves asked about in one dragging, and the ones that were agreed to
+        askedMoves = [], agreedMoves = {},
         buildTree, searchTree,
         $sidebar = $('#app__sidebar'),
         $sidebarNavContainer = $('#app__sidebar__navigation'),
@@ -39,6 +41,49 @@ sidebarTree.sidebartree = (function($, window, undefined) {
 
         return false;
 
+    };
+
+    // the title of a node is HTML: its text only, without running anything of it
+    plainText = function (html) {
+        return new DOMParser().parseFromString(String(html), 'text/html').body.textContent.trim();
+    };
+
+    /**
+     * jstree wants the answer at once, the dialog of the bundle answers later: the move is refused now and made again
+     * after the OK. Several dragged nodes are one question.
+     */
+    confirmMove = function (tree, node, parent, position) {
+        if (agreedMoves[node.id]) {
+            delete agreedMoves[node.id];
+
+            return true;
+        }
+
+        var text = movingConfirmation
+            .replace('%title%', plainText(node.text))
+            .replace('%target%', plainText(parent.text));
+
+        // without the dialog in the layout the one of the browser
+        if (!window.myConfirm || !document.getElementById('alertifyDialog')) {
+            return window.confirm(text);
+        }
+
+        askedMoves.push({ tree: tree, node: node.id, parent: parent.id, position: position, text: text });
+        if (1 === askedMoves.length) {
+            setTimeout(function () {
+                var moves = askedMoves;
+                askedMoves = [];
+                var question = moves.map(function (move) { return $('<div>').text(move.text).html(); }).join('<br>');
+                window.myConfirm(question, function () {
+                    moves.forEach(function (move) {
+                        agreedMoves[move.node] = true;
+                        move.tree.move_node(move.node, move.parent, move.position);
+                    });
+                });
+            }, 0);
+        }
+
+        return false;
     };
 
     buildTree = function() {
@@ -125,10 +170,12 @@ sidebarTree.sidebartree = (function($, window, undefined) {
                             return true;
                         }
 
-                        return canBeMoved(node, node_parent) && !(more && more.core && !confirm(movingConfirmation
-                            .replace('%title%', node.text.replace(/^\s+|\s+$/g, ''))
-                            .replace('%target%', node_parent.text.replace(/^\s+|\s+$/g, ''))
-                        ));
+                        if (!canBeMoved(node, node_parent)) {
+                            return false;
+                        }
+
+                        // while dragging only the possibility is asked, the question comes at the drop
+                        return more && more.core ? confirmMove(this, node, node_parent, node_position) : true;
 
                     } else {
 
