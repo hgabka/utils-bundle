@@ -197,3 +197,19 @@ user_edit:
 kuma_js:
     auto_collapse:
         more_button_label: More
+
+hg_utils:
+    system_info:
+        title: 'Systeminformationen'
+        php: PHP
+        symfony: Symfony
+        opcache_off: 'OPcache ist ausgeschaltet'
+        debug_in_prod: 'Debug ist in der Produktion eingeschaltet'
+        database: 'Datenbank'
+        migrations: 'Ausstehende Migrationen'
+        migrations_pending: 'Es gibt noch nicht ausgeführte Migrationen'
+        disk: 'Speicherplatz'
+        disk_low: 'Wenig freier Speicherplatz'
+        writable: 'Beschreibbare Verzeichnisse'
+        not_writable: 'Nicht beschreibbar'
+        packages: 'hgabka Pakete'

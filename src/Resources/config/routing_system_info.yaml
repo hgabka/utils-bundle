@@ -1,0 +1,12 @@
+# "admin" in the name: listeners of a project (e.g. a language redirect) recognise the admin by it
+hgabka_utils_admin_system_info:
+    path: /admin/system-info
+    controller: Hgabka\UtilsBundle\Controller\SystemInfoController::index
+    methods: [GET]
+
+hgabka_utils_health:
+    path: /health
+    controller: Hgabka\UtilsBundle\Controller\SystemInfoController::health
+    # not a page: no language redirect or locale cookie for a monitoring service
+    defaults: { _format: json }
+    methods: [GET]

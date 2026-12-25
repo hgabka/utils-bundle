@@ -447,3 +447,20 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 
 - Az időzítő modál (pageparteditor) a picker formátumával és nyelvével olvassa vissza a dátumot (a mentett érték változatlanul `YYYY-MM-DDTHH:mm`).
 
+## 8.18.0: rendszerállapot oldal és health végpont
+
+```yaml
+# config/packages/hgabka_utils.yaml
+hgabka_utils:
+    system_info:
+        enabled: true
+        disk_warning_percent: 10
+
+# config/routes.yaml
+hgabka_utils_system_info:
+    resource: '@HgabkaUtilsBundle/Resources/config/routing_system_info.yaml'
+```
+
+- `/admin/system-info` (`ROLE_SUPER_ADMIN`): PHP, Symfony és környezet, adatbázis, migrációk, lemezhely, írható könyvtárak, a telepített hgabka csomagok verziói.
+- `/health`: `{"status":"ok"}` 200-zal, vagy 503, ha az adatbázis, a lemez vagy a cache/log könyvtár nem használható. Részletet nem ad ki.
+- Saját ellenőrzés: a `SystemCheck\SystemCheckInterface`-t (a health végponthoz: `HealthCheckInterface`) megvalósító szolgáltatás magától felkerül.

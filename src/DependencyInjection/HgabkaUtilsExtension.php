@@ -86,6 +86,9 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
 
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yaml');
+        if ($config['system_info']['enabled']) {
+            SystemInfoRegistrar::register($container, $config['system_info']['disk_warning_percent']);
+        }
 
         $recaptchaTypeDefinition = $container->getDefinition('hgabka_utils.form.recaptcha_type');
         $recaptchaTypeDefinition->replaceArgument(0, $config['recaptcha']['site_key'] ?? null);

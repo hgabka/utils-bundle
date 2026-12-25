@@ -202,6 +202,20 @@ kuma_js:
         more_button_label: Továbbiak
 
 hg_utils:
+    system_info:
+        title: 'Rendszerállapot'
+        php: PHP
+        symfony: Symfony
+        opcache_off: 'Az OPcache ki van kapcsolva'
+        debug_in_prod: 'Éles környezetben be van kapcsolva a debug'
+        database: 'Adatbázis'
+        migrations: 'Lefuttatandó migrációk'
+        migrations_pending: 'Vannak le nem futtatott migrációk'
+        disk: 'Lemezhely'
+        disk_low: 'Kevés a szabad hely'
+        writable: 'Írható könyvtárak'
+        not_writable: 'Nem írható'
+        packages: 'hgabka csomagok'
     security:
         user_not_enabled: A fiók inaktív
     nested_tree:

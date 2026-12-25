@@ -201,6 +201,20 @@ kuma_js:
         more_button_label: More
 
 hg_utils:
+    system_info:
+        title: 'System information'
+        php: PHP
+        symfony: Symfony
+        opcache_off: 'OPcache is off'
+        debug_in_prod: 'Debug is on in production'
+        database: 'Database'
+        migrations: 'Pending migrations'
+        migrations_pending: 'There are migrations not executed yet'
+        disk: 'Disk space'
+        disk_low: 'Little free space'
+        writable: 'Writable directories'
+        not_writable: 'Not writable'
+        packages: 'hgabka packages'
     security:
         user_not_enabled: Account is inactive
     nested_tree:
