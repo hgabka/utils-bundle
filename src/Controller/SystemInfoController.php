@@ -11,8 +11,10 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 class SystemInfoController extends AbstractController
 {
-    public function __construct(private readonly SystemCheckRunner $runner)
-    {
+    public function __construct(
+        private readonly SystemCheckRunner $runner,
+        private readonly string $role = 'ROLE_SUPER_ADMIN',
+    ) {
     }
 
     /**
@@ -20,7 +22,7 @@ class SystemInfoController extends AbstractController
      */
     public function index(): Response
     {
-        $this->denyAccessUnlessGranted('ROLE_SUPER_ADMIN');
+        $this->denyAccessUnlessGranted($this->role);
 
         $packages = [];
         foreach (InstalledVersions::getInstalledPackages() as $package) {

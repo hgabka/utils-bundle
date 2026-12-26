@@ -41,6 +41,7 @@ readonly class Configuration implements ConfigurationInterface
                 ->canBeEnabled()
                 ->children()
                     ->integerNode('disk_warning_percent')->min(1)->max(99)->defaultValue(10)->end()
+                    ->scalarNode('role')->info('Who sees the page and its menu item (not the health endpoint)')->cannotBeEmpty()->defaultValue('ROLE_SUPER_ADMIN')->treatNullLike('ROLE_SUPER_ADMIN')->end()
                 ->end()
             ->end()
             ->scalarNode('backend_user_class')->defaultValue(AbstractUser::class)->end()

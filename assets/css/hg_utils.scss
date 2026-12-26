@@ -2324,3 +2324,14 @@ html {
         width: 350px;
     }
 }
+
+// The admin has the dropdown of Bootstrap 4 too, which puts "show" on the opened group next to "open";
+// ".show" of Bootstrap 3 is "display: block !important", so the content beside the button would jump.
+.btn-group.show,
+.btn-group-vertical.show {
+    display: inline-block !important;
+}
+
+.input-group-btn.show {
+    display: table-cell !important;
+}

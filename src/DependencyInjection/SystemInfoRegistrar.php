@@ -23,7 +23,7 @@ final class SystemInfoRegistrar
 {
     private const string TAG = 'hgabka_utils.system_check';
 
-    public static function register(ContainerBuilder $container, int $diskWarningPercent): void
+    public static function register(ContainerBuilder $container, int $diskWarningPercent, string $role = 'ROLE_SUPER_ADMIN'): void
     {
         $container->registerForAutoconfiguration(SystemCheckInterface::class)->addTag(self::TAG);
 
@@ -50,9 +50,10 @@ final class SystemInfoRegistrar
         }
 
         $container->register(SystemCheckRunner::class)->setArgument(0, new TaggedIteratorArgument(self::TAG));
-        $container->register(SystemInfoController::class)->setAutowired(true)->setAutoconfigured(true)->addTag('controller.service_arguments');
+        $container->register(SystemInfoController::class)->setAutowired(true)->setAutoconfigured(true)->setArgument('$role', $role)->addTag('controller.service_arguments');
         $container->register(SystemInfoMenuListener::class)
             ->setAutowired(true)
+            ->setArgument('$role', $role)
             ->addTag('kernel.event_listener', ['event' => 'sonata.admin.event.configure.menu.sidebar', 'method' => 'addMenuItems']);
     }
 }

@@ -455,12 +455,31 @@ hgabka_utils:
     system_info:
         enabled: true
         disk_warning_percent: 10
+        role: ROLE_SUPER_ADMIN   # ki látja az oldalt és a menüpontot
 
 # config/routes.yaml
 hgabka_utils_system_info:
     resource: '@HgabkaUtilsBundle/Resources/config/routing_system_info.yaml'
 ```
 
-- `/admin/system-info` (`ROLE_SUPER_ADMIN`): PHP, Symfony és környezet, adatbázis, migrációk, lemezhely, írható könyvtárak, a telepített hgabka csomagok verziói.
+- `/admin/system-info` (alapból `ROLE_SUPER_ADMIN`, a `role` beállítással más): PHP, Symfony és környezet, adatbázis, migrációk, lemezhely, írható könyvtárak, a telepített hgabka csomagok verziói.
 - `/health`: `{"status":"ok"}` 200-zal, vagy 503, ha az adatbázis, a lemez vagy a cache/log könyvtár nem használható. Részletet nem ad ki.
 - Saját ellenőrzés: a `SystemCheck\SystemCheckInterface`-t (a health végponthoz: `HealthCheckInterface`) megvalósító szolgáltatás magától felkerül.
+
+Saját szereppel a super adminnak is meg kell kapnia azt, különben ő sem látja az oldalt:
+
+```yaml
+# config/packages/hgabka_utils.yaml
+hgabka_utils:
+    system_info:
+        enabled: true
+        role: ROLE_SYSTEM_INFO
+
+# config/packages/security.yaml
+security:
+    role_hierarchy:
+        ROLE_SUPER_ADMIN: [ROLE_ADMIN, ROLE_SYSTEM_INFO]
+        ROLE_ADMIN: [ROLE_USER, ROLE_SYSTEM_INFO]   # csak ha minden admin lássa
+```
+
+Az oldal a PHP, az adatbázis és a csomagok verzióit is mutatja, ezt vedd figyelembe, amikor kiosztod. A `/health` végpont szerepet nem ellenőriz.

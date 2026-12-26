@@ -11,8 +11,10 @@ use Symfony\Bundle\SecurityBundle\Security;
  */
 readonly class SystemInfoMenuListener
 {
-    public function __construct(private Security $security)
-    {
+    public function __construct(
+        private Security $security,
+        private string $role = 'ROLE_SUPER_ADMIN',
+    ) {
     }
 
     /**
@@ -20,7 +22,7 @@ readonly class SystemInfoMenuListener
      */
     public function addMenuItems(ConfigureMenuEvent $event): void
     {
-        if (!$this->security->isGranted('ROLE_SUPER_ADMIN')) {
+        if (!$this->security->isGranted($this->role)) {
             return;
         }
 
