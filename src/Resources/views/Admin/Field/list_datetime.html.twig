@@ -1,0 +1,11 @@
+{% extends '@SonataAdmin/CRUD/base_list_field.html.twig' %}
+
+{% block field -%}
+    {%- if value is empty -%}
+        &nbsp;
+    {%- elseif field_description.option('format') -%}
+        {{- value|date(field_description.option('format'), field_description.option('timezone')) -}}
+    {%- else -%}
+        {{- value|hg_datetime(field_description.option('seconds', false)) -}}
+    {%- endif -%}
+{%- endblock %}

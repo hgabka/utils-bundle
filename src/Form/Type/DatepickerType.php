@@ -2,8 +2,9 @@
 
 namespace Hgabka\UtilsBundle\Form\Type;
 
-use DateTime;
-use Exception;
+use DateTimeInterface;
+use Hgabka\UtilsBundle\Helper\DateFormats;
+use Locale;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Exception\TransformationFailedException;
@@ -18,7 +19,7 @@ class DatepickerType extends AbstractType
 {
     /** @var mixed */
     protected mixed $jsOpts = [
-        'format' => 'YYYY-MM-DD',
+        'format' => null,
         'locale' => 'hu',
         'use_button' => true,
         'js-options' => [],
@@ -27,25 +28,14 @@ class DatepickerType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->addModelTransformer(new CallbackTransformer(
-            static function ($transform) {
-                if (null !== $transform) {
-                    /** @var DateTime $transform */
-                    $transform = $transform->format('Y-m-d');
-                }
-
-                return $transform;
-            },
+            static fn (mixed $transform): mixed => $transform instanceof DateTimeInterface ? DateFormats::format($transform) : $transform,
             static function ($reverse) {
                 if (null === $reverse || '' === $reverse) {
                     return null;
                 }
 
-                try {
-                    $reverse = new DateTime($reverse);
-                } catch (Exception $exception) {
-                    // the text can be typed in by hand: an invalid value is a form error, not a server error
-                    throw new TransformationFailedException('Invalid date', previous: $exception);
-                }
+                // the text can be typed in by hand: an invalid value is a form error, not a server error
+                $reverse = DateFormats::parseMutable($reverse) ?? throw new TransformationFailedException('Invalid date');
 
                 return $reverse;
             }
@@ -59,6 +49,7 @@ class DatepickerType extends AbstractType
         foreach (array_keys($this->jsOpts) as $optName) {
             $view->vars[$optName] = $options[(string) $optName];
         }
+        $view->vars['format'] ??= DateFormats::momentFormat();
 
         if (!isset($view->vars['attr']['data-options'])) {
             $view->vars['attr']['data-options'] = json_encode($options['js-options']);
@@ -72,6 +63,8 @@ class DatepickerType extends AbstractType
     {
         $resolver
             ->setDefaults($this->jsOpts);
+        // the language of the picker is the one of the request
+        $resolver->setDefault('locale', static fn (): string => substr(Locale::getDefault(), 0, 2));
     }
 
     public function getParent(): ?string

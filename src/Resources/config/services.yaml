@@ -456,3 +456,7 @@ services:
         arguments:
             $manager: '@doctrine.orm.entity_manager'
             $generator: '@?maker.generator'
+
+    Hgabka\UtilsBundle\Twig\DateFormatExtension:
+        tags:
+            - { name: twig.extension }

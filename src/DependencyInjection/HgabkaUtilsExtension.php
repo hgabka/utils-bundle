@@ -27,7 +27,10 @@ use Hgabka\UtilsBundle\DQL\Repeat;
 use Hgabka\UtilsBundle\DQL\Round;
 use Hgabka\UtilsBundle\DQL\Substr;
 use Hgabka\UtilsBundle\DQL\Year;
+use Hgabka\UtilsBundle\Form\Extension\LocalizedDatePickerExtension;
+use Hgabka\UtilsBundle\Form\Extension\LocalizedDateTimePickerExtension;
 use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
+use Sonata\Form\Type\DatePickerType;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -90,6 +93,12 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
             SystemInfoRegistrar::register($container, $config['system_info']['disk_warning_percent'], $config['system_info']['role']);
         }
 
+        if (class_exists(DatePickerType::class)) {
+            foreach ([LocalizedDatePickerExtension::class, LocalizedDateTimePickerExtension::class] as $extension) {
+                $container->register($extension, $extension)->addTag('form.type_extension');
+            }
+        }
+
         $recaptchaTypeDefinition = $container->getDefinition('hgabka_utils.form.recaptcha_type');
         $recaptchaTypeDefinition->replaceArgument(0, $config['recaptcha']['site_key'] ?? null);
 
@@ -123,6 +132,7 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
         $this->configureTwigBundle($container, $config);
         $this->configureDoctrineBundle($container);
         $this->configureEnabledLocales($container);
+        $this->configureSonataDateTemplates($container);
     }
 
     /**
@@ -196,6 +206,25 @@ class HgabkaUtilsExtension extends Extension implements PrependExtensionInterfac
             }
         }
         $container->setParameter('doctrine.dbal.connection_factory.types', $typesDefinition);
+    }
+
+    /**
+     * The dates of the lists and of the show pages of every admin in the common form.
+     */
+    protected function configureSonataDateTemplates(ContainerBuilder $container): void
+    {
+        if (!$container->hasExtension('sonata_doctrine_orm_admin')) {
+            return;
+        }
+
+        $types = [];
+        foreach (['list', 'show'] as $page) {
+            foreach (['date' => 'date', 'datetime' => 'datetime'] as $type => $template) {
+                $types[$page][$type] = '@HgabkaUtils/Admin/Field/' . $page . '_' . $template . '.html.twig';
+            }
+        }
+
+        $container->prependExtensionConfig('sonata_doctrine_orm_admin', ['templates' => ['types' => $types]]);
     }
 
     /**

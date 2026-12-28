@@ -2,7 +2,7 @@
 
 namespace Hgabka\UtilsBundle\AdminList\FilterType\ORM;
 
-use DateTime;
+use Hgabka\UtilsBundle\Helper\DateFormats;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -30,9 +30,9 @@ class DateFilterType extends AbstractORMFilterType
     public function apply(array $data, string $uniqueId): void
     {
         if (isset($data['value']) && isset($data['comparator'])) {
-            $dateTime = DateTime::createFromFormat('Y-m-d', $data['value']);
+            $dateTime = DateFormats::parse((string) $data['value']);
 
-            if (false === $dateTime) {
+            if (null === $dateTime) {
                 // Failed to create DateTime object.
                 return;
             }
