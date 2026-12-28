@@ -3,8 +3,10 @@
 namespace Hgabka\UtilsBundle\Form\Type;
 
 use DateTime;
+use Exception;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
+use Symfony\Component\Form\Exception\TransformationFailedException;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
@@ -34,8 +36,15 @@ class DatepickerType extends AbstractType
                 return $transform;
             },
             static function ($reverse) {
-                if (null !== $reverse) {
+                if (null === $reverse || '' === $reverse) {
+                    return null;
+                }
+
+                try {
                     $reverse = new DateTime($reverse);
+                } catch (Exception $exception) {
+                    // the text can be typed in by hand: an invalid value is a form error, not a server error
+                    throw new TransformationFailedException('Invalid date', previous: $exception);
                 }
 
                 return $reverse;
