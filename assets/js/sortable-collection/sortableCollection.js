@@ -126,7 +126,7 @@ class SortableCollectionHandler
                 params.delay = parseInt(delay);
             }
             $collectionHolder.sortable(params);
-            $collectionHolder.find('form').submit(this.reOrder);
+            $collectionHolder.closest('form').on('submit', this.reOrder);
             $collectionHolder.on('click', '.sonata-collection-add, .sonata-collection-delete', e => {
                 let $target = $(e.currentTarget);
 
