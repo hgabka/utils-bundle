@@ -6,6 +6,9 @@ use Doctrine\ORM\EntityManager;
 use Hgabka\UtilsBundle\Helper\FormWidgets\FormWidget;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class FormWidgetTest extends TestCase
 {
     public function testAChildNotCallingTheParentConstructorHasNoSubForms(): void

@@ -2,8 +2,8 @@
 
 namespace Hgabka\UtilsBundle\Tests\Doctrine;
 
-use Doctrine\DBAL\Result;
 use Doctrine\Common\EventManager;
+use Doctrine\DBAL\Result;
 use Doctrine\ORM\Configuration;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Internal\Hydration\AbstractHydrator;
@@ -15,21 +15,11 @@ use Hgabka\UtilsBundle\Doctrine\Hydrator\IndexedHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\KeyValueHydrator;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class HydratorsTest extends TestCase
 {
-    private function hydrate(string $hydrator, Result $result): mixed
-    {
-        $em = $this->createStub(EntityManagerInterface::class);
-        $em->method('getEventManager')->willReturn(new EventManager());
-        $em->method('getConfiguration')->willReturn(new Configuration());
-        $em->method('getUnitOfWork')->willReturn($this->createStub(UnitOfWork::class));
-
-        /** @var AbstractHydrator $instance */
-        $instance = new $hydrator($em);
-
-        return $instance->hydrateAll($result, new ResultSetMapping());
-    }
-
     public function testTheColumnHydratorReturnsTheFirstColumn(): void
     {
         $result = $this->createStub(Result::class);
@@ -60,5 +50,18 @@ class HydratorsTest extends TestCase
         $result->method('fetchAllKeyValue')->willReturn(['a' => 1, 'b' => 2]);
 
         $this->assertSame(['a' => 1, 'b' => 2], $this->hydrate(KeyValueHydrator::class, $result));
+    }
+
+    private function hydrate(string $hydrator, Result $result): mixed
+    {
+        $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('getEventManager')->willReturn(new EventManager());
+        $em->method('getConfiguration')->willReturn(new Configuration());
+        $em->method('getUnitOfWork')->willReturn($this->createStub(UnitOfWork::class));
+
+        /** @var AbstractHydrator $instance */
+        $instance = new $hydrator($em);
+
+        return $instance->hydrateAll($result, new ResultSetMapping());
     }
 }

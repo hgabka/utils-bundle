@@ -2,7 +2,6 @@
 
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
-use function in_array;
 use Hgabka\UtilsBundle\Helper\Menu\MenuAdaptorInterface;
 use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
 use Hgabka\UtilsBundle\Helper\Menu\MenuItem;
@@ -14,40 +13,13 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
+use function in_array;
+
+/**
+ * @coversNothing
+ */
 class MenuTest extends TestCase
 {
-    private function builder(?Request $request = null): MenuBuilder
-    {
-        $stack = new RequestStack();
-        if ($request) {
-            $stack->push($request);
-        }
-        $container = new Container();
-        $container->set('request_stack', $stack);
-
-        return new MenuBuilder($container);
-    }
-
-    private function request(string $route): Request
-    {
-        $request = Request::create('/');
-        $request->attributes->set('_route', $route);
-
-        return $request;
-    }
-
-    private function simpleAdaptor(array $granted = []): SimpleMenuAdaptor
-    {
-        $checker = $this->createStub(AuthorizationCheckerInterface::class);
-        $checker->method('isGranted')->willReturnCallback(static fn (string $role): bool => in_array($role, $granted, true));
-
-        return new SimpleMenuAdaptor($checker, [
-            ['route' => 'dashboard', 'params' => [], 'label' => 'Dashboard', 'role' => null, 'parent' => null],
-            ['route' => 'users', 'params' => [], 'label' => 'Users', 'role' => 'ROLE_ADMIN', 'parent' => null],
-            ['route' => 'user_new', 'params' => ['a' => 1], 'label' => 'New user', 'role' => null, 'parent' => 'users'],
-        ]);
-    }
-
     public function testMenuItemAccessors(): void
     {
         $item = new MenuItem($this->builder());
@@ -99,21 +71,6 @@ class MenuTest extends TestCase
         $this->assertInstanceOf(TopMenuItem::class, $children[0]);
     }
 
-    private function activeAdaptor(): MenuAdaptorInterface
-    {
-        return new class() implements MenuAdaptorInterface {
-            public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
-            {
-                if (null === $parent) {
-                    $children[] = new TopMenuItem($menu)->setLabel('Users')->setRoute('users')->setActive(true);
-                    $children[] = new TopMenuItem($menu)->setLabel('Other')->setRoute('other');
-                } elseif ('users' === $parent->getRoute()) {
-                    $children[] = new MenuItem($menu)->setLabel('New user')->setRoute('user_new')->setParent($parent)->setActive(true);
-                }
-            }
-        };
-    }
-
     public function testActiveItemAndBreadcrumb(): void
     {
         $builder = $this->builder();
@@ -148,7 +105,7 @@ class MenuTest extends TestCase
     public function testAdaptorsRunInPriorityOrder(): void
     {
         $order = [];
-        $make = function (string $name) use (&$order): MenuAdaptorInterface {
+        $make = static function (string $name) use (&$order): MenuAdaptorInterface {
             return new class($name, $order) implements MenuAdaptorInterface {
                 public function __construct(private string $name, private array &$order)
                 {
@@ -176,5 +133,52 @@ class MenuTest extends TestCase
 
         $this->assertSame($item, $item->setAppearInSidebar(false));
         $this->assertFalse($item->getAppearInSidebar());
+    }
+
+    private function builder(?Request $request = null): MenuBuilder
+    {
+        $stack = new RequestStack();
+        if ($request) {
+            $stack->push($request);
+        }
+        $container = new Container();
+        $container->set('request_stack', $stack);
+
+        return new MenuBuilder($container);
+    }
+
+    private function request(string $route): Request
+    {
+        $request = Request::create('/');
+        $request->attributes->set('_route', $route);
+
+        return $request;
+    }
+
+    private function simpleAdaptor(array $granted = []): SimpleMenuAdaptor
+    {
+        $checker = $this->createStub(AuthorizationCheckerInterface::class);
+        $checker->method('isGranted')->willReturnCallback(static fn (string $role): bool => in_array($role, $granted, true));
+
+        return new SimpleMenuAdaptor($checker, [
+            ['route' => 'dashboard', 'params' => [], 'label' => 'Dashboard', 'role' => null, 'parent' => null],
+            ['route' => 'users', 'params' => [], 'label' => 'Users', 'role' => 'ROLE_ADMIN', 'parent' => null],
+            ['route' => 'user_new', 'params' => ['a' => 1], 'label' => 'New user', 'role' => null, 'parent' => 'users'],
+        ]);
+    }
+
+    private function activeAdaptor(): MenuAdaptorInterface
+    {
+        return new class implements MenuAdaptorInterface {
+            public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
+            {
+                if (null === $parent) {
+                    $children[] = new TopMenuItem($menu)->setLabel('Users')->setRoute('users')->setActive(true);
+                    $children[] = new TopMenuItem($menu)->setLabel('Other')->setRoute('other');
+                } elseif ('users' === $parent->getRoute()) {
+                    $children[] = new MenuItem($menu)->setLabel('New user')->setRoute('user_new')->setParent($parent)->setActive(true);
+                }
+            }
+        };
     }
 }

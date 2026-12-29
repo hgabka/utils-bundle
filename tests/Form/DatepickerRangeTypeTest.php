@@ -6,6 +6,9 @@ use Hgabka\UtilsBundle\Form\Type\DatepickerRangeType;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Forms;
 
+/**
+ * @coversNothing
+ */
 class DatepickerRangeTypeTest extends TestCase
 {
     public function testTheEmptyEndStaysEmpty(): void

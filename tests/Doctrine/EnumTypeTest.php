@@ -7,6 +7,9 @@ use Hgabka\UtilsBundle\Tests\Fixtures\Suit;
 use Hgabka\UtilsBundle\Tests\Fixtures\SuitType;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class EnumTypeTest extends TestCase
 {
     private SuitType $type;

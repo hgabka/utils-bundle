@@ -29,28 +29,11 @@ use Hgabka\UtilsBundle\Tests\Fixtures\Product;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class DqlFunctionsTest extends TestCase
 {
-    private function entityManager(): EntityManager
-    {
-        $config = ORMSetup::createAttributeMetadataConfiguration([__DIR__ . '/../Fixtures'], true);
-        if (method_exists($config, 'enableNativeLazyObjects')) {
-            $config->enableNativeLazyObjects(true);
-        }
-        foreach (self::functions() as [$name, $class, , $type]) {
-            if ('string' === $type) {
-                $config->addCustomStringFunction($name, $class);
-            } else {
-                $config->addCustomNumericFunction($name, $class);
-            }
-        }
-
-        $connection = $this->createStub(Connection::class);
-        $connection->method('getConfiguration')->willReturn(new Configuration());
-
-        return new EntityManager($connection, $config);
-    }
-
     /** @return array<string, array{string, class-string, string, string}> */
     public static function functions(): array
     {
@@ -59,7 +42,7 @@ class DqlFunctionsTest extends TestCase
             'RAND' => ['RAND', Rand::class, 'RAND()', 'numeric'],
             'IF' => ['IF', IfElse::class, 'IF(p.price > 1, 2, 3)', 'string'],
             'IFNULL' => ['IFNULL', IfNull::class, 'IFNULL(p.price, 0)', 'string'],
-            'REPEAT' => ['REPEAT', Repeat::class, "REPEAT(p.name, 3)", 'string'],
+            'REPEAT' => ['REPEAT', Repeat::class, 'REPEAT(p.name, 3)', 'string'],
             'INSTR' => ['INSTR', Instr::class, "INSTR(p.name, 'a')", 'string'],
             'DATE' => ['DATE', Date::class, 'DATE(p.createdAt)', 'string'],
             'ROUND' => ['ROUND', Round::class, 'ROUND(p.price, 2)', 'numeric'],
@@ -97,8 +80,28 @@ class DqlFunctionsTest extends TestCase
     public function testAFunctionCanBeUsedInAConditionToo(): void
     {
         $query = new Query($this->entityManager());
-        $query->setDQL('SELECT p FROM ' . Product::class . " p WHERE IFNULL(p.price, 0) > 5 AND CHAR_LENGTH(p.name) = 3");
+        $query->setDQL('SELECT p FROM ' . Product::class . ' p WHERE IFNULL(p.price, 0) > 5 AND CHAR_LENGTH(p.name) = 3');
 
         $this->assertNotNull($query->getAST()->whereClause);
+    }
+
+    private function entityManager(): EntityManager
+    {
+        $config = ORMSetup::createAttributeMetadataConfiguration([__DIR__ . '/../Fixtures'], true);
+        if (method_exists($config, 'enableNativeLazyObjects')) {
+            $config->enableNativeLazyObjects(true);
+        }
+        foreach (self::functions() as [$name, $class, , $type]) {
+            if ('string' === $type) {
+                $config->addCustomStringFunction($name, $class);
+            } else {
+                $config->addCustomNumericFunction($name, $class);
+            }
+        }
+
+        $connection = $this->createStub(Connection::class);
+        $connection->method('getConfiguration')->willReturn(new Configuration());
+
+        return new EntityManager($connection, $config);
     }
 }

@@ -7,6 +7,9 @@ use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 #[AsCronJob(schedule: '0 * * * *', description: 'Every hour')]
 #[AsCronJob(schedule: '@weekly', options: '--external', name: 'slow', timeout: 7200, enabled: false, requires: 'Some\Client', manual: false)]
 class AsCronJobTest extends TestCase

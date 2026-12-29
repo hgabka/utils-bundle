@@ -7,6 +7,9 @@ use Hgabka\UtilsBundle\Tests\AdminList\Fixtures\ArrayConfigurator;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
+/**
+ * @coversNothing
+ */
 class AdminListConfiguratorTest extends TestCase
 {
     public function testTheViewUrlIsBuiltFromAnEntityAndFromARow(): void

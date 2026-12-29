@@ -5,7 +5,6 @@ namespace Hgabka\UtilsBundle\Tests\Helper;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
-use InvalidArgumentException;
 use Hgabka\UtilsBundle\Helper\Cipher\Cipher;
 use Hgabka\UtilsBundle\Helper\Cipher\UrlSafeCipher;
 use Hgabka\UtilsBundle\Helper\Formatter;
@@ -14,16 +13,15 @@ use Hgabka\UtilsBundle\Helper\Number\NumberToText;
 use Hgabka\UtilsBundle\Helper\Number\RomanHelper;
 use Hgabka\UtilsBundle\Helper\Number\Words;
 use Hgabka\UtilsBundle\Helper\Slugifier;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class FormattingTest extends TestCase
 {
-    private function formatter(): Formatter
-    {
-        return new Formatter($this->createStub(HgabkaUtils::class));
-    }
-
     public function testNumberAndPriceFormatting(): void
     {
         $formatter = $this->formatter();
@@ -182,5 +180,10 @@ class FormattingTest extends TestCase
         $this->assertSame('Hello', $cipher->hex2bin('48656c6c6f'));
         $this->assertSame('Hello', $cipher->hex2bin("48 65\n6c6c 6f"));
         $this->assertSame('', $cipher->hex2bin(''));
+    }
+
+    private function formatter(): Formatter
+    {
+        return new Formatter($this->createStub(HgabkaUtils::class));
     }
 }

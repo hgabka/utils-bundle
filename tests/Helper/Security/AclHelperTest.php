@@ -2,10 +2,10 @@
 
 namespace Hgabka\UtilsBundle\Tests\Helper\Security;
 
-use Doctrine\DBAL\Query\QueryBuilder;
-use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Query\QueryBuilder;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\Mapping\ClassMetadata;
 use Hgabka\UtilsBundle\Helper\Security\Acl\AclNativeHelper;
 use Hgabka\UtilsBundle\Helper\Security\Acl\Permission\PermissionDefinition;
 use Hgabka\UtilsBundle\Helper\Security\Acl\PermittedAclIdsSqlBuilder;
@@ -16,29 +16,11 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Role\RoleHierarchy;
 use Symfony\Component\Security\Core\User\InMemoryUser;
 
+/**
+ * @coversNothing
+ */
 class AclHelperTest extends TestCase
 {
-    private function em(): EntityManager
-    {
-        $connection = $this->createStub(Connection::class);
-        $connection->method('getDatabase')->willReturn('portfolio');
-
-        $em = $this->createStub(EntityManager::class);
-        $em->method('getConnection')->willReturn($connection);
-
-        return $em;
-    }
-
-    private function storage(?array $roles = null): TokenStorage
-    {
-        $storage = new TokenStorage();
-        if (null !== $roles) {
-            $storage->setToken(new UsernamePasswordToken(new InMemoryUser('jane', null, $roles), 'main', $roles));
-        }
-
-        return $storage;
-    }
-
     public function testAnonymousUserGetsOnlyThePublicAccessRole(): void
     {
         $builder = new PermittedAclIdsSqlBuilder($this->em(), $this->storage(), new RoleHierarchy([]), 'IS_AUTHENTICATED_ANONYMOUSLY');
@@ -89,5 +71,26 @@ class AclHelperTest extends TestCase
         $helper = new AclNativeHelper($em, $this->storage(), new RoleHierarchy([]), 'PUBLIC');
 
         $this->assertSame($queryBuilder, $helper->apply($queryBuilder, new PermissionDefinition(['view'], stdClass::class, 'n')));
+    }
+
+    private function em(): EntityManager
+    {
+        $connection = $this->createStub(Connection::class);
+        $connection->method('getDatabase')->willReturn('portfolio');
+
+        $em = $this->createStub(EntityManager::class);
+        $em->method('getConnection')->willReturn($connection);
+
+        return $em;
+    }
+
+    private function storage(?array $roles = null): TokenStorage
+    {
+        $storage = new TokenStorage();
+        if (null !== $roles) {
+            $storage->setToken(new UsernamePasswordToken(new InMemoryUser('jane', null, $roles), 'main', $roles));
+        }
+
+        return $storage;
     }
 }

@@ -11,35 +11,11 @@ use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
+/**
+ * @coversNothing
+ */
 class MenuBuilderTest extends TestCase
 {
-    private function builder(): MenuBuilder
-    {
-        $container = new Container();
-        $stack = new RequestStack();
-        $stack->push(new Request());
-        $container->set('request_stack', $stack);
-
-        return new MenuBuilder($container);
-    }
-
-    private function adaptor(string $name, array &$calls): MenuAdaptorInterface
-    {
-        return new class($name, $calls) implements MenuAdaptorInterface {
-            public function __construct(private string $name, private array &$calls)
-            {
-            }
-
-            public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
-            {
-                $this->calls[] = $this->name . ':' . ($parent ? 'child' : 'top');
-                if (null === $parent) {
-                    $children[] = new TopMenuItem($menu);
-                }
-            }
-        };
-    }
-
     public function testTheAdaptorsAreAskedByPriorityAndTheTopChildrenAreCached(): void
     {
         $calls = [];
@@ -71,5 +47,32 @@ class MenuBuilderTest extends TestCase
         $this->assertSame([], $builder->getTopChildren());
         $this->assertNull($builder->getCurrent());
         $this->assertSame([], $builder->getBreadCrumb());
+    }
+
+    private function builder(): MenuBuilder
+    {
+        $container = new Container();
+        $stack = new RequestStack();
+        $stack->push(new Request());
+        $container->set('request_stack', $stack);
+
+        return new MenuBuilder($container);
+    }
+
+    private function adaptor(string $name, array &$calls): MenuAdaptorInterface
+    {
+        return new class($name, $calls) implements MenuAdaptorInterface {
+            public function __construct(private string $name, private array &$calls)
+            {
+            }
+
+            public function adaptChildren(MenuBuilder $menu, array &$children, ?MenuItem $parent = null, ?Request $request = null): void
+            {
+                $this->calls[] = $this->name . ':' . ($parent ? 'child' : 'top');
+                if (null === $parent) {
+                    $children[] = new TopMenuItem($menu);
+                }
+            }
+        };
     }
 }

@@ -5,10 +5,14 @@ namespace Hgabka\UtilsBundle\Tests\Helper;
 use DateTimeImmutable;
 use Hgabka\UtilsBundle\Form\Type\DateTimepickerType;
 use Hgabka\UtilsBundle\Helper\DateFormats;
+use Locale;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Forms;
 
+/**
+ * @coversNothing
+ */
 class DateFormatsTest extends TestCase
 {
     public function testTheFormOfTheLanguage(): void
@@ -50,7 +54,7 @@ class DateFormatsTest extends TestCase
 
     public function testTheDateTimePicker(): void
     {
-        \Locale::setDefault('hu');
+        Locale::setDefault('hu');
         $form = Forms::createFormFactory()->create(DateTimepickerType::class);
         $form->submit('2026. december 1. 10:05:07');
 

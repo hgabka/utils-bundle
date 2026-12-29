@@ -2,14 +2,17 @@
 
 namespace Hgabka\UtilsBundle\Tests\Export;
 
-use RuntimeException;
 use Hgabka\UtilsBundle\Export\Writer\CsvWriter;
 use Hgabka\UtilsBundle\Export\Writer\XlsxWriter;
 use Hgabka\UtilsBundle\Export\Writer\XmlWriter;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
+/**
+ * @coversNothing
+ */
 class WritersTest extends TestCase
 {
     private string $file;
@@ -88,9 +91,9 @@ class WritersTest extends TestCase
         $this->assertSame(['Name', 'Age', 'Notes'], [$sheet->getCell('A1')->getValue(), $sheet->getCell('B1')->getValue(), $sheet->getCell('C1')->getValue()]);
         $this->assertTrue($sheet->getStyle('A1')->getFont()->getBold());
         $this->assertSame('Ann', $sheet->getCell('A2')->getValue());
-        $this->assertEquals(30, $sheet->getCell('B2')->getValue());
+        $this->assertSame(30, $sheet->getCell('B2')->getValue());
         $this->assertSame('Béla', $sheet->getCell('A3')->getValue());
-        $this->assertEquals(41, $sheet->getCell('B3')->getValue());
+        $this->assertSame(41, $sheet->getCell('B3')->getValue());
         $this->assertSame('0.00', $sheet->getStyle('B3')->getNumberFormat()->getFormatCode());
         $this->assertTrue($sheet->getStyle('C2')->getAlignment()->getWrapText());
     }

@@ -12,6 +12,9 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 
+/**
+ * @coversNothing
+ */
 class ApplyAclCommandTest extends TestCase
 {
     public function testNothingHappensWhileAnotherChangesetIsRunning(): void

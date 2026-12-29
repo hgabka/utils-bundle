@@ -2,35 +2,29 @@
 
 namespace Hgabka\UtilsBundle\Tests\DependencyInjection;
 
-use Hgabka\UtilsBundle\Model\AbstractUser;
-use Symfony\Component\DependencyInjection\Reference;
 use Hgabka\UtilsBundle\DependencyInjection\Configuration;
 use Hgabka\UtilsBundle\DependencyInjection\HgabkaUtilsExtension;
-use Hgabka\UtilsBundle\Doctrine\Type\EnumTypeInterface;
-use Hgabka\UtilsBundle\Doctrine\Type\LongblobType;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\ColumnHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\CountHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\IndexedHydrator;
 use Hgabka\UtilsBundle\Doctrine\Hydrator\KeyValueHydrator;
+use Hgabka\UtilsBundle\Doctrine\Type\EnumTypeInterface;
+use Hgabka\UtilsBundle\Doctrine\Type\LongblobType;
 use Hgabka\UtilsBundle\DQL\IfNull;
 use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
+use Hgabka\UtilsBundle\Model\AbstractUser;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
+use Symfony\Component\DependencyInjection\Reference;
 
+/**
+ * @coversNothing
+ */
 class ConfigurationAndExtensionTest extends TestCase
 {
-    private function container(): ContainerBuilder
-    {
-        $container = new ContainerBuilder();
-        $container->setParameter('requiredlocales', 'hu|en');
-        $container->setParameter('defaultlocale', 'hu');
-
-        return $container;
-    }
-
     public function testDefaults(): void
     {
         $config = new Processor()->processConfiguration(new Configuration(), []);
@@ -106,7 +100,7 @@ class ConfigurationAndExtensionTest extends TestCase
 
         $this->assertArrayHasKey('hgabka_utils_slider_fill', $container->getParameter('liip_imagine.filter_sets'));
         $this->assertArrayHasKey('existing', $container->getParameter('liip_imagine.filter_sets'));
-        $this->assertEquals([['addAdaptMenu', [new Reference('menu.adaptor'), 5]]], $container->getDefinition(MenuBuilder::class)->getMethodCalls());
+        $this->assertThat($container->getDefinition(MenuBuilder::class)->getMethodCalls(), $this->equalTo([['addAdaptMenu', [new Reference('menu.adaptor'), 5]]]));
 
         foreach (['default', 'second'] as $name) {
             $calls = $container->getDefinition('doctrine.orm.' . $name . '_configuration')->getMethodCalls();
@@ -138,20 +132,6 @@ class ConfigurationAndExtensionTest extends TestCase
         $this->assertArrayNotHasKey('mapping_types', $dbal);
     }
 
-    private function prependedDbalConfig(array $appConfig): array
-    {
-        $extension = $this->createStub(ExtensionInterface::class);
-        $extension->method('getAlias')->willReturn('doctrine');
-
-        $container = $this->container();
-        $container->registerExtension($extension);
-        $container->loadFromExtension('doctrine', $appConfig);
-
-        new HgabkaUtilsExtension()->prepend($container);
-
-        return $container->getExtensionConfig('doctrine')[0]['dbal'];
-    }
-
     public function testTheSiteLocalesAreTheEnabledLocalesOfTheFramework(): void
     {
         $this->assertSame([['enabled_locales' => ['hu', 'en']], []], $this->prependedFrameworkConfig('hu|en', []));
@@ -165,6 +145,29 @@ class ConfigurationAndExtensionTest extends TestCase
     public function testLocalesOfAnEnvironmentVariableAreLeftAlone(): void
     {
         $this->assertSame([[]], $this->prependedFrameworkConfig('%env(LOCALES)%', []));
+    }
+
+    private function container(): ContainerBuilder
+    {
+        $container = new ContainerBuilder();
+        $container->setParameter('requiredlocales', 'hu|en');
+        $container->setParameter('defaultlocale', 'hu');
+
+        return $container;
+    }
+
+    private function prependedDbalConfig(array $appConfig): array
+    {
+        $extension = $this->createStub(ExtensionInterface::class);
+        $extension->method('getAlias')->willReturn('doctrine');
+
+        $container = $this->container();
+        $container->registerExtension($extension);
+        $container->loadFromExtension('doctrine', $appConfig);
+
+        new HgabkaUtilsExtension()->prepend($container);
+
+        return $container->getExtensionConfig('doctrine')[0]['dbal'];
     }
 
     /**

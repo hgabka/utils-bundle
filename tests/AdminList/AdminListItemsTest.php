@@ -7,6 +7,9 @@ use Hgabka\UtilsBundle\AdminList\AdminList;
 use Hgabka\UtilsBundle\AdminList\Configurator\AdminListConfiguratorInterface;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class AdminListItemsTest extends TestCase
 {
     public function testTheItemsMayBeATraversableLikeThePagerGivesThem(): void

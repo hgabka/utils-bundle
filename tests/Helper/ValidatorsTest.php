@@ -3,15 +3,18 @@
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
 use Hgabka\UtilsBundle\Barcode\BarcodeValidator;
+use Hgabka\UtilsBundle\Model\AbstractUser;
 use Hgabka\UtilsBundle\Util\PasswordUpdater;
 use Hgabka\UtilsBundle\Util\TokenGenerator;
 use Hgabka\UtilsBundle\Validator\TaxValidator;
-use Hgabka\UtilsBundle\Model\AbstractUser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 
+/**
+ * @coversNothing
+ */
 class ValidatorsTest extends TestCase
 {
     #[DataProvider('taxNumbers')]

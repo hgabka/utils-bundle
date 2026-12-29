@@ -3,14 +3,17 @@
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
 use ArrayObject;
-use TypeError;
-use stdClass;
 use Hgabka\UtilsBundle\Helper\ClassLookup;
-use Hgabka\UtilsBundle\Tests\Fixtures\ProxyStub;
 use Hgabka\UtilsBundle\Helper\RequestHelper;
+use Hgabka\UtilsBundle\Tests\Fixtures\ProxyStub;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 use Symfony\Component\HttpFoundation\Request;
+use TypeError;
 
+/**
+ * @coversNothing
+ */
 class ClassLookupTest extends TestCase
 {
     public function testClassOfAPlainObject(): void

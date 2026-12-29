@@ -5,6 +5,9 @@ namespace Hgabka\UtilsBundle\Tests\Helper;
 use Hgabka\UtilsBundle\Helper\Number\Words;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class WordsTest extends TestCase
 {
     public function testWholeAmountHasNoFraction(): void

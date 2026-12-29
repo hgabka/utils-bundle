@@ -5,26 +5,14 @@ namespace Hgabka\UtilsBundle\Tests\Helper;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Doctrine\DBAL\Result;
 use Hgabka\UtilsBundle\Helper\DoctrineDBALAdapter;
-use PHPUnit\Framework\TestCase;
 use Pagerfanta\Exception\LogicException;
+use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class DoctrineDBALAdapterTest extends TestCase
 {
-    private function queryBuilder(?Result $result = null, bool $select = true): QueryBuilder
-    {
-        $qb = $this->createStub(QueryBuilder::class);
-        $qb->method('getSQL')->willReturn($select ? 'SELECT p.id FROM person p' : 'DELETE FROM person');
-        $qb->method('select')->willReturnSelf();
-        $qb->method('orderBy')->willReturnSelf();
-        $qb->method('setMaxResults')->willReturnSelf();
-        $qb->method('setFirstResult')->willReturnSelf();
-        if (null !== $result) {
-            $qb->method('executeQuery')->willReturn($result);
-        }
-
-        return $qb;
-    }
-
     public function testTheCountFieldNeedsATableAlias(): void
     {
         $this->expectException(LogicException::class);
@@ -54,5 +42,20 @@ class DoctrineDBALAdapterTest extends TestCase
         $result->method('fetchAllAssociative')->willReturn($rows);
 
         $this->assertSame($rows, new DoctrineDBALAdapter($this->queryBuilder($result), 'p.id')->getSlice(0, 2));
+    }
+
+    private function queryBuilder(?Result $result = null, bool $select = true): QueryBuilder
+    {
+        $qb = $this->createStub(QueryBuilder::class);
+        $qb->method('getSQL')->willReturn($select ? 'SELECT p.id FROM person p' : 'DELETE FROM person');
+        $qb->method('select')->willReturnSelf();
+        $qb->method('orderBy')->willReturnSelf();
+        $qb->method('setMaxResults')->willReturnSelf();
+        $qb->method('setFirstResult')->willReturnSelf();
+        if (null !== $result) {
+            $qb->method('executeQuery')->willReturn($result);
+        }
+
+        return $qb;
     }
 }

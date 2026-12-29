@@ -15,6 +15,9 @@ use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
+/**
+ * @coversNothing
+ */
 class SystemCheckTest extends TestCase
 {
     public function testABrokenCheckIsAnErrorLineAndNotHealthy(): void

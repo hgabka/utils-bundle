@@ -6,10 +6,14 @@ use Hgabka\UtilsBundle\Helper\Number\Words;
 use PHPUnit\Framework\TestCase;
 use Throwable;
 
+use const JSON_THROW_ON_ERROR;
+
 /**
  * The language drivers of the number to words conversion are ports of the PEAR Numbers_Words package for many languages.
  * The fixture holds what every driver answered for a set of numbers and amounts, so a type clean up can be checked
  * against the real outputs of all the languages.
+ *
+ * @coversNothing
  */
 class WordsGoldenMasterTest extends TestCase
 {
@@ -71,19 +75,6 @@ class WordsGoldenMasterTest extends TestCase
         return $result;
     }
 
-    private static function answer(callable $call): string
-    {
-        // the notices and warnings of the old drivers are not part of the answer
-        set_error_handler(static fn (): bool => true);
-        try {
-            return $call();
-        } catch (Throwable $e) {
-            return 'EXCEPTION ' . $e::class . ': ' . $e->getMessage();
-        } finally {
-            restore_error_handler();
-        }
-    }
-
     public function testEveryLanguageSpellsOutTheSameAsBefore(): void
     {
         $expected = json_decode((string) file_get_contents(self::FIXTURE), true, 512, JSON_THROW_ON_ERROR);
@@ -92,6 +83,20 @@ class WordsGoldenMasterTest extends TestCase
         $this->assertSame(array_keys($expected), array_keys($actual));
         foreach ($expected as $locale => $answers) {
             $this->assertSame($answers, $actual[$locale], 'The ' . $locale . ' driver answers differently');
+        }
+    }
+
+    private static function answer(callable $call): string
+    {
+        // the notices and warnings of the old drivers are not part of the answer
+        set_error_handler(static fn (): bool => true);
+
+        try {
+            return $call();
+        } catch (Throwable $e) {
+            return 'EXCEPTION ' . $e::class . ': ' . $e->getMessage();
+        } finally {
+            restore_error_handler();
         }
     }
 }

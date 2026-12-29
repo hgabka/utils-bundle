@@ -2,10 +2,13 @@
 
 namespace Hgabka\UtilsBundle\Tests\AdminList;
 
-use stdClass;
 use Hgabka\UtilsBundle\AdminList\ItemAction\SimpleItemAction;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
+/**
+ * @coversNothing
+ */
 class SimpleItemActionTest extends TestCase
 {
     public function testTheUrlIsTheRouteTheGeneratorGivesForTheItem(): void

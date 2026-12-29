@@ -2,15 +2,18 @@
 
 namespace Hgabka\UtilsBundle\Tests\Traits;
 
-use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\Exception;
 use DateTimeImmutable;
-use RuntimeException;
 use Doctrine\Common\Collections\ArrayCollection;
 use Hgabka\UtilsBundle\Traits\NestedTreeFieldsTrait;
 use Hgabka\UtilsBundle\Traits\TimestampableEntity;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
+/**
+ * @coversNothing
+ */
 class EntityTraitsTest extends TestCase
 {
     /**
@@ -18,7 +21,7 @@ class EntityTraitsTest extends TestCase
      */
     public function testTimestampableAccessors(): void
     {
-        $entity = new class() {
+        $entity = new class {
             use TimestampableEntity;
         };
         $created = new DateTimeImmutable('2024-01-01');
@@ -35,7 +38,7 @@ class EntityTraitsTest extends TestCase
      */
     public function testNestedTreeFields(): void
     {
-        $node = new class() {
+        $node = new class {
             use NestedTreeFieldsTrait;
         };
         $child = new $node();
@@ -48,11 +51,6 @@ class EntityTraitsTest extends TestCase
         $child->setParent($node);
 
         $this->assertSame([1, 0, 4, $node, $children, $node], [$node->getLeft(), $node->getLevel(), $node->getRight(), $node->getRoot(), $node->getChildren(), $child->getParent()]);
-    }
-
-    private function translatable(): TraitTranslatable
-    {
-        return new TraitTranslatable();
     }
 
     /**
@@ -95,5 +93,10 @@ class EntityTraitsTest extends TestCase
     {
         $this->expectException(RuntimeException::class);
         $this->translatable()->translate();
+    }
+
+    private function translatable(): TraitTranslatable
+    {
+        return new TraitTranslatable();
     }
 }

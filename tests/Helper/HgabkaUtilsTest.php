@@ -12,31 +12,18 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\RequestContext;
 use Symfony\Component\Routing\RouterInterface;
 
+/**
+ * @coversNothing
+ */
 class HgabkaUtilsTest extends TestCase
 {
     private RequestStack $requests;
-
-    private function utils(array $parameters = []): HgabkaUtils
-    {
-        $this->requests = new RequestStack();
-        $router = $this->createStub(RouterInterface::class);
-        $router->method('getContext')->willReturn(new RequestContext('', 'GET', 'router.test', 'https', 80, 8443));
-        $container = new Container(new ParameterBag($parameters + [
-            'requiredlocales' => 'hu|en|de',
-            'defaultlocale' => 'hu',
-            'kernel.project_dir' => '/project',
-        ]));
-        $container->set('request_stack', $this->requests);
-        $container->set('router', $router);
-
-        return new HgabkaUtils($container);
-    }
 
     public function testLocales(): void
     {
@@ -64,14 +51,6 @@ class HgabkaUtilsTest extends TestCase
 
         $this->requests->push($this->requestWithLocale('fr'));
         $this->assertSame('hu', $utils->getCurrentLocale());
-    }
-
-    private function requestWithLocale(string $locale): Request
-    {
-        $request = Request::create('https://shop.test:8443/x');
-        $request->setLocale($locale);
-
-        return $request;
     }
 
     public function testRequestBasedUrlParts(): void
@@ -148,8 +127,9 @@ class HgabkaUtilsTest extends TestCase
 
     public function testEntityFromArrayUsesSettersOnly(): void
     {
-        $entity = new class() {
+        $entity = new class {
             public ?string $name = null;
+
             public ?int $age = 1;
 
             public function setName(string $name): void
@@ -304,7 +284,7 @@ class HgabkaUtilsTest extends TestCase
 
         $this->assertSame($date, $utils->createDateTime($date));
         $this->assertNull($utils->createDateTime(null));
-        $this->assertEquals(new DateTime('2024-05-06 07:08:09'), $utils->createDateTime(new DateTimeImmutable('2024-05-06 07:08:09')));
+        $this->assertThat($utils->createDateTime(new DateTimeImmutable('2024-05-06 07:08:09')), $this->equalTo(new DateTime('2024-05-06 07:08:09')));
         $this->assertSame('2024-05-06', $utils->createDateTime('2024-05-06')->format('Y-m-d'));
         $this->assertSame(86400, $utils->createDateTime('86400')->getTimestamp());
         $this->assertNull($utils->createDateTime('definitely not a date'));
@@ -389,7 +369,7 @@ class HgabkaUtilsTest extends TestCase
         $utils = $this->utils();
 
         $this->assertSame('a&amp;b', $utils->sanitizeXML('a&b'));
-        $this->assertSame('ab', $utils->sanitizeXML("ab"));
+        $this->assertSame('ab', $utils->sanitizeXML('ab'));
         $this->assertSame('', $utils->sanitizeXML(''));
         $this->assertNull($utils->sanitizeXML(null));
     }
@@ -410,5 +390,29 @@ class HgabkaUtilsTest extends TestCase
         $this->assertArrayHasKey('Europe/Budapest', $utils->getTimezoneChoices());
         $this->assertContains('Europe/Budapest', $utils->getTimezones());
         $this->assertSame('Europe/Budapest', $utils->getTimezoneChoices()['Europe/Budapest']);
+    }
+
+    private function utils(array $parameters = []): HgabkaUtils
+    {
+        $this->requests = new RequestStack();
+        $router = $this->createStub(RouterInterface::class);
+        $router->method('getContext')->willReturn(new RequestContext('', 'GET', 'router.test', 'https', 80, 8443));
+        $container = new Container(new ParameterBag($parameters + [
+            'requiredlocales' => 'hu|en|de',
+            'defaultlocale' => 'hu',
+            'kernel.project_dir' => '/project',
+        ]));
+        $container->set('request_stack', $this->requests);
+        $container->set('router', $router);
+
+        return new HgabkaUtils($container);
+    }
+
+    private function requestWithLocale(string $locale): Request
+    {
+        $request = Request::create('https://shop.test:8443/x');
+        $request->setLocale($locale);
+
+        return $request;
     }
 }

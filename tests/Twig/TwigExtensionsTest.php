@@ -13,17 +13,11 @@ use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
+/**
+ * @coversNothing
+ */
 class TwigExtensionsTest extends TestCase
 {
-    private function twig(string $template): Environment
-    {
-        $twig = new Environment(new ArrayLoader(['t' => $template]), ['autoescape' => 'html']);
-        $twig->addExtension(new UtilitiesTwigExtension(new Slugifier(), new Formatter($this->createStub(HgabkaUtils::class))));
-        $twig->addExtension(new DateByLocaleExtension());
-
-        return $twig;
-    }
-
     public function testFiltersAreRegistered(): void
     {
         $extension = new UtilitiesTwigExtension(new Slugifier(), new Formatter($this->createStub(HgabkaUtils::class)));
@@ -70,5 +64,14 @@ class TwigExtensionsTest extends TestCase
     public function testDateExtensionRegistersTheFilter(): void
     {
         $this->assertSame(['localeDate'], array_map(static fn ($f) => $f->getName(), new DateByLocaleExtension()->getFilters()));
+    }
+
+    private function twig(string $template): Environment
+    {
+        $twig = new Environment(new ArrayLoader(['t' => $template]), ['autoescape' => 'html']);
+        $twig->addExtension(new UtilitiesTwigExtension(new Slugifier(), new Formatter($this->createStub(HgabkaUtils::class))));
+        $twig->addExtension(new DateByLocaleExtension());
+
+        return $twig;
     }
 }

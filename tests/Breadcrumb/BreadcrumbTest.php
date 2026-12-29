@@ -10,23 +10,11 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
+/**
+ * @coversNothing
+ */
 class BreadcrumbTest extends TestCase
 {
-    private function manager(?string $route = 'product_show', array $routeParams = ['id' => 3], string $locale = 'hu', $user = null): BreadcrumbManager
-    {
-        $request = Request::create('/');
-        $request->setLocale($locale);
-        $request->attributes->set('_route', $route);
-        $request->attributes->set('_route_params', $routeParams);
-        $stack = new RequestStack();
-        $stack->push($request);
-
-        $security = $this->createStub(Security::class);
-        $security->method('getUser')->willReturn($user);
-
-        return new BreadcrumbManager($security, $stack);
-    }
-
     public function testBreadcrumbLabelDefaultsToThePrefixedRoute(): void
     {
         $breadcrumb = new Breadcrumb('product_show', ['id' => 1]);
@@ -88,7 +76,7 @@ class BreadcrumbTest extends TestCase
 
     public function testBreadcrumbProvidersAreExpanded(): void
     {
-        $provider = new class() implements BreadcrumbInterface {
+        $provider = new class implements BreadcrumbInterface {
             public function getBreadcrumb($user = null)
             {
                 return [new Breadcrumb('a', [], 'A'), null, new Breadcrumb('b', [], 'B')];
@@ -162,5 +150,20 @@ class BreadcrumbTest extends TestCase
     public function testPredefinedLabel(): void
     {
         $this->assertSame('breadcrumb.some_route', $this->manager()->getPredefinedLabel('some_route'));
+    }
+
+    private function manager(?string $route = 'product_show', array $routeParams = ['id' => 3], string $locale = 'hu', $user = null): BreadcrumbManager
+    {
+        $request = Request::create('/');
+        $request->setLocale($locale);
+        $request->attributes->set('_route', $route);
+        $request->attributes->set('_route_params', $routeParams);
+        $stack = new RequestStack();
+        $stack->push($request);
+
+        $security = $this->createStub(Security::class);
+        $security->method('getUser')->willReturn($user);
+
+        return new BreadcrumbManager($security, $stack);
     }
 }

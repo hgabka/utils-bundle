@@ -2,11 +2,12 @@
 
 namespace Hgabka\UtilsBundle\Tests\AdminList\Fixtures;
 
-use function count;
 use ArrayIterator;
 use Hgabka\UtilsBundle\AdminList\Configurator\AbstractAdminListConfigurator;
 use Iterator;
 use Pagerfanta\Pagerfanta;
+
+use function count;
 
 /**
  * The smallest concrete configurator: what the abstract one does on its own can be tested with it.

@@ -10,6 +10,9 @@ use PHPUnit\Framework\TestCase;
 use stdClass;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
+/**
+ * @coversNothing
+ */
 class CloneHelperTest extends TestCase
 {
     public function testTheCloneIsPersistedBetweenTheTwoEvents(): void

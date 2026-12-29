@@ -2,12 +2,15 @@
 
 namespace Hgabka\UtilsBundle\Tests\Command;
 
-use ReflectionClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 
+/**
+ * @coversNothing
+ */
 class CommandsTest extends TestCase
 {
     public static function commandClasses(): iterable
