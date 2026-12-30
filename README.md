@@ -13,7 +13,7 @@ composer require hgabka/utils-bundle
 Hgabka\UtilsBundle\HgabkaUtilsBundle::class => ['all' => true],
 ```
 
-Főbb függőségek: `hgabka/doctrine-translatable-bundle`, `liip/imagine-bundle`, `pagerfanta`, `phpoffice/phpspreadsheet`, `google/apiclient`. A bundle a konténerben elvárja a `requiredlocales` (`hu|en` formátumú) és a `defaultlocale` paramétereket, ezekből képzi a `hgabka_utils.available_locales`, `hgabka_utils.admin_locales` és `hgabka_utils.default_admin_locale` paramétereket. A `framework.enabled_locales` is ebből jön, ha a projekt nem adja meg: a Symfony ekkor csak ezeknek a nyelveknek (és a fallbackeknek) a fordításait tölti be, és a `{_locale}` útvonal-paraméter is ezekre korlátozódik.
+Főbb függőségek: `hgabka/doctrine-translatable-bundle`, `liip/imagine-bundle`, `pagerfanta`, `google/apiclient`; az XLSX exporthoz külön kell a `phpoffice/phpspreadsheet`. A bundle a konténerben elvárja a `requiredlocales` (`hu|en` formátumú) és a `defaultlocale` paramétereket, ezekből képzi a `hgabka_utils.available_locales`, `hgabka_utils.admin_locales` és `hgabka_utils.default_admin_locale` paramétereket. A `framework.enabled_locales` is ebből jön, ha a projekt nem adja meg: a Symfony ekkor csak ezeknek a nyelveknek (és a fallbackeknek) a fordításait tölti be, és a `{_locale}` útvonal-paraméter is ezekre korlátozódik.
 
 ### Repók
 
@@ -63,7 +63,7 @@ A bundle `prepend`-del a Twig konfigurációba (űrlap-téma: `@HgabkaUtils/Form
 
 ### Fordítható entitások
 
-A `Hgabka\UtilsBundle\Traits\TranslatableTrait` a [`hgabka/doctrine-translatable`](../doctrine-translatable) trait-jét egészíti ki a `translate($locale = null)` metódussal, ami a megadott (vagy aktuális) nyelvű fordítás-objektumot adja vissza, és ha még nincs ilyen, létrehozza.
+A `Hgabka\UtilsBundle\Traits\TranslatableTrait` a [`hgabka/doctrine-translatable`](https://github.com/hgabka/doctrine-translatable) trait-jét egészíti ki a `translate($locale = null)` metódussal, ami a megadott (vagy aktuális) nyelvű fordítás-objektumot adja vissza, és ha még nincs ilyen, létrehozza.
 
 ```php
 #[ORM\Entity]
@@ -142,6 +142,7 @@ Az `AbstractLockableCommand` egyszerre csak egy példányban futó parancsokhoz 
 | Függvény / szűrő | Mit csinál |
 |---|---|
 | `slugify`, `hg_spaceless`, `localeDate`, `utils_format_number`, `utils_format_price` | szűrők |
+| `hg_date`, `hg_datetime` | szűrők: dátum, illetve dátum és idő a nyelv hosszú formájában (2026. december 1. 10:05) |
 | `get_locales`, `get_backend_locales`, `locale_display_name`, `localeswitcher_widget` | nyelvek, nyelvváltó |
 | `adminlist_widget`, `permissionsadmin_widget`, `tabs_widget` | widgetek |
 | `form_errors_recursive`, `form_has_errors_recursive` | űrlaphibák |
@@ -193,7 +194,7 @@ use Hgabka\UtilsBundle\Query\CustomSortProxyQuery;
 ```
 Fontos, hogy a visszaadott proxy query osztálya a CustomSortProxyQuery legyen.
 
-Majd a configureListFields-ben a sort_field_mapping alatt egy callback-ket definiálunk, ami megkapja a querybuilder-t:
+Majd a configureListFields-ben a sort_field_mapping alatt egy callbacket definiálunk, ami megkapja a querybuilder-t:
 
 ```php
         $list
@@ -229,7 +230,7 @@ A configureQuery-t felülírjuk:
             ->leftJoin('pr.brand', 'br')
         ;
         $alias = current($queryBuilder->getRootAliases());
-        $statusIn = $query->expr()->in($alias . '.adminStatus', [OrderAdminStatusChoices::ADMIN_STATUS_LATER, OrderAdminStatusChoices::ADMIN_STATUS_TOCALL]);
+        $statusIn = $queryBuilder->expr()->in($alias . '.adminStatus', [OrderAdminStatusChoices::ADMIN_STATUS_LATER, OrderAdminStatusChoices::ADMIN_STATUS_TOCALL]);
 
         $queryBuilder->orderBy('IF (' . $statusIn . ',0,1)');
         $queryBuilder->andWhere($queryBuilder->expr()->in($alias . '.status', [OrderStatusChoices::AVAILABLE, OrderStatusChoices::DONE, OrderStatusChoices::ORDERED]));
@@ -259,7 +260,7 @@ A high priority azt jelenti, hogy az oszlop szerinti rendezés történik meg el
 Itt tehát először a totalPriceGross mező szerinti a rendezés, utána jön az adminStatus szerinti.
 Ha az alapból rendezést minden körülmények között meg kell őrizni, akkor a priority legyen 'low'. Ilyenkor az oszlop szerinti rendezés csak az alap rendezés után történik meg.
 
-Ha nincs megadva priority, akkor az 'low'-nak számít.
+Ha nincs megadva priority, akkor a 'high'-nak számít.
 
 3. Ha a kettőt kombinálni kell:
 
@@ -272,8 +273,8 @@ Ha nincs megadva priority, akkor az 'low'-nak számít.
                     'fieldName' => [
                         'priority' => 'low',
                         'callback' => static function ($query, $order) {
-                            $query->orderBy('sortactive', $order);
-                        },,
+                            $query->addOrderBy('sortactive', $order);
+                        },
                     ],
                 ],
             ])
@@ -287,10 +288,6 @@ A `require-dev` tartalmazza a szükséges csomagokat, a hgabka bundle-ök repói
 composer install
 vendor/bin/phpunit
 ```
-
-## Licenc
-
-MIT, lásd: [LICENSE](LICENSE).
 
 ## 8.2.0: `\DateTimeImmutable` (nem visszafelé kompatibilis)
 
@@ -348,18 +345,12 @@ A `modify()`, `setTime()`, `setDate()` hívások immutable objektumon új péld�
 - A `SlugifierInterface`, `AdminListConfiguratorInterface` és társai a pontos visszatérési típust kapták; a felesleges `@param`/`@return` docblock-sorok kikerültek.
 - BC: lásd a fentieket; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. A `conflict` szakasz a bundle-ök régebbi verzióit kizárja.
 
-## Következő kiadás: PHP 8 hibák a Words/BigInteger kódban
-
-- BC: a `Helper\Math\BigInteger` (a PHP 4-es `Math_BigInteger` portja, PHP 8-on `array * int` TypeError) törölve; egyetlen használója a `Number\Words::toCurrency()` elérhetetlen kerekítő ága volt, a kerekítést a `round($num, 2)` végzi.
-- A `Words_*::toCurrencyWords()` első paramétere `string $int_curr` (a 8.5.x-ben a téves docblock miatt `int` lett: bármilyen pénznemkóddal TypeError volt).
-- `Words_pt_BR::_mustSeparate()` a PHP 8-ban megszűnt `each()` helyett `array_find()`-ot használ; `Words_dk` inicializálja a `$ret`-et; `Words_es_AR/es_MX/tr` nem konvertál implicit float→int-et.
-
 ## 8.9.1
 
 - BC: `ClassLookup::getClass(object)` csak objektumot fogad (nem objektumra eddig `false` volt), `getClass()` mindig `string`.
 - BC: a `Helper\Math\BigInteger` törölve (PHP 8-on használhatatlan volt, egyetlen használója a `Words::toCurrency()` elérhetetlen ága volt).
 - BC: `readonly class` lett több szolgáltatásosztály (pl. `CloneHelper`, `AclHelper`, `AclNativeHelper`, `DoctrineDBALAdapter`, `HgabkaUtils`, `Formatter` ...): nem származtathatók le nem readonly osztállyal.
-- Javítások: `Words_*::toCurrencyWords(string $int_curr)`, PHP 8 hibák a nyelvi osztályokban, `AclNativeHelper` (`getUserIdentifier`), `AclHelper::applyToProxyQuery`, DBAL 4 kompatibilis `DoctrineDBALAdapter` és DBAL admin lista konfigurátor, `CloneHelper`, `MenuBuilder`, `Slugifier`.
+- Javítások: `Words_*::toCurrencyWords(string $int_curr)` (a 8.5.x-ben a téves docblock miatt `int` volt: bármilyen pénznemkóddal TypeError), PHP 8 hibák a nyelvi osztályokban (`Words_pt_BR`, `Words_dk`, `Words_es_AR`, `es_MX`, `tr`), `AclNativeHelper` (`getUserIdentifier`), `AclHelper::applyToProxyQuery`, DBAL 4 kompatibilis `DoctrineDBALAdapter` és DBAL admin lista konfigurátor, `CloneHelper`, `MenuBuilder`, `Slugifier`.
 
 ## 8.9.4
 
@@ -483,3 +474,28 @@ security:
 ```
 
 Az oldal a PHP, az adatbázis és a csomagok verzióit is mutatja, ezt vedd figyelembe, amikor kiosztod. A `/health` végpont szerepet nem ellenőriz.
+
+## 8.19.0
+
+- A rendszerállapot oldal szerepe beállítható.
+- Javítás: a listák lenyíló menüje nem töri meg a sort.
+
+## 8.19.1
+
+- Javítás: a dátumválasztóba írt érvénytelen dátum űrlaphiba, nem szerverhiba.
+
+## 8.21.0
+
+- A dátumok egységes formája a nyelv hosszú dátuma (2026. december 1.): admin listák és adatlapok, dátumválasztók, admin lista szűrők (`Helper\DateFormats`, `hg_date` / `hg_datetime` Twig szűrők). Az ISO alakot (`2026-12-01`) a beolvasás továbbra is elfogadja.
+
+## 8.21.1
+
+- A `hg_date` és a `hg_datetime` szöveget és időbélyeget is elfogad.
+
+## 8.21.2
+
+- Javítás: a sorrendezhető gyűjtemény a sorszámokat az űrlap elküldése előtt újraszámozza.
+
+## Licenc
+
+MIT, lásd: [LICENSE](LICENSE).
