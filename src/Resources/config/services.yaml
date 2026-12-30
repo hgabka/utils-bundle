@@ -310,55 +310,6 @@ services:
         autoconfigure: true
         autowire: true
     
-    Hgabka\UtilsBundle\Security\UserProvider:
-        public: false
-        autoconfigure: true
-        autowire: true
-        arguments:
-            $userClass: '%hgabka_utils.backend_user_class%'
-            
-    Hgabka\UtilsBundle\Form\AdminLoginForm:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Model\UserManager:
-        public: false
-        autowire: true
-        autoconfigure: true
-        arguments:
-            $userClass: '%hgabka_utils.backend_user_class%'
-
-    Hgabka\UtilsBundle\Util\PasswordUpdater:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Util\UserManipulator:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Command\CreateUserCommand:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Command\ActivateUserCommand:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Command\DeactivateUserCommand:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Command\ChangePasswordCommand:
-        public: false
-        autowire: true
-        autoconfigure: true
-
     Hgabka\UtilsBundle\Command\UpdateAclCommand:
         public: false
         autowire: true
@@ -370,16 +321,6 @@ services:
             - [ setOiaStrategy, [ '@security.acl.object_identity_retrieval_strategy' ] ]
 
     Hgabka\UtilsBundle\Command\ApplyAclCommand:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Command\PromoteUserCommand:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Command\DemoteUserCommand:
         public: false
         autowire: true
         autoconfigure: true
@@ -399,31 +340,6 @@ services:
         autowire: true
         autoconfigure: true
 
-    Hgabka\UtilsBundle\Util\TokenGenerator:
-        public: false
-        autowire: true
-        autoconfigure: true
- 
-    Hgabka\UtilsBundle\Security\Md5PasswordHasher:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Security\Sha1PasswordHasher:
-        public: false
-        autowire: true
-        autoconfigure: true
-
-    Hgabka\UtilsBundle\Security\LoginManager:
-        autowire: true
-        autoconfigure: true
-        arguments:
-            $firewallMap: '@security.firewall.map'
-            
-    Hgabka\UtilsBundle\Security\UserChecker:
-        autowire: true
-        autoconfigure: true            
-
     Hgabka\UtilsBundle\Helper\Formatter:
         public: false
         autowire: true
@@ -440,22 +356,6 @@ services:
         autoconfigure: true
         tags:
             - { name: sonata.admin.filter.type }
-
-    Hgabka\UtilsBundle\Command\PromoteGeneralUserCommand:
-        autowire: true
-        autoconfigure: true
-        public: false
-        arguments:
-            $manager: '@doctrine.orm.entity_manager'
-            $generator: '@?maker.generator'
-
-    Hgabka\UtilsBundle\Command\DemoteGeneralUserCommand:
-        autowire: true
-        autoconfigure: true
-        public: false
-        arguments:
-            $manager: '@doctrine.orm.entity_manager'
-            $generator: '@?maker.generator'
 
     Hgabka\UtilsBundle\Twig\DateFormatExtension:
         tags:

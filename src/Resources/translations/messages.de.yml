@@ -188,12 +188,6 @@ wt_kuma_extension:
         form:
             label:
                 inserted_node:  Inserted page
-user_edit:
-    property:
-        username: Username
-        email: E-mail address
-        password: Password
-
 kuma_js:
     auto_collapse:
         more_button_label: More

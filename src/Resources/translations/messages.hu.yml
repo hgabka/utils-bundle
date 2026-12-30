@@ -191,12 +191,6 @@ wt_kuma_extension:
         form:
             label:
                 inserted_node:  Beszurandó oldal
-user_edit:
-    property:
-        username: Felhasználónév
-        email: E-mail cím
-        password: Jelszó
-
 kuma_js:
     auto_collapse:
         more_button_label: Továbbiak
@@ -216,8 +210,6 @@ hg_utils:
         writable: 'Írható könyvtárak'
         not_writable: 'Nem írható'
         packages: 'hgabka csomagok'
-    security:
-        user_not_enabled: A fiók inaktív
     nested_tree:
         subcreate: '%subentity% létrehozása'
         subnew: 'Új %subentity%'

@@ -3,14 +3,9 @@
 namespace Hgabka\UtilsBundle\Tests\Helper;
 
 use Hgabka\UtilsBundle\Barcode\BarcodeValidator;
-use Hgabka\UtilsBundle\Model\AbstractUser;
-use Hgabka\UtilsBundle\Util\PasswordUpdater;
-use Hgabka\UtilsBundle\Util\TokenGenerator;
 use Hgabka\UtilsBundle\Validator\TaxValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
-use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 
 /**
  * @coversNothing
@@ -95,44 +90,5 @@ class ValidatorsTest extends TestCase
         $this->assertSame('4006381333931', $barcode->getBarcode());
         $this->assertSame('04006381333931', $barcode->getGTIN14());
         $this->assertSame(BarcodeValidator::TYPE_EAN, $barcode->getType());
-    }
-
-    public function testTokensAreUrlSafeAndUnique(): void
-    {
-        $generator = new TokenGenerator();
-        $token = $generator->generateToken();
-
-        $this->assertMatchesRegularExpression('/^[A-Za-z0-9_-]{43}$/', $token);
-        $this->assertNotSame($token, $generator->generateToken());
-    }
-
-    public function testPasswordIsHashedAndCredentialsErased(): void
-    {
-        $user = $this->createMock(AbstractUser::class);
-        $user->method('getPlainPassword')->willReturn('secret');
-        $user->expects($this->once())->method('setPassword')->with('hashed:secret');
-        $user->expects($this->once())->method('eraseCredentials');
-        $hasher = $this->createStub(PasswordHasherInterface::class);
-        $hasher->method('hash')->willReturnCallback(static fn (string $plain): string => 'hashed:' . $plain);
-        $factory = $this->createStub(PasswordHasherFactoryInterface::class);
-        $factory->method('getPasswordHasher')->willReturn($hasher);
-
-        new PasswordUpdater($factory)->hashPassword($user);
-    }
-
-    #[DataProvider('emptyPasswords')]
-    public function testEmptyPlainPasswordsAreIgnored(?string $plain): void
-    {
-        $user = $this->createMock(AbstractUser::class);
-        $user->method('getPlainPassword')->willReturn($plain);
-        $user->expects($this->never())->method('setPassword');
-        $user->expects($this->never())->method('eraseCredentials');
-
-        new PasswordUpdater($this->createStub(PasswordHasherFactoryInterface::class))->hashPassword($user);
-    }
-
-    public static function emptyPasswords(): array
-    {
-        return [[null], ['']];
     }
 }

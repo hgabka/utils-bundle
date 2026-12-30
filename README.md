@@ -1,6 +1,6 @@
 # hgabka/utils-bundle
 
-Általános segédeszköz-gyűjtemény Symfony (7/8) projektekhez: Doctrine kiegészítések, Sonata admin bővítések, AdminList keretrendszer, export, menü/breadcrumb, ACL-es jogosultságkezelés, backend user kezelés, űrlaptípusok, Twig bővítések és egyéb helperek. A többi `hgabka/*` bundle (`node-bundle`, `pagepart-bundle`, `media-bundle`, `simple-content-bundle`, stb.) erre épít.
+Általános segédeszköz-gyűjtemény Symfony (7/8) projektekhez: Doctrine kiegészítések, Sonata admin bővítések, AdminList keretrendszer, export, menü/breadcrumb, ACL-es jogosultságkezelés, űrlaptípusok, Twig bővítések és egyéb helperek. A többi `hgabka/*` bundle (`node-bundle`, `pagepart-bundle`, `media-bundle`, `simple-content-bundle`, stb.) erre épít.
 
 ## Telepítés
 
@@ -41,7 +41,7 @@ hgabka_utils:
         api_key: ~
         client_id: ~
         client_secret: ~
-    backend_user_class: App\Entity\User      # alapértelmezés: Hgabka\Entity\AbstractUser
+    backend_user_class: App\Entity\User      # alapértelmezés; a user-bundle a saját user_class értékéből tölti ki
     public_access_role: PUBLIC_ACCESS        # alapértelmezés
     admin_firewall_name: admin               # alapértelmezés
 ```
@@ -111,20 +111,15 @@ Saját, Sonata-független lista keretrendszer (`AdminList\AdminList`, `AdminList
 
 `Export\AdminExporter` és `Export\EntityExporter` CSV (`CsvWriter`), XLSX (`XlsxWriter`, PhpSpreadsheet) és XML (`XmlWriter`) formátumba. A támogatott kiterjesztések Twigből: `supported_export_extensions()`.
 
-### Backend user és biztonság
+### Biztonság
 
-- `Model\AbstractUser`, `UserInterface`, `UserManager`, `Security\UserProvider`, `UserChecker`, `LoginManager`, jelszó hasherek (`Md5PasswordHasher`, `Sha1PasswordHasher`), `Util\PasswordUpdater`, `TokenGenerator`, `UserManipulator`.
-- `Controller\AbstractLoginController`, `Form\AdminLoginForm`.
-- Google OAuth belépés segédei: `Helper\Security\OAuth\OAuthUserCreator`, `OAuthUserFinder`.
+A felhasználók (entity, belépés, parancsok) a [`hgabka/user-bundle`](https://github.com/hgabka/user-bundle) csomagban vannak. Itt maradt:
+
 - ACL: `Helper\Security\Acl\AclHelper`, `AclNativeHelper` (ACL-szűrt lekérdezések), `AclVoter`, `Permission\PermissionMap`, `MaskBuilder`, `PermissionAdmin`, `Entity\AclChangeset`.
 - Konzol parancsok:
 
 | Parancs | Leírás |
 |---|---|
-| `hgabka:backend-user:create` | backend user létrehozása |
-| `hgabka:backend-user:promote` / `demote` | szerep hozzáadása / elvétele |
-| `hgabka:user:promote` / `demote` | ugyanez általános usereknek |
-| `fos:user:activate` / `deactivate` / `change-password` | user aktiválása, deaktiválása, jelszócsere |
 | `hgabka:acl:apply` | függő ACL changesetek alkalmazása |
 | `hgabka:acl:update` | egy szerep ACL jogainak frissítése az összes node-ra |
 
@@ -495,6 +490,13 @@ Az oldal a PHP, az adatbázis és a csomagok verzióit is mutatja, ezt vedd figy
 ## 8.21.2
 
 - Javítás: a sorrendezhető gyűjtemény a sorszámokat az űrlap elküldése előtt újraszámozza.
+
+## 8.22.0
+
+- BC: a felhasználókezelés átkerült a `hgabka/user-bundle` csomagba: `Model\AbstractUser` (új helye `Hgabka\UserBundle\Entity\AbstractUser`), `UserManager`, `UserChecker`, `Sha1PasswordHasher`, `AbstractLoginController`, `AdminLoginForm`, a belépés sablonja és a felhasználó-parancsok.
+- BC: törölve a nem használt `Helper\Security\OAuth`, `LoginManager`, `Md5PasswordHasher`, `UserProvider`, `TokenGenerator`, a `hgabka:user:*` parancsok és a `user_edit` levélsablon.
+- A `backend_user_class` alapértéke `App\Entity\User`.
+- A `hgabka/node-bundle` 8.27-nél régebbi verziója nem használható vele.
 
 ## Licenc
 

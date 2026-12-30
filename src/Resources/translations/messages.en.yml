@@ -190,12 +190,6 @@ wt_kuma_extension:
         form:
             label:
                 inserted_node:  Inserted page
-user_edit:
-    property:
-        username: Username
-        email: E-mail address
-        password: Password
-
 kuma_js:
     auto_collapse:
         more_button_label: More
@@ -215,8 +209,6 @@ hg_utils:
         writable: 'Writable directories'
         not_writable: 'Not writable'
         packages: 'hgabka packages'
-    security:
-        user_not_enabled: Account is inactive
     nested_tree:
         subcreate: 'Add %subentity%'
         subnew: 'Add %subentity%'

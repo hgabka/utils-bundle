@@ -10,7 +10,6 @@ use Hgabka\UtilsBundle\Entity\AclChangeset;
 use Hgabka\UtilsBundle\Entity\EntityInterface;
 use Hgabka\UtilsBundle\Entity\Role;
 use Hgabka\UtilsBundle\Helper\Shell\Shell;
-use Hgabka\UtilsBundle\Model\AbstractUser;
 use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
@@ -138,7 +137,7 @@ class PermissionAdmin
         $rolesQb = $this->em->getRepository(Role::class)->createQueryBuilder('r');
 
         if (($token = $this->tokenStorage->getToken()) && ($user = $token->getUser())) {
-            if (!$user instanceof AbstractUser || !$user->isSuperAdmin()) {
+            if (!in_array('ROLE_SUPER_ADMIN', $user->getRoles(), true)) {
                 $rolesQb->andWhere('r.role <> :super')->setParameter('super', 'ROLE_SUPER_ADMIN');
             }
         }

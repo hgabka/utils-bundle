@@ -2,7 +2,6 @@
 
 namespace Hgabka\UtilsBundle\DependencyInjection;
 
-use Hgabka\UtilsBundle\Model\AbstractUser;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
@@ -44,7 +43,7 @@ readonly class Configuration implements ConfigurationInterface
                     ->scalarNode('role')->info('Who sees the page and its menu item (not the health endpoint)')->cannotBeEmpty()->defaultValue('ROLE_SUPER_ADMIN')->treatNullLike('ROLE_SUPER_ADMIN')->end()
                 ->end()
             ->end()
-            ->scalarNode('backend_user_class')->defaultValue(AbstractUser::class)->end()
+            ->scalarNode('backend_user_class')->defaultValue('App\Entity\User')->end()
             ->scalarNode('public_access_role')->defaultValue('PUBLIC_ACCESS')->end()
             ->scalarNode('admin_firewall_name')->defaultValue('admin')->end()
             ->end()

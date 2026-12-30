@@ -12,7 +12,6 @@ use Hgabka\UtilsBundle\Doctrine\Type\EnumTypeInterface;
 use Hgabka\UtilsBundle\Doctrine\Type\LongblobType;
 use Hgabka\UtilsBundle\DQL\IfNull;
 use Hgabka\UtilsBundle\Helper\Menu\MenuBuilder;
-use Hgabka\UtilsBundle\Model\AbstractUser;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -31,7 +30,7 @@ class ConfigurationAndExtensionTest extends TestCase
 
         $this->assertSame('PUBLIC_ACCESS', $config['public_access_role']);
         $this->assertSame('admin', $config['admin_firewall_name']);
-        $this->assertSame(AbstractUser::class, $config['backend_user_class']);
+        $this->assertSame('App\\Entity\\User', $config['backend_user_class']);
         $this->assertArrayNotHasKey('recaptcha', $config);
     }
 
