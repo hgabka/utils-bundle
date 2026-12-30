@@ -498,6 +498,10 @@ Az oldal a PHP, az adatbázis és a csomagok verzióit is mutatja, ezt vedd figy
 - A `backend_user_class` alapértéke `App\Entity\User`.
 - A `hgabka/node-bundle` 8.27-nél régebbi verziója nem használható vele.
 
+## 8.23.0
+
+- Az `#[AsCronJob]` attribútumnak lehet `title` paramétere: rövid, embereknek szóló cím (fordítási kulcs vagy szöveg), amelyet a `hgabka/cron-bundle` 8.18 adminja a parancsnév helyett mutat.
+
 ## Licenc
 
 MIT, lásd: [LICENSE](LICENSE).

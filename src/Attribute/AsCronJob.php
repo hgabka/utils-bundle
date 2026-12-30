@@ -32,6 +32,8 @@ final readonly class AsCronJob
      * @param null|string $description what the job is for, for the admin: a translation key of the "messages" domain (translated there), or a plain text
      * @param bool        $manual      whether it may be run by hand ("run now" in the admin): a job that must not run out of its time (a monthly
      *                                 invoicing) says false. The project can change it in the configuration of the cron bundle
+     * @param null|string $title       a short name of the job for people, shown in the admin instead of the command: a translation key of
+     *                                 the "messages" domain, or a plain text
      *
      * @throws InvalidArgumentException
      */
@@ -44,6 +46,7 @@ final readonly class AsCronJob
         public ?string $requires = null,
         public ?string $description = null,
         public bool $manual = true,
+        public ?string $title = null,
     ) {
         if ('' === trim($schedule)) {
             throw new InvalidArgumentException('A cron job needs a schedule, e.g. "0 * * * *".');
