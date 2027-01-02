@@ -502,6 +502,10 @@ Az oldal a PHP, az adatbázis és a csomagok verzióit is mutatja, ezt vedd figy
 
 - Az `#[AsCronJob]` attribútumnak lehet `title` paramétere: rövid, embereknek szóló cím (fordítási kulcs vagy szöveg), amelyet a `hgabka/cron-bundle` 8.18 adminja a parancsnév helyett mutat.
 
+## 8.24.0
+
+- A `Slugifier` ICU-val (`intl` kiterjesztés) alakítja ASCII-vá a szöveget: nem függ a szerver nyelvi beállításaitól (`hu_HU` locale), és a nem latin írásjegyeket (cirill, görög, kínai stb.) átírja ahelyett, hogy kihagyná őket (pl. `Привет világ` → `privet-vilag`, eddig `vilag`). A magyar szövegekre az eredmény változatlan. Ha az `intl` nincs betöltve, a régi `iconv` ág marad tartalékként (az `iconv` hiánya sem okoz már hibát). Ilyenkor a `setlocale(LC_ALL, 'hu_HU.utf-8')` is csak ebben az ágban fut: az ICU-s úton a `Slugifier` már nem állítja át a folyamat locale-ját.
+
 ## Licenc
 
 MIT, lásd: [LICENSE](LICENSE).

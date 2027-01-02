@@ -111,6 +111,7 @@
         "hgabka/translator-bundle": "<8.13.0"
     },
     "suggest": {
+        "ext-intl": "The Slugifier transliterates with ICU: independent of the locales of the server, and it also handles non-Latin scripts; without it, it falls back to iconv",
         "phpoffice/phpspreadsheet": "Required for the XLSX export (XlsxWriter, ExcelTrait): ^2.4 or ^5.0"
     },
     "autoload": {
